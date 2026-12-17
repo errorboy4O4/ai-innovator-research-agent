@@ -148,3 +148,32 @@ def test_verifier_passes_when_every_material_item_appears():
     items = select_material_items(FACTS, TRIAGE)
     brief = BRIEF.replace("- None.", "- A ₹40 crore deposit with a promoter group company [A].")
     assert check_material_items(brief, items) == []
+
+
+def test_shareholding_figures_are_not_related_party_items():
+    # Found in a live run: "promoter group holding was 58%" was taken as a related-party item.
+    facts = [
+        _f(
+            "A_9",
+            "A",
+            "promoter_group_holding",
+            "58.2%",
+            "Promoters & promoter group holding was 58.2%",
+        ),
+        _f("A_8", "A", "promoter_pledge", "4.1%", "Pledged promoter group shares were 4.1%"),
+    ]
+    assert select_material_items(facts, TRIAGE) == []
+
+
+def test_promoter_group_transaction_is_a_related_party_item():
+    facts = [
+        _f(
+            "A_7",
+            "A",
+            "advance",
+            "12",
+            "The company gave an advance of ₹12 crore to a promoter group firm",
+        ),
+    ]
+    items = select_material_items(facts, TRIAGE)
+    assert [i.category for i in items] == [MaterialCategory.RELATED_PARTY]

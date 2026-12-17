@@ -47,8 +47,13 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
     (
         MaterialCategory.RELATED_PARTY,
         re.compile(
-            r"related[- ]part|inter[- ]?corporate (deposit|loan)|\bicd\b|promoter[- ](group|family)"
+            r"related[- ]part|inter[- ]?corporate (deposit|loan)|\bicd\b"
             r"|loan to (a |an |the )?(promoter|director|group)"
+            # A promoter or director counts only with a transaction, not a shareholding.
+            r"|(promoter|director).{0,30}\b(loan|deposit|advance|guarantee|lent|lend"
+            r"|transaction|purchase|payment|paid|rent|royalt)"
+            r"|\b(loan|deposit|advance|guarantee|lent|lend|transaction|purchase|payment|paid"
+            r"|rent|royalt)\w*\b.{0,40}(promoter|director)"
         ),
     ),
     (
