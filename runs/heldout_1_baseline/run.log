@@ -1,0 +1,19 @@
+19:42:17 INFO  research_agent.pipeline: === Stage 1: Ingest ===
+19:42:17 INFO  research_agent.ingest: Loaded S1: chemindustrytoday_2025-06-04.md (news article, age 621 days)
+19:42:17 INFO  research_agent.ingest: Loaded S2: dalalstreetforum_2027-02-13.md (forum post, age 2 days)
+19:42:17 INFO  research_agent.ingest: Loaded S3: indiamarketpulse_2027-02-11.md (news article, age 4 days)
+19:42:17 INFO  research_agent.ingest: Loaded S4: ir_concall_2027-02-11.md (official company transcript, age 4 days)
+19:42:17 INFO  research_agent.ingest: Loaded S5: ir_results_2027-02-10.md (official company filing, age 5 days)
+19:42:17 INFO  research_agent.ingest: Loaded S6: nse_announcement_2027-01-20.md (official exchange filing, age 26 days)
+19:42:17 INFO  research_agent.ingest: Loaded S7: nse_corrigendum_2027-02-12.md (official exchange filing, age 3 days)
+19:42:17 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2027-01-14.md (official exchange filing, age 32 days)
+19:42:17 INFO  research_agent.ingest: Loaded S9: sahyadriratings_2026-11-25.md (credit rating report, age 82 days)
+19:42:17 INFO  research_agent.pipeline: === Stage 2: Sanitise ===
+19:42:17 INFO  research_agent.pipeline: === Baseline variant: single LLM call ===
+19:42:19 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+19:42:23 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+19:42:23 WARNING research_agent.llm: Rate limited or unavailable (attempt 1/6), retrying in 2.0s
+19:42:25 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+19:42:34 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+19:42:34 INFO  research_agent.pipeline: Brief saved to C:\Users\error\AppData\Local\Temp\tmp.LXmrSwVFRi\briefs\TAMFINE_brief.md
+19:42:34 INFO  research_agent.pipeline: Trace saved to C:\Users\error\AppData\Local\Temp\tmp.LXmrSwVFRi\traces\TAMFINE_20261217_194217.json

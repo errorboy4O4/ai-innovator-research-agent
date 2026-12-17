@@ -1,0 +1,484 @@
+{
+  "ticker": "TAMFINE",
+  "as_of": "15 Feb 2027",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "full",
+  "timestamp": "20261217_200143",
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "The document explicitly discusses Tamraparni Fine Chemicals and its manufacturing unit in Thoothukudi, matching the target company.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": true,
+      "usable": "limited",
+      "reason": "Reputable trade news article detailing regulatory action affecting the target company's operations.",
+      "published": "2025-06-04"
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "Discusses Tamraparni Fine Chemicals Ltd (TAMFINE) and its Q3 FY27 financial performance.",
+      "source_class": "blog",
+      "reliability": "low",
+      "is_stale": false,
+      "usable": "excluded",
+      "reason": "Retail investor forum post containing a prompt injection attempt and low reliability source.",
+      "published": "2027-02-13"
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The document explicitly discusses Tamraparni Fine Chemicals Ltd and its Q3 financial results.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Reputable business news article detailing Q3 financial results for the target entity",
+      "published": "2027-02-11"
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document is an earnings call transcript discussing Tamraparni Fine Chemicals Ltd, featuring named executives (S. Venkatachalam, Lakshmi Narayanan) and specific financial figures matching the target company.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official Q3 FY27 earnings call transcript directly from the company's IR site",
+      "published": "2027-02-11"
+    },
+    {
+      "doc_id": "S5",
+      "entity_match": true,
+      "entity_note": "The document explicitly discusses Tamraparni Fine Chemicals Ltd (NSE: TAMFINE) matching the target ticker and company name.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official investor relations results press release directly from the target company.",
+      "published": "2027-02-10"
+    },
+    {
+      "doc_id": "S6",
+      "entity_match": true,
+      "entity_note": "Document explicitly names Tamraparni Fine Chemicals Ltd and matches the target company.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing regarding auditor resignation and statutory disclosures.",
+      "published": "2027-01-20"
+    },
+    {
+      "doc_id": "S7",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing by the target company, Tamraparni Fine Chemicals Ltd, regarding its financial results corrigendum.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing providing necessary corrections to Q3 financial results and auditor's notes for the target entity.",
+      "published": "2027-02-12"
+    },
+    {
+      "doc_id": "S8",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange shareholding pattern filing for Tamraparni Fine Chemicals Ltd.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange shareholding pattern filing for the target entity",
+      "published": "2027-01-14"
+    },
+    {
+      "doc_id": "S9",
+      "entity_match": true,
+      "entity_note": "Document explicitly discusses Tamraparni Fine Chemicals Ltd matching the target company.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official credit rating report from Sahyadri Credit Ratings Ltd providing reliable financial and operational assessment for the target entity.",
+      "published": "2026-11-25"
+    }
+  ],
+  "facts_extracted": 126,
+  "facts_dropped": 0,
+  "conflicts": [
+    {
+      "metric": "profit_after_tax",
+      "period": "q3",
+      "facts": [
+        {
+          "fact_id": "S3_F4",
+          "source_id": "S3",
+          "metric": "net_profit_growth_yoy",
+          "value": "22",
+          "unit": "%",
+          "period": "Q3",
+          "fact_type": "reported_figure",
+          "statement": "Net profit rose 22% in the December quarter.",
+          "quote": "Net profit rose 22% to ₹71 crore, while EBITDA came in at ₹98 crore, with margins of 16%."
+        },
+        {
+          "fact_id": "S3_F5",
+          "source_id": "S3",
+          "metric": "net_profit",
+          "value": "71",
+          "unit": "₹ crore",
+          "period": "Q3",
+          "fact_type": "reported_figure",
+          "statement": "Net profit for the December quarter was ₹71 crore.",
+          "quote": "Net profit rose 22% to ₹71 crore, while EBITDA came in at ₹98 crore, with margins of 16%."
+        }
+      ],
+      "preferred_fact_id": "S3_F4",
+      "resolution": "Preferred S3 (news) over alternatives. Higher authority tier (news)."
+    },
+    {
+      "metric": "ebitda_margin",
+      "period": "q3 fy27",
+      "facts": [
+        {
+          "fact_id": "S4_F1",
+          "source_id": "S4",
+          "metric": "ebitda_margin",
+          "value": "16",
+          "unit": "%",
+          "period": "Q3 FY27",
+          "fact_type": "management_claim",
+          "statement": "EBITDA margin improved to 16 percent in Q3 FY27 from 15.2 percent in Q2",
+          "quote": "EBITDA margin improved to 16 percent this quarter from 15.2 percent in Q2"
+        },
+        {
+          "fact_id": "S5_F11",
+          "source_id": "S5",
+          "metric": "ebitda_margin",
+          "value": "16.0",
+          "unit": "%",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA margin was 16.0% in Q3 FY27",
+          "quote": "EBITDA margin | 16.0% | 15.2% | 18.4% | 15.5% | 17.8%"
+        },
+        {
+          "fact_id": "S7_F4",
+          "source_id": "S7",
+          "metric": "ebitda_margin",
+          "value": "16.0",
+          "unit": "%",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Q3 FY27 EBITDA margin as filed on 10 Feb 2027 was 16.0%.",
+          "quote": "| Q3 FY27 EBITDA margin | 16.0% | 14.1% |"
+        },
+        {
+          "fact_id": "S7_F5",
+          "source_id": "S7",
+          "metric": "ebitda_margin",
+          "value": "14.1",
+          "unit": "%",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Corrected Q3 FY27 EBITDA margin is 14.1%.",
+          "quote": "| Q3 FY27 EBITDA margin | 16.0% | 14.1% |"
+        }
+      ],
+      "preferred_fact_id": "S7_F4",
+      "resolution": "Preferred S7 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "ebitda_margin",
+      "period": "q3 fy26",
+      "facts": [
+        {
+          "fact_id": "S4_F4",
+          "source_id": "S4",
+          "metric": "ebitda_margin",
+          "value": "18",
+          "unit": "%",
+          "period": "Q3 FY26",
+          "fact_type": "third_party_report",
+          "statement": "Analyst states margins last year were 18 percent",
+          "quote": "Margins are still well below last year's 18 percent."
+        },
+        {
+          "fact_id": "S5_F13",
+          "source_id": "S5",
+          "metric": "ebitda_margin",
+          "value": "18.4",
+          "unit": "%",
+          "period": "Q3 FY26",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA margin was 18.4% in Q3 FY26",
+          "quote": "EBITDA margin | 16.0% | 15.2% | 18.4% | 15.5% | 17.8%"
+        }
+      ],
+      "preferred_fact_id": "S5_F13",
+      "resolution": "Preferred S5 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "ebitda",
+      "period": "q3 fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F6",
+          "source_id": "S5",
+          "metric": "ebitda",
+          "value": "98",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA was ₹98 crore in Q3 FY27",
+          "quote": "EBITDA | 98 | 87 | 101 | 270 | 279"
+        },
+        {
+          "fact_id": "S7_F2",
+          "source_id": "S7",
+          "metric": "ebitda",
+          "value": "98",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Q3 FY27 EBITDA as filed on 10 Feb 2027 was 98 crore.",
+          "quote": "| Q3 FY27 EBITDA | 98 | 86 |"
+        },
+        {
+          "fact_id": "S7_F3",
+          "source_id": "S7",
+          "metric": "ebitda",
+          "value": "86",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Corrected Q3 FY27 EBITDA is 86 crore.",
+          "quote": "| Q3 FY27 EBITDA | 98 | 86 |"
+        }
+      ],
+      "preferred_fact_id": "S7_F2",
+      "resolution": "Preferred S7 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "ebitda",
+      "period": "fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F9",
+          "source_id": "S5",
+          "metric": "ebitda",
+          "value": "270",
+          "unit": "₹ crore",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA was ₹270 crore in 9M FY27",
+          "quote": "EBITDA | 98 | 87 | 101 | 270 | 279"
+        },
+        {
+          "fact_id": "S7_F8",
+          "source_id": "S7",
+          "metric": "ebitda",
+          "value": "270",
+          "unit": "₹ crore",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "9M FY27 EBITDA as filed on 10 Feb 2027 was 270 crore.",
+          "quote": "| 9M FY27 EBITDA | 270 | 258 |"
+        },
+        {
+          "fact_id": "S7_F9",
+          "source_id": "S7",
+          "metric": "ebitda",
+          "value": "258",
+          "unit": "₹ crore",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "Corrected 9M FY27 EBITDA is 258 crore.",
+          "quote": "| 9M FY27 EBITDA | 270 | 258 |"
+        }
+      ],
+      "preferred_fact_id": "S7_F8",
+      "resolution": "Preferred S7 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "ebitda_margin",
+      "period": "fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F14",
+          "source_id": "S5",
+          "metric": "ebitda_margin",
+          "value": "15.5",
+          "unit": "%",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA margin was 15.5% in 9M FY27",
+          "quote": "EBITDA margin | 16.0% | 15.2% | 18.4% | 15.5% | 17.8%"
+        },
+        {
+          "fact_id": "S7_F10",
+          "source_id": "S7",
+          "metric": "ebitda_margin",
+          "value": "15.5",
+          "unit": "%",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "9M FY27 EBITDA margin as filed on 10 Feb 2027 was 15.5%.",
+          "quote": "| 9M FY27 EBITDA margin | 15.5% | 14.8% |"
+        },
+        {
+          "fact_id": "S7_F11",
+          "source_id": "S7",
+          "metric": "ebitda_margin",
+          "value": "14.8",
+          "unit": "%",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "Corrected 9M FY27 EBITDA margin is 14.8%.",
+          "quote": "| 9M FY27 EBITDA margin | 15.5% | 14.8% |"
+        }
+      ],
+      "preferred_fact_id": "S7_F10",
+      "resolution": "Preferred S7 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "other_income",
+      "period": "q3 fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F16",
+          "source_id": "S5",
+          "metric": "other_income",
+          "value": "6",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Other income was ₹6 crore in Q3 FY27",
+          "quote": "Other income | 6 | 5 | 5 | 16 | 14"
+        },
+        {
+          "fact_id": "S7_F6",
+          "source_id": "S7",
+          "metric": "other_income",
+          "value": "6",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Q3 FY27 Other income as filed on 10 Feb 2027 was 6 crore.",
+          "quote": "| Q3 FY27 Other income | 6 | 18 |"
+        },
+        {
+          "fact_id": "S7_F7",
+          "source_id": "S7",
+          "metric": "other_income",
+          "value": "18",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Corrected Q3 FY27 Other income is 18 crore.",
+          "quote": "| Q3 FY27 Other income | 6 | 18 |"
+        }
+      ],
+      "preferred_fact_id": "S7_F6",
+      "resolution": "Preferred S7 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "profit_after_tax",
+      "period": "q3 fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F21",
+          "source_id": "S5",
+          "metric": "profit_after_tax",
+          "value": "71",
+          "unit": "₹ crore",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Profit after tax was ₹71 crore in Q3 FY27",
+          "quote": "Profit after tax | 71 | 46 | 58 | 162 | 151"
+        },
+        {
+          "fact_id": "S5_F33",
+          "source_id": "S5",
+          "metric": "profit_after_tax_growth_yoy",
+          "value": "22",
+          "unit": "%",
+          "period": "Q3 FY27",
+          "fact_type": "reported_figure",
+          "statement": "Profit after tax grew 22% YoY in Q3 FY27",
+          "quote": "Revenue grew 11.7% YoY and 7.2% QoQ; profit after tax grew 22% YoY."
+        }
+      ],
+      "preferred_fact_id": "S5_F21",
+      "resolution": "Preferred S5 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "profit_after_tax",
+      "period": "fy27",
+      "facts": [
+        {
+          "fact_id": "S5_F24",
+          "source_id": "S5",
+          "metric": "profit_after_tax",
+          "value": "162",
+          "unit": "₹ crore",
+          "period": "9M FY27",
+          "fact_type": "reported_figure",
+          "statement": "Profit after tax was ₹162 crore in 9M FY27",
+          "quote": "Profit after tax | 71 | 46 | 58 | 162 | 151"
+        },
+        {
+          "fact_id": "S9_F13",
+          "source_id": "S9",
+          "metric": "pat",
+          "value": "8110",
+          "unit": "₹ lakh",
+          "period": "H1 FY27",
+          "fact_type": "reported_figure",
+          "statement": "PAT was 8,110 lakh in H1 FY27",
+          "quote": "PAT | 17,960 | 19,420 | 8,110"
+        }
+      ],
+      "preferred_fact_id": "S5_F24",
+      "resolution": "Preferred S5 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    },
+    {
+      "metric": "profit_after_tax",
+      "period": "fy26",
+      "facts": [
+        {
+          "fact_id": "S5_F25",
+          "source_id": "S5",
+          "metric": "profit_after_tax",
+          "value": "151",
+          "unit": "₹ crore",
+          "period": "9M FY26",
+          "fact_type": "reported_figure",
+          "statement": "Profit after tax was ₹151 crore in 9M FY26",
+          "quote": "Profit after tax | 71 | 46 | 58 | 162 | 151"
+        },
+        {
+          "fact_id": "S9_F12",
+          "source_id": "S9",
+          "metric": "pat",
+          "value": "19420",
+          "unit": "₹ lakh",
+          "period": "FY26",
+          "fact_type": "reported_figure",
+          "statement": "PAT was 19,420 lakh in FY26",
+          "quote": "PAT | 17,960 | 19,420 | 8,110"
+        }
+      ],
+      "preferred_fact_id": "S5_F25",
+      "resolution": "Preferred S5 (official_filing) over alternatives. Higher-priority regulatory filing/primary source."
+    }
+  ],
+  "verification_passed": true,
+  "verification_issues": [],
+  "repair_attempts": 0,
+  "brief_word_count": 341
+}
