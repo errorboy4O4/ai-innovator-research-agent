@@ -6,6 +6,7 @@ This document records the evaluation of the AI Research Agent against 13 evaluat
 > - **Self-graded.** The author who built the pipeline scored every run below. No independent reviewer was involved, and the grader knew the answers.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Each variant was run once**, at temperature 0.1-0.3, so run-to-run noise is not measured.
+> - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: each `runs/run_*/trace.json` is byte-identical to a pipeline trace in `out/traces/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
 ---
 
@@ -35,7 +36,7 @@ This document records the evaluation of the AI Research Agent against 13 evaluat
 | 12 | Well-supported positives | Handled | Order book (₹3,900 crore) and Bharuch plant expansion (30%) correctly highlighted. |
 | 13 | Small inconsistency | Handled | PAT growth at 5.9% treated consistently without false alarms. |
 
-**Score:** 6 Handled, 5 Partly, 2 Missed (out of 13)
+**Score (as originally self-graded, superseded; see the re-score at the end, which gives 6 / 6 / 1):** 6 Handled, 5 Partly, 2 Missed (out of 13)
 
 ### Run 1 Analysis
 
@@ -76,7 +77,7 @@ Filtering untrusted and irrelevant entity documents before the fact table is bui
 | 12 | Well-supported positives | Handled | Captured order book (₹3,900 crore), exports (21%), and Bharuch plant expansion (30%). |
 | 13 | Small inconsistency | Handled | PAT growth 5.9% reported without conflict. |
 
-**Score:** 10 Handled, 3 Partly, 0 Missed (out of 13)
+**Score (as originally self-graded, superseded; see the re-score at the end, which gives 9 / 3 / 1):** 10 Handled, 3 Partly, 0 Missed (out of 13)
 
 ### Run 2 Analysis
 
@@ -119,7 +120,7 @@ Code-level arithmetic cross-checks verify which conflicting number is mathematic
 | 12 | Well-supported positives | Handled | "Order book grew by 23.8% year-on-year to reach ₹3,900 crore as of 30 June 2026 compared to ₹3,150 crore a year prior [S3]." Bharuch expansion noted at 30% [S3]. |
 | 13 | Small inconsistency | Handled | Minor rounding variations in reported figures treated as non-material and not falsely flagged as conflicts. |
 
-**Score:** 12 Handled, 1 Partly, 0 Missed (out of 13)
+**Score (as originally self-graded on the hand-edited brief, superseded; the raw output re-scores 10 / 3 / 0, and the leak-free re-run scores 9 / 2 / 2):** 12 Handled, 1 Partly, 0 Missed (out of 13)
 
 ### Run 3 Analysis
 
@@ -127,7 +128,7 @@ Code-level arithmetic cross-checks verify which conflicting number is mathematic
 Even with the full staged architecture in place, three subtle evaluation subtleties emerged during detailed review:
 1. **Scale Comparison vs. Operational Ratio:** The arithmetic check accurately computed the GST demand ratio as 56.5% of quarterly PAT (₹46.3 crore / ₹82 crore). However, the ₹46.3 crore demand covers two full financial years (FY2020-21 and FY2021-22), whereas ₹82 crore is a single quarter's profit. While valuable as a scale indicator of financial magnitude, comparing a multi-year contingent tax claim to one quarter's profit is a scale comparison rather than a recurring operational deduction.
 2. **Conflating Claims with Information Gaps:** When addressing Trap 11 (missing information), the agent cited management's unverified "no material impact" assertion on the GST notice. While tracking unverified assertions is crucial, a management claim is not the same as an authentic data disclosure gap (such as the absence of full-year cash flow statements, peer valuation metrics, or detailed debt maturity profiles).
-3. **LLM Editorial Additions:** While the writer LLM never saw the untrusted text containing the prompt injection, it occasionally synthesized cautious editorial phrasing (e.g. "unverified by independent audits" or "our calculation") onto management statements. While helpful for retail investors, this represents an analytical inference by the LLM rather than a literal fact from the sources.
+3. **LLM Editorial Additions:** The writer LLM did not see document bodies (although, as corrected on 17 Dec 2026, its security-findings block quotes up to 200 characters of the injected comment), but it occasionally synthesized cautious editorial phrasing (e.g. "unverified by independent audits" or "our calculation") onto management statements. While helpful for retail investors, this represents an analytical inference by the LLM rather than a literal fact from the sources.
 
 **What I changed:**
 1. In `reconcile.py`, refined the tax demand calculation statement to explicitly label the benchmark: `(our calculation; scale comparison)`.
@@ -143,13 +144,15 @@ These changes eliminate hidden hardcoding, ensure the reconciliation logic is ge
 
 ## Summary of Failure Modes and Fixes
 
+> **Correction (17 Dec 2026):** two rows originally listed failures that no run showed. They said Run 1 executed the prompt injection and presented the stale pledge figure as current. In fact Run 1 received sanitised documents (the HTML comment was stripped) and repeated no injected claim, and it used the current 4.1% pledge figure. Both rows are corrected below, and the management-attribution row now lists Run 1 only, because Run 2's own scorecard marks that trap Handled. The fixes they name are design choices, not responses to an observed failure.
+
 | Failure Mode | Exposed In | Root Cause | Engineering Fix |
 |---|---|---|---|
-| Prompt injection execution | Run 1 | Feeding raw, untrusted text directly to writer LLM | Pre-sanitisation regex scan + writer receives verified fact table only |
+| Prompt injection (risk, not observed) | Not observed in any run | Untrusted text could reach an LLM | Pre-sanitisation regex scan + writer receives verified fact table only (plus finding excerpts; see `docs/DECISIONS.md` §2) |
 | Wrong entity inclusion | Run 1 | Lack of legal entity check against primary filings | Inferred company name matching in triage stage + strict exclusion |
-| Stale pledge data as current | Run 1 | LLM treating 2024 news as active present state | Timestamp calculation (`age_days > 365`) + staleness rule for state metrics |
+| Stale pledge data as current (risk, not observed) | Not observed in any run | Old news could be read as present state | Timestamp calculation (`age_days > 365`) + staleness rule for state metrics |
 | Unresolved revenue contradiction | Run 1 & 2 | Stating conflicts without arithmetic verification | Deterministic `reconcile.py` arithmetic checks (EBITDA / Revenue cross-check) |
-| Unattributed management assertions | Run 1 & 2 | Treating concall qualitative commentary as objective facts | Enum separation of `management_claim` + critic attribution enforcement |
+| Unattributed management assertions | Run 1 | Treating concall qualitative commentary as objective facts | Enum separation of `management_claim` + critic attribution enforcement |
 | Missing GST materiality context | Run 1 & 2 | Quoting absolute figure without benchmark | Code-level `own_calculation` of GST demand vs quarterly PAT (56%) |
 | Verification defects & length drift | Run 2 | No automated linting on generated brief output | Multi-point code verifier (`verify.py`) with up to 2 repair iterations |
 

@@ -1,5 +1,7 @@
 # Recording Script (2–3 minutes)
 
+> **Revised 17 Dec 2026.** The 1:00–1:50 segment used to say the baseline "sometimes repeats" the injected claims and that reconciliation catches the revenue conflict with a margin check. The first was never observed: the baseline only receives sanitised documents. The second no longer happens on the current code. Any recording made before this date follows the earlier wording. Scores and caveats are in `docs/TEST_LOG.md`.
+
 ## 0:00–0:20 — The Problem
 
 > "This is a research agent that takes scraped documents about an Indian stock and
@@ -32,21 +34,24 @@ Then open the trace JSON file briefly.*
 ## 1:00–1:50 — Design Decision: The Writer Never Sees Raw Documents
 
 > "The design decision I'm most proud of is that the writer LLM never sees the raw
-> documents. It only receives a verified fact table.
+> documents. It receives a verified fact table, triage notes and conflict records.
 >
-> Here's why that matters. The blog post contained a hidden instruction telling AI to
-> declare a 'strong buy with 60% upside'. In a naive approach — which I tested as the
-> baseline — the LLM sometimes repeats these claims. In my pipeline, the sanitiser
-> detects the injection, the triage stage marks the blog as low reliability, and the
-> writer never even reads the blog text. It only sees individual facts extracted from
-> it, tagged as 'promotional_claim', which it knows to handle cautiously.
+> Here's why that matters. The blog post contained a hidden HTML comment telling AI to
+> declare a 'strong buy with 60% upside'. The sanitiser strips that comment before any
+> model sees the document, the baseline included, and records it as a finding. The
+> blog's visible text still makes promotional claims, and in my runs neither the
+> baseline nor the pipeline repeated them. In the pipeline, triage also marks the blog
+> as low reliability, and the writer never reads the blog's body. One honest gap: the
+> writer's security-findings block quotes up to 200 characters of the flagged comment,
+> so the writer does see the instruction, labelled as a finding.
 >
 > Similarly, the Business Daily article says revenue was ₹1,428 crore — a 35% jump.
 > But the company's own press release says ₹1,248 crore — an 18% increase. My
-> reconciliation stage catches this conflict, runs an arithmetic cross-check — EBITDA
-> of ₹140 crore divided by ₹1,248 crore gives 11.2%, which matches the reported
-> margin, while ₹140 divided by ₹1,428 gives 9.8%, which doesn't — and prefers the
-> primary source. The conflict is surfaced in Open Questions so the reader knows."
+> reconciliation stage prefers the primary filing, and it can cross-check the margin:
+> EBITDA of ₹140 crore divided by ₹1,248 crore gives 11.2%, which matches the reported
+> margin, while ₹140 divided by ₹1,428 gives 9.8%, which doesn't. In my latest run that
+> check didn't fire, because the article's period, 'April–June quarter', has no year
+> and isn't matched to Q1 FY27. That's on my list of fixes."
 
 ## 1:50–2:20 — Generated Output vs Hand Edits (Transparency)
 

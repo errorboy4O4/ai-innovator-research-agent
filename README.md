@@ -108,6 +108,7 @@ The pipeline is scored against 13 traps in the SRVCABLE pack (conflicting revenu
 - **The author graded them.** No independent reviewer was involved.
 - **The first three runs used prompts that leaked this pack's answers** (for example the exact revenue conflict and "document S5"), so their scores overstate the pipeline. The leaks were removed, and runs 4-6 were re-run live.
 - **Each variant was run once**, so run-to-run noise is not measured.
+- **The earliest benchmark history was not live.** The first run 1-3 artifacts and their scores (4/13, 8/13, 13/13) were committed before any live run. Runs 1 and 2 were "reconstructed reference benchmarks", later replaced with live runs. The run folders in the repo now are all live; the details are at the top of `docs/TEST_LOG.md`.
 
 Handled / Partly / Missed out of 13, with one rubric applied to the raw output of every run (`gemini-3.5-flash-lite`):
 
