@@ -69,7 +69,7 @@ Sarvottam Cables Ltd manufactures cables and wire products. In Q1 FY27, revenue 
 
 ## 3. Test Log (Condensed Summary)
 
-All scores are **self-graded by the author** against 13 traps, using one rubric applied to the raw output of each run (`gemini-3.5-flash-lite`, one run per variant). Format: Handled / Partly / Missed.
+All scores are **self-graded by the author** against 13 traps, using one rubric applied to the raw output of each run (`gemini-3.5-flash-lite`; one run per variant for runs 1-6, three after the bug fixes in point 5). Format: Handled / Partly / Missed.
 
 | Variant | Runs 1-3 (prompts leaked the answers) | Runs 4-6 (generic prompts) |
 |---|---|---|
@@ -81,7 +81,17 @@ All scores are **self-graded by the author** against 13 traps, using one rubric 
 2. **After removing the leak, the full pipeline scored lower (9/13 Handled, 2 Missed).** It resolved the revenue conflict by source rank only, without the margin check. It also reported a false conflict that `reconcile.py` creates by grouping "170 bps" with "11.2%". No variant lists real data gaps unprompted.
 3. **What holds up.** Triage keeps the wrong-entity document out of the brief and flags the injection, and management claims are attributed. The baseline does neither consistently.
 
-4. **Held-out pack.** On a second pack (a fictional chemicals company, 12 traps, written by a separate agent that never saw the prompts or code), the pipeline scored **below the baseline**: baseline 6 / 4 / 2, triage 1 / 7 / 4, full 2 / 5 / 5. Reconciliation took a superseded figure from a correction filing, grouped values regardless of units, and the writer dropped material items. These are the next things to fix.
+4. **Held-out pack.** On a second pack (a fictional chemicals company, 12 traps, written by a separate agent that never saw the prompts or code), the pipeline scored **below the baseline**: baseline 6 / 4 / 2, triage 1 / 7 / 4, full 2 / 5 / 5. Reconciliation took a superseded figure from a correction filing, grouped values regardless of units, and the writer dropped material items.
+
+5. **After fixing those three bugs** (unit-aware reconciliation, correction filings, material items checked by the verifier), each variant was re-run 3 times per pack. The TAMFINE full pipeline ran twice: its third run hit rate limits. Mean Handled (range) / mean Missed:
+
+   | Variant | SRVCABLE (13) | TAMFINE (12) |
+   |---|---|---|
+   | Baseline | 7.3 (7–8) / 1.0 | 6.7 (6–7) / 1.0 |
+   | Triage + extraction | 8.0 (7–9) / 1.7 | 5.0 (5–5) / 2.7 |
+   | Full pipeline | 8.0 (8–8) / 0.7 | 6.5 (6–7) / 0.0 |
+
+   On SRVCABLE the full pipeline is slightly ahead of the baseline, within noise. On TAMFINE it ties on Handled and has no Missed traps (it scored 2 / 5 / 5 before). The fixes were designed from TAMFINE's failures, so **TAMFINE is no longer a held-out pack**. A fresh blind pack is needed.
 
 Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
 

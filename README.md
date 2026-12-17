@@ -107,7 +107,7 @@ The pipeline is scored against 13 traps in the SRVCABLE pack (conflicting revenu
 **Read these numbers with care:**
 - **The author graded them.** No independent reviewer was involved.
 - **The first three runs used prompts that leaked this pack's answers** (for example the exact revenue conflict and "document S5"), so their scores overstate the pipeline. The leaks were removed, and runs 4-6 were re-run live.
-- **Each variant was run once**, so run-to-run noise is not measured.
+- **Runs 1-6 were one run per variant.** The runs after the bug fixes were repeated 3 times per variant (see below).
 - **The earliest benchmark history was not live.** The first run 1-3 artifacts and their scores (4/13, 8/13, 13/13) were committed before any live run. Runs 1 and 2 were "reconstructed reference benchmarks", later replaced with live runs. The run folders in the repo now are all live; the details are at the top of `docs/TEST_LOG.md`.
 
 Handled / Partly / Missed out of 13, with one rubric applied to the raw output of every run (`gemini-3.5-flash-lite`):
@@ -125,7 +125,19 @@ Removing the leak lowered the full pipeline's score. The leaked instructions had
 - unit-blind grouping (lakh vs crore, % vs bps) creates false conflicts;
 - the writer drops material items (a related-party loan, a one-off gain) from a 120-fact table.
 
-See the follow-ups in `docs/TEST_LOG.md`.
+**After fixing those three bugs (18 Dec 2026).** Each variant was re-run 3 times per pack (the TAMFINE full pipeline twice: its third run hit rate limits). Mean Handled (range) / mean Missed:
+
+| Variant | SRVCABLE (13 traps) | TAMFINE (12 traps) |
+|---|---|---|
+| Baseline | 7.3 (7–8) / 1.0 | 6.7 (6–7) / 1.0 |
+| Triage + extraction | 8.0 (7–9) / 1.7 | 5.0 (5–5) / 2.7 |
+| Full pipeline | 8.0 (8–8) / 0.7 | 6.5 (6–7) / 0.0 |
+
+- **SRVCABLE:** the false conflict is gone. The full pipeline is slightly ahead of the baseline, within noise. Its Handled count is one below run 6's single run, because two traps fell from Handled to Partly.
+- **TAMFINE:** the full pipeline now uses the corrected EBITDA, and keeps the related-party loan, auditor resignation and one-off gain in the brief. It ties the baseline on Handled and has no Missed traps (it scored 2 Handled, 5 Missed before).
+- **TAMFINE is no longer held out:** the fixes were designed from its failures. A fresh blind pack is the next step.
+
+All of this is still self-graded. See `docs/TEST_LOG.md` for per-trap tables and follow-ups.
 
 ## 5. Models Used and Rationale
 
@@ -172,24 +184,28 @@ ai-innovator-research-agent/
 │   ├── llm.py                <- Gemini API client with retries
 │   ├── triage.py             <- Document classifier and entity checker
 │   ├── extract.py            <- Atomic fact extractor and quote matcher
-│   ├── reconcile.py          <- Conflict resolver and arithmetic checker
+│   ├── reconcile.py          <- Unit- and period-aware conflict resolver, arithmetic checks
+│   ├── materiality.py        <- Picks material items the brief must include
 │   ├── write.py              <- Brief generator (fact table grounded)
 │   ├── verify.py             <- Citations, rules, and critic verifier
 │   └── pipeline.py           <- Pipeline orchestrator
 ├── data/
 │   ├── research_pack/        <- 8 scraped documents for SRVCABLE
-│   └── heldout_pack/         <- 9 documents for a held-out company (TAMFINE)
+│   └── heldout_pack/         <- 9 documents for a second company (TAMFINE; no longer held out)
 ├── tests/
 │   ├── test_ingest.py        <- Tests for parser and file loading
 │   ├── test_sanitize.py      <- Tests for injection detection & cleaning
 │   ├── test_reconcile.py     <- Tests for conflict priority and math
+│   ├── test_reconcile_units.py, test_reconcile_corrections.py, test_materiality.py
+│   │                         <- Regression tests for the 18 Dec bug fixes
 │   └── test_verify.py        <- Tests for citation and phrase checks
 ├── runs/
 │   ├── run_1_baseline/       <- Baseline outputs, trace, and prompts
 │   ├── run_2_triage/         <- Triage outputs, trace, and prompts
 │   ├── run_3_verify/         <- Final run outputs, trace, and prompts
 │   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
-│   └── heldout_*/            <- Runs on the held-out pack
+│   ├── heldout_*/            <- First runs on TAMFINE (before the bug fixes)
+│   └── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
 ├── out/
 │   ├── briefs/               <- Generated research briefs
 │   └── traces/               <- Structured execution traces
