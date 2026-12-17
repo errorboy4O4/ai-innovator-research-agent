@@ -9,6 +9,7 @@ from .config import PROMPTS_DIR, TEMPERATURE
 from .llm import call_llm_json
 from .models import (
     ExtractedFact,
+    FactStatus,
     FactType,
     SanitisedDocument,
     TriageResult,
@@ -90,6 +91,8 @@ def _parse_facts(doc_id: str, data: list | dict) -> list[ExtractedFact]:
                 fact_type=FactType(item.get("fact_type", "reported_figure")),
                 statement=item.get("statement", ""),
                 quote=item.get("quote", ""),
+                status=FactStatus(str(item.get("status") or "current").lower()),
+                flag=str(item.get("flag") or ""),
             )
             facts.append(fact)
         except (ValueError, KeyError) as e:
@@ -97,8 +100,11 @@ def _parse_facts(doc_id: str, data: list | dict) -> list[ExtractedFact]:
     return facts
 
 
-def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> list[ExtractedFact]:
-    """Extract facts from a single document and verify quotes."""
+def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[ExtractedFact], int]:
+    """Extract facts from a single document and verify quotes.
+
+    Returns the verified facts and the number dropped for quotes not in the document.
+    """
     system_prompt = _load_prompt()
     payload = _build_payload(doc, triage)
     data = call_llm_json(system_prompt, payload, temperature=TEMPERATURE["extract"])
@@ -122,7 +128,7 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> list[Extracte
     logger.info(
         "%s: extracted %d facts (%d dropped for bad quotes)", doc.id, len(verified), dropped
     )
-    return verified
+    return verified, dropped
 
 
 def extract_all(
@@ -140,7 +146,8 @@ def extract_all(
             logger.info("%s: skipping (excluded)", doc.id)
             continue
 
-        facts = extract_facts(doc, triage)
+        facts, dropped = extract_facts(doc, triage)
         all_facts.extend(facts)
+        total_dropped += dropped
 
     return all_facts, total_dropped

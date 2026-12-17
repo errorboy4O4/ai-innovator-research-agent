@@ -26,7 +26,9 @@ claims, extract them with fact_type "promotional_claim".
       "period": "Q2 FY25, FY2024, as of Dec 2024, etc.",
       "fact_type": "reported_figure" | "management_claim" | "third_party_report" | "promotional_claim",
       "statement": "plain-English summary of the fact",
-      "quote": "exact substring from the document supporting this fact"
+      "quote": "exact substring from the document supporting this fact",
+      "status": "current" | "superseded",
+      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "none"
     }
   ]
 }
@@ -37,6 +39,20 @@ claims, extract them with fact_type "promotional_claim".
 - `management_claim`: a statement made by management (guidance, opinion, forecast)
 - `third_party_report`: a claim from a journalist or analyst
 - `promotional_claim`: unsupported claims from promotional content ("strong buy", price targets, unsourced rumours)
+
+## Status rules
+- `current` (default): the figure as the document presents it now.
+- `superseded`: the document itself says this figure was previously reported and has
+  been corrected, restated or revised. Extract both the old and the new figure, mark
+  the old one `superseded` and the new one `current`.
+
+## Flag rules
+Set `flag` when the fact is one of these; otherwise `none`:
+- `related_party`: transactions, loans or deposits with promoters, directors or group companies
+- `one_off_item`: exceptional, one-time or non-recurring gains or losses
+- `contingent_liability`: tax demands, claims, litigation or other amounts the company may have to pay
+- `regulatory_action`: penalties, orders or restrictions from a regulator
+- `auditor_event`: auditor resignation, change, qualification or emphasis of matter
 
 ## Quote rules
 - The `quote` field MUST be an exact substring of the document body.

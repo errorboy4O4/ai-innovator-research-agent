@@ -88,6 +88,13 @@ class FactType(str, Enum):
     OWN_CALCULATION = "own_calculation"
 
 
+class FactStatus(str, Enum):
+    """Whether the source document presents a figure as current or as replaced."""
+
+    CURRENT = "current"
+    SUPERSEDED = "superseded"
+
+
 class ExtractedFact(BaseModel):
     fact_id: str
     source_id: str
@@ -98,6 +105,10 @@ class ExtractedFact(BaseModel):
     fact_type: FactType
     statement: str
     quote: str
+    # SUPERSEDED when the document itself says this figure was corrected or restated.
+    status: FactStatus = FactStatus.CURRENT
+    # Optional materiality hint from extraction (see materiality.MaterialCategory).
+    flag: str = ""
 
 
 class ConflictRecord(BaseModel):
@@ -131,6 +142,7 @@ class PipelineTrace(BaseModel):
     facts_extracted: int = 0
     facts_dropped: int = 0
     conflicts: list[ConflictRecord] = Field(default_factory=list)
+    material_items: list[str] = Field(default_factory=list)
     verification_passed: bool = False
     verification_issues: list[str] = Field(default_factory=list)
     repair_attempts: int = 0

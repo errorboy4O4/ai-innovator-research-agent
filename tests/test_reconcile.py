@@ -61,8 +61,8 @@ def test_group_facts_by_metric():
         _fact("S1", "ebitda", "140"),
     ]
     groups = group_facts_by_metric(facts)
-    assert len(groups[("revenue", "q1 fy27")]) == 2
-    assert len(groups[("ebitda", "q1 fy27")]) == 1
+    assert len(groups[("revenue", "q1 fy27", "inr")]) == 2
+    assert len(groups[("ebitda", "q1 fy27", "inr")]) == 1
 
 
 def test_detect_conflicts():
