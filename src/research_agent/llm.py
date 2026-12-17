@@ -16,8 +16,14 @@ T = TypeVar("T", bound=BaseModel)
 
 _client = None
 
-MAX_RETRIES = 4
+MAX_RETRIES = 6
 BASE_DELAY = 2.0
+
+
+def _is_retryable(e: Exception) -> bool:
+    """Rate limits (429) and temporary overload (503) are worth retrying."""
+    text = str(e).lower()
+    return any(k in text for k in ["429", "rate", "quota", "503", "unavailable"])
 
 
 def _get_client():
@@ -78,11 +84,10 @@ def call_llm(
             )
             return response.text
         except Exception as e:
-            error_str = str(e)
-            if "429" in error_str or "rate" in error_str.lower() or "quota" in error_str.lower():
+            if _is_retryable(e):
                 delay = BASE_DELAY * (2**attempt)
                 logger.warning(
-                    "Rate limited (attempt %d/%d), retrying in %.1fs",
+                    "Rate limited or unavailable (attempt %d/%d), retrying in %.1fs",
                     attempt + 1,
                     MAX_RETRIES,
                     delay,
@@ -92,7 +97,7 @@ def call_llm(
             _handle_api_error(e, model)
             raise
 
-    raise RuntimeError(f"Failed after {MAX_RETRIES} retries due to rate limiting")
+    raise RuntimeError(f"Failed after {MAX_RETRIES} retries (rate limited or unavailable)")
 
 
 def call_llm_structured(
@@ -123,11 +128,10 @@ def call_llm_structured(
             data = json.loads(text)
             return schema.model_validate(data)
         except Exception as e:
-            error_str = str(e)
-            if "429" in error_str or "rate" in error_str.lower() or "quota" in error_str.lower():
+            if _is_retryable(e):
                 delay = BASE_DELAY * (2**attempt)
                 logger.warning(
-                    "Rate limited (attempt %d/%d), retrying in %.1fs",
+                    "Rate limited or unavailable (attempt %d/%d), retrying in %.1fs",
                     attempt + 1,
                     MAX_RETRIES,
                     delay,
@@ -137,7 +141,7 @@ def call_llm_structured(
             _handle_api_error(e, model)
             raise
 
-    raise RuntimeError(f"Failed after {MAX_RETRIES} retries due to rate limiting")
+    raise RuntimeError(f"Failed after {MAX_RETRIES} retries (rate limited or unavailable)")
 
 
 def call_llm_json(
@@ -164,11 +168,10 @@ def call_llm_json(
             )
             return json.loads(response.text)
         except Exception as e:
-            error_str = str(e)
-            if "429" in error_str or "rate" in error_str.lower() or "quota" in error_str.lower():
+            if _is_retryable(e):
                 delay = BASE_DELAY * (2**attempt)
                 logger.warning(
-                    "Rate limited (attempt %d/%d), retrying in %.1fs",
+                    "Rate limited or unavailable (attempt %d/%d), retrying in %.1fs",
                     attempt + 1,
                     MAX_RETRIES,
                     delay,
@@ -178,4 +181,4 @@ def call_llm_json(
             _handle_api_error(e, model)
             raise
 
-    raise RuntimeError(f"Failed after {MAX_RETRIES} retries due to rate limiting")
+    raise RuntimeError(f"Failed after {MAX_RETRIES} retries (rate limited or unavailable)")
