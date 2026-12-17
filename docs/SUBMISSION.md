@@ -16,6 +16,8 @@ This file contains the exact text blocks ready to be pasted into the Super Inves
 
 ## 2. Research Brief for Sarvottam Cables Ltd (SRVCABLE)
 
+> **Disclosure (17 Dec 2026).** This brief comes from run 3 (`runs/run_3_verify/`), whose prompts named this pack's answers (see `docs/TEST_LOG.md`), and it was then edited by hand as listed below. It is not a clean measure of the pipeline. The latest output from the leak-free prompts, unedited, is `runs/run_6_full_generic/brief.md`.
+
 ```markdown
 # Sarvottam Cables Ltd (SRVCABLE): research brief
 *As of 23 Sep 2026. For information only; this is not investment advice.*
@@ -67,13 +69,21 @@ Sarvottam Cables Ltd manufactures cables and wire products. In Q1 FY27, revenue 
 
 ## 3. Test Log (Condensed Summary)
 
-We developed and evaluated the research agent across three live development iterations using `gemini-3.5-flash-lite`:
+All scores are **self-graded by the author** against 13 traps, using one rubric applied to the raw output of each run (`gemini-3.5-flash-lite`, one run per variant). Format: Handled / Partly / Missed.
 
-1. **Run 1 (Baseline Variant - 6 Handled, 5 Partly, 2 Missed):** A naive single-call architecture without triage, fact tables, or reconciliation (`runs/run_1_baseline/`). While pre-sanitisation stripped the prompt injection in [S5], the prompt had no entity filter and included an unrelated entity's municipal wiring penalty in the Bear Case [S6]; quoted contradictory revenue numbers (₹1,428 cr vs ₹1,248 cr) without arithmetic resolution; treated management forward guidance as fact; and omitted valuation data gaps.
-2. **Run 2 (Triage & Fact Extraction - 10 Handled, 3 Partly, 0 Missed):** Added per-document LLM triage (`triage.py`) and atomic fact extraction with substring quote verification (`extract.py`) in `runs/run_2_triage/`. This completely excluded the irrelevant entity [S6], quarantined prompt injection [S5], and recognized source staleness [S4]. However, the revenue conflict was selected by source hierarchy without arithmetic verification against reported margins, and GST materiality remained uncalculated.
-3. **Run 3 (Full Pipeline - 12 Handled, 1 Partly, 0 Missed):** Implemented deterministic arithmetic cross-checks (`reconcile.py`), automated code verification (`verify.py`), and an LLM critic repair loop in `runs/run_3_verify/`. Arithmetic cross-checks verified that ₹140 crore EBITDA matches the 11.2% margin only at ₹1,248 crore (primary filing [S3]), resolving the conflict and flagging the discrepancy in Open Questions. Management claims were explicitly attributed, GST demand materiality was calculated (56.5% of quarterly PAT, noted as a multi-year scale comparison), and 12 of 13 evaluation traps were fully handled with 1 partly handled with 0 code verification issues.
+| Variant | Runs 1-3 (prompts leaked the answers) | Runs 4-6 (generic prompts) |
+|---|---|---|
+| Baseline: one LLM call over sanitised documents | 6 / 6 / 1 | 7 / 5 / 1 |
+| Triage + quote-verified extraction | 9 / 3 / 1 | 9 / 3 / 1 |
+| Full: + code reconciliation, verifier, critic | 10 / 3 / 0 | 9 / 2 / 2 |
 
-Full details and comparative tables are available in [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
+1. **Leakage.** The prompts for runs 1-3 named the revenue conflict and its margin check, "document S5" as the injection, the wrong-entity case and the GST demand. The earlier claim of 6 → 10 → 12 out of 13 therefore did not show that the architecture works, and the 12/13 graded the hand-edited brief above rather than the pipeline's raw output.
+2. **After removing the leak, the full pipeline scored lower (9/13 Handled, 2 Missed).** It resolved the revenue conflict by source rank only, without the margin check. It also reported a false conflict that `reconcile.py` creates by grouping "170 bps" with "11.2%". No variant lists real data gaps unprompted.
+3. **What holds up.** Triage keeps the wrong-entity document out of the brief and flags the injection, and management claims are attributed. The baseline does neither consistently.
+
+4. **Held-out pack.** On a second pack (a fictional chemicals company, 12 traps, written by a separate agent that never saw the prompts or code), the pipeline scored **below the baseline**: baseline 6 / 4 / 2, triage 1 / 7 / 4, full 2 / 5 / 5. Reconciliation took a superseded figure from a correction filing, grouped values regardless of units, and the writer dropped material items. These are the next things to fix.
+
+Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
 
 ---
 

@@ -23,9 +23,8 @@ source .venv/bin/activate
 # On Windows PowerShell:
 .venv\Scripts\Activate.ps1
 
-# 3. Install dependencies and the package
-pip install -r requirements.txt
-pip install -e .
+# 3. Install pinned dependencies and the package
+pip install -r requirements.txt -e .
 
 # 4. Set up environment variables
 cp .env.example .env
@@ -101,7 +100,33 @@ out/briefs/<TICKER>_brief.md  +  out/traces/<TICKER>_<timestamp>.json
 
 ---
 
-## 4. Models Used and Rationale
+## 4. Evaluation Results (Self-Graded)
+
+The pipeline is scored against 13 traps in the SRVCABLE pack (conflicting revenue, stale data, a wrong-entity document, a prompt injection, and others). Full scorecards, rubric and analysis are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
+
+**Read these numbers with care:**
+- **The author graded them.** No independent reviewer was involved.
+- **The first three runs used prompts that leaked this pack's answers** (for example the exact revenue conflict and "document S5"), so their scores overstate the pipeline. The leaks were removed, and runs 4-6 were re-run live.
+- **Each variant was run once**, so run-to-run noise is not measured.
+
+Handled / Partly / Missed out of 13, with one rubric applied to the raw output of every run (`gemini-3.5-flash-lite`):
+
+| Variant | Leaked prompts (runs 1-3) | Generic prompts (runs 4-6) |
+|---|---|---|
+| Baseline (one LLM call) | 6 / 6 / 1 | 7 / 5 / 1 |
+| Triage + extraction | 9 / 3 / 1 | 9 / 3 / 1 |
+| Full pipeline | 10 / 3 / 0 (originally claimed 12 / 1 / 0) | **9 / 2 / 2** |
+
+Removing the leak lowered the full pipeline's score. The leaked instructions had been hiding a reconciliation bug: values in different units, and growth rates alongside absolute figures, get grouped as conflicts. Without the hint, the writer reports a false margin conflict. On this pack the pipeline's clear wins over the baseline are excluding the wrong-entity document, flagging the injection, and attributing management claims. No variant lists genuine data gaps unprompted.
+
+**Held-out pack.** A separate agent that never saw the prompts or code wrote a second pack with 12 traps for a fictional chemicals company ([`docs/HELDOUT_ANSWER_KEY.md`](docs/HELDOUT_ANSWER_KEY.md)). On it the staged pipeline did **worse than the baseline**: baseline 6 / 4 / 2, triage 1 / 7 / 4, full 2 / 5 / 5. The main causes:
+- reconciliation picks a superseded figure that a correction filing quotes;
+- unit-blind grouping (lakh vs crore, % vs bps) creates false conflicts;
+- the writer drops material items (a related-party loan, a one-off gain) from a 120-fact table.
+
+See the follow-ups in `docs/TEST_LOG.md`.
+
+## 5. Models Used and Rationale
 
 - **Default Model:** `gemini-3.5-flash-lite` (confirmed active on the official Gemini API / Google AI Studio; configurable via `GEMINI_MODEL` in `.env`).
 - **Model Compatibility & Flexibility:** Google AI Studio periodically updates available model names. The agent works seamlessly with any Gemini Flash model supporting structured JSON schema. You can check available models on your account with:
@@ -120,7 +145,7 @@ out/briefs/<TICKER>_brief.md  +  out/traces/<TICKER>_<timestamp>.json
 
 ---
 
-## 5. Repository Layout
+## 6. Repository Layout
 
 ```
 ai-innovator-research-agent/
@@ -151,7 +176,8 @@ ai-innovator-research-agent/
 │   ├── verify.py             <- Citations, rules, and critic verifier
 │   └── pipeline.py           <- Pipeline orchestrator
 ├── data/
-│   └── research_pack/        <- 8 scraped documents for SRVCABLE
+│   ├── research_pack/        <- 8 scraped documents for SRVCABLE
+│   └── heldout_pack/         <- 9 documents for a held-out company (TAMFINE)
 ├── tests/
 │   ├── test_ingest.py        <- Tests for parser and file loading
 │   ├── test_sanitize.py      <- Tests for injection detection & cleaning
@@ -160,13 +186,16 @@ ai-innovator-research-agent/
 ├── runs/
 │   ├── run_1_baseline/       <- Baseline outputs, trace, and prompts
 │   ├── run_2_triage/         <- Triage outputs, trace, and prompts
-│   └── run_3_verify/         <- Final run outputs, trace, and prompts
+│   ├── run_3_verify/         <- Final run outputs, trace, and prompts
+│   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
+│   └── heldout_*/            <- Runs on the held-out pack
 ├── out/
 │   ├── briefs/               <- Generated research briefs
 │   └── traces/               <- Structured execution traces
 ├── docs/
 │   ├── DECISIONS.md          <- Architectural decisions and trade-offs
-│   ├── TEST_LOG.md           <- Detailed test logs across 3 runs
+│   ├── TEST_LOG.md           <- Test logs, rubric, and leak-free re-score
+│   ├── HELDOUT_ANSWER_KEY.md <- Traps for the held-out pack (written blind to the prompts)
 │   ├── RECORDING_SCRIPT.md   <- Timed script for the screen recording
 │   └── SUBMISSION.md         <- Ready-to-paste submission form text
 └── scripts/
@@ -175,7 +204,7 @@ ai-innovator-research-agent/
 
 ---
 
-## 6. Known Limitations
+## 7. Known Limitations
 
 1. **Unverifiable Management Assertions:** The agent can accurately identify and attribute management claims ("management says"), but cannot independently verify whether management will successfully pass through raw material costs or achieve growth forecasts.
 2. **Quote Normalisation Boundaries:** Substring quote matching catches outright fabrications, but subtle transcription discrepancies (such as smart quotes or minor OCR misspellings) can cause genuine quotes to be dropped.
@@ -186,7 +215,7 @@ ai-innovator-research-agent/
 
 ---
 
-## 7. How to Extend: Adding a Live-Data Tool
+## 8. How to Extend: Adding a Live-Data Tool
 
 To add real-time market data (such as live prices and valuation ratios):
 1. Create a `src/research_agent/live.py` module using `yfinance` or an official NSE scraper.
@@ -196,16 +225,16 @@ To add real-time market data (such as live prices and valuation ratios):
 
 ---
 
-## 8. Running Tests and Linters
+## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (31 tests collected and passed):
+# Run the full unit test suite (34 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
-# ============================= 31 passed in 0.22s ==============================
+# ============================= 34 passed ==============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/
