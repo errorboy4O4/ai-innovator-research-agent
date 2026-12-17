@@ -14,8 +14,11 @@ deterministic flow — no routing, branching, or agent loops that would justify 
 **Alternatives considered:** Passing all documents to the writer, passing summaries.
 
 **Reason:** The writer receives only the verified fact table, triage metadata, and
-conflict records. This is the primary defence against prompt injection: even if a
-document contains hidden instructions, the writer never reads them. It also forces
+conflict records. This is the main defence against prompt injection: the writer does
+not read document bodies. One gap: the "Security findings" block of the writer payload
+(`write.py`, `_format_findings_summary`) includes the sanitiser's excerpts, which quote up
+to 200 characters of the flagged text. So the writer does see the injected instruction,
+labelled as a finding. Passing only the finding kind and location would close this. It also forces
 the writer to ground every claim in a verified fact rather than hallucinating from
 raw text.
 

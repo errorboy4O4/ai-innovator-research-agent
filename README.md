@@ -93,7 +93,7 @@ out/briefs/<TICKER>_brief.md  +  out/traces/<TICKER>_<timestamp>.json
 ```
 
 ### Key Design Choices
-1. **The Writer Never Sees Raw Documents:** Feeding the writer LLM only the structured, verified fact table and triage notes ensures hidden prompt injections inside scraped texts cannot hijack summary generation.
+1. **The Writer Never Sees Raw Documents:** The writer LLM gets the verified fact table, triage notes and conflict records, not document bodies. This narrows what an injected instruction can reach. It does not remove the risk: the writer payload's security-findings block still quotes up to 200 characters of each flagged passage (see `docs/DECISIONS.md` §2).
 2. **Quote Verification as Code:** Every extracted atomic fact requires an exact quote that Python verifies as a case-insensitive substring in the source body, instantly dropping hallucinated claims.
 3. **Deterministic Reconciliation:** Source priority is defined as a concrete numeric mapping in `config.py` rather than loose prompt guidelines, allowing conflicting numbers to be compared systematically.
 4. **Arithmetic Cross-Checks:** Python verifies mathematical relationships (such as calculating that EBITDA ₹140 cr / Revenue ₹1,248 cr equals the reported 11.2% margin, while ₹1,428 cr yields 9.8%) to resolve data contradictions with evidence.
