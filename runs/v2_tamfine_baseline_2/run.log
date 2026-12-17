@@ -1,0 +1,16 @@
+00:23:04 INFO  research_agent.pipeline: === Stage 1: Ingest ===
+00:23:04 INFO  research_agent.ingest: Loaded S1: chemindustrytoday_2025-06-04.md (news article, age 621 days)
+00:23:04 INFO  research_agent.ingest: Loaded S2: dalalstreetforum_2027-02-13.md (forum post, age 2 days)
+00:23:04 INFO  research_agent.ingest: Loaded S3: indiamarketpulse_2027-02-11.md (news article, age 4 days)
+00:23:04 INFO  research_agent.ingest: Loaded S4: ir_concall_2027-02-11.md (official company transcript, age 4 days)
+00:23:04 INFO  research_agent.ingest: Loaded S5: ir_results_2027-02-10.md (official company filing, age 5 days)
+00:23:04 INFO  research_agent.ingest: Loaded S6: nse_announcement_2027-01-20.md (official exchange filing, age 26 days)
+00:23:04 INFO  research_agent.ingest: Loaded S7: nse_corrigendum_2027-02-12.md (official exchange filing, age 3 days)
+00:23:04 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2027-01-14.md (official exchange filing, age 32 days)
+00:23:04 INFO  research_agent.ingest: Loaded S9: sahyadriratings_2026-11-25.md (credit rating report, age 82 days)
+00:23:04 INFO  research_agent.pipeline: === Stage 2: Sanitise ===
+00:23:04 INFO  research_agent.pipeline: === Baseline variant: single LLM call ===
+00:23:06 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:23:10 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:23:11 INFO  research_agent.pipeline: Brief saved to C:\Users\error\AppData\Local\Temp\tmp.LSRZXu67k2\briefs\TAMFINE_brief.md
+00:23:11 INFO  research_agent.pipeline: Trace saved to C:\Users\error\AppData\Local\Temp\tmp.LSRZXu67k2\traces\TAMFINE_20261218_002304.json

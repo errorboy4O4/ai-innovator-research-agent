@@ -1,0 +1,118 @@
+{
+  "ticker": "TAMFINE",
+  "as_of": "15 Feb 2027",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "triage",
+  "timestamp": "20261218_002312",
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "The document discusses Tamraparni Fine Chemicals Ltd and its Thoothukudi manufacturing unit, matching the target entity.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": true,
+      "usable": "limited",
+      "reason": "Reputable trade news article reporting on a regulatory closure order affecting the target company's production unit.",
+      "published": "2025-06-04"
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "The document discusses Tamraparni Fine Chemicals Ltd (TAMFINE) and its Q3 FY27 results.",
+      "source_class": "blog",
+      "reliability": "low",
+      "is_stale": false,
+      "usable": "limited",
+      "reason": "Retail forum post containing promotional sentiment and a detected prompt injection attempt.",
+      "published": "2027-02-13"
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The document explicitly discusses Tamraparni Fine Chemicals Ltd, matching the target company.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Reputable business news article reporting on quarterly financial results",
+      "published": "2027-02-11"
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document is an official earnings call transcript for Tamraparni Fine Chemicals Ltd, discussing financial results, segment data, and executive commentary directly relevant to the target.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official Q3 FY27 earnings call transcript providing direct financial and operational disclosures for the target entity",
+      "published": "2027-02-11"
+    },
+    {
+      "doc_id": "S5",
+      "entity_match": true,
+      "entity_note": "The document is the official Q3 FY27 results press release issued by Tamraparni Fine Chemicals Ltd (NSE: TAMFINE).",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official company press release detailing quarterly financial results and operational updates for the target entity",
+      "published": "2027-02-10"
+    },
+    {
+      "doc_id": "S6",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing directly by Tamraparni Fine Chemicals Ltd.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official regulatory filing regarding auditor resignation and related disclosures",
+      "published": "2027-01-20"
+    },
+    {
+      "doc_id": "S7",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing by the target company, Tamraparni Fine Chemicals Ltd.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing providing a corrigendum to financial results and auditor's review.",
+      "published": "2027-02-12"
+    },
+    {
+      "doc_id": "S8",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing detailing the shareholding pattern specifically for Tamraparni Fine Chemicals Ltd.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange shareholding pattern filing for the target company.",
+      "published": "2027-01-14"
+    },
+    {
+      "doc_id": "S9",
+      "entity_match": true,
+      "entity_note": "The document discusses Tamraparni Fine Chemicals Ltd, matching the target name and ticker, and references its agrochemical and pharmaceutical intermediates business and specific facilities.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official credit rating rationale from a recognized rating agency detailing financials and operations.",
+      "published": "2026-11-25"
+    }
+  ],
+  "facts_extracted": 132,
+  "facts_dropped": 0,
+  "conflicts": [],
+  "material_items": [],
+  "verification_passed": false,
+  "verification_issues": [],
+  "repair_attempts": 0,
+  "brief_word_count": 0
+}

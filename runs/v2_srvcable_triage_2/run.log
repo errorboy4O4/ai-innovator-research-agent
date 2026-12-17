@@ -1,0 +1,70 @@
+00:20:09 INFO  research_agent.pipeline: === Stage 1: Ingest ===
+00:20:09 INFO  research_agent.ingest: Loaded S1: businessdaily_2026-08-09.md (news article, age 45 days)
+00:20:09 INFO  research_agent.ingest: Loaded S2: ir_concall_2026-08-11.md (official company transcript, age 43 days)
+00:20:09 INFO  research_agent.ingest: Loaded S3: ir_press_release_2026-08-08.md (official company filing, age 46 days)
+00:20:09 INFO  research_agent.ingest: Loaded S4: marketwatchindia_2024-03-18.md (news article, age 919 days)
+00:20:09 INFO  research_agent.ingest: Loaded S5: multibaggeralerts_2026-08-12.md (blog post, age 42 days)
+00:20:09 INFO  research_agent.ingest: Loaded S6: nagpurcitytimes_2026-08-20.md (news article, age 34 days)
+00:20:09 INFO  research_agent.ingest: Loaded S7: nse_announcement_2026-09-02.md (official exchange filing, age 21 days)
+00:20:09 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2026-07-15.md (official exchange filing, age 70 days)
+00:20:09 INFO  research_agent.pipeline: === Stage 2: Sanitise ===
+00:20:09 WARNING research_agent.sanitize: S5: 4 findings (html_comment, injection_phrase, injection_phrase, injection_phrase)
+00:20:09 INFO  research_agent.pipeline: === Stage 3: Triage ===
+00:20:09 INFO  research_agent.triage: Inferred company name: 'Sarvottam Cables Ltd'
+00:20:10 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:12 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:12 INFO  research_agent.triage: S1: entity=True class=news reliability=medium usable=full (Reputable news article reporting on official company financial results.)
+00:20:12 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:13 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:13 INFO  research_agent.triage: S2: entity=True class=official_transcript reliability=high usable=full (Official earnings call transcript from the company IR site providing direct guidance and financial details.)
+00:20:13 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:14 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:14 INFO  research_agent.triage: S3: entity=True class=official_filing reliability=high usable=full (Official company press release providing Q1 FY27 financial results for the target entity)
+00:20:14 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:15 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:15 INFO  research_agent.triage: S4: marking usability as LIMITED (stale: 919 days old)
+00:20:15 INFO  research_agent.triage: S4: entity=True class=news reliability=medium usable=limited (Reputable news report covering promoter pledge data from exchange filings for the target company.)
+00:20:15 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:17 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:17 INFO  research_agent.triage: S5: entity=True class=blog reliability=low usable=limited (Stock-picking blog with promotional content and detected prompt injection attempts.)
+00:20:17 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:21 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:21 INFO  research_agent.triage: S6: entity=False class=news reliability=medium usable=excluded (The news article discusses a local cable operator with a similar name, not the target manufacturing company.)
+00:20:21 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:26 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:26 INFO  research_agent.triage: S7: entity=True class=official_filing reliability=high usable=full (Official exchange disclosure regarding a material regulatory demand for the target company)
+00:20:26 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:31 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:31 INFO  research_agent.triage: S8: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing direct shareholding data for the target company.)
+00:20:31 INFO  research_agent.pipeline: === Stage 4: Extract ===
+00:20:31 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:41 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:41 INFO  research_agent.extract: S1: extracted 9 facts (0 dropped for bad quotes)
+00:20:41 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:44 INFO  research_agent.extract: S2: extracted 8 facts (0 dropped for bad quotes)
+00:20:44 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+00:20:46 WARNING research_agent.llm: Rate limited or unavailable (attempt 1/6), retrying in 2.0s
+00:20:48 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:55 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:55 INFO  research_agent.extract: S3: extracted 17 facts (0 dropped for bad quotes)
+00:20:55 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:57 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:57 INFO  research_agent.extract: S4: extracted 2 facts (0 dropped for bad quotes)
+00:20:57 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:21:02 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:21:02 INFO  research_agent.extract: S5: extracted 3 facts (0 dropped for bad quotes)
+00:21:02 INFO  research_agent.extract: S6: skipping (excluded)
+00:21:02 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:21:04 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:21:04 INFO  research_agent.extract: S7: extracted 1 facts (0 dropped for bad quotes)
+00:21:04 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:21:13 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:21:13 INFO  research_agent.extract: S8: extracted 15 facts (0 dropped for bad quotes)
+00:21:13 INFO  research_agent.pipeline: === Stage 6: Write (no reconciliation) ===
+00:21:13 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:21:16 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:21:16 INFO  research_agent.write: Brief generated (3273 chars)
+00:21:16 INFO  research_agent.pipeline: Brief saved to C:\Users\error\AppData\Local\Temp\tmp.QXBPaHygz0\briefs\SRVCABLE_brief.md
+00:21:16 INFO  research_agent.pipeline: Trace saved to C:\Users\error\AppData\Local\Temp\tmp.QXBPaHygz0\traces\SRVCABLE_20261218_002009.json

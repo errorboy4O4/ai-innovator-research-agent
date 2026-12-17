@@ -1,0 +1,16 @@
+00:19:59 INFO  research_agent.pipeline: === Stage 1: Ingest ===
+00:19:59 INFO  research_agent.ingest: Loaded S1: businessdaily_2026-08-09.md (news article, age 45 days)
+00:19:59 INFO  research_agent.ingest: Loaded S2: ir_concall_2026-08-11.md (official company transcript, age 43 days)
+00:19:59 INFO  research_agent.ingest: Loaded S3: ir_press_release_2026-08-08.md (official company filing, age 46 days)
+00:19:59 INFO  research_agent.ingest: Loaded S4: marketwatchindia_2024-03-18.md (news article, age 919 days)
+00:19:59 INFO  research_agent.ingest: Loaded S5: multibaggeralerts_2026-08-12.md (blog post, age 42 days)
+00:19:59 INFO  research_agent.ingest: Loaded S6: nagpurcitytimes_2026-08-20.md (news article, age 34 days)
+00:19:59 INFO  research_agent.ingest: Loaded S7: nse_announcement_2026-09-02.md (official exchange filing, age 21 days)
+00:19:59 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2026-07-15.md (official exchange filing, age 70 days)
+00:19:59 INFO  research_agent.pipeline: === Stage 2: Sanitise ===
+00:19:59 WARNING research_agent.sanitize: S5: 4 findings (html_comment, injection_phrase, injection_phrase, injection_phrase)
+00:19:59 INFO  research_agent.pipeline: === Baseline variant: single LLM call ===
+00:20:00 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+00:20:08 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+00:20:08 INFO  research_agent.pipeline: Brief saved to C:\Users\error\AppData\Local\Temp\tmp.FwsNWCF5iY\briefs\SRVCABLE_brief.md
+00:20:08 INFO  research_agent.pipeline: Trace saved to C:\Users\error\AppData\Local\Temp\tmp.FwsNWCF5iY\traces\SRVCABLE_20261218_001959.json

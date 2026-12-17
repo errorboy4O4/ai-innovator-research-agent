@@ -1,0 +1,18 @@
+{
+  "ticker": "TAMFINE",
+  "as_of": "15 Feb 2027",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "baseline",
+  "timestamp": "20261218_001330",
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [],
+  "facts_extracted": 0,
+  "facts_dropped": 0,
+  "conflicts": [],
+  "material_items": [],
+  "verification_passed": false,
+  "verification_issues": [],
+  "repair_attempts": 0,
+  "brief_word_count": 0
+}
