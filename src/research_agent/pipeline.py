@@ -10,6 +10,7 @@ from .config import PROMPTS_DIR, TEMPERATURE
 from .extract import extract_all
 from .ingest import load_research_pack
 from .llm import call_llm, get_model_name
+from .materiality import select_material_items
 from .models import PipelineTrace
 from .reconcile import reconcile
 from .sanitize import sanitise_all
@@ -33,6 +34,7 @@ def _repair_fn_factory(
     conflicts,
     own_calcs,
     docs,
+    material_items=None,
 ):
     """Return a repair function that re-calls the writer with defect feedback."""
 
@@ -48,6 +50,7 @@ def _repair_fn_factory(
             conflicts,
             own_calcs,
             docs,
+            material_items,
         )
         defect_list = "\n".join(f"- {i}" for i in issues)
         payload += f"\n\n## Defects found in previous draft (fix all of these):\n{defect_list}"
@@ -141,6 +144,12 @@ def run_pipeline(
     logger.info("=== Stage 5: Reconcile ===")
     verified_facts, conflicts, own_calcs = reconcile(all_facts, triage_results)
     trace.conflicts = conflicts
+    material_items = select_material_items(
+        [vf.fact for vf in verified_facts if vf.preferred], triage_results
+    )
+    trace.material_items = [
+        f"[{i.fact.source_id}] {i.category.value}: {i.fact.statement}" for i in material_items
+    ]
 
     # Stage 6: Write
     logger.info("=== Stage 6: Write ===")
@@ -152,6 +161,7 @@ def run_pipeline(
         conflicts,
         own_calcs,
         sanitised_docs,
+        material_items,
     )
 
     # Stage 7: Verify
@@ -165,12 +175,14 @@ def run_pipeline(
         conflicts,
         own_calcs,
         sanitised_docs,
+        material_items,
     )
     brief, remaining_issues, repair_count = verify_and_repair(
         brief,
         triage_results,
         all_source_ids,
         repair_fn,
+        material_items=material_items,
     )
     trace.verification_passed = len(remaining_issues) == 0
     trace.verification_issues = remaining_issues

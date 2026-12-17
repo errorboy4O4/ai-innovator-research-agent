@@ -7,6 +7,7 @@ import re
 
 from .config import FORBIDDEN_PHRASES, PROMPTS_DIR, TEMPERATURE
 from .llm import call_llm
+from .materiality import MaterialCategory, MaterialItem
 from .models import TriageResult, Usability
 
 logger = logging.getLogger(__name__)
@@ -150,10 +151,56 @@ def check_all_sources_in_table(brief: str, all_ids: set[str]) -> list[str]:
     return issues
 
 
+_CATEGORY_TERMS = {
+    MaterialCategory.AUDITOR_EVENT: r"auditor",
+    MaterialCategory.RELATED_PARTY: r"related[- ]part|promoter|inter[- ]?corporate",
+    MaterialCategory.CONTINGENT_LIABILITY: r"demand|contingent|claim|litigation|arbitration",
+    MaterialCategory.ONE_OFF_ITEM: r"one[- ]?off|one[- ]time|exceptional|non[- ]recurring",
+    MaterialCategory.REGULATORY_ACTION: r"regulat|penalt|order",
+}
+
+
+def _number_forms(item: MaterialItem) -> set[str]:
+    """The item's figure as written, and converted to crore when given in lakh etc."""
+    from .reconcile import _parse_numeric, _quantity
+
+    forms = set()
+    raw = _parse_numeric(item.fact.value)
+    if raw is not None:
+        forms.add(f"{abs(raw):g}")
+    q = _quantity(item.fact)
+    if q.kind == "inr" and q.value is not None:
+        forms.add(f"{abs(round(q.value, 2)):g}")
+    return forms
+
+
+def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
+    """Each material item must appear in sections 1-4: by its figure if it has one,
+    otherwise by a term for its category."""
+    issues = []
+    sources_idx = brief.find("## 5. Sources")
+    body = brief[:sources_idx] if sources_idx > 0 else brief
+    body = re.sub(r"(?<=\d),(?=\d)", "", body).lower()
+    for item in items:
+        forms = _number_forms(item)
+        if forms:
+            found = any(re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", body) for n in forms)
+        else:
+            found = bool(re.search(_CATEGORY_TERMS[item.category], body))
+        if not found:
+            f = item.fact
+            issues.append(
+                f"Material item missing from the brief ({item.category.value}): "
+                f"{f.statement} [{f.source_id}]"
+            )
+    return issues
+
+
 def code_verify(
     brief: str,
     triage_results: list[TriageResult],
     all_source_ids: set[str],
+    material_items: list[MaterialItem] | None = None,
 ) -> list[str]:
     """Run all code-based verification checks."""
     issues = []
@@ -164,6 +211,7 @@ def code_verify(
     issues.extend(check_excluded_sources(brief, triage_results))
     issues.extend(check_word_count(brief))
     issues.extend(check_all_sources_in_table(brief, all_source_ids))
+    issues.extend(check_material_items(brief, material_items or []))
     return issues
 
 
@@ -193,12 +241,13 @@ def verify_and_repair(
     all_source_ids: set[str],
     repair_fn,
     max_repairs: int = 2,
+    material_items: list[MaterialItem] | None = None,
 ) -> tuple[str, list[str], int]:
     """Run verification, attempt repairs if needed. Returns (brief, issues, repair_count)."""
     repair_count = 0
 
     for attempt in range(max_repairs + 1):
-        code_issues = code_verify(brief, triage_results, all_source_ids)
+        code_issues = code_verify(brief, triage_results, all_source_ids, material_items)
         llm_issues = []
         try:
             llm_issues = llm_critic(brief)

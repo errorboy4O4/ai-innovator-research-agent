@@ -20,6 +20,10 @@ Do NOT add any facts you have not been given.
 7. Strict word budget: Target 350-420 words in the body (sections 1-4). Write concisely: Snapshot 3-4 lines (~60 words), Bull case 3-4 bullets (~100 words), Bear case 3-4 bullets (~100 words), Open questions 4 bullets (~100 words). Do not exceed 450 words.
 8. Use the India formatting conventions: ₹, crore, lakh.
 9. No buy/sell/hold advice, no price targets, no predictions.
+10. If the payload has a "Material items" section, every item in it must appear in the
+    Bear case or Open questions, with its figure (if it has one) and its source tag.
+11. If a conflict's resolution says a figure was corrected or restated, use the
+    corrected figure everywhere and mention the correction in Open questions.
 
 ## Input
 You receive:

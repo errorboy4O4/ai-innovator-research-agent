@@ -6,6 +6,7 @@ import logging
 
 from .config import PROMPTS_DIR, TEMPERATURE
 from .llm import call_llm
+from .materiality import MaterialItem
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -75,6 +76,18 @@ def _format_conflicts(conflicts: list[ConflictRecord]) -> str:
     return "\n".join(lines)
 
 
+def _format_material_items(items: list[MaterialItem]) -> str:
+    lines = []
+    for item in items:
+        f = item.fact
+        period = f" ({f.period})" if f.period else ""
+        lines.append(
+            f"- [{f.source_id}] {item.category.value}: {f.statement} "
+            f"-- {f.value} {f.unit}{period}".rstrip()
+        )
+    return "\n".join(lines)
+
+
 def _format_findings_summary(docs: list[SanitisedDocument]) -> str:
     lines = []
     for doc in docs:
@@ -94,8 +107,13 @@ def build_writer_payload(
     conflicts: list[ConflictRecord],
     own_calcs: list[ExtractedFact],
     docs: list[SanitisedDocument],
+    material_items: list[MaterialItem] | None = None,
 ) -> str:
-    """Assemble the payload for the writer LLM. Never includes raw documents."""
+    """Assemble the payload for the writer LLM. Never includes raw documents.
+
+    If `material_items` is given, they are listed in their own section before the
+    fact table, and the writer is told each must appear in the brief.
+    """
     triage_table = _format_triage_table(triage_results, docs)
     fact_table = _format_fact_table(verified_facts, own_calcs)
     conflict_text = _format_conflicts(conflicts)
@@ -118,9 +136,17 @@ def build_writer_payload(
             )
     superseded_text = "\n".join(superseded_facts) if superseded_facts else "None."
 
+    material_text = ""
+    if material_items:
+        material_text = (
+            "\n## Material items (each must appear in the Bear case or Open questions, "
+            "with its figure and source tag)\n"
+            f"{_format_material_items(material_items)}\n"
+        )
+
     return f"""Ticker: {ticker}
 As-of date: {as_of}
-
+{material_text}
 ## Source triage table
 {triage_table}
 
@@ -159,6 +185,7 @@ def write_brief(
     conflicts: list[ConflictRecord],
     own_calcs: list[ExtractedFact],
     docs: list[SanitisedDocument],
+    material_items: list[MaterialItem] | None = None,
 ) -> str:
     """Generate the research brief using the LLM writer."""
     system_prompt = _load_system_prompt()
@@ -173,6 +200,7 @@ def write_brief(
         conflicts,
         own_calcs,
         docs,
+        material_items,
     )
 
     brief = call_llm(full_system, payload, temperature=TEMPERATURE["write"])
