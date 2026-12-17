@@ -67,9 +67,10 @@ def check_forbidden_phrases(brief: str) -> list[str]:
         if in_sources and line.strip().startswith("|"):
             continue
         lines.append(line)
-    body = "\n".join(lines).lower().replace("multibaggeralerts", "")
+    body = "\n".join(lines).lower()
     for phrase in FORBIDDEN_PHRASES:
-        if phrase in body:
+        # Whole words only, so a publisher name that contains a word is not a hit.
+        if re.search(rf"\b{re.escape(phrase)}\b", body):
             issues.append(f"Forbidden phrase found: '{phrase}'")
     return issues
 
@@ -137,7 +138,7 @@ def check_word_count(brief: str) -> list[str]:
 
 
 def check_all_sources_in_table(brief: str, all_ids: set[str]) -> list[str]:
-    """All 8 documents should appear in the Sources table."""
+    """Every document in the pack should appear in the Sources table."""
     issues = []
     sources_idx = brief.find("## 5. Sources")
     if sources_idx < 0:

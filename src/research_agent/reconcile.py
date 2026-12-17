@@ -77,15 +77,47 @@ def _canonical_metric(m: str) -> str:
     return m
 
 
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_MONTH_RE = re.compile(r"\b(" + "|".join(_MONTHS) + r")[a-z]*\b")
+_YEAR_RE = re.compile(r"\b(20\d\d)\b")
+_FY_RE = re.compile(r"fy\s*'?(\d{2,4})(?:\s*[-\u2013/]\s*(\d{2,4}))?")
+_QUARTER_FY_RE = re.compile(r"\bq([1-4])\s*,?\s*fy\s*'?(\d{2,4})")
+
+
+def _fy_suffix(year_text: str) -> str:
+    """Two-digit fiscal-year suffix: '27' from '27' or '2027'."""
+    return f"{int(year_text) % 100:02d}"
+
+
 def _canonical_period(p: str) -> str:
-    p = p.lower().strip()
-    if any(k in p for k in ["fy26", "2025", "fy2026"]):
-        if "q1" in p or "june" in p or "jun" in p:
-            return "q1 fy26"
-        return "fy26"
-    if any(k in p for k in ["q1", "june 2026", "jun 2026", "april", "q1 fy27", "fy27", "fy2027"]):
-        return "q1 fy27"
-    return p
+    """Normalise a period string to a comparable key.
+
+    Uses the Indian fiscal year (April to March), so "Q1 FY27", "quarter ended
+    30 June 2026" and "as of Jun 2026" all map to "q1 fy27". A bare fiscal year
+    ("FY27", "FY2026-27") maps to "fy27" and stays separate from its quarters.
+    Anything else is returned lower-cased and unchanged.
+    """
+    s = p.lower().strip()
+
+    m = _QUARTER_FY_RE.search(s)
+    if m:
+        return f"q{m.group(1)} fy{_fy_suffix(m.group(2))}"
+
+    months = _MONTH_RE.findall(s)
+    years = _YEAR_RE.findall(s)
+    if months and years:
+        # Use the last month named: a period ends on it ("April-June 2026").
+        month = _MONTHS.index(months[-1]) + 1
+        year = int(years[-1])
+        fiscal_year = year + 1 if month >= 4 else year
+        quarter = (month - 4) % 12 // 3 + 1
+        return f"q{quarter} fy{_fy_suffix(str(fiscal_year))}"
+
+    m = _FY_RE.search(s)
+    if m:
+        return f"fy{_fy_suffix(m.group(2) or m.group(1))}"
+
+    return s
 
 
 def group_facts_by_metric(facts: list[ExtractedFact]) -> dict[tuple[str, str], list[ExtractedFact]]:

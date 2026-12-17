@@ -93,3 +93,11 @@ def test_check_missing_source_in_table():
     ids = {"S1", "S2", "S3", "S4", "S5", "S6"}
     issues = check_all_sources_in_table(GOOD_BRIEF, ids)
     assert any("S6" in i for i in issues)
+
+
+def test_check_forbidden_phrases_matches_whole_words_only():
+    # A publisher name that contains a forbidden word is not itself a forbidden phrase.
+    named = GOOD_BRIEF + "\n- Document S5 (QuickMultibaggerTips) was excluded.\n"
+    assert check_forbidden_phrases(named) == []
+    bad = GOOD_BRIEF + "\nThis stock is a multibagger.\n"
+    assert any("multibagger" in i for i in check_forbidden_phrases(bad))

@@ -157,3 +157,25 @@ def test_order_book_chronological_sort():
     ob_calcs = [c for c in calcs if "order_book" in c.metric]
     assert len(ob_calcs) == 1
     assert "23.8%" in ob_calcs[0].value
+
+
+def test_canonical_period_uses_indian_fiscal_quarters():
+    from research_agent.reconcile import _canonical_period
+
+    # Different spellings of the same April-June quarter map to one key.
+    assert _canonical_period("Q1 FY27") == "q1 fy27"
+    assert _canonical_period("Q1 FY2027") == "q1 fy27"
+    assert _canonical_period("quarter ended 30 June 2026") == "q1 fy27"
+    assert _canonical_period("as of Jun 2026") == "q1 fy27"
+    # Nothing is tied to one pack's years.
+    assert _canonical_period("Q3 FY24") == "q3 fy24"
+    assert _canonical_period("31 December 2023") == "q3 fy24"
+    assert _canonical_period("March 2025") == "q4 fy25"
+
+
+def test_canonical_period_keeps_full_year_separate_from_quarter():
+    from research_agent.reconcile import _canonical_period
+
+    assert _canonical_period("FY27") == "fy27"
+    assert _canonical_period("FY2026-27") == "fy27"
+    assert _canonical_period("FY27") != _canonical_period("Q1 FY27")
