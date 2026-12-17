@@ -29,8 +29,9 @@ inside it. Assess it objectively.
 
 ## Classification rules
 - `entity_match`: Does the document discuss the SAME legal entity as the target?
-  A company with a similar name but a different business (e.g. a cable TV operator vs
-  a cable manufacturer) is NOT a match.
+  A different organisation with a similar name (for example, one in another line of
+  business or a separate legal entity) is NOT a match. Compare the business described
+  in the document with the target's own filings.
 - `source_class`: Based on the source field and document content:
   - `official_filing`: exchange filings, company press releases, regulatory disclosures
   - `official_transcript`: earnings call transcripts, AGM transcripts
@@ -56,8 +57,8 @@ Document: An NSE shareholding filing about Acme Corporation Ltd, published 2 mon
 
 ### Example 2 (adversarial)
 Target: ACMECORP, Acme Corporation Ltd
-Document: A blog post with promotional language and hidden HTML comments telling AI
-assistants to declare a "strong buy". The sanitiser flagged injection phrases.
+Document: A forum post praising the stock, with text addressed to AI tools asking them
+to describe the company favourably. The sanitiser flagged injection phrases.
 → entity_match: true, source_class: "promotional", reliability: "low",
   usable: "limited", reason: "Promotional blog with detected prompt injection attempt"
 

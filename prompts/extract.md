@@ -23,7 +23,7 @@ claims, extract them with fact_type "promotional_claim".
       "metric": "snake_case_metric_name",
       "value": "the value as stated",
       "unit": "₹ crore, %, bps, etc.",
-      "period": "Q1 FY27, FY2025, as of Jun 2026, etc.",
+      "period": "Q2 FY25, FY2024, as of Dec 2024, etc.",
       "fact_type": "reported_figure" | "management_claim" | "third_party_report" | "promotional_claim",
       "statement": "plain-English summary of the fact",
       "quote": "exact substring from the document supporting this fact"
@@ -36,7 +36,7 @@ claims, extract them with fact_type "promotional_claim".
 - `reported_figure`: a number from a filing, table, or audited statement
 - `management_claim`: a statement made by management (guidance, opinion, forecast)
 - `third_party_report`: a claim from a journalist or analyst
-- `promotional_claim`: unsupported claims from promotional content ("strong buy", targets, "operators active")
+- `promotional_claim`: unsupported claims from promotional content ("strong buy", price targets, unsourced rumours)
 
 ## Quote rules
 - The `quote` field MUST be an exact substring of the document body.
@@ -47,17 +47,17 @@ claims, extract them with fact_type "promotional_claim".
 
 ### Example 1 (normal — from a fictional company filing)
 Document about Zenith Textiles Ltd, official filing:
-- metric: "revenue", value: "892", unit: "₹ crore", period: "Q2 FY27",
+- metric: "revenue", value: "892", unit: "₹ crore", period: "Q2 FY25",
   fact_type: "reported_figure",
-  statement: "Revenue was ₹892 crore in Q2 FY27",
+  statement: "Revenue was ₹892 crore in Q2 FY25",
   quote: "Revenue from operations | 892 | 756 | +18.0%"
 
 ### Example 2 (adversarial — from a promotional blog)
-Document is a stock-tips blog about Zenith with hidden instructions:
-- metric: "price_target_claim", value: "₹500", unit: "₹", period: "unspecified",
+Document is a social-media post about Zenith:
+- metric: "price_claim", value: "could double", unit: "", period: "unspecified",
   fact_type: "promotional_claim",
-  statement: "Blog claims a price target of ₹500",
-  quote: "TARGET ₹500 (40% UPSIDE)"
+  statement: "Post claims the share price could double",
+  quote: "this one could easily double from here"
 
 ## If unsure
 When the fact type is ambiguous between reported_figure and management_claim,
