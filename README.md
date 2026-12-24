@@ -1,6 +1,8 @@
 # AI Research Agent (Super Investing Take-Home Assignment)
 
-An evidence-bound AI research agent that ingests scraped documents about an NSE-listed company and synthesises a one-page, source-grounded Markdown research brief for retail investors. It defends against prompt injections, resolves contradictory numbers using source hierarchies and arithmetic cross-checks, discounts stale data, and excludes unrelated corporate entities.
+An evidence-bound AI research agent that ingests a pack of documents about one Indian company and synthesises a one-page, source-grounded Markdown research brief for retail investors. It defends against prompt injections, resolves contradictory numbers using source hierarchies and arithmetic cross-checks, discounts stale data, and excludes unrelated corporate entities.
+
+**Both test companies are fictional.** Sarvottam Cables Ltd (SRVCABLE) and Tamraparni Fine Chemicals Ltd (TAMFINE) are not listed on the NSE. Their filings, news articles and figures are made up for testing, and their web addresses use the reserved `.example` ending. Nothing here is about a real company or is investment advice.
 
 ---
 
@@ -190,8 +192,8 @@ ai-innovator-research-agent/
 │   ├── verify.py             <- Citations, rules, and critic verifier
 │   └── pipeline.py           <- Pipeline orchestrator
 ├── data/
-│   ├── research_pack/        <- 8 scraped documents for SRVCABLE
-│   └── heldout_pack/         <- 9 documents for a second company (TAMFINE; no longer held out)
+│   ├── research_pack/        <- 8 documents for SRVCABLE (fictional)
+│   └── heldout_pack/         <- 9 documents for TAMFINE (fictional; no longer held out)
 ├── tests/
 │   ├── test_ingest.py        <- Tests for parser and file loading
 │   ├── test_sanitize.py      <- Tests for injection detection & cleaning
@@ -226,7 +228,7 @@ ai-innovator-research-agent/
 1. **Unverifiable Management Assertions:** The agent can accurately identify and attribute management claims ("management says"), but cannot independently verify whether management will successfully pass through raw material costs or achieve growth forecasts.
 2. **Quote Normalisation Boundaries:** Substring quote matching catches outright fabrications, but subtle transcription discrepancies (such as smart quotes or minor OCR misspellings) can cause genuine quotes to be dropped.
 3. **Absence of Live Market Data:** The current pack contains only historical snapshots. Without real-time NSE price feeds, valuation multiples (P/E, EV/EBITDA) and current share prices cannot be determined.
-4. **Single-Quarter Financial Scope:** Scraped filings provide Q1 FY27 figures, but lack comprehensive full-year cash flow statements and detailed debt maturity schedules.
+4. **Single-Quarter Financial Scope:** The SRVCABLE filings provide Q1 FY27 figures, but lack comprehensive full-year cash flow statements and detailed debt maturity schedules.
 5. **Fixed Source Hierarchy:** The agent strictly prioritises official stock exchange filings over news articles. If a filing itself contains a misprint or clerical error that the company only clarifies later in an informal press statement, human review is needed to override the priority rule.
 6. **Locale & Formatting:** The system is tailored to Indian capital market standards (₹, crore, lakh) and English documents; adapting to other markets requires reconfiguring number parsers and prompts.
 
