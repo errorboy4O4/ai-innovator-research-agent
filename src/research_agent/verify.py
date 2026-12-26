@@ -214,8 +214,10 @@ def check_word_count(brief: str) -> list[str]:
     if words < low:
         return [f"Brief is too short: {words} words (target {aim_low}-{aim_high})"]
     return [
-        f"Brief is too long: {words} words (target {aim_low}-{aim_high}). Cut at least "
-        f"{words - aim_high} words: drop the least important points and shorten the others"
+        # Models count words badly, but they do follow limits on bullets.
+        f"Brief is too long: {words} words (target {aim_low}-{aim_high}). Use at most 4 bullets "
+        "in each section and at most 25 words in each bullet. Keep the material risks and drop "
+        "the least important points"
     ]
 
 

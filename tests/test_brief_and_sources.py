@@ -447,8 +447,9 @@ def test_a_fall_without_a_sign_is_named_as_a_fall(metric, value, unit, statement
     assert ("(a fall)" in line) == falls
 
 
-def test_a_long_brief_is_told_how_much_to_cut():
+def test_a_long_brief_gets_limits_the_writer_can_follow():
+    # Models count words badly. Limits on bullets brought long drafts well under the limit.
     issue = check_word_count(_brief("word " * 530))[0]
-    assert "too long" in issue
     assert "543 words" in issue
-    assert "Cut at least 93 words" in issue  # down to the 450-word target
+    assert "at most 4 bullets in each section" in issue
+    assert "Keep the material risks" in issue
