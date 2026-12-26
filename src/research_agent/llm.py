@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 
 logger = logging.getLogger(__name__)
@@ -15,6 +16,8 @@ MAX_RETRIES = 6
 MAX_JSON_RETRIES = 2
 BASE_DELAY = 2.0
 TIMEOUT_MS = 180_000
+# A per-minute limit clears within a minute. A longer wait means a used-up daily quota.
+MAX_WAIT = 120.0
 
 # Timeout, rate limit, and temporary server errors.
 _RETRYABLE_CODES = {408, 429, 500, 502, 503, 504}
@@ -36,6 +39,18 @@ def _is_retryable(e: Exception) -> bool:
     if isinstance(code, int):
         return code in _RETRYABLE_CODES
     return any(cls.__name__ in _CONNECTION_ERRORS for cls in type(e).__mro__)
+
+
+def _requested_delay(e: Exception) -> float:
+    """Seconds the API asked us to wait, or 0 if it did not say."""
+    body = getattr(e, "details", None)
+    error = body.get("error", body) if isinstance(body, dict) else {}
+    details = error.get("details") if isinstance(error, dict) else None
+    for item in details if isinstance(details, list) else []:
+        value = item.get("retryDelay") if isinstance(item, dict) else None
+        if isinstance(value, str) and (m := re.fullmatch(r"(\d+(?:\.\d+)?)s", value)):
+            return float(m.group(1))
+    return 0.0
 
 
 def _get_client():
@@ -113,12 +128,16 @@ def _generate(system_prompt: str, user_payload: str, temperature: float, as_json
         except Exception as e:
             if not _is_retryable(e):
                 raise LLMError(_explain(e, model)) from e
-            if attempt == MAX_RETRIES:
+            requested = _requested_delay(e)
+            if attempt == MAX_RETRIES or requested > MAX_WAIT:
                 raise LLMError(
                     f"The Gemini API was still unavailable or rate limited after {attempt} "
-                    f"attempts. Try again later, or check your quota.\nLast error: {e}"
+                    f"attempt(s). Try again later, or check your quota.\nLast error: {e}"
                 ) from e
+            # One second more than asked, so the retry does not land on the boundary.
             delay = BASE_DELAY * 2 ** (attempt - 1)
+            if requested:
+                delay = max(delay, requested + 1)
             logger.warning(
                 "Temporary API error (attempt %d/%d), retrying in %.0fs: %s",
                 attempt,

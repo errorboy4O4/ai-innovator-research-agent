@@ -85,3 +85,29 @@ def test_malformed_json_is_retried_then_reported(fake):
     fake.script, fake.calls = [_reply("{not json")], 0
     with pytest.raises(RuntimeError):
         llm.call_llm_json("s", "u")
+
+
+def _rate_limit(delay):
+    retry_info = {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}
+    return errors.APIError(429, {"error": {"code": 429, "message": "x", "details": [retry_info]}})
+
+
+def test_waits_as_long_as_the_api_asks(fake):
+    fake.script = [_rate_limit("41s"), _reply("ok")]
+    assert llm.call_llm("s", "u") == "ok"
+    assert fake.sleeps[0] >= 41
+
+
+@pytest.mark.parametrize("delay", ["soon", None, "", 7])
+def test_an_unreadable_retry_delay_falls_back_to_backoff(fake, delay):
+    fake.script = [_rate_limit(delay), _reply("ok")]
+    assert llm.call_llm("s", "u") == "ok"
+    assert fake.sleeps == [llm.BASE_DELAY]
+
+
+def test_a_very_long_requested_wait_fails_at_once(fake):
+    # A used-up daily quota asks for hours. Waiting would only look like a hang.
+    fake.script = [_rate_limit("20000s")]
+    with pytest.raises(llm.LLMError, match="quota"):
+        llm.call_llm("s", "u")
+    assert fake.calls == 1
