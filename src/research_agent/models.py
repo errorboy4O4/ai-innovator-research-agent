@@ -120,6 +120,8 @@ class ConflictRecord(BaseModel):
     facts: list[ExtractedFact]
     preferred_fact_id: str
     resolution: str
+    # True when every other figure is the adjusted one, so the sources do not disagree.
+    different_measures: bool = False
 
 
 class VerifiedFact(BaseModel):
@@ -129,6 +131,8 @@ class VerifiedFact(BaseModel):
     preferred: bool = False
     superseded_by: str | None = None
     is_historical: bool = False
+    # Set when the source gives an adjusted figure without saying so.
+    is_unlabelled_adjusted: bool = False
 
 
 class PipelineTrace(BaseModel):
