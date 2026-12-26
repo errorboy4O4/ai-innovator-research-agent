@@ -16,8 +16,16 @@ dependencies = [
 [project.scripts]
 research-agent = "research_agent.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+# The prompts live at the top of the repository and are installed inside the package.
+[tool.setuptools]
+packages = ["research_agent", "research_agent.prompts"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"research_agent.prompts" = "prompts"
+
+[tool.setuptools.package-data]
+"research_agent.prompts" = ["*.md"]
 
 [tool.ruff]
 line-length = 100

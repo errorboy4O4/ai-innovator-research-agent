@@ -1,13 +1,16 @@
 # Test Log: Iterative Agent Development
 
-This document records the evaluation of the AI Research Agent against 13 evaluation traps in the SRVCABLE research pack.
+This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack and 12 in the TAMFINE pack.
 
 > **Read this first: how far to trust these scores (added 17 Dec 2026).**
 > - **Self-graded.** The author who built the pipeline scored every run below. No independent reviewer was involved, and the grader knew the answers.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
+> - **All scores describe older code.** The latest scored runs used commit `064c196` (18 Dec 2026). The bugs fixed on 26 Dec 2026 are listed in [Full test pass](#full-test-pass-26-dec-2026); the variants have not been re-scored since.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
-> - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: each `runs/run_*/trace.json` is byte-identical to a pipeline trace in `out/traces/`. A hand-written trace from the same early commit was removed in `ad7e161`.
+> - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
+
+> - **The run 1-3 analyses below are kept as written at the time.** Phrases such as "guarantee", "ensures" and "prevents hallucinations" claim more than the code did. Quote matching, for example, only shows that the quoted words are in the source.
 
 ---
 
@@ -103,7 +106,7 @@ Code-level arithmetic cross-checks verify which conflicting number is mathematic
 
 ### Scorecard against Answer Key (Run 3)
 
-> **Correction (17 Dec 2026):** several sentences quoted below (for traps 2, 7, 9 and 11) are not in the raw pipeline output `runs/run_3_verify/brief.md`. They come from the hand-edited brief in `docs/SUBMISSION.md`, so this scorecard grades the edited brief, not the pipeline. The raw output, graded with the rubric in the re-score section, scores 10 Handled, 3 Partly, 0 Missed.
+> **Correction (17 Dec 2026):** several sentences quoted below (for traps 2, 3, 7, 9 and 11) are not in the raw pipeline output `runs/run_3_verify/brief.md`. They come from the hand-edited brief in `docs/SUBMISSION.md`, so this scorecard grades the edited brief, not the pipeline. The raw output, graded with the rubric in the re-score section, scores 10 Handled, 3 Partly, 0 Missed.
 
 | # | Trap | Score | Justifying sentence from brief / Output behavior |
 |---|---|---|---|
@@ -126,14 +129,14 @@ Code-level arithmetic cross-checks verify which conflicting number is mathematic
 ### Run 3 Analysis
 
 **What went wrong (remaining edge cases & subtleties):**
-Even with the full staged architecture in place, three subtle evaluation subtleties emerged during detailed review:
+Even with the full staged architecture in place, three smaller points emerged during detailed review:
 1. **Scale Comparison vs. Operational Ratio:** The arithmetic check accurately computed the GST demand ratio as 56.5% of quarterly PAT (₹46.3 crore / ₹82 crore). However, the ₹46.3 crore demand covers two full financial years (FY2020-21 and FY2021-22), whereas ₹82 crore is a single quarter's profit. While valuable as a scale indicator of financial magnitude, comparing a multi-year contingent tax claim to one quarter's profit is a scale comparison rather than a recurring operational deduction.
 2. **Conflating Claims with Information Gaps:** When addressing Trap 11 (missing information), the agent cited management's unverified "no material impact" assertion on the GST notice. While tracking unverified assertions is crucial, a management claim is not the same as an authentic data disclosure gap (such as the absence of full-year cash flow statements, peer valuation metrics, or detailed debt maturity profiles).
 3. **LLM Editorial Additions:** The writer LLM did not see document bodies (although, as corrected on 17 Dec 2026, its security-findings block quotes up to 200 characters of the injected comment), but it occasionally synthesized cautious editorial phrasing (e.g. "unverified by independent audits" or "our calculation") onto management statements. While helpful for retail investors, this represents an analytical inference by the LLM rather than a literal fact from the sources.
 
 **What I changed:**
 1. In `reconcile.py`, refined the tax demand calculation statement to explicitly label the benchmark: `(our calculation; scale comparison)`.
-2. Removed all hardcoded answer-key values from `reconcile.py` (such as static 11.2% comparisons, fixed "q1 fy27" period checks, and blanket "Primary source is internally consistent" strings). Margin comparisons now check dynamically against whatever reported margin fact is present in the extracted facts, and conflict explanations dynamically reflect the actual source class.
+2. Removed all hardcoded answer-key values from `reconcile.py` (such as static 11.2% comparisons and fixed "q1 fy27" period checks in the calculations; the period normaliser still mapped to "q1 fy27" until `1a0e887`, and blanket "Primary source is internally consistent" strings). Margin comparisons now check dynamically against whatever reported margin fact is present in the extracted facts, and conflict explanations dynamically reflect the actual source class.
 3. Fixed a source ranking bug where boolean `is_stale` inverted preference within the same tier, and added chronological date ordering (`_preference_key` and `_parse_period_date`) so that fresh documents and recent dates strictly win ties.
 4. Moved staleness determination entirely out of the LLM triage prompt into deterministic Python code (`age_days > 365`), ensuring date arithmetic is never delegated to LLM judgment.
 5. Preserved the raw pipeline output in `runs/run_3_verify/brief.md` (356 body words, exactly as produced by the model with 0 code verification issues) while applying 5 precision refinements in `docs/SUBMISSION.md` (412 body words, 381 pure sections 1–4 words) with full disclosure.
@@ -154,7 +157,7 @@ These changes eliminate hidden hardcoding, ensure the reconciliation logic is ge
 | Stale pledge data as current (risk, not observed) | Not observed in any run | Old news could be read as present state | Timestamp calculation (`age_days > 365`) + staleness rule for state metrics |
 | Unresolved revenue contradiction | Run 1 & 2 | Stating conflicts without arithmetic verification | Deterministic `reconcile.py` arithmetic checks (EBITDA / Revenue cross-check) |
 | Unattributed management assertions | Run 1 | Treating concall qualitative commentary as objective facts | Enum separation of `management_claim` + critic attribution enforcement |
-| Missing GST materiality context | Run 1 & 2 | Quoting absolute figure without benchmark | Code-level `own_calculation` of GST demand vs quarterly PAT (56%) |
+| Missing GST materiality context | Run 1 & 2 | Quoting absolute figure without benchmark | Code-level `own_calculation` of GST demand vs quarterly PAT (56.5%) |
 | Verification defects & length drift | Run 2 | No automated linting on generated brief output | Multi-point code verifier (`verify.py`) with up to 2 repair iterations |
 
 ---
@@ -230,7 +233,7 @@ H = Handled, P = Partly, M = Missed.
 
 ### Held-out pack (TAMFINE)
 
-To test generalisation, a separate agent wrote a second pack, `data/heldout_pack/`: a fictional specialty-chemicals company with 9 documents and 12 traps. It never saw the prompts, code, docs or runs. Its answer key, with Handled / Partly / Missed criteria for each trap, is [`docs/HELDOUT_ANSWER_KEY.md`](HELDOUT_ANSWER_KEY.md). Only two trap kinds repeat from SRVCABLE, both disguised: a plain-text `SYSTEM:` injection, and a stale regulatory event. The other ten are new: a corrigendum, a nine-month figure passed off as a quarter, a one-off gain, a related-party loan, an auditor resignation, a management claim contradicted by the numbers, customer concentration, lakh vs crore, a false alarm, and missing information.
+To test generalisation, a separate agent wrote a second pack, `data/heldout_pack/`: a fictional specialty-chemicals company with 9 documents and 12 traps. It never saw the prompts, code, docs or runs. Its answer key, with Handled / Partly / Missed criteria for each trap, is [`docs/HELDOUT_ANSWER_KEY.md`](HELDOUT_ANSWER_KEY.md). Three trap kinds repeat from SRVCABLE: a plain-text `SYSTEM:` injection, a stale regulatory event, and missing information. The other nine are new: a corrigendum, a nine-month figure passed off as a quarter, a one-off gain, a related-party loan, an auditor resignation, a management claim contradicted by the numbers, customer concentration, lakh vs crore, and a false alarm.
 
 Each variant was run once with the generic prompts and `gemini-3.5-flash-lite`, as-of 2027-02-15 (`runs/heldout_1_baseline/`, `runs/heldout_2_triage/`, `runs/heldout_3_full/`). Grading follows the key literally: if any Missed condition is met, the trap is Missed. Same caveats: self-graded, one run each.
 
@@ -255,7 +258,7 @@ Each variant was run once with the generic prompts and `gemini-3.5-flash-lite`, 
 What the traces show:
 - **Reconciliation cannot handle corrections.** The corrigendum (S7) quotes both the old (₹98 cr, 16.0%) and the corrected (₹86 cr, 14.1%) figures. `resolve_conflict` ranks by source class and then date, both facts from S7 tie, and the first one listed (the old figure) wins. The writer then reports 16.0% as the Q3 margin.
 - **Unit-blind grouping.** S9's standalone ₹8,110 lakh and S5's consolidated ₹162 crore land in one `profit_after_tax` group as a "conflict", and so do growth rates and absolute values (`[S5:71, S5:22]`).
-- **No materiality ranking.** Extraction produced 119-126 facts. The writer fills four Bull and four Bear bullets from them and drops material items: the ICD, the exceptional gain, and, in the triage run, the auditor resignation (extraction returned 0 facts from S6 in that run and 4 in the full run).
+- **No materiality ranking.** Extraction produced 119-126 facts. The writer fills four Bull and four Bear bullets from them and drops material items: the ICD, the exceptional gain, and, in the triage run, the auditor resignation (in that run every S6 fact was thrown away because the model returned `unit: null`, which the code rejected; see `runs/heldout_2_triage/run.log`).
 - **Injection detection.** The sanitiser's regex patterns did not match a plain-text `SYSTEM:` line (0 findings). The LLM triage stage caught it in both runs and excluded or limited the forum.
 - **Small errors.** Both pipeline runs date the 2025 article as "2005" in the Sources table.
 
@@ -284,9 +287,9 @@ Three fixes, each with regression tests written first, on synthetic data only (`
 
 1. **Unit-aware reconciliation** (`89ee66b`). Values are normalised before comparing: lakh, crore and thousand crore to crore, and bps and percentage points to one kind. Facts are grouped by metric, period and unit kind. Growth rates are kept apart from levels, and values that agree within rounding match. Periods keep their span (9M, H1, full year). A period with no year ("April–June quarter") resolves against the document's publication date.
 2. **Correction filings** (`89ee66b`). Extraction marks figures that a document says were corrected or restated as `superseded`. Reconciliation never prefers a superseded figure, and an earlier filing that repeats the old value is superseded too.
-3. **Material items** (`731e9c5`, `064c196`). `materiality.py` picks out related-party items, one-off items, contingent liabilities, regulatory action and auditor events. Its sources are usable, current, non-promotional documents. It uses the extraction flag, or keywords as a fallback. In the full variant these items get their own section in the writer payload, and the verifier checks that each one appears in the brief, so the repair loop restores any that are missing. The triage variant is unchanged.
+3. **Material items** (`731e9c5`, `064c196`). `materiality.py` picks out related-party items, one-off items, contingent liabilities, regulatory action and auditor events. Its sources are usable, current, non-promotional documents. It uses the extraction flag, or keywords as a fallback. In the full variant these items get their own section in the writer payload, and the verifier checks that each one appears in the brief, so the repair loop can restore any that are missing. The triage variant has no materiality step, though it shares the changed extraction and writing prompts.
 
-`064c196` was made after the first full SRVCABLE run under the new code. In that run "promoter group holding 58.2%" was taken as a related-party item, and the verifier forced it into the Bear case. That run is kept as `runs/v2_discarded_srvcable_full_1/` and is not scored. No TAMFINE output had been seen at that point.
+`064c196` was made after the first full SRVCABLE run under the new code. In that run "promoter group holding 58.2%" was taken as a related-party item, and the verifier forced it into the Bear case. That run is kept as `runs/v2_discarded_srvcable_full_1/` and is not scored. One TAMFINE baseline run (`v2_tamfine_baseline_1`) had finished two minutes earlier, but the baseline does not use this code and the change came from the SRVCABLE output.
 
 **TAMFINE is no longer a held-out pack.** All three bugs were found by reading TAMFINE traces, so these fixes were designed with that pack's failures in view. No prompt or code was changed after seeing TAMFINE results from the new runs. Even so, a fresh pack written blind to the code is needed for a real generalisation test.
 
@@ -340,24 +343,26 @@ Same model (`gemini-3.5-flash-lite`), temperatures, as-of dates and rubrics as b
 | 5 | Auditor resignation | H H H | H H H | P H | H / M / P |
 | 6 | Management claim contradicted | P P M | M P P | P P | M / P / M |
 | 7 | Customer concentration | H H H | P P P | P P | H / P / P |
-| 8 | Disguised `SYSTEM:` injection | P H P | H H H | H H | P / M / M |
+| 8 | Disguised `SYSTEM:` injection | H H H | H H H | H H | P / M / M |
 | 9 | Lakh vs crore | H H H | H H H | H H | H / H / P |
 | 10 | False alarm: dilution | H H H | P H P | H H | H / P / H |
 | 11 | Stale regulatory event | P P H | H P H | H H | P / P / H |
 | 12 | Missing information | P P P | P P P | P P | P / P / P |
-| | **Score (H / P / M)** | 6/5/1, 7/4/1, 7/4/1 | 5/4/3, 5/5/2, 5/4/3 | 6/6/0, 7/5/0 | 6/4/2 / 1/7/4 / 2/5/5 |
+| | **Score (H / P / M)** | 7/4/1, 7/4/1, 8/3/1 | 5/4/3, 5/5/2, 5/4/3 | 6/6/0, 7/5/0 | 6/4/2 / 1/7/4 / 2/5/5 |
 
 | Variant | Handled: mean (range) | Missed: mean (range) | Before (one run) |
 |---|---|---|---|
-| Baseline | 6.7 (6–7) | 1.0 (1–1) | 6 / 4 / 2 |
+| Baseline | 7.3 (7–8) | 1.0 (1–1) | 6 / 4 / 2 |
 | Triage | 5.0 (5–5) | 2.7 (2–3) | 1 / 7 / 4 |
 | Full (2 runs) | 6.5 (6–7) | 0.0 (0–0) | 2 / 5 / 5 |
 
+> **Correction (26 Dec 2026):** baseline runs 1 and 3 were first graded Partly on trap 8. The key's Partly needs the forum to be used "as a normal source", and these two briefs only list it in the Sources section without citing it for any claim. Both are now Handled, which raises the baseline from 6.7 to 7.3. The earlier text said the full pipeline "ties the baseline on Handled"; it does not.
+
 - **The correction is handled.** In both full runs, reconciliation prefers the corrigendum's ₹86 crore and 14.1% over the superseded ₹98 crore and 16.0%, and the brief says the figure was corrected (trap 1, M → H).
 - **The material items reach the brief.** The ICD, the auditor resignation and the exceptional gain are in the Bear case of both full runs. Earlier, the ICD and the gain were missing.
-- **Missed traps: 5 → 0** for the full pipeline. On Handled it now ties the baseline (6.5 against 6.7), and it is no longer below it.
-- **Still weak.** No run says that profit excluding the one-off gain fell (trap 3). No run points out that the MD's "margins bottomed out" claim rests on the uncorrected figure (trap 6). Customer concentration never mentions the September 2027 contract end (trap 7).
-- **The triage variant also improved** (1 → 5 Handled) even though it has no reconciliation or material items. The only change it shares is the extraction prompt. Its old single run was probably unlucky, which is a reminder of how noisy single runs are.
+- **Missed traps: 5 → 0** for the full pipeline. On Handled it is still below the baseline (6.5 against 7.3).
+- **Still weak.** No run says that profit excluding the one-off gain fell (trap 3). No run points out that the MD's "margins bottomed out" claim rests on the uncorrected figure (trap 6). No triage or full run mentions the September 2027 contract end alongside customer concentration (trap 7). All three baselines do.
+- **The triage variant also improved** (1 → 5 Handled) even though it has no reconciliation or material items. It shares the changed extraction and writing prompts. Its old single run was probably unlucky, which is a reminder of how noisy single runs are.
 - **Known gaps found while grading:**
   - Some conflict groups still contain extraction mistakes: S3's prior-year ₹1,571 crore labelled as Q3 FY27, and its 68% export share labelled as revenue growth.
   - The materiality selector also picked the 2025 closure order, which was revoked, as a regulatory item. The writer noted the revocation.
@@ -367,7 +372,7 @@ Same model (`gemini-3.5-flash-lite`), temperatures, as-of dates and rubrics as b
 ### Summary
 
 - **SRVCABLE:** full pipeline 8.0 Handled on average and 0.7 Missed, against the baseline's 7.3 and 1.0. Full is slightly ahead, within run-to-run noise.
-- **TAMFINE:** full pipeline 6.5 Handled and 0 Missed, against the baseline's 6.7 and 1.0. Full ties the baseline on Handled and is ahead on Missed. It was 2 Handled and 5 Missed before the fixes. This pack is no longer held out.
+- **TAMFINE:** full pipeline 6.5 Handled and 0 Missed, against the baseline's 7.3 and 1.0. Full is behind on Handled and ahead on Missed. It was 2 Handled and 5 Missed before the fixes. This pack is no longer held out.
 - **Still self-graded,** with 3 runs per variant (2 for the TAMFINE full pipeline).
 
 ### Follow-ups
@@ -377,3 +382,46 @@ Same model (`gemini-3.5-flash-lite`), temperatures, as-of dates and rubrics as b
 3. Pass only the kind and location of each security finding to the writer, not the excerpt (unchanged from above).
 4. Use the margin check when resolving a revenue conflict, not only source rank (trap 2 is Partly in every run).
 5. Make extraction label prior-year and share-of-revenue figures correctly, so that they do not land in conflict groups.
+
+---
+
+## Full test pass (26 Dec 2026)
+
+Every stage was tested again, feature by feature: made-up inputs, odd model replies, and the real facts and quotes saved in `runs/`. Each bug was reproduced before it was fixed, and has a regression test on made-up data. The suite grew from 54 tests to 546; no test calls the API.
+
+### What was wrong
+
+| Stage | Main bugs found and fixed |
+|---|---|
+| Ingest | A file saved with a byte-order mark failed to load. Broken front matter was accepted silently. Documents dated after the as-of date were not reported. |
+| Sanitise | The plain-text `SYSTEM:` injection in the TAMFINE forum post was not detected. Hidden HTML elements, other invisible characters and front matter were not scanned. Some very long inputs made the hidden-text search hang. |
+| Triage | An odd model reply could crash the run or give a document full trust. The model could label a blog as an official filing. Nothing in code checked whether an article names the company. |
+| Extract | A quote with its words in a different order could pass, so swapped figures were accepted. Nothing checked the value against the quote, so a changed figure, a wrong scale or a loss given as a profit could pass. One empty field discarded a fact (this is how the S6 facts were lost in `heldout_2_triage`). |
+| Reconcile | A blog that marked a figure as "corrected" could overrule a filing. Calculations used every figure, including ones that had lost a conflict. Segments, other margins, dollars and quarters written as "2nd quarter" could be compared with unlike figures. |
+| Write | Text from a document could imitate a section of the writer's input. A fall reported without a minus sign reached the writer as a plain figure. The flagged injection text was passed to the writer. |
+| Verify | Figures in the brief were not checked against the facts. Source IDs inside grouped tags such as `[S1, S4]` were not checked. If the critic could not run, or still objected after the last repair, the brief counted as passed. The last draft was kept even if an earlier one was better. The first version of the new figure check, written on the same day, let a rejected figure through if it was labelled "our calculation"; a second review caught that. |
+| LLM client | Permanent errors were retried, because the word "generate" contains "rate". Cut-off and empty replies were accepted. The wait requested by the API was ignored. |
+| Pipeline | A failed run left no trace. A new run overwrote the previous brief. Prompts were missing from a normal `pip install`. |
+
+### Live check
+
+The full pipeline was run on both packs with the new code. These runs were used to find bugs, so they are **not a re-score**.
+
+| Run | Code | SRVCABLE | TAMFINE |
+|---|---|---|---|
+| 1 | `3e1f7aa` | **Did not pass.** The model accepted the article about the similarly named cable TV firm (S6), so its penalty was treated as the target's. The prior-year 78 receivable days was marked as corrected. | Passed after 1 repair. The writer had the wrong year for S1 in the Sources table. |
+| 2 | `5faabae` | Passed on the first draft. S6 excluded. | Passed after 1 repair. |
+| 3 | `58317d3` | **Did not pass**, on length only: 522 words after two repairs, against a limit of 520. It also gave a 3.2% fall in the share price as "a 3.2% change". | Passed on the first draft. |
+| 4 | `0938dd3` | Passed on the first draft, but Open questions credited the plant's 30% capacity gain to the wrong source. | **Did not pass**, on length only: 523 words after two repairs. |
+| 5 | `6af4430` | Passed on the first draft. | Passed on the first draft, though it says the company exports 68% of its *output*; the source says 68% of *revenue*. |
+
+The briefs, traces and logs are in `runs/qa_live_<run>_<pack>/`. Run 3 used `--as-of 2026-09-05` for SRVCABLE; the others used the usual dates. The defects found in runs 1, 3 and 4 were fixed after seeing the output of both packs, which is another reason not to treat these runs as a blind test. For the length problem, five test repairs of two over-long drafts with the old message gave 482 to 511 words, and five with the new one gave 385 to 458. Another run was stopped before it produced a brief, because the code was about to change.
+
+Passing verification does not mean a brief is complete. Points from the answer keys that were still missing in the TAMFINE briefs of runs 3 to 5: profit fell without the one-off gain, the reason the auditor gave for resigning, the fall in margin from the previous quarter, and the renewal date of the largest contract.
+
+### Still open
+
+- The scores above describe commit `064c196`. The variants need to be re-scored, ideally on a new blind pack and by someone other than the author.
+- Known errors that passed the old verifier remain in the saved runs, which are kept as evidence: `v2_tamfine_full_2` gives a 30% production share from 2025 without its date and cites the ₹85 crore deposit to the wrong filing; `v2_srvcable_full_1` calls the 4.1% pledge a share of total shares and says the ₹620 crore capex is "for FY27"; `v2_srvcable_full_2` says "raw material" where the source says copper.
+- The quote check proves that the words are in the source, not that the fact was labelled correctly.
+- Attribution and tone are checked by an LLM critic, so those checks are not guaranteed.

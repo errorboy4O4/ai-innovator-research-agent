@@ -1,6 +1,8 @@
 # Recording Script (2–3 minutes)
 
-> **Revised 17 Dec 2026.** The 1:00–1:50 segment used to say the baseline "sometimes repeats" the injected claims and that reconciliation catches the revenue conflict with a margin check. The first was never observed: the baseline only receives sanitised documents. The second no longer happens on the current code. Any recording made before this date follows the earlier wording. Scores and caveats are in `docs/TEST_LOG.md`.
+> **Revised 26 Dec 2026** to match the current code: security findings no longer quote the flagged text to the writer, and the margin check now supports the revenue choice.
+>
+> **Revised 17 Dec 2026.** The 1:00–1:50 segment used to say the baseline "sometimes repeats" the injected claims and that reconciliation catches the revenue conflict with a margin check. The first was never observed: the baseline only receives sanitised documents. The second did not happen on the code of that date. Any recording made before this date follows the earlier wording. Scores and caveats are in `docs/TEST_LOG.md`.
 
 ## 0:00–0:20 — The Problem
 
@@ -25,7 +27,7 @@ python -m research_agent.cli scan --pack data/research_pack
 > a strong buy. Now let me run the full pipeline."
 
 ```
-python -m research_agent.cli run --ticker SRVCABLE --pack data/research_pack --as-of 2026-09-23 --variant full
+python -m research_agent.cli run --ticker SRVCABLE --pack data/research_pack --as-of 2026-09-23
 ```
 
 *On screen: the pipeline running through all 7 stages. Show the brief output.
@@ -41,27 +43,25 @@ Then open the trace JSON file briefly.*
 > model sees the document, the baseline included, and records it as a finding. The
 > blog's visible text still makes promotional claims, and in my runs neither the
 > baseline nor the pipeline repeated them. In the pipeline, triage also marks the blog
-> as low reliability, and the writer never reads the blog's body. One honest gap: the
-> writer's security-findings block quotes up to 200 characters of the flagged comment,
-> so the writer does see the instruction, labelled as a finding.
+> as low reliability, and the writer never reads the blog's body. The writer is told
+> that the blog was flagged, but not what the hidden comment said.
 >
 > Similarly, the Business Daily article says revenue was ₹1,428 crore — a 35% jump.
 > But the company's own press release says ₹1,248 crore — an 18% increase. My
-> reconciliation stage prefers the primary filing, and it can cross-check the margin:
-> EBITDA of ₹140 crore divided by ₹1,248 crore gives 11.2%, which matches the reported
-> margin, while ₹140 divided by ₹1,428 gives 9.8%, which doesn't. In my latest run that
-> check didn't fire, because the article's period, 'April–June quarter', has no year
-> and isn't matched to Q1 FY27. That's on my list of fixes."
+> reconciliation stage prefers the primary filing because it ranks higher. Then it checks
+> that choice: EBITDA of ₹140 crore divided by ₹1,248 crore gives 11.2%, which matches
+> the reported margin, while ₹140 divided by ₹1,428 gives 9.8%, which doesn't."
 
 ## 1:50–2:20 — Generated Output vs Hand Edits (Transparency)
 
 > "In `runs/run_3_verify/brief.md`, you can see the raw generated output straight from
 > the pipeline. For the final submission in `docs/SUBMISSION.md`, I've plainly disclosed
-> five precision hand-edits: restoring the 18% YoY growth figure, specifying copper price
+> the hand edits: restoring the 18% YoY growth figure, specifying copper price
 > inflation rather than generic raw materials, clarifying promoter pledge of holdings,
 > framing the GST demand as a multi-year scale comparison, and highlighting market data gaps.
-> Showing the raw output next to the final submission shows the exact boundary between
-> automated extraction and retail-grade editorial refinement."
+> Showing both makes it clear what the pipeline wrote and what I changed by hand. That
+> run also used prompts that gave away some of this pack's answers, which the test log
+> explains."
 
 *On screen: side-by-side view of `runs/run_3_verify/brief.md` and `docs/SUBMISSION.md`.*
 

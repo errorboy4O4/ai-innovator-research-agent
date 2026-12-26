@@ -1,4 +1,7 @@
-"""Extract atomic facts from usable documents, with quote verification."""
+"""Extract atomic facts from usable documents, checking each against its source.
+
+A fact is kept only if its quote is in the document and its figures are in the quote.
+"""
 
 from __future__ import annotations
 
@@ -6,51 +9,173 @@ import logging
 import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
+from .figures import NUMBER, normalise_text, strip_dates_and_tags
 from .llm import call_llm_json
+from .metrics import metric_key
 from .models import (
     ExtractedFact,
     FactStatus,
     FactType,
     SanitisedDocument,
+    SourceClass,
     TriageResult,
     Usability,
 )
 
 logger = logging.getLogger(__name__)
 
+_SUPERSEDED_WORDS = {"superseded", "restated", "revised", "corrected", "replaced", "outdated"}
+# A document that replaces figures says so in words like these.
+_CORRECTION_RE = re.compile(
+    r"corrig|errat|restat|\brevis(?:ed|ion)|\bcorrect(?:ed|ion|ing)\b|supersed|\breplac"
+    r"|re-?group|re-?class|(?:earlier|previously|originally|inadvertently|wrongly) "
+    r"(?:reported|published|stated|disclosed|included)",
+    re.IGNORECASE,
+)
+_NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+_LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
+_FALL_WORDS = re.compile(
+    r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
+)
+
 
 def _load_prompt() -> str:
     return (PROMPTS_DIR / "extract.md").read_text(encoding="utf-8")
 
 
-def _normalise_whitespace(text: str) -> str:
-    """Strip markdown delimiters, punctuation, and collapse whitespace."""
+def _normalise(text: str) -> str:
+    """Text with formatting removed, so a quote can be compared with its source.
+
+    Only layout changes: markdown marks, table bars, spacing, dash and quote styles,
+    thousands separators, and case. Words, digits, signs and brackets are kept.
+    """
+    text = normalise_text(text)
+    text = re.sub(r"^[ \t]*>+", " ", text, flags=re.MULTILINE)
+    text = re.sub(r"[*_`]", "", text)
     text = re.sub(r"(?<=\d),(?=\d)", "", text)
-    cleaned = re.sub(r"[*|_`#:,\(\)]", " ", text)
-    return re.sub(r"\s+", " ", cleaned).strip().lower()
+    text = re.sub(r"[|#:;,]", " ", text)
+    text = re.sub(r"\u20b9\s+", "\u20b9", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
 
 
 def _quote_matches(quote: str, body: str) -> bool:
-    """Check if a quote appears in the document body or across a table row."""
-    norm_quote = _normalise_whitespace(quote)
-    norm_body = _normalise_whitespace(body)
-    if not norm_quote or len(norm_quote) < 2:
+    """Whether the quote is a run of whole words and numbers in the document."""
+    q = _normalise(quote).rstrip(". ")
+    if len(q) < 4 or not re.search(r"[^\W\d_]", q):
         return False
-    if norm_quote in norm_body:
-        return True
-
-    # Multi-column table row match: check if key words appear on the same line
-    words = [
-        w
-        for w in norm_quote.split()
-        if len(w) > 1 and w not in ["the", "in", "of", "and", "from", "to", "for", "at"]
-    ]
-    if len(words) >= 2:
-        for line in body.splitlines():
-            line_clean = _normalise_whitespace(line)
-            if all(w in line_clean for w in words):
-                return True
+    text = _normalise(body)
+    start = text.find(q)
+    while start != -1:
+        before, after = text[:start], text[start + len(q) :]
+        cut_before = q[0].isalnum() and (
+            re.search(r"\w$|\d\.$", before)
+            # Starting inside "(71)" or "-71" would turn a loss into a profit.
+            or (q[0].isdigit() and re.search(r"(?<!\d)[(-]\u20b9?$", before))
+        )
+        cut_after = q[-1].isalnum() and re.match(r"\w|\.\d", after)
+        if not cut_before and not cut_after:
+            return True
+        start = text.find(q, start + 1)
     return False
+
+
+_RUPEE_RE = re.compile(r"\b(?:rs\.?|inr)\s*(?=\d)", re.IGNORECASE)
+_SCALE_AFTER_RE = re.compile(
+    r"\s*(lakh crores?|thousand crores?|crores?|cr|lakhs?|lacs?|millions?|mn|billions?|bn"
+    r"|bps|basis points?|percentage points?|%|per ?cent)(?!\w)"
+)
+_SCALES = {
+    "lakh crore": "lakh crore", "thousand crore": "thousand crore", "crore": "crore",
+    "cr": "crore", "lakh": "lakh", "lac": "lakh", "million": "million", "mn": "million",
+    "billion": "billion", "bn": "billion", "bps": "bps", "basis point": "bps",
+    # "Fell by 2%" is often meant as 2 percentage points, so these two are not told apart.
+    "percentage point": "%", "%": "%", "per cent": "%", "percent": "%",
+}  # fmt: skip
+
+
+def _plain(text: str) -> str:
+    """Lower-case text with one spelling for rupees and no thousands separators."""
+    text = _RUPEE_RE.sub("\u20b9", normalise_text(text).lower())
+    return re.sub(r"(?<=\d),(?=\d)", "", text)
+
+
+def _numbers(text: str) -> set[float]:
+    return {float(n) for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", _plain(text))}
+
+
+def _named_scale(text: str) -> str | None:
+    match = re.search(rf"(?<![a-z]){_SCALE_AFTER_RE.pattern}", text)
+    if not match:
+        return None
+    name = match.group(1)
+    return _SCALES.get(name) or _SCALES[name.removesuffix("s")]
+
+
+def _value_problem(fact: ExtractedFact) -> str | None:
+    """Why the fact's value does not follow from its quote, or None if it does."""
+    quote, value = _plain(fact.quote), _plain(fact.value).strip()
+    in_quote = _numbers(quote) | {
+        float(i) for i, word in enumerate(_NUMBER_WORDS) if re.search(rf"\b{word}\b", quote)
+    }
+    # Numbers glued to letters in the quote ("Q3", "80MW") are still stated there.
+    in_quote |= {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
+    # A bare 1950 with a money unit is an amount, not a year.
+    is_amount = bool(fact.unit) and re.fullmatch(rf"[-+(\u20b9\s]*{NUMBER}\)?", value)
+    if missing := _numbers(value if is_amount else strip_dates_and_tags(value)) - in_quote:
+        return f"value {fact.value!r} is not in the quote ({sorted(missing)[0]:g})"
+
+    number = re.search(NUMBER, value)
+    if not number:
+        return None
+    # Every place the quote states this number: (text before it, text after it).
+    places = [
+        (quote[: m.start()], quote[m.end() :])
+        for m in re.finditer(rf"(?<![\d.]){re.escape(number.group())}(?!\d|\.\d)", quote)
+    ]
+    return _scale_problem(fact, f"{value} {_plain(fact.unit)}", quote, places) or _sign_problem(
+        fact, value, places
+    )
+
+
+def _scale_problem(
+    fact: ExtractedFact, named: str, quote: str, places: list[tuple[str, str]]
+) -> str | None:
+    """Whether the fact's scale (crore, lakh, %, bps) differs from the quote's."""
+    scale = _named_scale(named)
+    if not scale or not places:
+        return None
+    beside = [_SCALE_AFTER_RE.match(after) for _, after in places]
+    stated = {_named_scale(m.group()) for m in beside if m}
+    if None in beside and scale not in stated:
+        # A table states its scale once, in a heading, so look at the whole quote.
+        stated = {s for s in _SCALES.values() if re.search(rf"\b{s}s?\b", quote)}
+        stated -= {"%", "bps"}
+    if stated and scale not in stated:
+        return f"unit {fact.unit!r} contradicts the quote"
+    return None
+
+
+def _sign_problem(fact: ExtractedFact, value: str, places: list[tuple[str, str]]) -> str | None:
+    """Whether a loss in the quote, "(71)" or "-71", is given as a plain 71."""
+    if re.match(r"\W*[-(]", value) or not places:
+        return None
+
+    def negative(before: str, after: str) -> bool:
+        if re.search(r"(?<![\w.)])-\s?\u20b9?\s?$", before):
+            return True
+        # In a sentence "(21%)" is an aside; in a table row it is a negative.
+        in_table = "|" in before or "|" in after
+        closing = r"\s*%?\s*\)" if in_table else r"\s*\)"
+        return bool(re.search(r"\(\s*\u20b9?\s*$", before) and re.match(closing, after))
+
+    if not all(negative(*place) for place in places):
+        return None
+    described = f"{fact.metric} {fact.statement}".lower().replace("_", " ")
+    described = re.sub(r"/\s*\(?loss\)?|\(loss\)", " ", described)
+    is_change = "_change" in metric_key(fact)
+    if (_FALL_WORDS if is_change else _LOSS_WORDS).search(described):
+        return None
+    return f"value {fact.value!r} drops the minus sign in the quote"
 
 
 def _build_payload(doc: SanitisedDocument, triage: TriageResult) -> str:
@@ -73,62 +198,81 @@ Reliability: {triage.reliability.value}
 </document>"""
 
 
-def _parse_facts(doc_id: str, data: list | dict) -> list[ExtractedFact]:
-    """Parse LLM response into ExtractedFact objects."""
-    if isinstance(data, dict):
-        data = data.get("facts", [])
+def _text(value: object) -> str:
+    return "" if value is None else str(value).strip()
 
+
+def _fact_type(value: object) -> FactType:
+    """An unknown type becomes a claim to attribute, never a reported figure."""
+    name = _text(value).lower().replace(" ", "_").replace("-", "_")
+    if name == FactType.OWN_CALCULATION.value or name not in {t.value for t in FactType}:
+        return FactType.MANAGEMENT_CLAIM
+    return FactType(name)
+
+
+def _entries(data: object) -> list:
+    """The list of facts in a reply: a bare list, {"facts": [...]}, or that in a list."""
+    if isinstance(data, list) and len(data) == 1 and isinstance(data[0], dict):
+        data = data[0] if "facts" in data[0] else data
+    if isinstance(data, dict):
+        data = data.get("facts")
+    return data if isinstance(data, list) else []
+
+
+def _parse_facts(doc_id: str, data: object) -> list[ExtractedFact]:
+    """Parse the LLM reply into facts. A missing optional field does not lose a fact."""
     facts = []
-    for i, item in enumerate(data):
-        try:
-            fact = ExtractedFact(
-                fact_id=f"{doc_id}_F{i + 1}",
+    for i, item in enumerate(_entries(data), start=1):
+        if not isinstance(item, dict):
+            logger.warning("%s: entry %d is not a fact: %r", doc_id, i, item)
+            continue
+        status = _text(item.get("status")).lower()
+        facts.append(
+            ExtractedFact(
+                fact_id=f"{doc_id}_F{i}",
                 source_id=doc_id,
-                metric=item.get("metric", "unknown"),
-                value=str(item.get("value", "")),
-                unit=item.get("unit", ""),
-                period=item.get("period", ""),
-                fact_type=FactType(item.get("fact_type", "reported_figure")),
-                statement=item.get("statement", ""),
-                quote=item.get("quote", ""),
-                status=FactStatus(str(item.get("status") or "current").lower()),
-                flag=str(item.get("flag") or ""),
+                metric=_text(item.get("metric")) or "unspecified",
+                value=_text(item.get("value")),
+                unit=_text(item.get("unit")),
+                period=_text(item.get("period")),
+                fact_type=_fact_type(item.get("fact_type")),
+                statement=_text(item.get("statement")) or _text(item.get("quote")),
+                quote=_text(item.get("quote")),
+                status=FactStatus.SUPERSEDED if status in _SUPERSEDED_WORDS else FactStatus.CURRENT,
+                flag=_text(item.get("flag")),
             )
-            facts.append(fact)
-        except (ValueError, KeyError) as e:
-            logger.warning("%s: failed to parse fact %d: %s", doc_id, i, e)
+        )
     return facts
 
 
 def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[ExtractedFact], int]:
-    """Extract facts from a single document and verify quotes.
+    """Extract facts from one document and check them against it.
 
-    Returns the verified facts and the number dropped for quotes not in the document.
+    Returns the facts kept, and how many entries were dropped: unreadable, quoting text
+    that is not in the document, or stating a value that is not in the quote.
     """
-    system_prompt = _load_prompt()
-    payload = _build_payload(doc, triage)
-    data = call_llm_json(system_prompt, payload, temperature=TEMPERATURE["extract"])
-
-    raw_facts = _parse_facts(doc.id, data)
-    verified: list[ExtractedFact] = []
-    dropped = 0
-
-    for fact in raw_facts:
-        if _quote_matches(fact.quote, doc.body):
-            verified.append(fact)
-        else:
-            dropped += 1
-            logger.warning(
-                "%s: dropped fact '%s' (quote: %r) -- quote not found in document",
-                doc.id,
-                fact.metric,
-                fact.quote,
-            )
-
-    logger.info(
-        "%s: extracted %d facts (%d dropped for bad quotes)", doc.id, len(verified), dropped
+    data = call_llm_json(
+        _load_prompt(), _build_payload(doc, triage), temperature=TEMPERATURE["extract"]
     )
-    return verified, dropped
+    facts = _parse_facts(doc.id, data)
+    kept: list[ExtractedFact] = []
+    for fact in facts:
+        problem = _value_problem(fact)
+        if not _quote_matches(fact.quote, doc.body):
+            problem = f"quote not found in document: {fact.quote!r}"
+        if problem:
+            logger.warning("%s: dropped fact '%s': %s", doc.id, fact.metric, problem)
+            continue
+        if triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
+            fact.fact_type = FactType.PROMOTIONAL_CLAIM
+        if fact.status == FactStatus.SUPERSEDED and not _CORRECTION_RE.search(doc.body):
+            logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
+            fact.status = FactStatus.CURRENT
+        kept.append(fact)
+
+    dropped = len(_entries(data)) - len(kept)
+    logger.info("%s: extracted %d facts (%d dropped)", doc.id, len(kept), dropped)
+    return kept, dropped
 
 
 def extract_all(
@@ -145,7 +289,6 @@ def extract_all(
         if not triage or triage.usable == Usability.EXCLUDED:
             logger.info("%s: skipping (excluded)", doc.id)
             continue
-
         facts, dropped = extract_facts(doc, triage)
         all_facts.extend(facts)
         total_dropped += dropped

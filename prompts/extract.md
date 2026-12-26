@@ -44,7 +44,14 @@ claims, extract them with fact_type "promotional_claim".
 - `current` (default): the figure as the document presents it now.
 - `superseded`: the document itself says this figure was previously reported and has
   been corrected, restated or revised. Extract both the old and the new figure, mark
-  the old one `superseded` and the new one `current`.
+  the old one `superseded` and the new one `current`. A figure for an earlier period, given for
+  comparison, is `current` with its own period.
+
+## Naming rules
+- Say in `metric` what makes a figure different from the plain measure: growth and its basis
+  (`revenue_growth_yoy`, `revenue_growth_qoq`), `standalone`, `exports`, `guidance`,
+  `previous_year`.
+- Give `period` with its year whenever the document makes it clear.
 
 ## Flag rules
 Set `flag` when the fact is one of these; otherwise `none`:
@@ -57,6 +64,10 @@ Set `flag` when the fact is one of these; otherwise `none`:
 ## Quote rules
 - The `quote` field MUST be an exact substring of the document body.
 - Copy it character-for-character. Do not paraphrase, shorten, or combine quotes.
+- For a table, copy the row from its label up to and including the figure, without leaving
+  out the columns in between.
+- The number in `value` MUST appear in the quote, written the same way, with the same scale
+  (do not convert lakh to crore). A loss shown as (71) or -71 keeps its sign: "-71".
 - If you cannot find an exact quote, do not fabricate one — skip the fact.
 
 ## Examples
