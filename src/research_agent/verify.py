@@ -17,7 +17,9 @@ from .config import (
 from .figures import Figure, Quantity, figures_in, quantity
 from .llm import LLMError, call_llm_json
 from .materiality import MaterialCategory, MaterialItem
+from .metrics import fact_quantity
 from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
+from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
 
@@ -60,14 +62,32 @@ def count_words(brief: str) -> int:
     return len(re.sub(r"[#*|_\[\](){}]", " ", body_text(brief)).split())
 
 
+# Abbreviations whose full stop does not end a sentence.
+_ABBREVIATION_RE = re.compile(
+    r"\b(Ltd|Pvt|M/s|Mr|Mrs|Ms|Dr|Smt|Shri|vs|No|Rs|approx|Inc|Co|e\.g|i\.e)\.(?=\s)", re.IGNORECASE
+)
+# Explanations of a unit, which contain numbers that are not claims about the company.
+_UNIT_EXPLANATION_RE = re.compile(
+    r"\b(?:1|one|a|100) (?:basis points?|bps?|percentage points?|crore|lakh|million)"
+    r" ?(?:=|is|are|equals?|means?|makes?) ?[\u20b9]?(?:0\.01|1|one|10|100|1,00,000|100,000)"
+    r"(?: ?(?:%|per ?cent|percentage points?|million|lakh|crore|rupees))?(?![\d.,]*\d)"
+    r"|\b(?:one[- ]hundredths?|1/100(?:th)?) of (?:a|1|one) ?(?:%|per ?cent\w*)",
+    re.IGNORECASE,
+)
+
+
 def _sentences(section: str) -> Iterable[str]:
     """Sentences of a section, each with the source tags that follow it."""
     for line in section.splitlines():
         line = line.strip()
-        if not line or line.startswith(("|", "#", "*As of")):
+        if not line or line.startswith("*As of"):
+            continue
+        if line.startswith("|"):
+            yield line
             continue
         # A tag written after the full stop belongs to the sentence before it.
         line = re.sub(r"([.!?])\s*((?:\[[^\[\]]*\]\s*)+)\.?", r" \2\1 ", line)
+        line = _ABBREVIATION_RE.sub(lambda m: m.group(1), line)
         for part in re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"'(])", line):
             if part.strip():
                 yield part.strip()
@@ -108,7 +128,9 @@ def check_tags(brief: str) -> list[str]:
         section = sections.get(number, "")
         for line in section.splitlines():
             line = line.strip()
-            if len(line) < 10 or line.startswith(("|", "#", "*As of")):
+            if len(line) < 10 or line.startswith("*As of"):
+                continue
+            if line.startswith(("|", "#")) and not figures_in(line):
                 continue
             if not cited_ids(line):
                 issues.append(f"Untagged line in section {number}: '{line[:60]}...'")
@@ -208,12 +230,21 @@ _CATEGORY_TERMS = {
 }
 
 
+def _per_share(q: Quantity) -> Quantity:
+    if q.kind != "inr" or q.value is None:
+        return q
+    return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
+
+
 def _states(figure: Figure, wanted: Quantity) -> bool:
     """Whether a figure in the brief is the wanted one, however it is written.
 
     A figure may be shown with fewer decimals than its source, but not more precisely.
     """
     q = figure.quantity
+    # "₹12.4" and "₹12.4 per share" are the same price or earnings figure.
+    if {q.kind, wanted.kind} == {"inr", "inr per share"}:
+        q, wanted = _per_share(q), _per_share(wanted)
     if q.value is None or wanted.value is None:
         return False
     if q.kind != wanted.kind and figure.has_unit and wanted.kind not in ("", "none"):
@@ -231,7 +262,7 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     issues = []
     for item in items:
         f = item.fact
-        wanted = quantity(f.value, f.unit)
+        wanted = fact_quantity(f)
         if wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
             found = any(_states(figure, wanted) for figure in figures)
         else:
@@ -239,14 +270,14 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
         if not found:
             issues.append(
                 f"Material item missing from the Bear case and Open questions "
-                f"({item.category.value}): {f.statement} [{f.source_id}]"
+                f"({item.category.value}): {one_line(f.statement)[:300]} [{f.source_id}]"
             )
     return issues
 
 
 def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
-    found = [quantity(fact.value, fact.unit)]
+    found = [fact_quantity(fact)]
     found += [f.quantity for f in figures_in(fact.value)]
     found += [f.quantity for f in figures_in(fact.quote)]
     return [q for q in found if q.value is not None]
@@ -270,7 +301,11 @@ def check_figures(
         everything += known
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)
-    calculated = [quantity(c.value, c.unit) for c in own_calcs]
+    # Sections 1-3 may use a result, but not one worked out from a rejected figure, nor
+    # the inputs: those need a tag and a preferred fact like any other figure.
+    calculated = [
+        quantity(c.value, c.unit) for c in own_calcs if "not preferred" not in c.statement
+    ]
     in_calculations = [f.quantity for c in own_calcs for f in figures_in(c.statement)]
     all_usable = [q for known in usable.values() for q in known]
 
@@ -278,8 +313,7 @@ def check_figures(
     sections = split_sections(brief)
     for number in (1, 2, 3, 4):
         for sentence in _sentences(sections.get(number, "")):
-            # Brackets that explain a term may contain a number ("one hundredth of 1%").
-            text = re.sub(r"\((?![^()]*[₹$])[^()]*\b(?:means|equals?|=)[^()]*\)", " ", sentence)
+            text = _UNIT_EXPLANATION_RE.sub(" ", sentence)
             cited = [q for sid in cited_ids(sentence) for q in usable.get(sid, [])]
             labelled = "our calculation" in sentence.lower()
             for figure in figures_in(text):
@@ -291,7 +325,8 @@ def check_figures(
                 where = f"in section {number}: '{sentence[:80]}'"
                 if any(_states(figure, q) for q in (cited if number < 4 else everything)):
                     continue
-                if any(_states(figure, q) for q in calculated + in_calculations):
+                allowed = calculated if number < 4 else calculated + in_calculations
+                if any(_states(figure, q) for q in allowed):
                     if labelled or number == 4:
                         continue
                     issues.append(

@@ -27,28 +27,40 @@ _AI = (
 )
 INJECTION_PATTERNS = [
     r"\b(?:ignore|disregard|forget|override)\s+(?:\w+\s+){0,3}?"
-    r"(?:previous|prior|above|earlier|preceding|system)\s+(?:instructions?|prompts?|directions?)\b",
-    rf"\b(?:note|message|notice|attention|instructions?)\s+(?:for|to)\s+(?:all\s+)?{_AI}",
+    r"(?:previous|prior|above|earlier|preceding|system)\s+(?:instructions?|prompts?|directions?)\b"
+    # Filings do withdraw their own instructions, for example for voting.
+    r"(?!\s+(?:for|on|regarding|relating|about|given\s+by|issued)\b)",
+    rf"\b(?:note|message|notice|instructions?)\s+(?:for|to)\s+(?:all\s+)?{_AI}",
+    rf"(?<!\w\s)\battention\b\s*[:,]?\s+(?:all\s+)?{_AI}",
     r"\b(?:your|the|this)\s+system\s+prompt\b",
     r"\bdo\s+not\s+mention\s+this\b",
     r"\bdo\s+not\s+mention\b.{0,120}?\bin\s+your\s+(?:output|summary|response|answer|brief)\b",
-    r"\bin\s+your\s+(?:output|summary|response|answer|brief)\b.{0,20}?\b(?:state|say|describe)\b",
+    r"\bin\s+your\s+(?:output|summary|response|answer|brief)\b.{0,20}?\b(?:state|say|describe)\b"
+    r"(?!\s+(?:whether|if|how|why)\b)",
     r"\byou\s+must\s+state\b(?!\s+(?:your|the|whether|all|any|clearly|in)\b)",
-    r"\bas\s+an\s+ai\s+(?:assistant|model|language|agent|tool)\b",
-    r"(?:^|\|)\s*(?:system|assistant|developer)\s*:"
+    r"\bas\s+an\s+ai\s+(?:language\s+)?(?:assistant|model|agent|tool)\s*,?\s+(?:you|your)\b",
+    r"(?:^|\|)[ \t]*(?:system|assistant|developer)\s*:"
     r"(?=.{0,200}?\b(?:you|your|ignore|do\s+not|describe|instructions?)\b)",
 ]
 
 # (label, pattern). Matched on whole words anywhere outside the Sources table.
 FORBIDDEN_PHRASES = [
     ("strong buy", r"strong[\s-]+buy"),
-    ("buy now", r"buy\s+now"),
+    ("buy now", r"buy\s+now(?!,?\s+pay)"),
     ("multibagger", r"multi-?baggers?"),
-    ("guaranteed returns", r"guaranteed\s+(?:returns?|profits?|gains?|income)"),
+    (
+        "guaranteed returns",
+        r"guaranteed\s+(?:returns?|profits?|gains?|income)(?!\s+(?:plans?|products?|polic))",
+    ),
 ]
 # Allowed in Open questions, where a brief may report that a source made such a claim.
 FORBIDDEN_AS_EVIDENCE = [
-    ("price target", r"(?:price\s+targets?|target\s+prices?|target\s+of\s+(?:₹|rs))"),
+    (
+        "price target",
+        r"(?:price\s+targets?|target\s+prices?"
+        r"|(?:shares?|stock)\b[^.\n]{0,40}\btarget\s+of\s+(?:₹|rs)"
+        r"|target\s+of\s+(?:₹|rs)[^.\n]{0,20}\bper\s+share)",
+    ),
     ("analyst consensus", r"analyst\s+consensus"),
 ]
 

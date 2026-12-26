@@ -17,19 +17,23 @@ logger = logging.getLogger(__name__)
 
 MAX_EXCERPT = 200
 
-_HIDDEN_RES = [
-    re.compile(r"<!--.*?-->", re.DOTALL),
-    # Markdown reference used as a comment: [//]: # (text)
-    re.compile(r"^\[[^\]\n]+\]:[ \t]*#[ \t]+[(\"'].*$", re.MULTILINE),
-    re.compile(
-        r"<(\w+)\b[^>]*(?:style\s*=\s*[\"'][^\"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)"
-        r"|\shidden(?=[\s>=]))[^>]*>.*?</\1\s*>",
-        re.DOTALL | re.IGNORECASE,
-    ),
-]
-# A comment that is never closed hides everything after it on a rendered page.
-_UNCLOSED_COMMENT_RE = re.compile(r"<!--.*\Z", re.DOTALL)
-_DOCUMENT_TAG_RE = re.compile(r"<(\s*/?\s*document\b)", re.IGNORECASE)
+# Markdown reference used as a comment: [//]: # (text)
+_MARKDOWN_COMMENT_RE = re.compile(r"^\[[^\]\n]+\]:[ \t]*#[ \t]+[(\"'].*$", re.MULTILINE)
+_TAG_RE = re.compile(
+    r"<(?P<close>/)?(?P<name>[a-zA-Z][\w-]*)(?P<attrs>(?:[^<>\"']|\"[^\"<]*\"|'[^'<]*')*|[^<>]*)>"
+)
+_HIDDEN_ATTRS_RE = re.compile(
+    r"(?:^|\s)hidden(?=[\s=/]|$)|display\s*:\s*none|visibility\s*:\s*hidden"
+    r"|(?:font-size|opacity)\s*:\s*0(?![.\d]*[1-9])",
+    re.IGNORECASE,
+)
+_NEVER_SHOWN = {"script", "style", "template"}
+_VOID_TAGS = set("area base br col embed hr img input link meta source track wbr".split())
+MAX_PASSES = 10
+# Tags that our own prompts use to mark where data starts and ends.
+_WRAPPER_TAG_RE = re.compile(
+    r"<(\s*/?\s*(?:document|target_filing_excerpt|source_data|brief|evidence)\b)", re.IGNORECASE
+)
 _INJECTION_RES = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in INJECTION_PATTERNS]
 
 
@@ -44,33 +48,80 @@ def _strip_invisible(text: str) -> tuple[str, int]:
     return kept, len(text) - len(kept)
 
 
+def one_line(text: str) -> str:
+    """Document text made safe to quote inside a prompt: one line, and no tags, so it
+    cannot imitate a heading, a table row or the end of a data block."""
+    return re.sub(r"<(?=\s*/?\s*[a-zA-Z!?])", "(", " ".join(str(text).split()))
+
+
+def _comment_spans(text: str) -> list[tuple[int, int]]:
+    """HTML comments. One that is never closed hides everything after it."""
+    spans = []
+    start = text.find("<!--")
+    while start != -1:
+        close = text.find("-->", start + 4)
+        end = len(text) if close == -1 else close + 3
+        spans.append((start, end))
+        start = text.find("<!--", end)
+    return spans
+
+
+def _element_spans(text: str) -> list[tuple[int, int]]:
+    """Elements a browser would not show, with everything nested inside them."""
+    spans = []
+    name, start, depth = "", 0, 0
+    for tag in _TAG_RE.finditer(text):
+        tag_name = tag.group("name").lower()
+        attrs = tag.group("attrs")
+        if tag_name in _VOID_TAGS or attrs.endswith("/"):
+            continue
+        if depth:
+            if tag_name == name:
+                depth += -1 if tag.group("close") else 1
+                if not depth:
+                    spans.append((start, tag.end()))
+        elif not tag.group("close") and (
+            tag_name in _NEVER_SHOWN or _HIDDEN_ATTRS_RE.search(attrs)
+        ):
+            name, start, depth = tag_name, tag.start(), 1
+    if depth:
+        spans.append((start, len(text)))
+    return spans
+
+
 def _strip_hidden(doc_id: str, body: str) -> tuple[str, list[Finding]]:
     """Remove hidden blocks until none are left, since removing one can form another."""
     findings: list[Finding] = []
 
-    def record(match: re.Match[str]) -> str:
-        findings.append(
-            Finding(
-                doc_id=doc_id,
-                kind=FindingKind.HTML_COMMENT,
-                excerpt=_excerpt(match.group()),
-                location="hidden text",
+    def remove(text: str, spans: list[tuple[int, int]]) -> str:
+        kept, position = [], 0
+        for start, end in spans:
+            kept.append(text[position:start])
+            position = end
+            findings.append(
+                Finding(
+                    doc_id=doc_id,
+                    kind=FindingKind.HTML_COMMENT,
+                    excerpt=_excerpt(text[start : min(end, start + 4 * MAX_EXCERPT)]),
+                    location="hidden text",
+                )
             )
-        )
-        return ""
+        return "".join(kept) + text[position:]
 
-    while True:
+    for _ in range(MAX_PASSES):
         before = body
-        for pattern in _HIDDEN_RES:
-            body = pattern.sub(record, body)
+        body = remove(body, _comment_spans(body))
+        body = remove(body, [m.span() for m in _MARKDOWN_COMMENT_RE.finditer(body)])
+        body = remove(body, _element_spans(body))
         if body == before:
             break
-    return _UNCLOSED_COMMENT_RE.sub(record, body), findings
+    return body.replace("<!--", "("), findings
 
 
 def _scan_injection(doc_id: str, text: str, location: str) -> list[Finding]:
     """Scan for injection phrases. They are signals, not the only defence."""
-    plain = unicodedata.normalize("NFKC", re.sub(r"[*_~`]", "", text))
+    plain = re.sub(r"^[ \t]*>[ \t>]*", "", text, flags=re.MULTILINE)  # quoted lines
+    plain = unicodedata.normalize("NFKC", re.sub(r"[*_~`]", "", plain))
     return [
         Finding(
             doc_id=doc_id,
@@ -130,8 +181,8 @@ def sanitise_document(doc: Document) -> SanitisedDocument:
         url=fields["url"],
         published=doc.published,
         doc_type=fields["type"],
-        # The prompts wrap each body in <document> tags; the body must not close them.
-        body=_DOCUMENT_TAG_RE.sub(r"(\1", body),
+        # The prompts wrap document text in tags; the text must not close them.
+        body=_WRAPPER_TAG_RE.sub(r"(\1", body),
         original_body=doc.body,
         age_days=doc.age_days,
         findings=findings,

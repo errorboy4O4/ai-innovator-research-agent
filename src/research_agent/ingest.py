@@ -11,10 +11,10 @@ from .models import Document
 
 logger = logging.getLogger(__name__)
 
-# Front matter is only "key: value" lines (blank lines and # comments allowed), so a
+# Front matter is "key: value" lines (blank lines, # comments and lists allowed), so a
 # missing closing --- cannot swallow the body up to the next horizontal rule.
 _FRONT_MATTER_RE = re.compile(
-    r"\A---[ \t]*\n((?:[ \t]*(?:[\w-]+[ \t]*:.*|#.*)?\n)*?)---[ \t]*(?:\n|\Z)"
+    r"\A---[ \t]*\n((?:[ \t]*(?:[\w-]+[ \t]*:.*|#.*|-[ \t]+.*)?\n)*?)---[ \t]*(?:\n|\Z)"
 )
 REQUIRED_FIELDS = ("source", "published", "type")
 
@@ -34,7 +34,7 @@ def parse_front_matter(text: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for line in match.group(1).splitlines():
         key, colon, value = line.partition(":")
-        if colon and not key.strip().startswith("#"):
+        if colon and not key.strip().startswith(("#", "-")):
             fields[key.strip()] = _unquote(value.strip())
     return fields
 

@@ -130,6 +130,9 @@ def run_pipeline(
     if variant not in VARIANTS:
         raise ValueError(f"Unknown variant {variant!r}: use one of {', '.join(VARIANTS)}")
 
+    for folder in ("briefs", "traces"):  # fail now rather than after the model calls
+        (out_dir / folder).mkdir(parents=True, exist_ok=True)
+
     docs = load_research_pack(pack_dir, as_of)
     check_not_future_dated(docs, as_of)
 

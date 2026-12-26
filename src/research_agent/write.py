@@ -18,6 +18,7 @@ from .models import (
     Usability,
     VerifiedFact,
 )
+from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
 
@@ -36,8 +37,7 @@ def _cell(text: str) -> str:
     Line breaks could forge a new section or row, a pipe a new column, and a tag the end
     of the data block.
     """
-    text = " ".join(str(text).split()).replace("|", "/")
-    text = re.sub(r"</?[a-zA-Z][^>]*>", "", text)
+    text = one_line(text).replace("|", "/")
     return text if len(text) <= MAX_CELL else text[:MAX_CELL] + "..."
 
 
@@ -155,6 +155,13 @@ def build_writer_payload(
     historical = [vf for vf in facts if vf.is_historical]
     replaced = [vf for vf in facts if not vf.preferred and not vf.is_historical]
 
+    old = {t.doc_id: t.published for t in triage_results if t.is_stale}
+
+    def _dated(vf: VerifiedFact) -> str:
+        published = old.get(vf.fact.source_id)
+        note = f" (old: from a document dated {published})" if published else ""
+        return _format_fact(vf) + note
+
     def section(title: str, lines: list[str], empty: str = "None.") -> str:
         return f"## {title}\n" + ("\n".join(lines) or empty)
 
@@ -170,7 +177,7 @@ def build_writer_payload(
         if reconciled
         else "Fact table (sources not compared with each other)"
     )
-    parts.append(section(title, [_format_fact(vf) for vf in figures]))
+    parts.append(section(title, [_dated(vf) for vf in figures]))
     parts.append(
         section(
             "Own calculations (the only calculations you may use; label them)",
@@ -193,7 +200,7 @@ def build_writer_payload(
     parts.append(
         section(
             "Historical facts (from old documents; give the date, never use as current)",
-            [_format_fact(vf) for vf in historical],
+            [_dated(vf) for vf in historical],
         )
     )
     parts.append(f"## Security findings\n{_format_findings_summary(docs, triage_results)}")

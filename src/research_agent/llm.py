@@ -161,7 +161,9 @@ def call_llm_json(system_prompt: str, user_payload: str, temperature: float = 0.
     for attempt in range(MAX_JSON_RETRIES + 1):
         text = _generate(system_prompt, user_payload, temperature, as_json=True)
         try:
-            return json.loads(text)
+            data = json.loads(text)
+            # Half of an emoji is valid JSON but cannot be saved as UTF-8.
+            return json.loads(json.dumps(data, ensure_ascii=False).encode("utf-8", "replace"))
         except json.JSONDecodeError as e:
             error = e
             logger.warning("Reply was not valid JSON (attempt %d): %s", attempt + 1, e)

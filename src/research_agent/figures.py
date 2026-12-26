@@ -33,6 +33,7 @@ _NOT_FIGURES = [
     for p in (
         r"\[[^\[\]]*\bS\d+[^\[\]]*\]",
         r"\bS\d+\b",
+        r"\b(?:ind as|ifrs|iso|sections?|rule|regulation|nifty|sensex|bse|nse)\s+\d+\b(?![.,]\d)",
         r"\b20\d\d-\d{1,2}-\d{1,2}\b",
         r"\b\d{1,2}/\d{1,2}/20\d\d\b",
         rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{MONTHS})\b(?:,?\s+'?\d{{2,4}}\b)?",
@@ -198,9 +199,14 @@ _FIGURE_RE = re.compile(
     rf"(?:(?P<cur>\bus\$|[\u20b9$\u20ac\u00a3]|\b(?:rs\.?|inr|usd|eur|gbp))\s?|(?<![\w.]))"
     rf"(?P<num>{NUMBER})"
     r"(?P<unit>\s?%|[\s-]?(?:per\s?cent|bps|basis points?|percentage points?|pp|lakh crores?"
-    r"|(?:lakhs?|crores?|cr|millions?|mn|billions?|bn)(?: (?:shares|tonnes|units|customers))?"
-    r"|days?|times|x|tonnes|shares|units|mw|gw)\b)?",
+    r"|(?:lakhs?|crores?|cr|millions?|mn|billions?|bn)"
+    r"(?: (?:(?:equity )?shares|tonnes|units|customers))?"
+    r"|days?|times|x|tonnes|shares|units|mw|gw|per (?:equity )?share)\b)?",
     re.IGNORECASE,
+)
+# The unit after "600-650 crore" or "₹600 to ₹650 crore" belongs to both numbers.
+_RANGE_END_RE = re.compile(
+    rf"\s?(?:[{_DASH_CLASS}]|to|and)\s?(?=(?:\u20b9|rs\.?|\$)?\s?\d)", re.IGNORECASE
 )
 
 
@@ -214,8 +220,12 @@ def strip_dates_and_tags(text: str) -> str:
 def figures_in(text: str) -> list[Figure]:
     """Every figure in running text, ignoring dates, periods and source tags."""
     out = []
-    for match in _FIGURE_RE.finditer(strip_dates_and_tags(text)):
+    text = strip_dates_and_tags(text)
+    for match in _FIGURE_RE.finditer(text):
         currency, unit = match.group("cur") or "", match.group("unit") or ""
+        if not unit and (link := _RANGE_END_RE.match(text, match.end())):
+            end = _FIGURE_RE.match(text, link.end())
+            unit = (end.group("unit") if end else "") or ""
         unit_text = unit.strip(" -") if unit else currency
         if _FOREIGN_BEFORE_RE.search(currency):
             unit_text = f"{currency} {unit}"

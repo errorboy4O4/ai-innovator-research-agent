@@ -111,3 +111,9 @@ def test_a_very_long_requested_wait_fails_at_once(fake):
     with pytest.raises(llm.LLMError, match="quota"):
         llm.call_llm("s", "u")
     assert fake.calls == 1
+
+
+def test_half_an_emoji_in_a_reply_does_not_break_saving(fake):
+    fake.script = [_reply('{"reason": "rose \\ud83d sharply \\ud83d\\ude00"}')]
+    reply = llm.call_llm_json("s", "u")
+    assert reply == {"reason": "rose ? sharply \U0001f600"}
