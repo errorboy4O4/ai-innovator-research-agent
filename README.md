@@ -115,7 +115,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 
 ## 4. Evaluation Results
 
-### Blind evaluation of the current code (26 Dec 2026)
+### Blind evaluation (26 Dec 2026)
 
 **The full pipeline is not shown to beat the single-prompt baseline.** It was tested on a new pack with 12 traps, written and committed with its answer key before any run, with 3 runs per variant:
 
@@ -130,7 +130,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 - **All variants did poorly,** with under half marks. None noticed that most of the growth came from an acquisition, or that occupancy was being measured in a new way.
 - **Grading:** two AI agents graded the briefs without knowing which variant wrote which, and agreed on 105 of 108 grades. A third settled the rest. No person has graded them. One close call, trap 9, would change the result if it were graded more strictly.
 
-Per-trap grades, limits and the bugs this found are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#blind-evaluation-on-a-new-pack-26-dec-2026). None of those bugs has been fixed yet.
+Per-trap grades, limits and the bugs this found are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#blind-evaluation-on-a-new-pack-26-dec-2026). The seven bugs were fixed afterwards, but **the fixes have not been scored**: they were designed from this pack, so it can no longer test them fairly. No improvement is claimed until there is a new pack.
 
 ### Earlier results (self-graded, older code)
 
@@ -218,6 +218,7 @@ ai-innovator-research-agent/
 │   ├── llm.py                <- Gemini API client with retries
 │   ├── triage.py             <- Document classifier and entity checker
 │   ├── extract.py            <- Atomic fact extractor and quote matcher
+│   ├── entities.py           <- Tells a subsidiary's figures from the company's own
 │   ├── figures.py            <- Reads numbers and units (₹, lakh, crore, %, bps)
 │   ├── periods.py            <- Puts quarters, years and dates in one form
 │   ├── metrics.py            <- Matches different names for one metric
@@ -234,6 +235,7 @@ ai-innovator-research-agent/
 │   ├── factories.py, conftest.py <- Shared helpers; no test calls the API
 │   ├── test_ingest.py, test_sanitize*.py, test_triage.py, test_extract.py
 │   ├── test_reconcile*.py, test_materiality.py
+│   ├── test_entities.py, test_measures.py, test_material_deals.py, ... <- Bugs from the blind evaluation
 │   ├── test_verify*.py, test_llm.py
 │   └── test_pipeline.py      <- Whole pipeline and CLI with a scripted model
 ├── runs/
@@ -243,7 +245,7 @@ ai-innovator-research-agent/
 │   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
 │   ├── heldout_*/            <- First runs on TAMFINE (before the bug fixes)
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
-│   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass, not scored
+│   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass (1-5) and bug fixes (6), not scored
 │   ├── blind_<variant>_<n>/  <- 3 runs per variant on the blind pack (26 Dec 2026)
 │   └── blind_grading/        <- Grader instructions and every grade with its quote
 ├── out/
@@ -286,13 +288,13 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (546 tests):
+# Run the full unit test suite (666 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
-# ============================= 546 passed =============================
+# ============================= 666 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/

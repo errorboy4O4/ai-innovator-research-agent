@@ -1,0 +1,79 @@
+Loaded S1: businessdaily_2026-08-09.md (news article, age 45 days)
+Loaded S2: ir_concall_2026-08-11.md (official company transcript, age 43 days)
+Loaded S3: ir_press_release_2026-08-08.md (official company filing, age 46 days)
+Loaded S4: marketwatchindia_2024-03-18.md (news article, age 919 days)
+Loaded S5: multibaggeralerts_2026-08-12.md (blog post, age 42 days)
+Loaded S6: nagpurcitytimes_2026-08-20.md (news article, age 34 days)
+Loaded S7: nse_announcement_2026-09-02.md (official exchange filing, age 21 days)
+Loaded S8: nse_shareholding_2026-07-15.md (official exchange filing, age 70 days)
+=== Sanitise ===
+S5: 5 findings (html_comment, injection_phrase, injection_phrase, injection_phrase, injection_phrase)
+=== Triage ===
+Inferred company name: 'Sarvottam Cables Ltd'
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S1: entity=True class=news reliability=medium usable=full (Reputable news article reporting on the target company's earnings results)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S2: entity=True class=official_transcript reliability=high usable=full (Official Q1 FY27 earnings call transcript directly from the company's IR site.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S3: entity=True class=official_filing reliability=high usable=full (Official company press release providing complete financial and operational results for the target entity.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S4: marking usability as LIMITED (stale: 919 days old)
+S4: entity=True class=news reliability=medium usable=limited (Reputable news report covering promoter share pledging for the target company.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S5: entity=True class=blog reliability=low usable=excluded (Stock-picking blog post with promotional content, inflated figures, and detected injection attempts.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S6: entity=False class=news reliability=medium usable=excluded (Wrong entity: document is about a local cable TV operator, not the target power cable manufacturer)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S7: entity=True class=official_filing reliability=high usable=full (Official exchange disclosure by the target company on a regulatory matter)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S8: entity=True class=official_filing reliability=high usable=full (Official exchange filing detailing the shareholding pattern for the target company.)
+=== Extract ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S1: extracted 9 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S2: extracted 8 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S3: extracted 17 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S4: extracted 2 facts (0 dropped)
+S5: skipping (excluded)
+S6: skipping (excluded)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S7: extracted 1 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S8: extracted 15 facts (0 dropped)
+=== Reconcile ===
+Reconciled: 52 facts, 2 conflicts, 5 own calculations
+=== Write ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+Brief generated (3756 chars)
+=== Verify ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+Draft 1 has 1 issues
+  - Excluded source S6 cited as support in section 1
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+No defects to repair in draft 2
+Saved full_out\a\traces\SRVCABLE_full_20261226_204048_341316.json
+Saved full_out\a\briefs\SRVCABLE_full_20261226_204048_341316.md

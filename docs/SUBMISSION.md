@@ -105,7 +105,7 @@ Full averaged higher, but its lowest score only equals the baseline's highest (5
 
 6. **Full test pass (26 Dec 2026).** Every stage was tested again and many bugs were fixed. The scores in points 1 to 5 describe the code before those fixes.
 
-7. **Blind evaluation (26 Dec 2026).** A third pack, about a fictional hospital chain, was written without looking at the code or prompts, and committed with its answer key before any run. Two AI graders agreed on 105 of 108 grades and a third settled the rest; no person has graded the briefs. The baseline was better at connecting facts across documents, such as leverage against the loan covenant. The full pipeline avoided the false share-price crash and stated fewer unsupported facts, but often listed facts without saying what they mean. It also treated a subsidiary's margin as conflicting with the group's. These bugs are listed as follow-ups and have not been fixed.
+7. **Blind evaluation (26 Dec 2026).** A third pack, about a fictional hospital chain, was written without looking at the code or prompts, and committed with its answer key before any run. Two AI graders agreed on 105 of 108 grades and a third settled the rest; no person has graded the briefs. The baseline was better at connecting facts across documents, such as leverage against the loan covenant. The full pipeline avoided the false share-price crash and stated fewer unsupported facts, but often listed facts without saying what they mean. It also treated a subsidiary's margin as conflicting with the group's. The seven bugs it found were fixed afterwards. Those fixes have not been scored, because they were designed from this pack; a fair score needs a new one.
 
 Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](TEST_LOG.md).
 

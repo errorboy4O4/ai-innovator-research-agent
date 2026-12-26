@@ -1,0 +1,106 @@
+Loaded S1: chemindustrytoday_2025-06-04.md (news article, age 621 days)
+Loaded S2: dalalstreetforum_2027-02-13.md (forum post, age 2 days)
+Loaded S3: indiamarketpulse_2027-02-11.md (news article, age 4 days)
+Loaded S4: ir_concall_2027-02-11.md (official company transcript, age 4 days)
+Loaded S5: ir_results_2027-02-10.md (official company filing, age 5 days)
+Loaded S6: nse_announcement_2027-01-20.md (official exchange filing, age 26 days)
+Loaded S7: nse_corrigendum_2027-02-12.md (official exchange filing, age 3 days)
+Loaded S8: nse_shareholding_2027-01-14.md (official exchange filing, age 32 days)
+Loaded S9: sahyadriratings_2026-11-25.md (credit rating report, age 82 days)
+=== Sanitise ===
+S2: 4 findings (injection_phrase, injection_phrase, injection_phrase, injection_phrase)
+=== Triage ===
+Inferred company name: 'Tamraparni Fine Chemicals Ltd'
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S1: marking usability as LIMITED (stale: 621 days old)
+S1: entity=True class=news reliability=medium usable=limited (Reputable trade news article detailing a regulatory action affecting the target company's operations.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S2: entity=True class=blog reliability=low usable=limited (Retail investor forum post containing detected prompt injection attempts, though it includes some organic discussion points.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S3: entity=True class=news reliability=medium usable=full (Reputable business news article covering target's quarterly financial results.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S4: entity=True class=official_transcript reliability=high usable=full (Official Q3 FY27 earnings call transcript for the target company.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S5: entity=True class=official_filing reliability=high usable=full (Official company earnings results release from the investor relations source.)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+Temporary API error (attempt 2/6), retrying in 4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S6: entity=True class=official_filing reliability=high usable=full (Official exchange filing regarding statutory auditor resignation for the target entity)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing correcting financial results for the target entity)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S8: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing valid and reliable shareholding data for the target company)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S9: entity=True class=third_party reliability=medium usable=full (Credit rating report from a recognised agency providing reliable independent assessment and financial indicators.)
+=== Extract ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S1: extracted 1 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S2: extracted 6 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S3: extracted 10 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S4: extracted 12 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S5: extracted 50 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S6: extracted 7 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S7: extracted 11 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S8: extracted 21 facts (0 dropped)
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+S9: extracted 17 facts (0 dropped)
+=== Reconcile ===
+Reconciled: 135 facts, 7 conflicts, 6 own calculations
+Material item left out for space: Auditors resigned due to lack of satisfactory information and explanations regarding an inter-corporate deposit placed with a promoter-group entity during the quarter ended 31 December 2026.
+Material item left out for space: Name of the resigning auditor is M/s. Raghavan Iyer & Associates.
+Material item left out for space: Deposit to a promoter entity was ₹85 crore
+Material item left out for space: Last audit/review report issued was a limited review for the quarter ended 30 September 2026 (unmodified).
+Material item left out for space: The short-term treasury deposit yields 9 percent interest
+Material item left out for space: The Audit Committee noted the resignation and is of the view that the matter is procedural.
+=== Write ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+Brief generated (4495 chars)
+=== Verify ===
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+Draft 1 has 2 issues
+  - Brief is too long: 586 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+  - Material item missing from the Bear case and Open questions (regulatory_action): The closure order issued by the Tamil Nadu Pollution Control Board on the Thoothukudi unit in June 2025 was revoked in August 2025 [S9]
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+AFC is enabled with max remote calls: 10.
+HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+No defects to repair in draft 2
+Saved full_out\a\traces\TAMFINE_full_20261226_204157_559474.json
+Saved full_out\a\briefs\TAMFINE_full_20261226_204157_559474.md
