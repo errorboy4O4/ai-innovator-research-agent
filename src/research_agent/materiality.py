@@ -2,7 +2,8 @@
 
 A fact table can hold 100+ facts, and the writer only has room for a few bullets.
 Items that change how a reader should judge the company (related-party transactions,
-one-off gains, contingent liabilities, regulatory action, auditor events) are selected
+one-off gains, contingent liabilities, loan covenants, acquisitions, regulatory action,
+auditor events) are selected
 here in code, passed to the writer in their own section, and checked in the brief.
 """
 
@@ -10,11 +11,14 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Set
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 
 from .config import SOURCE_PRIORITY
-from .figures import quantity
+from .figures import MONTHS, quantity
+from .metrics import fact_quantity, metric_key
 from .models import (
     ExtractedFact,
     FactStatus,
@@ -24,6 +28,7 @@ from .models import (
     TriageResult,
     Usability,
 )
+from .periods import canonical_period, recency
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +39,8 @@ class MaterialCategory(str, Enum):
     CONTINGENT_LIABILITY = "contingent_liability"
     ONE_OFF_ITEM = "one_off_item"
     REGULATORY_ACTION = "regulatory_action"
+    DEBT_COVENANT = "debt_covenant"
+    ACQUISITION = "acquisition"
 
 
 @dataclass
@@ -56,6 +63,13 @@ REGULATOR = (
 )
 # "Under investigation", "an investigation into", but not "will investigate new markets".
 INVESTIGATION = r"(?:\binvestigations?\b|\bprobes?\b|\b(?:being|was|were|is|are) investigated\b)"
+
+# A deal that has been announced but may not happen.
+PENDING_DEAL = (
+    r"non-?binding|term sheet|letter of intent|due diligence"
+    r"|no definitive agreement|definitive agreement[^.]{0,30}\bnot\b"
+)
+_BOUGHT_RE = re.compile(r"\bacqui(?:red|sition)\b|\bbought\b")
 
 # Checked in this order: the first match decides the category.
 _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
@@ -100,6 +114,19 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
             rf"|{INVESTIGATION}(?: report)?[^.]{{0,40}}(?:\binto\b|{REGULATOR})|under investigation"
         ),
     ),
+    (
+        MaterialCategory.DEBT_COVENANT,
+        re.compile(
+            r"covenant|event of default"
+            r"|\bdefault(?:ed)?\b[^.]{0,40}\b(?:loans?|debt|interest|repay\w*|lenders?)\b"
+            r"|\b(?:loans?|lenders?|banks?)\b[^.]{0,60}"
+            r"\b(?:not (?:more|less|above|below)|at most|at least|maximum|minimum)\b"
+        ),
+    ),
+    (
+        MaterialCategory.ACQUISITION,
+        re.compile(rf"{PENDING_DEAL}|\bacquisition (?:cost|price|value|consideration)\b"),
+    ),
 ]
 # Routine statements that use the same words.
 _ROUTINE_RE = re.compile(
@@ -107,25 +134,54 @@ _ROUTINE_RE = re.compile(
     r"|re-?appoint\w*[^.;]{0,60}auditors?"
     r"|(?:auditors?\b[^.;]{0,40})?\bun(?:modified|qualified) (?:audit )?opinion"
     r"|\b(?:no|nil|without|excluding|before) (?:any )?(?:exceptional|one[- ]?off|one[- ]time"
-    r"|non[- ]recurring|penalt|contingent|related)"
+    r"|non[- ]recurring|penalt|contingent|related|default)"
 )
 _CATEGORY_ORDER = [c for c, _ in _PATTERNS]
 _PROMOTIONAL_CLASSES = {SourceClass.BLOG, SourceClass.PROMOTIONAL}
+_COMPANY_CLASSES = {SourceClass.OFFICIAL_FILING, SourceClass.OFFICIAL_TRANSCRIPT}
+_RESULT_RE = re.compile(r"(?:^|_)(?:revenue|ebitda|profit_after_tax)(?:_contribution)?$")
 MAX_ITEMS = 8
 
 
-def categorise(fact: ExtractedFact) -> MaterialCategory | None:
+def _is_contribution(fact: ExtractedFact, acquired: Set[str]) -> bool:
+    """Whether the fact is the revenue or profit of a business the company bought. Growth
+    that includes it cannot be judged without this figure."""
+    return fact.entity in acquired and bool(_RESULT_RE.search(metric_key(fact)))
+
+
+def categorise(fact: ExtractedFact, acquired: Set[str] = frozenset()) -> MaterialCategory | None:
     """Category from the extraction flag if it names one, otherwise from keywords.
 
     Keywords are still checked when the flag is "none": the model sometimes misses an
-    item, and missing one matters more than listing one too many.
+    item, and missing one matters more than listing one too many. `acquired` holds the
+    businesses that the pack says were bought.
     """
+    if _is_contribution(fact, acquired):
+        return MaterialCategory.ACQUISITION
     flag = re.sub(r"[\s-]+", "_", fact.flag.strip().lower())
     if flag in {c.value for c in MaterialCategory}:
         return MaterialCategory(flag)
     text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
     text = _ROUTINE_RE.sub(" ", text)
-    return next((category for category, pattern in _PATTERNS if pattern.search(text)), None)
+    found = next((category for category, pattern in _PATTERNS if pattern.search(text)), None)
+    if not found and fact.entity and _BOUGHT_RE.search(text) and fact_quantity(fact).kind == "inr":
+        return MaterialCategory.ACQUISITION  # the price of a named business
+    return found
+
+
+def _acquired_businesses(facts: list[ExtractedFact]) -> set[str]:
+    return {
+        f.entity
+        for f in facts
+        if f.entity and _BOUGHT_RE.search(f"{f.metric.replace('_', ' ')} {f.statement}".lower())
+    }
+
+
+def _deal_rank(fact: ExtractedFact, acquired: Set[str]) -> int:
+    """What a bought business added, then deals that are not final, then prices paid."""
+    if _is_contribution(fact, acquired):
+        return 0
+    return 1 if re.search(PENDING_DEAL, fact.statement.lower()) else 2
 
 
 def _eligible(fact: ExtractedFact, triage: TriageResult | None) -> bool:
@@ -164,6 +220,22 @@ def _same_item(a: MaterialItem, b: MaterialItem) -> bool:
     return len(wa & wb) >= 0.5 * max(1, min(len(wa), len(wb)))
 
 
+_PERIOD_WORDS = set("previous prior last year quarter half ago earlier ended".split()) | set(
+    MONTHS.split("|")
+)
+
+
+def _is_comparative(old: MaterialItem, new: MaterialItem, published: date | None) -> bool:
+    """Whether one item is only the earlier-period column beside the other: the same line
+    of the same document, described in the same words."""
+    a, b = old.fact, new.fact
+    if a.source_id != b.source_id or metric_key(a) != metric_key(b):
+        return False
+    before, after = (recency(canonical_period(f.period, published)) for f in (a, b))
+    same_length = before[0] == after[0] != 0
+    return same_length and before < after and not (_words(a) ^ _words(b)) - _PERIOD_WORDS
+
+
 def find_material_items(
     facts: list[ExtractedFact],
     triage_results: list[TriageResult],
@@ -171,20 +243,38 @@ def find_material_items(
     """Material items from usable, current, non-promotional sources, deduplicated.
 
     Returns (items that must appear, items left out for space). Space is shared between
-    categories, and within one the most authoritative source comes first.
+    categories, and within one the most authoritative source comes first. Zero amounts and
+    earlier-period comparatives are not items. A deal counts only if the company itself has
+    disclosed it, because press reports of deals are often wrong.
     """
     triage_by_id = {t.doc_id: t for t in triage_results}
     eligible = [f for f in facts if _eligible(f, triage_by_id.get(f.source_id))]
     eligible.sort(key=lambda f: SOURCE_PRIORITY[triage_by_id[f.source_id].source_class.value])
 
+    acquired = _acquired_businesses(eligible)
+
     by_category: dict[MaterialCategory, list[MaterialItem]] = {c: [] for c in _CATEGORY_ORDER}
     for fact in eligible:
-        category = categorise(fact)
-        if category is None:
+        category = categorise(fact, acquired)
+        if category is None or fact_quantity(fact).value == 0:
+            continue
+        source_class = triage_by_id[fact.source_id].source_class
+        if category == MaterialCategory.ACQUISITION and source_class not in _COMPANY_CLASSES:
             continue
         item = MaterialItem(fact=fact, category=category)
         if not any(_same_item(item, kept) for kept in by_category[category]):
             by_category[category].append(item)
+
+    for category, group in by_category.items():
+        by_category[category] = [
+            item
+            for item in group
+            if not any(
+                _is_comparative(item, other, triage_by_id[item.fact.source_id].published)
+                for other in group
+            )
+        ]
+    by_category[MaterialCategory.ACQUISITION].sort(key=lambda i: _deal_rank(i.fact, acquired))
 
     # Take the first item of each category, then the second of each, and so on.
     in_turn = [

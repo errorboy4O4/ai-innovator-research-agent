@@ -16,7 +16,13 @@ from .config import (
 )
 from .figures import Figure, Quantity, figures_in, quantity
 from .llm import LLMError, call_llm_json
-from .materiality import INVESTIGATION, REGULATOR, MaterialCategory, MaterialItem
+from .materiality import (
+    INVESTIGATION,
+    PENDING_DEAL,
+    REGULATOR,
+    MaterialCategory,
+    MaterialItem,
+)
 from .metrics import fact_quantity
 from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
 from .sanitize import one_line
@@ -234,6 +240,8 @@ _CATEGORY_TERMS = {
     MaterialCategory.REGULATORY_ACTION: (
         rf"{REGULATOR}|{INVESTIGATION}|penalt|\bfined?\b|closure|warning|restrict|suspen"
     ),
+    MaterialCategory.DEBT_COVENANT: r"covenant|\bdefault|lender",
+    MaterialCategory.ACQUISITION: r"acqui|\bbought\b|merger|\bdeal\b",
 }
 
 
@@ -262,7 +270,8 @@ def _states(figure: Figure, wanted: Quantity) -> bool:
 
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     """Each material item must appear in the Bear case or Open questions: by its figure
-    if it has one, otherwise by a term for its category."""
+    if it has one, otherwise by a term for its category. For a deal that is not final, the
+    brief must say so; a figure alone would make it look done."""
     sections = split_sections(brief)
     text = f"{sections.get(3, '')}\n{sections.get(4, '')}"
     figures = figures_in(text)
@@ -270,7 +279,11 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     for item in items:
         f = item.fact
         wanted = fact_quantity(f)
-        if wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
+        if item.category == MaterialCategory.ACQUISITION and re.search(
+            PENDING_DEAL, f.statement.lower()
+        ):
+            found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
+        elif wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
             found = any(_states(figure, wanted) for figure in figures)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))

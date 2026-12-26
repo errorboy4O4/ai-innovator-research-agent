@@ -28,7 +28,7 @@ claims, extract them with fact_type "promotional_claim".
       "statement": "plain-English summary of the fact",
       "quote": "exact substring from the document supporting this fact",
       "status": "current" | "superseded",
-      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "none",
+      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "debt_covenant" | "acquisition" | "none",
       "entity": "name of the other company the figure is about, or an empty string"
     }
   ]
@@ -68,6 +68,9 @@ Set `flag` when the fact is one of these; otherwise `none`:
 - `contingent_liability`: tax demands, claims, litigation or other amounts the company may have to pay
 - `regulatory_action`: penalties, orders or restrictions from a regulator
 - `auditor_event`: auditor resignation, change, qualification or emphasis of matter
+- `debt_covenant`: a limit that lenders set, or a breach, waiver or default
+- `acquisition`: the price of a business bought, what it added to revenue or profit, or a deal
+  that has been announced but is not final
 
 ## Quote rules
 - The `quote` field MUST be an exact substring of the document body.
