@@ -1,4 +1,4 @@
-# AI Research Agent (Super Investing Take-Home Assignment)
+# AI Innovator Research Agent
 
 An evidence-bound AI research agent that ingests a pack of documents about one Indian company and synthesises a one-page, source-grounded Markdown research brief for retail investors. It strips and flags prompt injections, resolves contradictory numbers by source rank and supports the choice with arithmetic checks where the documents allow it, marks stale data, and excludes unrelated companies.
 
@@ -203,7 +203,7 @@ ai-innovator-research-agent/
 ├── .gitignore                <- Ignored build artifacts and keys
 ├── Makefile                  <- test, lint, run, scan shortcuts
 ├── prompts/
-│   ├── system_prompt.md      <- Core system prompt (required standalone file)
+│   ├── system_prompt.md      <- Core system prompt
 │   ├── triage.md             <- Document triage prompt
 │   ├── extract.md            <- Fact extraction prompt
 │   ├── write_brief.md        <- Research brief writing prompt
@@ -241,7 +241,7 @@ ai-innovator-research-agent/
 ├── runs/
 │   ├── run_1_baseline/       <- Baseline outputs, trace, and prompts
 │   ├── run_2_triage/         <- Triage outputs, trace, and prompts
-│   ├── run_3_verify/         <- Run behind the submitted brief (leaked prompts)
+│   ├── run_3_verify/         <- Third run, plus a hand-edited brief (leaked prompts)
 │   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
 │   ├── heldout_*/            <- First runs on TAMFINE (before the bug fixes)
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
@@ -255,9 +255,7 @@ ai-innovator-research-agent/
 │   ├── DECISIONS.md          <- Architectural decisions and trade-offs
 │   ├── TEST_LOG.md           <- Test logs, rubric, and leak-free re-score
 │   ├── HELDOUT_ANSWER_KEY.md <- Traps for the held-out pack (written blind to the prompts)
-│   ├── BLIND_ANSWER_KEY.md   <- Traps and test plan for the blind pack (committed before any run)
-│   ├── RECORDING_SCRIPT.md   <- Timed script for the screen recording
-│   └── SUBMISSION.md         <- Ready-to-paste submission form text
+│   └── BLIND_ANSWER_KEY.md   <- Traps and test plan for the blind pack (committed before any run)
 └── scripts/
     └── run_all.sh            <- Runs all three variants into a new folder in runs/
 ```

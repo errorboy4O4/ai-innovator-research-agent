@@ -5,7 +5,7 @@
 **Alternatives considered:** LangChain with LCEL, LangGraph, CrewAI.
 
 **Reason:** A plain Python pipeline is easier to explain, debug, and trust. Each stage
-is a simple function call. The evaluators can read the code top-to-bottom without
+is a simple function call. Anyone can read the code top-to-bottom without
 needing to understand a framework's abstractions. The pipeline has only 7 stages with
 deterministic flow — no routing, branching, or agent loops that would justify a framework.
 
@@ -46,8 +46,8 @@ figure it corrects.
 
 **Alternatives considered:** Embedding the prompt in Python code.
 
-**Reason:** The assignment requires the system prompt as a separate file that
-reviewers will read first. Keeping all prompts in `prompts/` also makes them
+**Reason:** The system prompt is the first thing to read to understand how the agent
+behaves, so it has its own file. Keeping all prompts in `prompts/` also makes them
 easy to version, compare between runs, and iterate on independently of the code.
 
 ## 6. Temperature choices

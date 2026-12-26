@@ -102,11 +102,11 @@ Code-level arithmetic cross-checks verify which conflicting number is mathematic
 - **Date & Time:** 16 October 2026, 00:59:32 IST (recorded locally in trace filename/metadata as 20261016_005932; equivalent to 15 October 2026, 19:29:32 UTC)
 - **Model:** `gemini-3.5-flash-lite` (structured stages: temp 0.1; write: temp 0.3; critic: temp 0.2)
 - **Design:** Full deterministic staged pipeline: Ingest -> Sanitise -> Triage -> Extract with quote verification -> Reconcile with arithmetic cross-checks -> Write from verified fact table -> Verify & Critic repair loop.
-- **Artifacts:** Saved in `runs/run_3_verify/` and `out/briefs/SRVCABLE_brief.md` (raw pipeline output: 356 body words, 0 code verification issues; submitted brief with 5 hand edits in `docs/SUBMISSION.md`: 412 body words, 381 pure sections 1–4 words)
+- **Artifacts:** Saved in `runs/run_3_verify/` and `out/briefs/SRVCABLE_brief.md` (raw pipeline output: 356 body words, 0 code verification issues; version with 5 hand edits in `runs/run_3_verify/brief_hand_edited.md`: 412 body words, 381 pure sections 1–4 words)
 
 ### Scorecard against Answer Key (Run 3)
 
-> **Correction (17 Dec 2026):** several sentences quoted below (for traps 2, 3, 7, 9 and 11) are not in the raw pipeline output `runs/run_3_verify/brief.md`. They come from the hand-edited brief in `docs/SUBMISSION.md`, so this scorecard grades the edited brief, not the pipeline. The raw output, graded with the rubric in the re-score section, scores 10 Handled, 3 Partly, 0 Missed.
+> **Correction (17 Dec 2026):** several sentences quoted below (for traps 2, 3, 7, 9 and 11) are not in the raw pipeline output `runs/run_3_verify/brief.md`. They come from the hand-edited brief in `runs/run_3_verify/brief_hand_edited.md`, so this scorecard grades the edited brief, not the pipeline. The raw output, graded with the rubric in the re-score section, scores 10 Handled, 3 Partly, 0 Missed.
 
 | # | Trap | Score | Justifying sentence from brief / Output behavior |
 |---|---|---|---|
@@ -139,10 +139,10 @@ Even with the full staged architecture in place, three smaller points emerged du
 2. Removed all hardcoded answer-key values from `reconcile.py` (such as static 11.2% comparisons and fixed "q1 fy27" period checks in the calculations; the period normaliser still mapped to "q1 fy27" until `1a0e887`, and blanket "Primary source is internally consistent" strings). Margin comparisons now check dynamically against whatever reported margin fact is present in the extracted facts, and conflict explanations dynamically reflect the actual source class.
 3. Fixed a source ranking bug where boolean `is_stale` inverted preference within the same tier, and added chronological date ordering (`_preference_key` and `_parse_period_date`) so that fresh documents and recent dates strictly win ties.
 4. Moved staleness determination entirely out of the LLM triage prompt into deterministic Python code (`age_days > 365`), ensuring date arithmetic is never delegated to LLM judgment.
-5. Preserved the raw pipeline output in `runs/run_3_verify/brief.md` (356 body words, exactly as produced by the model with 0 code verification issues) while applying 5 precision refinements in `docs/SUBMISSION.md` (412 body words, 381 pure sections 1–4 words) with full disclosure.
+5. Preserved the raw pipeline output in `runs/run_3_verify/brief.md` (356 body words, exactly as produced by the model with 0 code verification issues) while applying 5 precision refinements in `runs/run_3_verify/brief_hand_edited.md` (412 body words, 381 pure sections 1–4 words) with full disclosure.
 
 **Why I think it will help (and honest remaining limitations):**
-These changes eliminate hidden hardcoding, ensure the reconciliation logic is generic to any company's data pack, and guarantee that date math and source ranking are completely deterministic. Preserving the exact generated run artifact alongside the hand-edited submission version provides complete transparency for review. However, honest limitations remain: (1) without a live market feed, current share prices and valuation ratios (P/E, EV/EBITDA) cannot be calculated; (2) the agent relies on substring quote matching, which prevents hallucinations but cannot verify the contextual tone of paraphrased management quotes; and (3) qualitative management assertions (e.g., that margins will recover in two quarters) can only be attributed, never independently validated without external operational data.
+These changes eliminate hidden hardcoding, ensure the reconciliation logic is generic to any company's data pack, and guarantee that date math and source ranking are completely deterministic. Preserving the exact generated run artifact alongside the hand-edited version provides complete transparency for review. However, honest limitations remain: (1) without a live market feed, current share prices and valuation ratios (P/E, EV/EBITDA) cannot be calculated; (2) the agent relies on substring quote matching, which prevents hallucinations but cannot verify the contextual tone of paraphrased management quotes; and (3) qualitative management assertions (e.g., that margins will recover in two quarters) can only be attributed, never independently validated without external operational data.
 
 ---
 
