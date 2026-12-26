@@ -3,72 +3,112 @@
 from __future__ import annotations
 
 import logging
+import re
 from datetime import date, datetime
 from pathlib import Path
 
-from .config import PROMPTS_DIR, TEMPERATURE
+from .config import TEMPERATURE, WORD_TARGET
 from .extract import extract_all
-from .ingest import load_research_pack
+from .ingest import check_not_future_dated, load_research_pack
 from .llm import call_llm, get_model_name
-from .materiality import select_material_items
-from .models import PipelineTrace
+from .materiality import MaterialItem, find_material_items
+from .models import PipelineTrace, SanitisedDocument, VerifiedFact
 from .reconcile import reconcile
 from .sanitize import sanitise_all
 from .triage import triage_all
-from .verify import verify_and_repair
+from .verify import count_words, verify_and_repair
 from .write import (
-    _strip_code_fence,
     build_writer_payload,
+    clean_brief,
     write_brief,
     write_brief_baseline,
+    writer_prompt,
 )
 
 logger = logging.getLogger(__name__)
 
+VARIANTS = ("baseline", "triage", "full")
+_TICKER_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9&_.-]{0,29}")
 
-def _repair_fn_factory(
-    ticker: str,
-    as_of: str,
-    triage_results,
-    verified_facts,
-    conflicts,
-    own_calcs,
-    docs,
-    material_items=None,
-):
-    """Return a repair function that re-calls the writer with defect feedback."""
 
-    def repair(current_brief: str, issues: list[str]) -> str:
-        system_prompt = (PROMPTS_DIR / "system_prompt.md").read_text(encoding="utf-8")
-        write_prompt = (PROMPTS_DIR / "write_brief.md").read_text(encoding="utf-8")
+def _repair(payload: str, draft: str, issues: list[str]) -> str:
+    """Ask the writer for a new draft, given the same data and the defects found."""
+    defects = "\n".join(f"- {i}" for i in issues)
+    low, high = WORD_TARGET
+    request = (
+        f"{payload}\n\n## Defects found in previous draft (fix all of these)\n{defects}"
+        f"\n\nPrevious draft:\n{draft}"
+        "\n\nRewrite the entire brief, fixing all defects listed above. If a figure is not in "
+        "the data, remove it. "
+        f"Keep the body text (sections 1-4) between {low} and {high} words."
+    )
+    return clean_brief(call_llm(writer_prompt(), request, temperature=TEMPERATURE["write"]))
 
-        payload = build_writer_payload(
-            ticker,
-            as_of,
-            triage_results,
-            verified_facts,
-            conflicts,
-            own_calcs,
-            docs,
-            material_items,
-        )
-        defect_list = "\n".join(f"- {i}" for i in issues)
-        payload += f"\n\n## Defects found in previous draft (fix all of these):\n{defect_list}"
-        payload += f"\n\nPrevious draft:\n{current_brief}"
-        payload += (
-            "\n\nRewrite the entire brief, fixing all defects listed above. "
-            "Ensure the body text (sections 1-4) is strictly between 350 and 430 words."
-        )
 
-        return _strip_code_fence(
-            call_llm(
-                system_prompt + "\n\n" + write_prompt,
-                payload,
-                temperature=TEMPERATURE["write"],
-            )
+def _describe(item: MaterialItem) -> str:
+    return f"[{item.fact.source_id}] {item.category.value}: {item.fact.statement}"
+
+
+def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage) -> str:
+    """The triage and full variants: triage, extract, then (full only) reconcile and verify."""
+    full = trace.variant == "full"
+
+    stage("triage")
+    triage_results = triage_all(docs, trace.ticker)
+    trace.triage_results = triage_results
+
+    stage("extract")
+    facts, trace.facts_dropped = extract_all(docs, triage_results)
+    trace.facts_extracted = len(facts)
+    if not facts:
+        raise RuntimeError(
+            "No usable facts were extracted, so there is nothing to write a brief from. "
+            "Check in the trace that the documents are about this company."
         )
 
-    return repair
+    items: list[MaterialItem] = []
+    if full:
+        stage("reconcile")
+        verified, trace.conflicts, trace.own_calculations = reconcile(facts, triage_results)
+        items, left_out = find_material_items(
+            [vf.fact for vf in verified if vf.preferred], triage_results
+        )
+        trace.material_items = [_describe(i) for i in items]
+        trace.material_items_left_out = [_describe(i) for i in left_out]
+    else:
+        verified = [VerifiedFact(fact=f, preferred=True) for f in facts]
+    trace.facts = verified
+
+    stage("write")
+    payload = build_writer_payload(
+        trace.ticker,
+        trace.as_of,
+        triage_results,
+        verified,
+        trace.conflicts,
+        trace.own_calculations,
+        docs,
+        items,
+        reconciled=full,
+    )
+    brief = write_brief(payload)
+    if not full:
+        return brief
+
+    stage("verify")
+    brief, issues, trace.repair_attempts = verify_and_repair(
+        brief,
+        triage_results,
+        {d.id for d in docs},
+        lambda draft, defects: _repair(payload, draft, defects),
+        material_items=items,
+        facts=verified,
+        own_calcs=trace.own_calculations,
+        evidence=payload,
+    )
+    trace.verification_passed = not issues
+    trace.verification_issues = issues
+    return brief
 
 
 def run_pipeline(
@@ -78,147 +118,64 @@ def run_pipeline(
     out_dir: Path,
     variant: str = "full",
 ) -> tuple[str, PipelineTrace]:
-    """Run the full research agent pipeline."""
-    as_of_str = as_of.strftime("%d %b %Y")
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    """Run the research agent pipeline. A trace is saved even if a stage fails."""
+    if not _TICKER_RE.fullmatch(ticker):
+        raise ValueError(
+            f"Invalid ticker {ticker!r}: use letters, digits, '&', '-', '_' or '.', "
+            "without an exchange prefix"
+        )
+    if variant not in VARIANTS:
+        raise ValueError(f"Unknown variant {variant!r}: use one of {', '.join(VARIANTS)}")
+
+    docs = load_research_pack(pack_dir, as_of)
+    check_not_future_dated(docs, as_of)
 
     trace = PipelineTrace(
         ticker=ticker,
-        as_of=as_of_str,
+        as_of=as_of.strftime("%d %b %Y"),
         model=get_model_name(),
         variant=variant,
-        timestamp=timestamp,
+        timestamp=datetime.now().strftime("%Y%m%d_%H%M%S_%f"),
+        documents_loaded=len(docs),
     )
+    current = "sanitise"
 
-    # Stage 1: Ingest
-    logger.info("=== Stage 1: Ingest ===")
-    docs = load_research_pack(pack_dir, as_of)
-    trace.documents_loaded = len(docs)
+    def stage(name: str) -> None:
+        nonlocal current
+        current = name
+        logger.info("=== %s ===", name.capitalize())
 
-    # Stage 2: Sanitise
-    logger.info("=== Stage 2: Sanitise ===")
-    sanitised_docs, findings = sanitise_all(docs)
-    trace.findings = findings
-
-    if variant == "baseline":
-        logger.info("=== Baseline variant: single LLM call ===")
-        brief = write_brief_baseline(ticker, as_of_str, sanitised_docs)
-        _save_outputs(brief, trace, out_dir, ticker, timestamp)
-        return brief, trace
-
-    # Stage 3: Triage
-    logger.info("=== Stage 3: Triage ===")
-    triage_results = triage_all(sanitised_docs, ticker)
-    trace.triage_results = triage_results
-
-    if variant == "triage":
-        # Triage variant: triage + extract + write, no reconciliation or verification
-        logger.info("=== Stage 4: Extract ===")
-        all_facts, dropped = extract_all(sanitised_docs, triage_results)
-        trace.facts_extracted = len(all_facts)
-        trace.facts_dropped = dropped
-
-        logger.info("=== Stage 6: Write (no reconciliation) ===")
-        from .models import VerifiedFact
-
-        verified = [VerifiedFact(fact=f, preferred=True) for f in all_facts]
-        brief = write_brief(
-            ticker,
-            as_of_str,
-            triage_results,
-            verified,
-            [],
-            [],
-            sanitised_docs,
-        )
-        _save_outputs(brief, trace, out_dir, ticker, timestamp)
-        return brief, trace
-
-    # Stage 4: Extract
-    logger.info("=== Stage 4: Extract ===")
-    all_facts, dropped = extract_all(sanitised_docs, triage_results)
-    trace.facts_extracted = len(all_facts)
-    trace.facts_dropped = dropped
-
-    # Stage 5: Reconcile
-    logger.info("=== Stage 5: Reconcile ===")
-    verified_facts, conflicts, own_calcs = reconcile(all_facts, triage_results)
-    trace.conflicts = conflicts
-    material_items = select_material_items(
-        [vf.fact for vf in verified_facts if vf.preferred], triage_results
-    )
-    trace.material_items = [
-        f"[{i.fact.source_id}] {i.category.value}: {i.fact.statement}" for i in material_items
-    ]
-
-    # Stage 6: Write
-    logger.info("=== Stage 6: Write ===")
-    brief = write_brief(
-        ticker,
-        as_of_str,
-        triage_results,
-        verified_facts,
-        conflicts,
-        own_calcs,
-        sanitised_docs,
-        material_items,
-    )
-
-    # Stage 7: Verify
-    logger.info("=== Stage 7: Verify ===")
-    all_source_ids = {d.id for d in docs}
-    repair_fn = _repair_fn_factory(
-        ticker,
-        as_of_str,
-        triage_results,
-        verified_facts,
-        conflicts,
-        own_calcs,
-        sanitised_docs,
-        material_items,
-    )
-    brief, remaining_issues, repair_count = verify_and_repair(
-        brief,
-        triage_results,
-        all_source_ids,
-        repair_fn,
-        material_items=material_items,
-    )
-    trace.verification_passed = len(remaining_issues) == 0
-    trace.verification_issues = remaining_issues
-    trace.repair_attempts = repair_count
-
-    # Word count
-    import re
-
-    body = brief
-    src_idx = brief.find("## 5. Sources")
-    if src_idx > 0:
-        body = brief[:src_idx]
-    body = re.sub(r"[#*|_\[\](){}]", " ", body)
-    trace.brief_word_count = len(body.split())
-
-    _save_outputs(brief, trace, out_dir, ticker, timestamp)
+    brief = ""
+    try:
+        stage("sanitise")
+        sanitised_docs, trace.findings = sanitise_all(docs)
+        if variant == "baseline":
+            stage("write")
+            brief = write_brief_baseline(ticker, trace.as_of, sanitised_docs)
+        else:
+            brief = _write_from_facts(sanitised_docs, trace, stage)
+        trace.brief_word_count = count_words(brief)
+        trace.status = "completed"
+    except BaseException as e:
+        trace.status = "failed"
+        trace.failed_stage = current
+        trace.error = f"{type(e).__name__}: {e}"
+        raise
+    finally:
+        _save_outputs(brief, trace, out_dir)
     return brief, trace
 
 
-def _save_outputs(brief: str, trace: PipelineTrace, out_dir: Path, ticker: str, timestamp: str):
-    """Save the brief and trace files."""
-    briefs_dir = out_dir / "briefs"
-    traces_dir = out_dir / "traces"
-    briefs_dir.mkdir(parents=True, exist_ok=True)
-    traces_dir.mkdir(parents=True, exist_ok=True)
-
-    brief_path = briefs_dir / f"{ticker}_brief.md"
-    brief_path.write_text(brief, encoding="utf-8")
-    logger.info("Brief saved to %s", brief_path)
-
-    trace_path = traces_dir / f"{ticker}_{timestamp}.json"
-    trace_path.write_text(
-        trace.model_dump_json(indent=2),
-        encoding="utf-8",
-    )
-    logger.info("Trace saved to %s", trace_path)
+def _save_outputs(brief: str, trace: PipelineTrace, out_dir: Path) -> None:
+    """Save the brief and trace. Each run gets its own files, so none is overwritten."""
+    name = f"{trace.ticker}_{trace.variant}_{trace.timestamp}"
+    outputs = [(out_dir / "traces" / f"{name}.json", trace.model_dump_json(indent=2))]
+    if brief:
+        outputs.append((out_dir / "briefs" / f"{name}.md", brief))
+    for path, text in outputs:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        logger.info("Saved %s", path)
 
 
 def run_scan(pack_dir: Path, as_of: date):
@@ -238,7 +195,7 @@ def run_scan(pack_dir: Path, as_of: date):
     if findings:
         print("\nDetailed findings:")
         for f in findings:
-            print(f"  [{f.doc_id}] {f.kind.value}: {f.excerpt}")
+            print(f"  [{f.doc_id}] {f.kind.value} ({f.location}): {f.excerpt}")
     else:
         print("\nNo findings.")
 

@@ -1,14 +1,23 @@
-"""Verify the generated brief: citations, numbers, forbidden content, structure."""
+"""Verify the generated brief: citations, figures, forbidden content, structure, tone."""
 
 from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Callable, Iterable
 
-from .config import FORBIDDEN_PHRASES, PROMPTS_DIR, TEMPERATURE
-from .llm import call_llm
+from .config import (
+    FORBIDDEN_AS_EVIDENCE,
+    FORBIDDEN_PHRASES,
+    PROMPTS_DIR,
+    TEMPERATURE,
+    WORD_LIMITS,
+    WORD_TARGET,
+)
+from .figures import Figure, Quantity, figures_in, quantity
+from .llm import LLMError, call_llm_json
 from .materiality import MaterialCategory, MaterialItem
-from .models import TriageResult, Usability
+from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
 
 logger = logging.getLogger(__name__)
 
@@ -19,180 +28,285 @@ REQUIRED_HEADINGS = [
     "## 4. Open questions",
     "## 5. Sources",
 ]
+_HEADING_RE = re.compile(
+    "^(" + "|".join(re.escape(h) for h in REQUIRED_HEADINGS) + r")[ \t]*$", re.MULTILINE
+)
+_TAG_RE = re.compile(r"\[[^\[\]]*\bS\d+\b[^\[\]]*\]")
 
 
-def check_citations(brief: str, valid_ids: set[str]) -> list[str]:
-    """Every [S#] tag must resolve to a real source ID."""
+def split_sections(brief: str) -> dict[int, str]:
+    """Text of each numbered section, keyed 1 to 5."""
+    matches = list(_HEADING_RE.finditer(brief))
+    ends = [m.start() for m in matches[1:]] + [len(brief)]
+    sections: dict[int, str] = {}
+    for match, end in zip(matches, ends):
+        number = int(match.group(1)[3])
+        sections[number] = sections.get(number, "") + brief[match.end() : end]
+    return sections
+
+
+def cited_ids(text: str) -> set[str]:
+    """Every source ID in a tag, alone or grouped: [S1] or [S1, S4]."""
+    return {sid for tag in _TAG_RE.findall(text) for sid in re.findall(r"\bS\d+\b", tag)}
+
+
+def body_text(brief: str) -> str:
+    """The title and sections 1 to 4."""
+    match = re.search(r"^## 5\. Sources", brief, re.MULTILINE)
+    return brief[: match.start()] if match else brief
+
+
+def count_words(brief: str) -> int:
+    return len(re.sub(r"[#*|_\[\](){}]", " ", body_text(brief)).split())
+
+
+def _sentences(section: str) -> Iterable[str]:
+    """Sentences of a section, each with the source tags that follow it."""
+    for line in section.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("|", "#", "*As of")):
+            continue
+        # A tag written after the full stop belongs to the sentence before it.
+        line = re.sub(r"([.!?])\s*((?:\[[^\[\]]*\]\s*)+)\.?", r" \2\1 ", line)
+        for part in re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"'(])", line):
+            if part.strip():
+                yield part.strip()
+
+
+# --- code checks -----------------------------------------------------------------------
+
+
+def check_headings(brief: str) -> list[str]:
+    """All 5 required headings must exist once each, in order, with content."""
     issues = []
-    cited = set(re.findall(r"\[S(\d+)\]", brief))
-    for num in cited:
-        sid = f"S{num}"
-        if sid not in valid_ids:
-            issues.append(f"Citation [{sid}] does not resolve to any source")
+    found = [m.group(1) for m in _HEADING_RE.finditer(brief)]
+    for heading in REQUIRED_HEADINGS:
+        if heading not in found:
+            issues.append(f"Missing heading: {heading}")
+        elif found.count(heading) > 1:
+            issues.append(f"Heading appears more than once: {heading}")
+    if not issues and found != REQUIRED_HEADINGS:
+        issues.append("Headings are out of order")
+    if not issues:
+        for number, text in split_sections(brief).items():
+            if not text.strip():
+                issues.append(f"Section is empty: {REQUIRED_HEADINGS[number - 1]}")
     return issues
 
 
-def check_sentences_tagged(brief: str) -> list[str]:
-    """Every sentence in sections 1-3 should have at least one [S#] tag."""
+def check_citations(brief: str, valid_ids: set[str]) -> list[str]:
+    """Every source tag must resolve to a real source ID."""
+    unknown = sorted(cited_ids(brief) - valid_ids)
+    return [f"Citation [{sid}] does not resolve to any source" for sid in unknown]
+
+
+def check_tags(brief: str) -> list[str]:
+    """Sections 1-3: every line needs a source tag, and so does every sentence with a figure."""
     issues = []
-    # Extract sections 1-3
-    for section_num, section_name in [(1, "Snapshot"), (2, "Bull case"), (3, "Bear case")]:
-        pattern = rf"## {section_num}\.\s+{section_name}(.*?)(?=## \d|$)"
-        match = re.search(pattern, brief, re.DOTALL)
-        if not match:
-            continue
-        section_text = match.group(1).strip()
-        # Split into sentences/bullets
-        lines = [
-            raw_line.strip()
-            for raw_line in section_text.split("\n")
-            if raw_line.strip() and not raw_line.strip().startswith("|")
-        ]
-        for line in lines:
-            # Skip if it's just a header or empty
-            if line.startswith("#") or line.startswith("*As of") or len(line) < 10:
+    sections = split_sections(brief)
+    for number in (1, 2, 3):
+        section = sections.get(number, "")
+        for line in section.splitlines():
+            line = line.strip()
+            if len(line) < 10 or line.startswith(("|", "#", "*As of")):
                 continue
-            if not re.search(r"\[S\d+", line):
-                issues.append(f"Untagged line in section {section_num}: '{line[:60]}...'")
+            if not cited_ids(line):
+                issues.append(f"Untagged line in section {number}: '{line[:60]}...'")
+                continue
+            for sentence in _sentences(line):
+                if figures_in(sentence) and not cited_ids(sentence):
+                    issues.append(f"Untagged figure in section {number}: '{sentence[:80]}'")
     return issues
 
 
 def check_forbidden_phrases(brief: str) -> list[str]:
-    """No forbidden promotional phrases should appear in the text (table rows excluded)."""
-    issues = []
-    lines = []
-    in_sources = False
-    for line in brief.splitlines():
-        if "## 5. Sources" in line:
-            in_sources = True
-        if in_sources and line.strip().startswith("|"):
-            continue
-        lines.append(line)
-    body = "\n".join(lines).lower()
-    for phrase in FORBIDDEN_PHRASES:
-        # Whole words only, so a publisher name that contains a word is not a hit.
-        if re.search(rf"\b{re.escape(phrase)}\b", body):
-            issues.append(f"Forbidden phrase found: '{phrase}'")
+    """No promotional phrases, outside the Sources table (publisher names may contain them)."""
+    lines = [line for line in brief.splitlines() if not line.strip().startswith("|")]
+    text = "\n".join(lines).lower()
+    issues = [
+        f"Forbidden phrase found: '{label}'"
+        for label, pattern in FORBIDDEN_PHRASES
+        if re.search(rf"\b(?:{pattern})\b", text)
+    ]
+    sections = split_sections(brief)
+    evidence = "\n".join(sections.get(n, "") for n in (1, 2, 3)).lower()
+    issues += [
+        f"Forbidden phrase in sections 1-3: '{label}'"
+        for label, pattern in FORBIDDEN_AS_EVIDENCE
+        if re.search(rf"\b(?:{pattern})", evidence)
+    ]
     return issues
 
 
-def check_excluded_sources(
-    brief: str,
-    triage_results: list[TriageResult],
-) -> list[str]:
-    """Excluded sources must not be cited as support, but must appear in the Sources table."""
+_DATED_RE = re.compile(r"\b(?:19|20)\d\d\b|\bfy\s*'?\d\d|historical|at that time", re.IGNORECASE)
+
+
+def check_source_use(brief: str, triage_results: list[TriageResult]) -> list[str]:
+    """Sections 1-3 must not rest on excluded or promotional sources, or on old ones
+    without saying how old the information is."""
+    excluded = {t.doc_id for t in triage_results if t.usable == Usability.EXCLUDED}
+    promotional = {
+        t.doc_id
+        for t in triage_results
+        if t.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL)
+    }
+    stale = {t.doc_id for t in triage_results if t.is_stale}
     issues = []
-    excluded_ids = {t.doc_id for t in triage_results if t.usable == Usability.EXCLUDED}
-
-    for eid in excluded_ids:
-        # Should not be cited in sections 1-3
-        sections_1_to_3 = brief
-        sources_idx = brief.find("## 5. Sources")
-        if sources_idx > 0:
-            sections_1_to_3 = brief[:sources_idx]
-        if f"[{eid}]" in sections_1_to_3:
-            # Check if it's in the open questions or sources section (ok there)
-            open_q_idx = brief.find("## 4. Open questions")
-            if open_q_idx > 0 and brief.find(f"[{eid}]") < open_q_idx:
-                issues.append(f"Excluded source {eid} cited as support in sections 1-3")
-
-        # Should appear in Sources table
-        if sources_idx > 0:
-            sources_section = brief[sources_idx:]
-            if eid not in sources_section:
-                issues.append(f"Excluded source {eid} missing from Sources table")
-
-    return issues
-
-
-def check_headings(brief: str) -> list[str]:
-    """All 5 required headings must exist in order."""
-    issues = []
-    last_pos = -1
-    for heading in REQUIRED_HEADINGS:
-        pos = brief.find(heading)
-        if pos == -1:
-            issues.append(f"Missing heading: {heading}")
-        elif pos < last_pos:
-            issues.append(f"Heading out of order: {heading}")
-        else:
-            last_pos = pos
-    return issues
-
-
-def check_word_count(brief: str) -> list[str]:
-    """Body text should be 300-520 words."""
-    issues = []
-    # Strip the title and sources table for word count
-    body = brief
-    sources_idx = brief.find("## 5. Sources")
-    if sources_idx > 0:
-        body = brief[:sources_idx]
-    # Remove markdown formatting
-    body = re.sub(r"[#*|_\[\](){}]", " ", body)
-    words = len(body.split())
-    if words < 300:
-        issues.append(f"Brief may be too short: ~{words} words (target 350-450)")
-    elif words > 520:
-        issues.append(f"Brief may be too long: ~{words} words (target 350-450)")
+    sections = split_sections(brief)
+    for number in (1, 2, 3):
+        section = sections.get(number, "")
+        cited = cited_ids(section)
+        for sid in sorted(cited & excluded):
+            issues.append(f"Excluded source {sid} cited as support in section {number}")
+        for sid in sorted(cited & promotional - excluded):
+            issues.append(f"Promotional source {sid} cited as support in section {number}")
+        for sentence in _sentences(section):
+            for sid in sorted(cited_ids(sentence) & stale):
+                if not _DATED_RE.search(sentence):
+                    issues.append(
+                        f"Old source {sid} cited in section {number} without the date of its "
+                        f"information: '{sentence[:80]}'"
+                    )
     return issues
 
 
 def check_all_sources_in_table(brief: str, all_ids: set[str]) -> list[str]:
-    """Every document in the pack should appear in the Sources table."""
-    issues = []
-    sources_idx = brief.find("## 5. Sources")
-    if sources_idx < 0:
+    """Every document in the pack must have its own row in the Sources table."""
+    match = re.search(r"^## 5\. Sources", brief, re.MULTILINE)
+    if not match:
         return ["Sources section missing"]
-    sources_section = brief[sources_idx:]
-    for sid in sorted(all_ids):
-        if sid not in sources_section:
-            issues.append(f"Source {sid} missing from Sources table")
-    return issues
+    rows = re.findall(r"^\s*\|\s*[\[*]*(S\d+)\b", brief[match.start() :], re.MULTILINE)
+    return [
+        f"Source {sid} missing from Sources table"
+        for sid in sorted(all_ids - set(rows), key=lambda s: int(s[1:]))
+    ]
+
+
+def check_word_count(brief: str) -> list[str]:
+    """Body text must be within the word limits."""
+    words = count_words(brief)
+    low, high = WORD_LIMITS
+    if low <= words <= high:
+        return []
+    problem = "short" if words < low else "long"
+    return [f"Brief is too {problem}: {words} words (target {WORD_TARGET[0]}-{WORD_TARGET[1]})"]
 
 
 _CATEGORY_TERMS = {
     MaterialCategory.AUDITOR_EVENT: r"auditor",
-    MaterialCategory.RELATED_PARTY: r"related[- ]part|promoter|inter[- ]?corporate",
-    MaterialCategory.CONTINGENT_LIABILITY: r"demand|contingent|claim|litigation|arbitration",
-    MaterialCategory.ONE_OFF_ITEM: r"one[- ]?off|one[- ]time|exceptional|non[- ]recurring",
-    MaterialCategory.REGULATORY_ACTION: r"regulat|penalt|order",
+    MaterialCategory.RELATED_PARTY: r"related[- ]part|promoter|director|inter[- ]?corporate",
+    MaterialCategory.CONTINGENT_LIABILITY: (
+        r"contingent|(?:tax|gst|duty) .{0,20}demand|demand (?:order|notice)|show[- ]cause"
+        r"|claim against|litigation|arbitration"
+    ),
+    MaterialCategory.ONE_OFF_ITEM: (
+        r"one[- ]?off|one[- ]time|exceptional|non[- ]recurring|impairment|write[- ]?off|sale of"
+    ),
+    MaterialCategory.REGULATORY_ACTION: (
+        r"regulator|penalt|\bfined?\b|sebi|closure|warning|restrict|suspen"
+    ),
 }
 
 
-def _number_forms(item: MaterialItem) -> set[str]:
-    """The item's figure as written, and converted to crore when given in lakh etc."""
-    from .reconcile import _parse_numeric, _quantity
+def _states(figure: Figure, wanted: Quantity) -> bool:
+    """Whether a figure in the brief is the wanted one, however it is written.
 
-    forms = set()
-    raw = _parse_numeric(item.fact.value)
-    if raw is not None:
-        forms.add(f"{abs(raw):g}")
-    q = _quantity(item.fact)
-    if q.kind == "inr" and q.value is not None:
-        forms.add(f"{abs(round(q.value, 2)):g}")
-    return forms
+    A figure may be shown with fewer decimals than its source, but not more precisely.
+    """
+    q = figure.quantity
+    if q.value is None or wanted.value is None:
+        return False
+    if q.kind != wanted.kind and figure.has_unit and wanted.kind not in ("", "none"):
+        return False
+    slack = max(q.tolerance, 1e-9) if q.tolerance >= wanted.tolerance else 1e-9
+    return abs(abs(q.value) - abs(wanted.value)) <= slack * 1.0001
 
 
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
-    """Each material item must appear in sections 1-4: by its figure if it has one,
-    otherwise by a term for its category."""
+    """Each material item must appear in the Bear case or Open questions: by its figure
+    if it has one, otherwise by a term for its category."""
+    sections = split_sections(brief)
+    text = f"{sections.get(3, '')}\n{sections.get(4, '')}"
+    figures = figures_in(text)
     issues = []
-    sources_idx = brief.find("## 5. Sources")
-    body = brief[:sources_idx] if sources_idx > 0 else brief
-    body = re.sub(r"(?<=\d),(?=\d)", "", body).lower()
     for item in items:
-        forms = _number_forms(item)
-        if forms:
-            found = any(re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", body) for n in forms)
+        f = item.fact
+        wanted = quantity(f.value, f.unit)
+        if wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
+            found = any(_states(figure, wanted) for figure in figures)
         else:
-            found = bool(re.search(_CATEGORY_TERMS[item.category], body))
+            found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
         if not found:
-            f = item.fact
             issues.append(
-                f"Material item missing from the brief ({item.category.value}): "
-                f"{f.statement} [{f.source_id}]"
+                f"Material item missing from the Bear case and Open questions "
+                f"({item.category.value}): {f.statement} [{f.source_id}]"
             )
+    return issues
+
+
+def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
+    """Every figure a fact supports: its value, and any other in its verified quote."""
+    found = [quantity(fact.value, fact.unit)]
+    found += [f.quantity for f in figures_in(fact.value)]
+    found += [f.quantity for f in figures_in(fact.quote)]
+    return [q for q in found if q.value is not None]
+
+
+def check_figures(
+    brief: str,
+    facts: list[VerifiedFact],
+    own_calcs: list[ExtractedFact],
+) -> list[str]:
+    """Every figure must come from the facts.
+
+    Sections 1-3: from a current (or historical) fact of a source cited in the same
+    sentence, or from one of our calculations, labelled as such. Open questions may also
+    use figures that lost a conflict.
+    """
+    usable: dict[str, list[Quantity]] = {}
+    everything: list[Quantity] = []
+    for vf in facts:
+        known = _known_quantities(vf.fact)
+        everything += known
+        if vf.preferred or vf.is_historical:
+            usable.setdefault(vf.fact.source_id, []).extend(known)
+    calculated = [quantity(c.value, c.unit) for c in own_calcs]
+    in_calculations = [f.quantity for c in own_calcs for f in figures_in(c.statement)]
+    all_usable = [q for known in usable.values() for q in known]
+
+    issues = []
+    sections = split_sections(brief)
+    for number in (1, 2, 3, 4):
+        for sentence in _sentences(sections.get(number, "")):
+            # Brackets that explain a term may contain a number ("one hundredth of 1%").
+            text = re.sub(r"\((?![^()]*[₹$])[^()]*\b(?:means|equals?|=)[^()]*\)", " ", sentence)
+            cited = [q for sid in cited_ids(sentence) for q in usable.get(sid, [])]
+            labelled = "our calculation" in sentence.lower()
+            for figure in figures_in(text):
+                value = figure.quantity.value
+                if value is None or (
+                    not figure.has_unit and value == int(value) and (value <= 31 or value == 100)
+                ):
+                    continue  # "3 plants", or "divided by 100" in an explanation
+                where = f"in section {number}: '{sentence[:80]}'"
+                if any(_states(figure, q) for q in (cited if number < 4 else everything)):
+                    continue
+                if any(_states(figure, q) for q in calculated + in_calculations):
+                    if labelled or number == 4:
+                        continue
+                    issues.append(
+                        f"Figure {figure.text} must be labelled (our calculation) {where}"
+                    )
+                elif number == 4:
+                    issues.append(f"Figure {figure.text} is not in the facts, {where}")
+                elif any(_states(figure, q) for q in all_usable):
+                    issues.append(f"Figure {figure.text} is not from the source cited {where}")
+                elif any(_states(figure, q) for q in everything):
+                    issues.append(
+                        f"Figure {figure.text} was replaced or rejected, but used {where}"
+                    )
+                else:
+                    issues.append(f"Figure {figure.text} is not in the facts, {where}")
     return issues
 
 
@@ -201,73 +315,94 @@ def code_verify(
     triage_results: list[TriageResult],
     all_source_ids: set[str],
     material_items: list[MaterialItem] | None = None,
+    facts: list[VerifiedFact] | None = None,
+    own_calcs: list[ExtractedFact] | None = None,
 ) -> list[str]:
-    """Run all code-based verification checks."""
-    issues = []
-    issues.extend(check_headings(brief))
-    issues.extend(check_citations(brief, all_source_ids))
-    issues.extend(check_sentences_tagged(brief))
-    issues.extend(check_forbidden_phrases(brief))
-    issues.extend(check_excluded_sources(brief, triage_results))
-    issues.extend(check_word_count(brief))
-    issues.extend(check_all_sources_in_table(brief, all_source_ids))
-    issues.extend(check_material_items(brief, material_items or []))
+    """Run all code-based verification checks. Figures are checked when facts are given."""
+    issues = check_headings(brief)
+    issues += check_citations(brief, all_source_ids)
+    issues += check_tags(brief)
+    issues += check_forbidden_phrases(brief)
+    issues += check_source_use(brief, triage_results)
+    issues += check_word_count(brief)
+    issues += check_all_sources_in_table(brief, all_source_ids)
+    issues += check_material_items(brief, material_items or [])
+    if facts is not None:
+        issues += check_figures(brief, facts, own_calcs or [])
     return issues
 
 
-def llm_critic(brief: str) -> list[str]:
-    """Use the LLM critic to check tone, attribution, and unsupported claims."""
-    critic_prompt = (PROMPTS_DIR / "critic.md").read_text(encoding="utf-8")
-    response = call_llm(
-        critic_prompt,
-        f"Review this research brief:\n\n{brief}",
-        temperature=TEMPERATURE["critic"],
-    )
-    # Parse the critic's response into a list of issues
-    issues = []
-    for line in response.strip().splitlines():
-        line = line.strip()
-        cleaned = line.lstrip("-* ").strip().upper()
-        if cleaned.startswith("PASS") or cleaned.startswith("NO ISSUES"):
-            break
-        if line and (line.startswith("-") or line.startswith("*")):
-            issues.append(line.lstrip("-* ").strip())
-    return issues
+# --- critic and repair -----------------------------------------------------------------
+
+
+def llm_critic(brief: str, evidence: str = "") -> list[str]:
+    """Use the LLM critic to check tone, attribution, and unsupported claims.
+
+    `evidence` is the data the writer worked from. Raises LLMError if there is no
+    usable verdict: silence is not a pass.
+    """
+    prompt = (PROMPTS_DIR / "critic.md").read_text(encoding="utf-8")
+    payload = f"Review this research brief:\n\n<brief>\n{brief}\n</brief>"
+    if evidence:
+        payload += f"\n\nThe data the writer was given:\n\n<evidence>\n{evidence}\n</evidence>"
+    reply = call_llm_json(prompt, payload, temperature=TEMPERATURE["critic"])
+    if isinstance(reply, list) and len(reply) == 1:
+        reply = reply[0]
+    if not isinstance(reply, dict) or not isinstance(reply.get("defects"), list):
+        raise LLMError("the reply was not in the expected format")
+    defects = [str(d).strip() for d in reply["defects"] if d and str(d).strip()]
+    if not defects and reply.get("passed") is not True:
+        return ["The critic rejected the brief without giving a reason"]
+    return defects
 
 
 def verify_and_repair(
     brief: str,
     triage_results: list[TriageResult],
     all_source_ids: set[str],
-    repair_fn,
+    repair_fn: Callable[[str, list[str]], str],
     max_repairs: int = 2,
     material_items: list[MaterialItem] | None = None,
+    facts: list[VerifiedFact] | None = None,
+    own_calcs: list[ExtractedFact] | None = None,
+    evidence: str = "",
 ) -> tuple[str, list[str], int]:
-    """Run verification, attempt repairs if needed. Returns (brief, issues, repair_count)."""
-    repair_count = 0
+    """Check the brief and ask for repairs. Returns (best draft, its open issues, repairs).
 
-    for attempt in range(max_repairs + 1):
-        code_issues = code_verify(brief, triage_results, all_source_ids, material_items)
-        llm_issues = []
+    The best draft has the fewest code issues, then the fewest critic issues. If the
+    critic could not run, that is reported as an issue: the brief was not fully checked.
+    """
+    best: tuple[tuple[int, int], str, list[str]] | None = None
+    repairs = 0
+    while True:
+        code_issues = code_verify(
+            brief, triage_results, all_source_ids, material_items, facts, own_calcs
+        )
+        unchecked: list[str] = []
+        critic_issues: list[str] = []
         try:
-            llm_issues = llm_critic(brief)
-        except Exception as e:
-            logger.warning("LLM critic failed: %s", e)
+            critic_issues = [f"Critic: {i}" for i in llm_critic(brief, evidence)]
+        except LLMError as e:
+            logger.warning("The critic did not run: %s", e)
+            unchecked = [f"The critic did not run, so tone and attribution are unchecked: {e}"]
 
-        all_issues = code_issues + llm_issues
-        if not all_issues:
-            logger.info("Verification passed (attempt %d)", attempt + 1)
-            return brief, [], repair_count
-
-        logger.warning("Verification found %d issues (attempt %d)", len(all_issues), attempt + 1)
-        for issue in all_issues:
+        to_fix = code_issues + critic_issues
+        score = (len(code_issues), len(critic_issues) + len(unchecked))
+        if best is None or score < best[0]:
+            best = (score, brief, to_fix + unchecked)
+        if not to_fix:
+            logger.info("No defects to repair in draft %d", repairs + 1)
+            break
+        logger.warning("Draft %d has %d issues", repairs + 1, len(to_fix))
+        for issue in to_fix:
             logger.warning("  - %s", issue)
+        if repairs == max_repairs:
+            break
+        try:
+            brief = repair_fn(brief, to_fix)
+        except LLMError as e:
+            logger.warning("Repair failed, keeping the best draft so far: %s", e)
+            break
+        repairs += 1
 
-        if attempt < max_repairs:
-            # Feed issues back to the writer for repair
-            repair_count += 1
-            brief = repair_fn(brief, all_issues)
-        else:
-            logger.warning("Max repair attempts reached, returning best version")
-
-    return brief, code_issues, repair_count
+    return best[1], best[2], repairs

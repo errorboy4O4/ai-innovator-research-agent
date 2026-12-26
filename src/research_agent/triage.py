@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import logging
+import re
+from collections import Counter
+from enum import Enum
 
-from .config import PROMPTS_DIR, STALE_CUTOFF_DAYS, TEMPERATURE
+from .config import PROMPTS_DIR, SOURCE_PRIORITY, STALE_CUTOFF_DAYS, TEMPERATURE
 from .llm import call_llm_json
 from .models import (
     Reliability,
@@ -26,7 +29,8 @@ def _build_payload(doc: SanitisedDocument, ticker: str, company_name: str) -> st
     if doc.findings:
         findings_text = "\n\nSanitiser findings:\n"
         for f in doc.findings:
-            findings_text += f"- {f.kind.value}: {f.excerpt}\n"
+            # The excerpt is attacker-written, so only the kind and place are passed on.
+            findings_text += f"- {f.kind.value} in {f.location}\n"
 
     return f"""Target ticker: {ticker}
 Target company name: {company_name}
@@ -44,23 +48,78 @@ Age in days: {doc.age_days}
 </document>"""
 
 
-def _parse_triage_response(doc_id: str, data: dict) -> TriageResult:
+def _choice(enum: type[Enum], value: object, fallback: Enum) -> Enum:
+    """The enum member named by a model reply, ignoring case and spacing."""
+    name = str(value or "").strip().lower().replace(" ", "_").replace("-", "_")
+    return enum(name) if name in {member.value for member in enum} else fallback
+
+
+def _parse_triage_response(doc_id: str, data: object) -> TriageResult:
+    """Read the model's reply. Anything missing or odd lowers trust, never raises it."""
+    if isinstance(data, list) and len(data) == 1:
+        data = data[0]
+    if not isinstance(data, dict):
+        data = {}
+    match = data.get("entity_match")
+    if isinstance(match, str):
+        match = {"true": True, "yes": True, "false": False, "no": False}.get(match.strip().lower())
+    reason = str(data.get("reason") or "")
+    if not isinstance(match, bool):
+        logger.warning("%s: triage did not say whether the entity matches; excluding", doc_id)
+        match, reason = False, "Triage gave no usable answer, so the document was not used"
     return TriageResult(
         doc_id=doc_id,
-        entity_match=data.get("entity_match", True),
-        entity_note=data.get("entity_note", ""),
-        source_class=SourceClass(data.get("source_class", "news")),
-        reliability=Reliability(data.get("reliability", "medium")),
-        is_stale=False,
-        usable=Usability(data.get("usable", "full")),
-        reason=data.get("reason", ""),
+        entity_match=match,
+        entity_note=str(data.get("entity_note") or ""),
+        source_class=_choice(SourceClass, data.get("source_class"), SourceClass.NEWS),
+        reliability=_choice(Reliability, data.get("reliability"), Reliability.LOW),
+        usable=_choice(Usability, data.get("usable"), Usability.LIMITED),
+        reason=reason,
     )
+
+
+# What the pack's own front matter says a document is. Checked in order.
+_DECLARED_CLASSES = [
+    (SourceClass.BLOG, r"\b(blog|forum|social|tips?|post|tweet|message board)\b"),
+    (SourceClass.NEWS, r"\b(news|article|media report|magazine)\b"),
+    (SourceClass.THIRD_PARTY, r"\b(rating|ratings|broker\w*|analyst|research)\b"),
+    (SourceClass.OFFICIAL_TRANSCRIPT, r"\b(transcript|earnings call|concall)\b"),
+    (
+        SourceClass.OFFICIAL_FILING,
+        r"\b(filing|press release|announcement|disclosure|annual report|results|prospectus)\b",
+    ),
+]
+
+
+def _declared_class(doc_type: str) -> SourceClass:
+    text = doc_type.lower()
+    for source_class, pattern in _DECLARED_CLASSES:
+        if re.search(pattern, text):
+            return source_class
+    return SourceClass.NEWS
+
+
+def _limit_source_class(result: TriageResult, doc: SanitisedDocument) -> None:
+    """The model may lower a document's authority but not raise it above what the front
+    matter says, because the source class decides which figure wins a conflict."""
+    declared = _declared_class(doc.doc_type)
+    if SOURCE_PRIORITY[result.source_class.value] <= SOURCE_PRIORITY[declared.value]:
+        if result.source_class != declared:
+            logger.info(
+                "%s: source class %s changed to %s (front matter: %s)",
+                doc.id,
+                result.source_class.value,
+                declared.value,
+                doc.doc_type,
+            )
+        result.source_class = declared
 
 
 def _apply_overrides(result: TriageResult, doc: SanitisedDocument) -> TriageResult:
     """Hard code overrides: deterministic staleness, injection limits, entity exclusion."""
     result.is_stale = doc.age_days > STALE_CUTOFF_DAYS
     result.published = doc.published
+    _limit_source_class(result, doc)
 
     if result.is_stale:
         if result.usable == Usability.FULL:
@@ -89,18 +148,20 @@ def _apply_overrides(result: TriageResult, doc: SanitisedDocument) -> TriageResu
     return result
 
 
-def infer_company_name(docs: list[SanitisedDocument]) -> str:
-    """Infer the company name from the primary filing documents."""
-    # Look for the company name in official filings first
-    for doc in docs:
-        if "filing" in doc.doc_type.lower() or "press release" in doc.doc_type.lower():
-            # Look for patterns like "Company Ltd" or "Company Limited"
-            import re
+_COMPANY_RE = re.compile(
+    r"\b((?:[A-Z0-9][\w.'-]*|&)(?:[ \t]+(?:[A-Z0-9][\w.'-]*|&|and|of)){0,6}?"
+    r"[ \t]+(?:Ltd|LTD|Limited|LIMITED))\b"
+)
 
-            match = re.search(r"([\w\s]+(?:Ltd|Limited))\s*\(", doc.body)
-            if match:
-                return match.group(1).strip()
-    return ""
+
+def infer_company_name(docs: list[SanitisedDocument]) -> str:
+    """The company named most often in the pack's official filings."""
+    names: Counter[str] = Counter()
+    for doc in docs:
+        if _declared_class(doc.doc_type) == SourceClass.OFFICIAL_FILING:
+            text = re.sub(r"[*_`#]", "", f"{doc.source}\n{doc.body}")
+            names.update(_COMPANY_RE.findall(text))
+    return names.most_common(1)[0][0] if names else ""
 
 
 def triage_document(

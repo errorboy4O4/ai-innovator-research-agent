@@ -64,6 +64,7 @@ class SourceClass(str, Enum):
     OFFICIAL_FILING = "official_filing"
     OFFICIAL_TRANSCRIPT = "official_transcript"
     NEWS = "news"
+    THIRD_PARTY = "third_party"  # credit rating agencies, brokers, researchers
     BLOG = "blog"
     PROMOTIONAL = "promotional"
 
@@ -129,21 +130,29 @@ class VerifiedFact(BaseModel):
 
 
 class PipelineTrace(BaseModel):
-    """Full trace of a pipeline run for reproducibility."""
+    """Full trace of a pipeline run, enough to audit the brief it produced."""
 
     ticker: str
     as_of: str
     model: str
     variant: str
     timestamp: str
+    # "completed", or "failed" with the stage and error.
+    status: str = "running"
+    failed_stage: str | None = None
+    error: str | None = None
     documents_loaded: int = 0
     findings: list[Finding] = Field(default_factory=list)
     triage_results: list[TriageResult] = Field(default_factory=list)
     facts_extracted: int = 0
     facts_dropped: int = 0
+    facts: list[VerifiedFact] = Field(default_factory=list)
     conflicts: list[ConflictRecord] = Field(default_factory=list)
+    own_calculations: list[ExtractedFact] = Field(default_factory=list)
     material_items: list[str] = Field(default_factory=list)
-    verification_passed: bool = False
+    material_items_left_out: list[str] = Field(default_factory=list)
+    # None when the variant has no verification stage.
+    verification_passed: bool | None = None
     verification_issues: list[str] = Field(default_factory=list)
     repair_attempts: int = 0
     brief_word_count: int = 0
