@@ -70,10 +70,18 @@ def _format_triage_table(triage_results: list[TriageResult], docs: list[Sanitise
     return "\n".join(lines)
 
 
+def _owner(fact: ExtractedFact) -> str:
+    """Whose figure it is, if not the company's."""
+    return f" of {_cell(fact.entity)}" if fact.entity else ""
+
+
 def _format_fact(vf: VerifiedFact) -> str:
     f = vf.fact
     period = f" ({_cell(f.period)})" if f.period else ""
-    line = f"- [{f.source_id}] {_cell(f.metric)}: {_figure(f)}{period} [{f.fact_type.value}]"
+    line = (
+        f"- [{f.source_id}] {_cell(f.metric)}{_owner(f)}: {_figure(f)}{period} "
+        f"[{f.fact_type.value}]"
+    )
     return line
 
 

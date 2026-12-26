@@ -110,6 +110,8 @@ class ExtractedFact(BaseModel):
     status: FactStatus = FactStatus.CURRENT
     # Optional materiality hint from extraction (see materiality.MaterialCategory).
     flag: str = ""
+    # The other company the figure is about, such as a subsidiary; empty for the company.
+    entity: str = ""
 
 
 class ConflictRecord(BaseModel):

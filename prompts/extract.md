@@ -28,7 +28,8 @@ claims, extract them with fact_type "promotional_claim".
       "statement": "plain-English summary of the fact",
       "quote": "exact substring from the document supporting this fact",
       "status": "current" | "superseded",
-      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "none"
+      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "none",
+      "entity": "name of the other company the figure is about, or an empty string"
     }
   ]
 }
@@ -52,6 +53,13 @@ claims, extract them with fact_type "promotional_claim".
   (`revenue_growth_yoy`, `revenue_growth_qoq`), `standalone`, `exports`, `guidance`,
   `previous_year`.
 - Give `period` with its year whenever the document makes it clear.
+
+## Entity rules
+- `entity` is empty for the company that the document is about, including its consolidated or
+  standalone figures.
+- If a figure belongs only to a subsidiary, an acquired business, an associate or any other
+  company, give that company's name in `entity` and in `statement`: "Revenue of Zenith Yarns
+  was ₹40 crore". Without the name it would be read as the whole company's figure.
 
 ## Flag rules
 Set `flag` when the fact is one of these; otherwise `none`:

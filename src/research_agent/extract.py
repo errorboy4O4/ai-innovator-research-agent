@@ -9,6 +9,7 @@ import logging
 import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
+from .entities import assign_entities
 from .figures import NUMBER, normalise_text, strip_dates_and_tags
 from .llm import call_llm_json
 from .metrics import metric_key
@@ -21,6 +22,7 @@ from .models import (
     TriageResult,
     Usability,
 )
+from .triage import infer_company_name
 
 logger = logging.getLogger(__name__)
 
@@ -240,6 +242,7 @@ def _parse_facts(doc_id: str, data: object) -> list[ExtractedFact]:
                 quote=_text(item.get("quote")),
                 status=FactStatus.SUPERSEDED if status in _SUPERSEDED_WORDS else FactStatus.CURRENT,
                 flag=_text(item.get("flag")),
+                entity=_text(item.get("entity")),
             )
         )
     return facts
@@ -278,8 +281,9 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
 def extract_all(
     docs: list[SanitisedDocument],
     triage_results: list[TriageResult],
+    ticker: str = "",
 ) -> tuple[list[ExtractedFact], int]:
-    """Extract facts from all usable documents."""
+    """Extract facts from all usable documents, and note which are about another company."""
     triage_by_id = {t.doc_id: t for t in triage_results}
     all_facts: list[ExtractedFact] = []
     total_dropped = 0
@@ -293,4 +297,5 @@ def extract_all(
         all_facts.extend(facts)
         total_dropped += dropped
 
+    assign_entities(all_facts, docs, infer_company_name(docs, ticker))
     return all_facts, total_dropped

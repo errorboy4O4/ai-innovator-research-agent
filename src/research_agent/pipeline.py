@@ -59,7 +59,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
     trace.triage_results = triage_results
 
     stage("extract")
-    facts, trace.facts_dropped = extract_all(docs, triage_results)
+    facts, trace.facts_dropped = extract_all(docs, triage_results, trace.ticker)
     trace.facts_extracted = len(facts)
     if not facts:
         raise RuntimeError(
