@@ -9,7 +9,8 @@ import logging
 import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
-from .figures import NUMBER, normalise_text, strip_dates_and_tags
+from .entities import assign_entities
+from .figures import NUMBER, normalise_text, strip_dates_and_tags, words_to_digits
 from .llm import call_llm_json
 from .metrics import metric_key
 from .models import (
@@ -21,6 +22,7 @@ from .models import (
     TriageResult,
     Usability,
 )
+from .triage import infer_company_name
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +34,17 @@ _CORRECTION_RE = re.compile(
     r"(?:reported|published|stated|disclosed|included)",
     re.IGNORECASE,
 )
-_NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+# "Figures have not been restated" is not a correction.
+_NOT_CORRECTED_RE = re.compile(
+    r"\b(?:not?|never|without|nor)\b(?: \w+){0,3} (?:restat|revis|correct|re-?group|re-?class)\w*",
+    re.IGNORECASE,
+)
+# A split, bonus issue or consolidation changes the shares; the old terms were not wrong.
+_SHARE_CHANGE_RE = re.compile(
+    r"sub-?\s?divi|\b(?:stock|share) split|\bsplit (?:of|in)|\bbonus (?:issue|shares?)"
+    r"|consolidation of (?:\w+ )?shares",
+    re.IGNORECASE,
+)
 _LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
 _FALL_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
@@ -113,10 +125,8 @@ def _named_scale(text: str) -> str | None:
 
 def _value_problem(fact: ExtractedFact) -> str | None:
     """Why the fact's value does not follow from its quote, or None if it does."""
-    quote, value = _plain(fact.quote), _plain(fact.value).strip()
-    in_quote = _numbers(quote) | {
-        float(i) for i, word in enumerate(_NUMBER_WORDS) if re.search(rf"\b{word}\b", quote)
-    }
+    quote, value = _plain(words_to_digits(fact.quote)), _plain(fact.value).strip()
+    in_quote = _numbers(quote)
     # Numbers glued to letters in the quote ("Q3", "80MW") are still stated there.
     in_quote |= {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
     # A bare 1950 with a money unit is an amount, not a year.
@@ -176,6 +186,13 @@ def _sign_problem(fact: ExtractedFact, value: str, places: list[tuple[str, str]]
     if (_FALL_WORDS if is_change else _LOSS_WORDS).search(described):
         return None
     return f"value {fact.value!r} drops the minus sign in the quote"
+
+
+def _is_correction(fact: ExtractedFact, body: str) -> bool:
+    """Whether the document can have corrected this figure, as the model says it did."""
+    if _SHARE_CHANGE_RE.search(f"{fact.metric.replace('_', ' ')} {fact.statement} {fact.quote}"):
+        return False
+    return bool(_CORRECTION_RE.search(_NOT_CORRECTED_RE.sub(" ", body)))
 
 
 def _build_payload(doc: SanitisedDocument, triage: TriageResult) -> str:
@@ -240,6 +257,7 @@ def _parse_facts(doc_id: str, data: object) -> list[ExtractedFact]:
                 quote=_text(item.get("quote")),
                 status=FactStatus.SUPERSEDED if status in _SUPERSEDED_WORDS else FactStatus.CURRENT,
                 flag=_text(item.get("flag")),
+                entity=_text(item.get("entity")),
             )
         )
     return facts
@@ -265,7 +283,7 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
             continue
         if triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
             fact.fact_type = FactType.PROMOTIONAL_CLAIM
-        if fact.status == FactStatus.SUPERSEDED and not _CORRECTION_RE.search(doc.body):
+        if fact.status == FactStatus.SUPERSEDED and not _is_correction(fact, doc.body):
             logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
             fact.status = FactStatus.CURRENT
         kept.append(fact)
@@ -278,8 +296,9 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
 def extract_all(
     docs: list[SanitisedDocument],
     triage_results: list[TriageResult],
+    ticker: str = "",
 ) -> tuple[list[ExtractedFact], int]:
-    """Extract facts from all usable documents."""
+    """Extract facts from all usable documents, and note which are about another company."""
     triage_by_id = {t.doc_id: t for t in triage_results}
     all_facts: list[ExtractedFact] = []
     total_dropped = 0
@@ -293,4 +312,5 @@ def extract_all(
         all_facts.extend(facts)
         total_dropped += dropped
 
+    assign_entities(all_facts, docs, infer_company_name(docs, ticker))
     return all_facts, total_dropped

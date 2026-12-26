@@ -9,7 +9,7 @@ from .config import PROMPTS_DIR, TEMPERATURE
 from .figures import display, parse_numeric
 from .llm import call_llm
 from .materiality import MaterialItem
-from .metrics import metric_key, signed_quantity
+from .metrics import fact_quantity, metric_key, signed_quantity
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -70,11 +70,20 @@ def _format_triage_table(triage_results: list[TriageResult], docs: list[Sanitise
     return "\n".join(lines)
 
 
+def _owner(fact: ExtractedFact) -> str:
+    """Whose figure it is, if not the company's."""
+    return f" of {_cell(fact.entity)}" if fact.entity else ""
+
+
 def _format_fact(vf: VerifiedFact) -> str:
     f = vf.fact
     period = f" ({_cell(f.period)})" if f.period else ""
-    line = f"- [{f.source_id}] {_cell(f.metric)}: {_figure(f)}{period} [{f.fact_type.value}]"
-    return line
+    # A value such as "changed" or "not decided" means little without its sentence.
+    meaning = f" -- {_cell(f.statement)}" if fact_quantity(f).value is None else ""
+    return (
+        f"- [{f.source_id}] {_cell(f.metric)}{_owner(f)}: {_figure(f)}{period}{meaning} "
+        f"[{f.fact_type.value}]"
+    )
 
 
 def _format_claim(vf: VerifiedFact) -> str:
@@ -93,12 +102,12 @@ def _format_replaced(vf: VerifiedFact, by_id: dict[str, ExtractedFact]) -> str:
     return f"{_format_fact(vf)}: {note}"
 
 
-def _format_conflicts(conflicts: list[ConflictRecord]) -> str:
+def _format_conflicts(conflicts: list[ConflictRecord], title: str = "Conflict") -> str:
     if not conflicts:
         return "No conflicts detected."
     lines = []
     for c in conflicts:
-        lines.append(f"\nConflict: {_cell(c.metric)} ({_cell(c.period)})")
+        lines.append(f"\n{title}: {_cell(c.metric)} ({_cell(c.period)})")
         for f in c.facts:
             preferred = " <- PREFERRED" if f.fact_id == c.preferred_fact_id else ""
             lines.append(f"  - [{f.source_id}] {_figure(f)}{preferred}")
@@ -160,7 +169,11 @@ def build_writer_payload(
     claims = [vf for vf in preferred if vf.fact.fact_type == FactType.MANAGEMENT_CLAIM]
     figures = [vf for vf in preferred if vf.fact.fact_type != FactType.MANAGEMENT_CLAIM]
     historical = [vf for vf in facts if vf.is_historical]
-    replaced = [vf for vf in facts if not vf.preferred and not vf.is_historical]
+    replaced = [
+        vf for vf in facts if not (vf.preferred or vf.is_historical or vf.is_unlabelled_adjusted)
+    ]
+    disagreements = [c for c in conflicts if not c.different_measures]
+    measures = [c for c in conflicts if c.different_measures]
 
     old = {t.doc_id: t.published for t in triage_results if t.is_stale}
 
@@ -196,8 +209,13 @@ def build_writer_payload(
     )
     parts.append(
         "## Conflicts detected\n"
-        + (_format_conflicts(conflicts) if reconciled else "Not checked in this run.")
+        + (_format_conflicts(disagreements) if reconciled else "Not checked in this run.")
     )
+    if measures:
+        parts.append(
+            "## Different measures (the sources do not disagree; say which measure each figure is)"
+            + _format_conflicts(measures, "Two measures")
+        )
     parts.append(
         section(
             "Superseded facts (never use as current; mention in Open questions if material)",

@@ -117,6 +117,10 @@ def metric_key(fact: ExtractedFact) -> str:
     kind = fact_quantity(fact).kind
     m = re.sub(r"[\s-]+", "_", fact.metric.strip().lower())
     m = re.sub(r"_?consolidated_?", "_", m).strip("_")
+    owner = re.sub(r"\W+", "_", fact.entity.lower()).strip("_")
+    if owner:
+        # "orvane_revenue" and "revenue", both of Orvane Fabrics, are one metric.
+        m = re.sub(rf"(^|_)(?:{owner}|{owner.partition('_')[0]})(?=_|$)", "", m).strip("_") or m
     words = set(m.split("_"))
     base = _base_metric(m)
     context = f"{fact.unit} {fact.value} {fact.statement}".lower()
@@ -143,7 +147,7 @@ def metric_key(fact: ExtractedFact) -> str:
             if not _YOY_TEXT.search(context) or "qoq" in words:
                 suffix = "_change_qoq"
         base = re.sub(r"_change$", "", base)
-    return f"{prefix}{base}{suffix}"
+    return f"{owner}_{prefix}{base}{suffix}" if owner else f"{prefix}{base}{suffix}"
 
 
 _CLAUSE_RE = re.compile(

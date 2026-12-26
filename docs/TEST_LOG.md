@@ -6,7 +6,7 @@ This document records the evaluation of the AI Research Agent against 13 traps i
 > - **Self-graded, except the blind evaluation.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in either.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **Only the blind evaluation describes the current code** (`33e51dd`, 26 Dec 2026). There, the full pipeline is not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
+> - **No score describes the current code.** The newest one, the blind evaluation, describes `33e51dd` (26 Dec 2026). There, the full pipeline is not shown to beat the baseline. The seven bugs it found were fixed afterwards and have not been scored; see [Fixing the seven bugs](#fixing-the-seven-bugs-from-the-blind-evaluation-26-dec-2026). All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -478,9 +478,9 @@ Passing verification does not mean a brief is complete. Points from the answer k
 - **The full pipeline lists facts without saying what they mean.** It scored Partly on 20 of 36 grades. For example, every full brief puts the non-disposal undertaking in the Bear case, but gives the 23.2% and 18.7% margins as a "conflict" and never says that the reported margin fell.
 - **No variant noticed traps 2 and 4.** Every brief gives 30.6% growth without tying it to the acquisition, and 68% occupancy without saying that the way it is measured changed.
 
-### Follow-ups (nothing was changed in response to these results)
+### Follow-ups
 
-`src/` and `prompts/` are exactly as they were for the runs. Causes below come from the traces in `runs/blind_full_*/`.
+`src/` and `prompts/` at `180f72d` are exactly as they were for the runs. Causes below come from the traces in `runs/blind_full_*/`. All seven were worked on later; see [Fixing the seven bugs](#fixing-the-seven-bugs-from-the-blind-evaluation-26-dec-2026).
 
 1. **A subsidiary's figures are compared with the group's.** Suvarnatara's 17% margin is grouped with the company's 18.7% as a conflict in all three full runs. In run 3 its ₹128 crore and ₹121 crore of revenue are grouped with the group's ₹742 crore and ₹701 crore. The false conflicts reach the brief.
 2. **Adjusted and reported EBITDA margins are treated as one metric** when a source leaves out the word "adjusted", as the broker does. The writer is told that the figures conflict, not that they measure different things.
@@ -495,3 +495,45 @@ Passing verification does not mean a brief is complete. Points from the answer k
 - **The graders were AI agents, not people.** They were separate from the author of the pipeline and did not know which variant wrote which brief. The agent that wrote the pack and key also ran the variants and wrote this section, but gave no grades.
 - **The layouts differ.** Baseline briefs do not follow the template that triage and full use, so the graders could see two styles, though nobody told them what the styles meant.
 - **This pack is now used.** Once anything above is fixed, a fair score needs another new pack.
+
+---
+
+## Fixing the seven bugs from the blind evaluation (26 Dec 2026)
+
+**These fixes have not been scored, and no improvement is claimed.** They were designed from failures on the MANDOVIRA pack, so running that pack again would not be a fair test, and it was not run again. SRVCABLE and TAMFINE were already used for earlier fixes. A fair score needs another new pack.
+
+Each bug has regression tests that failed before the fix. They use made-up companies, and nothing from any pack is in `src/`, `prompts/` or the new tests. The suite grew from 546 tests to 666.
+
+| # | Bug | What changed | Commit |
+|---|---|---|---|
+| 1 | A subsidiary's figures were compared with the group's | Each fact now records which other company it is about (`entities.py`), from the model's answer checked against the text, or from the wording. Such figures have their own metric, and the writer sees whose they are. Before, it saw only "revenue: ₹128 crore". | `464c3a6` |
+| 2 | An adjusted margin without the word "adjusted" was called a conflict | If a source at least as strong gives the same value as the adjusted figure, the two are listed as different measures and not as a conflict. | `ae51010` |
+| 3 | The material-item check did not recognise a competition case | The picker and the check share one list of regulators, tribunals and words for an investigation. "Faces competition from imports" does not count. | `5dcfdae` |
+| 4 | The wrong material items were picked | What an acquired business added, deals that are not final and loan covenants are now material. Zero amounts and last year's comparatives are not. For a deal that is not final, the brief must say so. | `83fc2f8` |
+| 5 | Some key facts were never extracted | The prompt now asks for facts that are not numbers: changed definitions, matters not yet decided, departures, and the author's own interests. The writer sees the sentence, not only a value such as "changed". | `3145b7c` |
+| 6 | Numbers written as words were rejected | "Fourteen", "twenty-five" and "one hundred and twenty" now support 14, 25 and 120, in extraction and in the check of the brief. | `943fbf6` |
+| 7 | A share split created noise | The terms before a split are no longer treated as a corrected figure. "Have not been restated" no longer counts as a correction. A corrected figure is found even if the two facts have different names. | `88ae28a` |
+
+### Checks
+
+- **Saved facts, old code against new.** The facts saved in earlier runs were passed through both versions of the code, without calling the model. In the runs on the MANDOVIRA pack, the false conflicts are gone and the items named in follow-up 4 are picked. This shows that the bugs are fixed on the facts that exposed them; it is not a score. In the ten `qa_live` runs on the two older packs, conflicts, calculations and material items are unchanged. Of 1,880 saved facts, none is newly rejected, and only the six about the old face value changed status.
+- **A mistake this caught.** The first version of fix 4 read "paid-up capital of ₹2 each" as a purchase price, which pushed a related-party item off TAMFINE's list. It was fixed, with a test, before it was committed.
+- **Extraction (bug 5), measured with the live model on made-up documents.** These are hit counts for a list of facts chosen in advance, not trap scores.
+
+| Documents | Before fix 5 | After fix 5 |
+|---|---|---|
+| Three used while writing the prompt (2 and 3 repeats) | 6 of 20 | 27 of 30 |
+| Three written after the prompt was final (2 repeats each) | 4 of 22 | 22 of 22 |
+
+- **One live run of the full pipeline on each older pack** (commit `3145b7c`, in `runs/qa_live_6_<pack>/`), to see whether anything had broken. Not a re-score.
+  - **SRVCABLE** passed after 1 repair; the first draft had cited the excluded article S6. The brief still says "raw material" where the source says copper.
+  - **TAMFINE** passed after 1 repair; the first draft was 586 words long and left out the closure order. The brief gives the reason the auditor gave for resigning, which runs 3 to 5 never extracted. That fact was not among the required items, because less important auditor facts took the places, so its appearance is not guaranteed.
+
+### Still open
+
+- **Whether briefs are better is not known.** That needs a new pack and blind grading.
+- When one sentence gives two interests of a broker (shares and fees), the second is usually missed: 0 of 3 with the final prompt on one of the made-up documents, though both were found when they were in separate sentences.
+- The pipeline still does not work out growth without an acquired business. It now tells the writer what the business added.
+- A figure is taken as another company's only if the fact names that company. If the model leaves the name out, the false conflict can return.
+- Within a category, material items are taken in the order the document lists them, not by importance.
+- Two adjusted figures that use different definitions would still be compared.

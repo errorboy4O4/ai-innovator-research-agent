@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections import defaultdict
 from datetime import date
 
@@ -137,6 +138,65 @@ def _superseded_facts(
     return out
 
 
+_VERSION_RE = re.compile(
+    r"_?(?:old|new|previous(?:ly)?|prior|earlier|original(?:ly)?|revised|corrected|restated"
+    r"|updated|current|latest|reported)(?=_|$)"
+)
+
+
+def _named_replacement(
+    old: ExtractedFact, facts: list[ExtractedFact], published: dict[str, date]
+) -> ExtractedFact | None:
+    """The corrected figure for a superseded one when the document's facts name them
+    differently, as in "stock_old" and "stock_new"."""
+
+    def name(fact: ExtractedFact) -> str:
+        return _VERSION_RE.sub("", metric_key(fact)).strip("_")
+
+    matches = [
+        f
+        for f in facts
+        if f.source_id == old.source_id
+        and f.status != FactStatus.SUPERSEDED
+        and metric_key(f) != metric_key(old)
+        and name(f) == name(old)
+        and _period_key(f, published) == _period_key(old, published)
+        and _quantity(f).kind == _quantity(old).kind
+        and not _same_value(f, old)
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _unlabelled_adjusted(
+    groups: dict[GroupKey, list[ExtractedFact]],
+    triage_by_id: dict[str, TriageResult],
+) -> dict[str, ExtractedFact]:
+    """Facts that give an adjusted figure without saying so, with the fact that labels it.
+
+    A broker's "EBITDA margin 14%" is not a rival to the reported 12% if the filing gives
+    14% as the adjusted margin. The label must come from a source at least as strong, and
+    the plain figure must itself be in the pack.
+    """
+    out: dict[str, ExtractedFact] = {}
+    for (metric, period, kind), labelled in groups.items():
+        if "adjusted_" not in metric:
+            continue
+        plain = groups.get((metric.replace("adjusted_", "", 1), period, kind), [])
+        match = {}
+        for f in plain:
+            rank = _authority(triage_by_id[f.source_id])
+            for a in labelled:
+                if _authority(triage_by_id[a.source_id]) <= rank and _same_value(a, f):
+                    match.setdefault(f.fact_id, a)
+        reported = [f for f in plain if f.fact_id not in match]
+        for f in plain:
+            rank = _authority(triage_by_id[f.source_id])
+            stronger = [r for r in reported if _authority(triage_by_id[r.source_id]) <= rank]
+            if f.fact_id in match and stronger and not any(_same_value(f, r) for r in stronger):
+                out[f.fact_id] = match[f.fact_id]
+    return out
+
+
 def _reason(best: TriageResult, runner_up: TriageResult) -> str:
     def name(t: TriageResult) -> str:
         return f"{t.doc_id}, {t.source_class.value.replace('_', ' ')}"
@@ -155,11 +215,16 @@ def resolve_conflict(
     period: str,
     facts: list[ExtractedFact],
     triage_by_id: dict[str, TriageResult],
+    adjusted: dict[str, ExtractedFact] | None = None,
 ) -> ConflictRecord:
-    """Resolve a conflict: corrected figures first, then source authority and recency."""
+    """Resolve a conflict: corrected figures first, then source authority and recency.
+
+    `adjusted` holds the facts that turned out to be the adjusted measure.
+    """
+    adjusted = adjusted or {}
     superseded = _superseded_facts(facts, triage_by_id)
     ranked = sorted(
-        (f for f in facts if f.fact_id not in superseded),
+        (f for f in facts if f.fact_id not in superseded and f.fact_id not in adjusted),
         key=lambda f: _preference_key(f, triage_by_id),
     )
     old = ", ".join(
@@ -181,6 +246,13 @@ def resolve_conflict(
     pref_triage = triage_by_id[preferred.source_id]
     loser = next((f for f in ranked if not _same_value(f, preferred)), None)
     reasons = []
+    relabelled = [f for f in facts if f.fact_id in adjusted and f.fact_id not in superseded]
+    for f in relabelled:
+        label = adjusted[f.fact_id]
+        reasons.append(
+            f"{_show(f)} from {f.source_id} is the adjusted figure ({label.source_id} gives "
+            f"{_show(label)} as {label.metric.replace('_', ' ')}), which is a different measure."
+        )
     if superseded:
         reasons.append(f"Corrected/restated figure; superseded values: {old}.")
     if loser:
@@ -191,6 +263,7 @@ def resolve_conflict(
         facts=facts,
         preferred_fact_id=preferred.fact_id,
         resolution=f"Preferred {_show(preferred)} from {preferred.source_id}. {' '.join(reasons)}",
+        different_measures=bool(relabelled) and not loser and not superseded,
     )
 
 
@@ -401,22 +474,32 @@ def reconcile(
         if is_state_metric(metric):
             historical |= {f.fact_id for f in group if triage_by_id[f.source_id].is_stale}
 
+    adjusted = _unlabelled_adjusted(groups, triage_by_id)
     conflicts: list[ConflictRecord] = []
     replaced_by: dict[str, str] = {}
     for metric, period, group in detect_conflicts(groups):
-        record = resolve_conflict(metric, period, group, triage_by_id)
+        record = resolve_conflict(metric, period, group, triage_by_id, adjusted)
         conflicts.append(record)
         winner = next((f for f in group if f.fact_id == record.preferred_fact_id), None)
         for f in group:
+            if f.fact_id in adjusted and f.fact_id not in corrected:
+                continue
             if winner and (f.fact_id in corrected or not _same_value(f, winner)):
                 replaced_by[f.fact_id] = winner.fact_id
+
+    for f in facts:
+        if f.fact_id in corrected and f.fact_id not in replaced_by:
+            if new := _named_replacement(f, facts, published):
+                replaced_by[f.fact_id] = new.fact_id
 
     verified = [
         VerifiedFact(
             fact=f,
-            preferred=f.fact_id not in corrected | historical and f.fact_id not in replaced_by,
+            preferred=f.fact_id not in corrected | historical | adjusted.keys()
+            and f.fact_id not in replaced_by,
             superseded_by=replaced_by.get(f.fact_id),
             is_historical=f.fact_id in historical,
+            is_unlabelled_adjusted=f.fact_id in adjusted and f.fact_id not in corrected,
         )
         for f in facts
     ]
@@ -425,7 +508,7 @@ def reconcile(
         (f for f in facts if f.fact_id not in corrected | historical),
         key=lambda f: _preference_key(f, triage_by_id),
     )
-    own_calcs, margins = _run_checks(ordered, published, set(replaced_by))
+    own_calcs, margins = _run_checks(ordered, published, set(replaced_by) | adjusted.keys())
     for record in conflicts:
         ids = {f.fact_id for f in record.facts}
         evidence = [calc.statement for calc, rev in margins if rev.fact_id in ids]

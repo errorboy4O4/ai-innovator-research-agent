@@ -28,11 +28,25 @@ claims, extract them with fact_type "promotional_claim".
       "statement": "plain-English summary of the fact",
       "quote": "exact substring from the document supporting this fact",
       "status": "current" | "superseded",
-      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "none"
+      "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "debt_covenant" | "acquisition" | "none",
+      "entity": "name of the other company the figure is about, or an empty string"
     }
   ]
 }
 ```
+
+## Facts that are not numbers
+Read the notes, footnotes and disclosures as closely as the headlines: what matters most is
+often there. Extract each of these as a separate fact, with a few words as its `value`:
+- a change in how a figure is measured, defined or compared, and whether the earlier figures
+  were changed to match. One fact for the new basis, one for the old basis or comparatives.
+- the stage of a legal, regulatory or business matter: what has been decided and, as a
+  separate fact, what has not been decided, ordered, agreed or approved yet
+- a senior person or a team joining or leaving, where they went, and whether anyone has
+  replaced them
+- any interest the author of the document has in the company, with a separate fact for each
+  kind: shares held, fees earned, other business with it
+- something the company says it has not done or will not explain, such as making no provision
 
 ## Fact type rules
 - `reported_figure`: a number from a filing, table, or audited statement
@@ -53,13 +67,24 @@ claims, extract them with fact_type "promotional_claim".
   `previous_year`.
 - Give `period` with its year whenever the document makes it clear.
 
+## Entity rules
+- `entity` is empty for the company that the document is about, including its consolidated or
+  standalone figures.
+- If a figure belongs only to a subsidiary, an acquired business, an associate or any other
+  company, give that company's name in `entity` and in `statement`: "Revenue of Zenith Yarns
+  was ₹40 crore". Without the name it would be read as the whole company's figure.
+
 ## Flag rules
 Set `flag` when the fact is one of these; otherwise `none`:
-- `related_party`: transactions, loans or deposits with promoters, directors or group companies
+- `related_party`: the company's transactions, loans or deposits with its promoters, directors
+  or group companies (not a broker's or publisher's own interest in the company)
 - `one_off_item`: exceptional, one-time or non-recurring gains or losses
 - `contingent_liability`: tax demands, claims, litigation or other amounts the company may have to pay
 - `regulatory_action`: penalties, orders or restrictions from a regulator
 - `auditor_event`: auditor resignation, change, qualification or emphasis of matter
+- `debt_covenant`: a limit that lenders set, or a breach, waiver or default
+- `acquisition`: the price of a business bought, what it added to revenue or profit, or a deal
+  that has been announced but is not final
 
 ## Quote rules
 - The `quote` field MUST be an exact substring of the document body.

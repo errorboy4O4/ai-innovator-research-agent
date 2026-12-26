@@ -14,9 +14,15 @@ from .config import (
     WORD_LIMITS,
     WORD_TARGET,
 )
-from .figures import Figure, Quantity, figures_in, quantity
+from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
 from .llm import LLMError, call_llm_json
-from .materiality import MaterialCategory, MaterialItem
+from .materiality import (
+    INVESTIGATION,
+    PENDING_DEAL,
+    REGULATOR,
+    MaterialCategory,
+    MaterialItem,
+)
 from .metrics import fact_quantity
 from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
 from .sanitize import one_line
@@ -232,8 +238,10 @@ _CATEGORY_TERMS = {
         r"one[- ]?off|one[- ]time|exceptional|non[- ]recurring|impairment|write[- ]?off|sale of"
     ),
     MaterialCategory.REGULATORY_ACTION: (
-        r"regulator|penalt|\bfined?\b|sebi|closure|warning|restrict|suspen"
+        rf"{REGULATOR}|{INVESTIGATION}|penalt|\bfined?\b|closure|warning|restrict|suspen"
     ),
+    MaterialCategory.DEBT_COVENANT: r"covenant|\bdefault|lender",
+    MaterialCategory.ACQUISITION: r"acqui|\bbought\b|merger|\bdeal\b",
 }
 
 
@@ -262,7 +270,8 @@ def _states(figure: Figure, wanted: Quantity) -> bool:
 
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     """Each material item must appear in the Bear case or Open questions: by its figure
-    if it has one, otherwise by a term for its category."""
+    if it has one, otherwise by a term for its category. For a deal that is not final, the
+    brief must say so; a figure alone would make it look done."""
     sections = split_sections(brief)
     text = f"{sections.get(3, '')}\n{sections.get(4, '')}"
     figures = figures_in(text)
@@ -270,7 +279,11 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     for item in items:
         f = item.fact
         wanted = fact_quantity(f)
-        if wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
+        if item.category == MaterialCategory.ACQUISITION and re.search(
+            PENDING_DEAL, f.statement.lower()
+        ):
+            found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
+        elif wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
             found = any(_states(figure, wanted) for figure in figures)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
@@ -285,8 +298,8 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
 def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
     found = [fact_quantity(fact)]
-    found += [f.quantity for f in figures_in(fact.value)]
-    found += [f.quantity for f in figures_in(fact.quote)]
+    found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
+    found += [f.quantity for f in figures_in(words_to_digits(fact.quote))]
     return [q for q in found if q.value is not None]
 
 
