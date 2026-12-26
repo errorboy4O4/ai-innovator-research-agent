@@ -1,0 +1,87 @@
+"""Tests for the LLM client: what is retried, and what the user sees when it fails."""
+
+from types import SimpleNamespace
+
+import pytest
+from google.genai import errors
+
+from research_agent import llm
+
+
+def _reply(text, finish="STOP"):
+    return SimpleNamespace(
+        text=text,
+        candidates=[SimpleNamespace(finish_reason=SimpleNamespace(name=finish))],
+        prompt_feedback=None,
+    )
+
+
+def _api_error(code, message="boom"):
+    return errors.APIError(code, {"error": {"code": code, "message": message, "status": "X"}})
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    """Serve scripted replies (or raise scripted errors) instead of calling the API."""
+    state = SimpleNamespace(script=[], calls=0, sleeps=[])
+
+    def generate_content(**_kwargs):
+        item = state.script[min(state.calls, len(state.script) - 1)]
+        state.calls += 1
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    monkeypatch.setattr(llm, "_get_client", lambda: client)
+    monkeypatch.setattr(llm.time, "sleep", state.sleeps.append)
+    return state
+
+
+@pytest.mark.parametrize("code", [429, 500, 502, 503, 504])
+def test_temporary_api_errors_are_retried(fake, code):
+    fake.script = [_api_error(code), _reply("ok")]
+    assert llm.call_llm("s", "u") == "ok"
+    assert fake.calls == 2
+
+
+def test_connection_errors_are_retried(fake):
+    import httpx2
+
+    fake.script = [httpx2.ConnectError("no route"), httpx2.ReadTimeout("slow"), _reply("ok")]
+    assert llm.call_llm("s", "u") == "ok"
+
+
+@pytest.mark.parametrize("code", [400, 403, 404])
+def test_permanent_errors_are_not_retried(fake, code):
+    # "generateContent" contains "rate", which used to look like a rate limit.
+    fake.script = [_api_error(code, "model is not supported for generateContent")]
+    with pytest.raises(RuntimeError):
+        llm.call_llm("s", "u")
+    assert fake.calls == 1
+    assert fake.sleeps == []
+
+
+def test_no_sleep_after_the_last_attempt(fake):
+    fake.script = [_api_error(503)]
+    with pytest.raises(RuntimeError):
+        llm.call_llm("s", "u")
+    assert fake.calls == llm.MAX_RETRIES
+    assert len(fake.sleeps) == llm.MAX_RETRIES - 1
+
+
+@pytest.mark.parametrize(
+    "reply", [_reply(None, "SAFETY"), _reply(""), _reply("half", "MAX_TOKENS")]
+)
+def test_blocked_empty_or_truncated_reply_is_a_clear_error(fake, reply):
+    fake.script = [reply]
+    with pytest.raises(RuntimeError):
+        llm.call_llm("s", "u")
+
+
+def test_malformed_json_is_retried_then_reported(fake):
+    fake.script = [_reply("{not json"), _reply('{"a": 1}')]
+    assert llm.call_llm_json("s", "u") == {"a": 1}
+    fake.script, fake.calls = [_reply("{not json")], 0
+    with pytest.raises(RuntimeError):
+        llm.call_llm_json("s", "u")
