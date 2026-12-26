@@ -35,6 +35,11 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
     never as the current position.
 13. Use only the calculations listed under "Own calculations", labelled "(our calculation)".
 
+14. If a fact says that the way a figure is measured has changed, do not call the change in
+    that figure a rise, fall or improvement: say that the two figures are not comparable.
+15. If a source has an interest in the company (shares, fees, other business), say so where
+    you use its opinion, or leave the opinion out.
+
 ## Input
 You receive:
 - Ticker and as-of date

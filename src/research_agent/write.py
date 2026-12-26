@@ -9,7 +9,7 @@ from .config import PROMPTS_DIR, TEMPERATURE
 from .figures import display, parse_numeric
 from .llm import call_llm
 from .materiality import MaterialItem
-from .metrics import metric_key, signed_quantity
+from .metrics import fact_quantity, metric_key, signed_quantity
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -78,11 +78,12 @@ def _owner(fact: ExtractedFact) -> str:
 def _format_fact(vf: VerifiedFact) -> str:
     f = vf.fact
     period = f" ({_cell(f.period)})" if f.period else ""
-    line = (
-        f"- [{f.source_id}] {_cell(f.metric)}{_owner(f)}: {_figure(f)}{period} "
+    # A value such as "changed" or "not decided" means little without its sentence.
+    meaning = f" -- {_cell(f.statement)}" if fact_quantity(f).value is None else ""
+    return (
+        f"- [{f.source_id}] {_cell(f.metric)}{_owner(f)}: {_figure(f)}{period}{meaning} "
         f"[{f.fact_type.value}]"
     )
-    return line
 
 
 def _format_claim(vf: VerifiedFact) -> str:

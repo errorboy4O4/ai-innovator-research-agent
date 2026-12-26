@@ -255,10 +255,13 @@ def find_material_items(
 
     by_category: dict[MaterialCategory, list[MaterialItem]] = {c: [] for c in _CATEGORY_ORDER}
     for fact in eligible:
+        source_class = triage_by_id[fact.source_id].source_class
         category = categorise(fact, acquired)
+        if category == MaterialCategory.RELATED_PARTY and source_class == SourceClass.THIRD_PARTY:
+            # A broker's own stake or fees get this flag too, so the words must agree with it.
+            category = categorise(fact.model_copy(update={"flag": ""}), acquired)
         if category is None or fact_quantity(fact).value == 0:
             continue
-        source_class = triage_by_id[fact.source_id].source_class
         if category == MaterialCategory.ACQUISITION and source_class not in _COMPANY_CLASSES:
             continue
         item = MaterialItem(fact=fact, category=category)
