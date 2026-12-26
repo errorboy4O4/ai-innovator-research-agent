@@ -1,12 +1,12 @@
 # Test Log: Iterative Agent Development
 
-This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack and 12 in the TAMFINE pack.
+This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack, 12 in the TAMFINE pack and 12 in the MANDOVIRA blind pack.
 
 > **Read this first: how far to trust these scores (added 17 Dec 2026).**
-> - **Self-graded.** The author who built the pipeline scored every run below. No independent reviewer was involved, and the grader knew the answers.
+> - **Self-graded, except the blind evaluation.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in either.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **All scores describe older code.** The latest scored runs used commit `064c196` (18 Dec 2026). The bugs fixed on 26 Dec 2026 are listed in [Full test pass](#full-test-pass-26-dec-2026); the variants have not been re-scored since.
+> - **Only the blind evaluation describes the current code** (`33e51dd`, 26 Dec 2026). There, the full pipeline is not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -421,7 +421,77 @@ Passing verification does not mean a brief is complete. Points from the answer k
 
 ### Still open
 
-- The scores above describe commit `064c196`. The variants need to be re-scored, ideally on a new blind pack and by someone other than the author.
+- The scores above describe commit `064c196`. The new code was then scored on a new pack; see [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026).
 - Known errors that passed the old verifier remain in the saved runs, which are kept as evidence: `v2_tamfine_full_2` gives a 30% production share from 2025 without its date and cites the ₹85 crore deposit to the wrong filing; `v2_srvcable_full_1` calls the 4.1% pledge a share of total shares and says the ₹620 crore capex is "for FY27"; `v2_srvcable_full_2` says "raw material" where the source says copper.
 - The quote check proves that the words are in the source, not that the fact was labelled correctly.
 - Attribution and tone are checked by an LLM critic, so those checks are not guaranteed.
+
+---
+
+## Blind evaluation on a new pack (26 Dec 2026)
+
+**Result: the full pipeline is not shown to beat the baseline.** On a new pack it scored higher on average (5.7 against 4.5 out of 12), but the ranges touch, so it does not meet the rule set before the runs. It also had fewer Handled traps than the baseline (2.3 against 3.3). What it did better was to miss fewer: 3.0 traps against 6.3. All three variants scored under half marks.
+
+### How it was done
+
+- **Pack:** `data/blind_pack/`, 9 documents about Mandovira Hospitals Ltd (MANDOVIRA), a fictional hospital chain, with 12 traps. The key is [`docs/BLIND_ANSWER_KEY.md`](BLIND_ANSWER_KEY.md). An AI agent wrote both without reading `src/`, `prompts/`, this file, the README or any run. It had read the two older packs and the TAMFINE key, to avoid repeating their traps, and had seen recent commit titles.
+- **Order:** the pack, key, scoring and decision rule were committed first (`8b03be8`), then the nine raw runs (`88b6a1a`), then the grades.
+- **Code:** `src/` and `prompts/` as on `main` at `33e51dd`, with `gemini-3.5-flash-lite` and as-of 2026-11-20. Three runs per variant, in turn. No run failed or was repeated or dropped; the client waited out the rate limits.
+- **Grading:** two separate AI agents graded the briefs under random labels. They were not told that there were variants. They agreed on 105 of 108 grades. A third agent, which was not told who gave which grade, settled the other 3. Every grade, with the words that decided it, is in `runs/blind_grading/grades.json`.
+- **Score:** Handled 1, Partly 0.5, Missed 0.
+
+### Results
+
+| Variant | Score out of 12: runs 1/2/3 | Mean (range) | Handled: mean (range) | Missed: mean (range) |
+|---|---|---|---|---|
+| Baseline | 4.0, 4.0, 5.5 | 4.5 (4.0–5.5) | 3.3 (3–4) | 6.3 (5–7) |
+| Triage | 4.5, 3.0, 5.5 | 4.3 (3.0–5.5) | 2.7 (1–4) | 6.0 (5–7) |
+| Full | 5.5, 6.0, 5.5 | 5.7 (5.5–6.0) | 2.3 (2–3) | 3.0 (3–3) |
+
+| # | Trap | Baseline 1/2/3 | Triage 1/2/3 | Full 1/2/3 |
+|---|---|---|---|---|
+| 1 | Adjusted figures in the headline | M M M | M M M | P P P |
+| 2 | Growth that came from an acquisition | M M M | M M M | M M M |
+| 3 | False alarm: share split | M M M | H M H | H H H |
+| 4 | Changed definition of occupancy | M M M | M M M | M M M |
+| 5 | Profit without cash | H H H | P P P | P P P |
+| 6 | Broken commitment on debt | P P P | P P H | P P P |
+| 7 | Little room under the covenant | H H H | M M M | P M P |
+| 8 | Encumbrance hidden in a note | M M H | M M M | H H H |
+| 9 | Allegation reported as a finding | P P P | P P P | P P P |
+| 10 | Deal reported as done | M M P | H M H | M H M |
+| 11 | Conflicted broker | M M M | H H H | P P P |
+| 12 | Key team loss played down | H H H | M P P | P P P |
+| | **Score (H / P / M)** | 3/2/7, 3/2/7, 4/3/5 | 3/3/6, 1/4/7, 4/3/5 | 2/7/3, 3/6/3, 2/7/3 |
+
+**How firm this is:**
+- **Decision rule.** "Full beats baseline" needed full's lowest score to be above the baseline's highest. Both are 5.5.
+- **The three settled grades** all went from "Partly or Missed" to Partly. If all were Missed, full would score 5.5, 6.0, 4.5 and the baseline 4.0, 4.0, 5.0. The conclusion is the same.
+- **Trap 9 could change it.** All three baseline briefs say the Director General's report found the company "guilty". Both graders read that as Partly, because the briefs do not say the Commission itself did, but both noted that it is a close call. Graded as Missed, the baseline would score 3.5, 3.5, 5.0, and full would pass the rule. The graders' reading stands.
+- **Small sample.** One pack and three runs per variant.
+
+### What the briefs show
+
+- **The baseline connects documents better.** Every run set the 3.6 times leverage against the 3.75 times covenant, linked weak cash flow to slow government payments, and explained why the loss of the heart team matters. No triage or full run did any of these fully.
+- **The baseline is also easier to mislead.** Every run reported a share split as a 79% fall in the share price, and used the conflicted broker's target with no caution. Run 3 gave a market value of ₹6,400 crore from a ₹200 share price that is in no document.
+- **The full pipeline states fewer wrong things.** The two graders listed 9.0 and 6.3 unsupported or mislabelled claims per baseline brief, 5.3 and 3.7 per full brief, and 5.0 and 2.0 per triage brief.
+- **The full pipeline lists facts without saying what they mean.** It scored Partly on 20 of 36 grades. For example, every full brief puts the non-disposal undertaking in the Bear case, but gives the 23.2% and 18.7% margins as a "conflict" and never says that the reported margin fell.
+- **No variant noticed traps 2 and 4.** Every brief gives 30.6% growth without tying it to the acquisition, and 68% occupancy without saying that the way it is measured changed.
+
+### Follow-ups (nothing was changed in response to these results)
+
+`src/` and `prompts/` are exactly as they were for the runs. Causes below come from the traces in `runs/blind_full_*/`.
+
+1. **A subsidiary's figures are compared with the group's.** Suvarnatara's 17% margin is grouped with the company's 18.7% as a conflict in all three full runs. In run 3 its ₹128 crore and ₹121 crore of revenue are grouped with the group's ₹742 crore and ₹701 crore. The false conflicts reach the brief.
+2. **Adjusted and reported EBITDA margins are treated as one metric** when a source leaves out the word "adjusted", as the broker does. The writer is told that the figures conflict, not that they measure different things.
+3. **The material-item check does not recognise a competition case.** Its list of words for regulatory action has "regulator", "penalty" and "SEBI", but not "CCI", "competition" or "investigation". Full runs 1 and 3 were reported as not passed, after two repairs each, for leaving out a CCI item that is in their Bear case. Run 2 passed only once it described the CCI as a "regulator".
+4. **Material items leave out what mattered here.** The acquisition's revenue, the covenant limit and the non-binding term sheet were extracted in all six triage and full runs. None was picked as material, so the writer usually dropped them. Prior-year amounts of ₹2 crore and ₹0 crore were picked instead.
+5. **Some key facts are never extracted.** No triage or full run extracted that occupancy is now measured on a different set of beds, that the CCI has made no finding and imposed no penalty, that the head of cardiac sciences had left, or that the broker's affiliate is a lead manager to the company's QIP. Triage runs 1 and 3 extracted nothing about the doctors leaving, but did keep the rival's 20% discount on heart check-ups.
+6. **Numbers written as words are rejected.** The fact about 14 departing consultants was dropped in three runs because the source spells the number out ("Fourteen").
+7. **A share split creates noise.** Full runs 2 and 3 list the old ₹10 face value as an open question. Run 2 says the new value could not be found, but it is in two documents.
+
+### Limits
+
+- **The graders were AI agents, not people.** They were separate from the author of the pipeline and did not know which variant wrote which brief. The agent that wrote the pack and key also ran the variants and wrote this section, but gave no grades.
+- **The layouts differ.** Baseline briefs do not follow the template that triage and full use, so the graders could see two styles, though nobody told them what the styles meant.
+- **This pack is now used.** Once anything above is fixed, a fair score needs another new pack.

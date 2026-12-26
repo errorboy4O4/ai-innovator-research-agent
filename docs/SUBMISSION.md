@@ -69,7 +69,17 @@ Sarvottam Cables Ltd manufactures cables and wire products. In Q1 FY27, revenue 
 
 ## 3. Test Log (Condensed Summary)
 
-All scores are **self-graded by the author** against 13 traps, using one rubric applied to the raw output of each run (`gemini-3.5-flash-lite`; one run per variant for runs 1-6, three after the bug fixes in point 5). Format: Handled / Partly / Missed.
+**Latest result: the full pipeline is not shown to beat the single-prompt baseline.** On a new blind pack (12 traps, 3 runs per variant, current code), graded by separate AI agents that did not know which variant wrote which brief:
+
+| Variant | Score out of 12: mean (range) | Handled: mean | Missed: mean |
+|---|---|---|---|
+| Baseline | 4.5 (4.0–5.5) | 3.3 | 6.3 |
+| Triage + extraction | 4.3 (3.0–5.5) | 2.7 | 6.0 |
+| Full pipeline | 5.7 (5.5–6.0) | 2.3 | 3.0 |
+
+Full averaged higher, but its lowest score only equals the baseline's highest (5.5), which fails the rule set before the runs. It missed fewer traps and fully handled fewer. Details are in point 7.
+
+**Earlier results.** The scores in points 1 to 5 are **self-graded by the author** and describe older code. The first table uses 13 traps and one rubric applied to the raw output of each run (`gemini-3.5-flash-lite`; one run per variant for runs 1-6, three after the bug fixes in point 5). Format: Handled / Partly / Missed.
 
 | Variant | Runs 1-3 (prompts leaked the answers) | Runs 4-6 (generic prompts) |
 |---|---|---|
@@ -91,9 +101,11 @@ All scores are **self-graded by the author** against 13 traps, using one rubric 
    | Triage + extraction | 8.0 (7–9) / 1.7 | 5.0 (5–5) / 2.7 |
    | Full pipeline | 8.0 (8–8) / 0.7 | 6.5 (6–7) / 0.0 |
 
-   On SRVCABLE the full pipeline is slightly ahead of the baseline, within noise. On TAMFINE it is behind on Handled (6.5 against 7.3) and ahead on Missed, with none (it scored 2 / 5 / 5 before). The fixes were designed from TAMFINE's failures, so **TAMFINE is no longer a held-out pack**. A fresh blind pack is needed.
+   On SRVCABLE the full pipeline is slightly ahead of the baseline, within noise. On TAMFINE it is behind on Handled (6.5 against 7.3) and ahead on Missed, with none (it scored 2 / 5 / 5 before). The fixes were designed from TAMFINE's failures, so **TAMFINE is no longer a held-out pack**. A fresh blind pack followed (point 7).
 
-6. **Full test pass (26 Dec 2026).** Every stage was tested again and many bugs were fixed. The scores above describe the code before those fixes and have not been re-measured.
+6. **Full test pass (26 Dec 2026).** Every stage was tested again and many bugs were fixed. The scores in points 1 to 5 describe the code before those fixes.
+
+7. **Blind evaluation (26 Dec 2026).** A third pack, about a fictional hospital chain, was written without looking at the code or prompts, and committed with its answer key before any run. Two AI graders agreed on 105 of 108 grades and a third settled the rest; no person has graded the briefs. The baseline was better at connecting facts across documents, such as leverage against the loan covenant. The full pipeline avoided the false share-price crash and stated fewer unsupported facts, but often listed facts without saying what they mean. It also treated a subsidiary's margin as conflicting with the group's. These bugs are listed as follow-ups and have not been fixed.
 
 Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](TEST_LOG.md).
 

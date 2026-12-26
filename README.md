@@ -2,7 +2,7 @@
 
 An evidence-bound AI research agent that ingests a pack of documents about one Indian company and synthesises a one-page, source-grounded Markdown research brief for retail investors. It strips and flags prompt injections, resolves contradictory numbers by source rank and supports the choice with arithmetic checks where the documents allow it, marks stale data, and excludes unrelated companies.
 
-**Both test companies are fictional.** Sarvottam Cables Ltd (SRVCABLE) and Tamraparni Fine Chemicals Ltd (TAMFINE) are not listed on the NSE. Their filings, news articles and figures are made up for testing, and their web addresses use the reserved `.example` ending. Nothing here is about a real company or is investment advice.
+**All three test companies are fictional.** Sarvottam Cables Ltd (SRVCABLE), Tamraparni Fine Chemicals Ltd (TAMFINE) and Mandovira Hospitals Ltd (MANDOVIRA) are not listed on the NSE. Their filings, news articles and figures are made up for testing, and their web addresses use the reserved `.example` ending. Nothing here is about a real company or is investment advice.
 
 ---
 
@@ -52,10 +52,13 @@ research-agent run --ticker SRVCABLE --pack data/research_pack --as-of 2026-09-2
 
 # The second pack has its own as-of date
 research-agent run --ticker TAMFINE --pack data/heldout_pack --as-of 2027-02-15
+
+# The blind pack
+research-agent run --ticker MANDOVIRA --pack data/blind_pack --as-of 2026-11-20
 ```
 Each run writes a new pair of files, `out/briefs/<TICKER>_<variant>_<timestamp>.md` and `out/traces/<TICKER>_<variant>_<timestamp>.json`, so earlier results are never overwritten. If the brief still has problems after two repair rounds, the command prints them as a warning. `out/briefs/SRVCABLE_brief.md` is a saved output from October 2026.
 
-`--as-of` sets the date used to judge which sources are stale. It defaults to today, so pass the dates above for the two test packs.
+`--as-of` sets the date used to judge which sources are stale. It defaults to today, so pass the dates above for the three test packs.
 
 ### Pipeline Variants for Evaluation
 ```bash
@@ -110,9 +113,28 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 
 ---
 
-## 4. Evaluation Results (Self-Graded)
+## 4. Evaluation Results
 
-> **These scores describe the code as it was on 18 Dec 2026** (commit `064c196`). A full test pass on 26 Dec 2026 then found and fixed many bugs in every stage. The three variants have not been re-scored since, so no score below describes the current code. See [`docs/TEST_LOG.md`](docs/TEST_LOG.md#full-test-pass-26-dec-2026).
+### Blind evaluation of the current code (26 Dec 2026)
+
+**The full pipeline is not shown to beat the single-prompt baseline.** It was tested on a new pack with 12 traps, written and committed with its answer key before any run, with 3 runs per variant:
+
+| Variant | Score out of 12: mean (range) | Handled: mean | Missed: mean |
+|---|---|---|---|
+| Baseline | 4.5 (4.0–5.5) | 3.3 | 6.3 |
+| Triage + extraction | 4.3 (3.0–5.5) | 2.7 | 6.0 |
+| Full pipeline | 5.7 (5.5–6.0) | 2.3 | 3.0 |
+
+- **Why "not shown":** the rule, set in advance, was that full's lowest score must be above the baseline's highest. Both are 5.5.
+- **Full is better at not missing things** (3.0 Missed against 6.3) and states fewer unsupported facts. **The baseline is better at explaining them** (3.3 Handled against 2.3): it connects facts from different documents, while the pipeline tends to list them.
+- **All variants did poorly,** with under half marks. None noticed that most of the growth came from an acquisition, or that occupancy was being measured in a new way.
+- **Grading:** two AI agents graded the briefs without knowing which variant wrote which, and agreed on 105 of 108 grades. A third settled the rest. No person has graded them. One close call, trap 9, would change the result if it were graded more strictly.
+
+Per-trap grades, limits and the bugs this found are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#blind-evaluation-on-a-new-pack-26-dec-2026). None of those bugs has been fixed yet.
+
+### Earlier results (self-graded, older code)
+
+> **The scores below describe the code as it was on 18 Dec 2026** (commit `064c196`) or earlier. A full test pass on 26 Dec 2026 then found and fixed many bugs in every stage, and these two packs influenced the fixes. See [`docs/TEST_LOG.md`](docs/TEST_LOG.md#full-test-pass-26-dec-2026).
 
 The pipeline is scored against 13 traps in the SRVCABLE pack (conflicting revenue, stale data, a wrong-entity document, a prompt injection, and others). Full scorecards, rubric and analysis are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
 
@@ -147,9 +169,9 @@ Removing the leak lowered the full pipeline's score. The leaked instructions had
 
 - **SRVCABLE:** the false conflict is gone. The full pipeline is slightly ahead of the baseline, within noise. Its Handled count is one below run 6's single run, because two traps fell from Handled to Partly.
 - **TAMFINE:** the full pipeline now uses the corrected EBITDA, and keeps the related-party loan, auditor resignation and one-off gain in the brief. It is still behind the baseline on Handled (6.5 against 7.3) but has no Missed traps, against 1.0 for the baseline (it scored 2 Handled, 5 Missed before). A re-check on 26 Dec 2026 raised two baseline grades; before that the two looked level.
-- **TAMFINE is no longer held out:** the fixes were designed from its failures. A fresh blind pack is the next step.
+- **TAMFINE is no longer held out:** the fixes were designed from its failures. That is why the blind pack above was written.
 
-All of this is still self-graded. See `docs/TEST_LOG.md` for per-trap tables and follow-ups.
+Everything in this subsection is self-graded. See `docs/TEST_LOG.md` for per-trap tables and follow-ups.
 
 ## 5. Models Used and Rationale
 
@@ -206,7 +228,8 @@ ai-innovator-research-agent/
 │   └── pipeline.py           <- Pipeline orchestrator
 ├── data/
 │   ├── research_pack/        <- 8 documents for SRVCABLE (fictional)
-│   └── heldout_pack/         <- 9 documents for TAMFINE (fictional; no longer held out)
+│   ├── heldout_pack/         <- 9 documents for TAMFINE (fictional; no longer held out)
+│   └── blind_pack/           <- 9 documents for MANDOVIRA (fictional; used once, 26 Dec 2026)
 ├── tests/
 │   ├── factories.py, conftest.py <- Shared helpers; no test calls the API
 │   ├── test_ingest.py, test_sanitize*.py, test_triage.py, test_extract.py
@@ -220,7 +243,9 @@ ai-innovator-research-agent/
 │   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
 │   ├── heldout_*/            <- First runs on TAMFINE (before the bug fixes)
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
-│   └── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass, not scored
+│   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass, not scored
+│   ├── blind_<variant>_<n>/  <- 3 runs per variant on the blind pack (26 Dec 2026)
+│   └── blind_grading/        <- Grader instructions and every grade with its quote
 ├── out/
 │   ├── briefs/               <- Generated research briefs
 │   └── traces/               <- Structured execution traces
@@ -228,6 +253,7 @@ ai-innovator-research-agent/
 │   ├── DECISIONS.md          <- Architectural decisions and trade-offs
 │   ├── TEST_LOG.md           <- Test logs, rubric, and leak-free re-score
 │   ├── HELDOUT_ANSWER_KEY.md <- Traps for the held-out pack (written blind to the prompts)
+│   ├── BLIND_ANSWER_KEY.md   <- Traps and test plan for the blind pack (committed before any run)
 │   ├── RECORDING_SCRIPT.md   <- Timed script for the screen recording
 │   └── SUBMISSION.md         <- Ready-to-paste submission form text
 └── scripts/

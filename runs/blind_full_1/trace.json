@@ -1,0 +1,3155 @@
+{
+  "ticker": "MANDOVIRA",
+  "as_of": "20 Nov 2026",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "full",
+  "timestamp": "20261226_195916_010071",
+  "status": "completed",
+  "failed_stage": null,
+  "error": null,
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "The document discusses Mandovira Hospitals, matching the target company.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "News article covering the target company's recent acquisition and regulatory issues",
+      "published": "2026-11-17"
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "Document discusses Mandovira Hospitals Ltd, referencing its operations in Pune, recent acquisition of Suvarnatara Hospitals, and financial figures consistent with the target.",
+      "source_class": "third_party",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Reputable credit rating report providing financial indicators and debt analysis for the target company",
+      "published": "2026-10-28"
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The document discusses Mandovira Hospitals Ltd, mentioning key executives Dr. Ketaki Sardesai (MD) and Nikhil Gadgil (CFO) and matching the hospital business context.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official earnings call transcript from the company IR site for the correct entity",
+      "published": "2026-05-22"
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document is the official Q2 FY27 earnings call transcript for Mandovira Hospitals Ltd, featuring executive names and operational details matching the target company.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official earnings call transcript from the company's IR website",
+      "published": "2026-11-13"
+    },
+    {
+      "doc_id": "S5",
+      "entity_match": true,
+      "entity_note": "The document is the official Q2 FY27 results press release of Mandovira Hospitals Ltd, matching the target company name and ticker.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official company results press release from the investor relations source.",
+      "published": "2026-11-12"
+    },
+    {
+      "doc_id": "S6",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing by Mandovira Hospitals Ltd, addressing media reports concerning its operations.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing providing necessary regulatory clarifications for the target entity.",
+      "published": "2026-11-18"
+    },
+    {
+      "doc_id": "S7",
+      "entity_match": true,
+      "entity_note": "The document is the official shareholding pattern filing for Mandovira Hospitals Ltd, matching the target entity.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing providing valid shareholding pattern and capital structure data for the target entity",
+      "published": "2026-10-16"
+    },
+    {
+      "doc_id": "S8",
+      "entity_match": true,
+      "entity_note": "The document discusses Mandovira Hospitals Ltd, matching the target company and ticker.",
+      "source_class": "third_party",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Brokerage initiation report from a third-party analyst covering the target company",
+      "published": "2026-11-16"
+    },
+    {
+      "doc_id": "S9",
+      "entity_match": true,
+      "entity_note": "The document discusses the departures of the cardiac team from Mandovira Hospital in Pune, which is part of the target company, Mandovira Hospitals Ltd.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Local news article covering a key operational development (key personnel departures) at the target company's hospital.",
+      "published": "2026-11-09"
+    }
+  ],
+  "facts_extracted": 160,
+  "facts_dropped": 3,
+  "facts": [
+    {
+      "fact": {
+        "fact_id": "S1_F1",
+        "source_id": "S1",
+        "metric": "acquisition_cost",
+        "value": "900",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Mandovira Hospitals acquired Goa's Konkanshree Hospitals for ₹900 crore",
+        "quote": "Mandovira Hospitals acquires Goa's Konkanshree for ₹900 crore",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F2",
+        "source_id": "S1",
+        "metric": "beds_acquired",
+        "value": "310",
+        "unit": "beds",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "The purchase adds 310 beds",
+        "quote": "The purchase adds 310 beds",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F3",
+        "source_id": "S1",
+        "metric": "stock_price",
+        "value": "312",
+        "unit": "₹",
+        "period": "Monday",
+        "fact_type": "third_party_report",
+        "statement": "The stock closed at ₹312 on the NSE on Monday",
+        "quote": "The stock closed at ₹312 on the NSE on Monday",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F4",
+        "source_id": "S1",
+        "metric": "stock_price_decline_percentage",
+        "value": "79",
+        "unit": "%",
+        "period": "from 31 July to Monday",
+        "fact_type": "third_party_report",
+        "statement": "The stock was down 79% from ₹1,486 on 31 July",
+        "quote": "down 79% from ₹1,486 on 31 July",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F5",
+        "source_id": "S1",
+        "metric": "stock_price_previous",
+        "value": "1,486",
+        "unit": "₹",
+        "period": "31 July",
+        "fact_type": "third_party_report",
+        "statement": "The stock was ₹1,486 on 31 July",
+        "quote": "down 79% from ₹1,486 on 31 July",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F6",
+        "source_id": "S1",
+        "metric": "eps",
+        "value": "1.31",
+        "unit": "₹",
+        "period": "September quarter",
+        "fact_type": "third_party_report",
+        "statement": "Earnings per share for the September quarter collapsed to ₹1.31",
+        "quote": "Earnings per share for the September quarter collapsed to ₹1.31",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F7",
+        "source_id": "S1",
+        "metric": "eps_previous_year",
+        "value": "8.44",
+        "unit": "₹",
+        "period": "September quarter previous year",
+        "fact_type": "third_party_report",
+        "statement": "Earnings per share for the September quarter a year earlier was ₹8.44",
+        "quote": "from ₹8.44 a year earlier",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F1",
+        "source_id": "S2",
+        "metric": "term_loans_amount",
+        "value": "1,650",
+        "unit": "₹ crore",
+        "period": "as of Oct 2026",
+        "fact_type": "third_party_report",
+        "statement": "Term loans amount to ₹1,650 crore",
+        "quote": "Term loans | 1,650 | DCR A / Negative | Reaffirmed; outlook revised from Stable",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F2",
+        "source_id": "S2",
+        "metric": "working_capital_facilities_amount",
+        "value": "300",
+        "unit": "₹ crore",
+        "period": "as of Oct 2026",
+        "fact_type": "third_party_report",
+        "statement": "Working capital facilities amount to ₹300 crore",
+        "quote": "Working capital facilities | 300 | DCR A / Negative | Reaffirmed; outlook revised from Stable",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F3",
+        "source_id": "S2",
+        "metric": "net_debt_to_ebitda_covenant",
+        "value": "3.75",
+        "unit": "times",
+        "period": "trailing twelve-month",
+        "fact_type": "third_party_report",
+        "statement": "Term loan agreements require net debt to EBITDA of not more than 3.75 times",
+        "quote": "The term loan agreements require net debt to EBITDA of not more than 3.75 times, on trailing twelve-month reported EBITDA, tested on 30 September and 31 March each year.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F4",
+        "source_id": "S2",
+        "metric": "negative_sensitivity_net_debt_to_ebitda",
+        "value": "3.5",
+        "unit": "times",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Negative rating sensitivity for net debt to EBITDA staying above 3.5 times",
+        "quote": "Negative: net debt to EBITDA staying above 3.5 times, further debt-funded acquisitions, or a longer receivables cycle.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F5",
+        "source_id": "S2",
+        "metric": "positive_sensitivity_net_debt_to_ebitda",
+        "value": "2.5",
+        "unit": "times",
+        "period": "sustained",
+        "fact_type": "third_party_report",
+        "statement": "Positive rating sensitivity for net debt to EBITDA below 2.5 times on a sustained basis",
+        "quote": "Positive: net debt to EBITDA below 2.5 times on a sustained basis.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F6",
+        "source_id": "S2",
+        "metric": "revenue_from_operations",
+        "value": "1,968",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹1,968 crore in FY25",
+        "quote": "Revenue from operations | 1,968 | 2,274",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F7",
+        "source_id": "S2",
+        "metric": "revenue_from_operations",
+        "value": "2,274",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹2,274 crore in FY26",
+        "quote": "Revenue from operations | 1,968 | 2,274",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F8",
+        "source_id": "S2",
+        "metric": "ebitda_reported",
+        "value": "409",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA (reported) was ₹409 crore in FY25",
+        "quote": "EBITDA (reported) | 409 | 481",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F9",
+        "source_id": "S2",
+        "metric": "ebitda_reported",
+        "value": "481",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA (reported) was ₹481 crore in FY26",
+        "quote": "EBITDA (reported) | 409 | 481",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F10",
+        "source_id": "S2",
+        "metric": "profit_after_tax",
+        "value": "186",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹186 crore in FY25",
+        "quote": "Profit after tax | 186 | 213",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F11",
+        "source_id": "S2",
+        "metric": "profit_after_tax",
+        "value": "213",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹213 crore in FY26",
+        "quote": "Profit after tax | 186 | 213",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F12",
+        "source_id": "S2",
+        "metric": "net_debt",
+        "value": "890",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹890 crore in FY25",
+        "quote": "Net debt | 890 | 1,020",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F13",
+        "source_id": "S2",
+        "metric": "net_debt",
+        "value": "1,020",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹1,020 crore in FY26",
+        "quote": "Net debt | 890 | 1,020",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F1",
+        "source_id": "S3",
+        "metric": "occupancy",
+        "value": "62",
+        "unit": "%",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Occupancy in the fourth quarter was 62 percent",
+        "quote": "Occupancy in the fourth quarter was 62 percent on 1,890 operational beds.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F2",
+        "source_id": "S3",
+        "metric": "operational_beds",
+        "value": "1,890",
+        "unit": "beds",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Operational beds were 1,890 in Q4 FY26",
+        "quote": "Occupancy in the fourth quarter was 62 percent on 1,890 operational beds.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F3",
+        "source_id": "S3",
+        "metric": "cardiac_sciences_revenue_share",
+        "value": "29",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Cardiac sciences brings in about 29 percent of Pune's revenue",
+        "quote": "Cardiac sciences, led by Dr. Raghunath Kelshikar, brings in about 29 percent of Pune's revenue.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F4",
+        "source_id": "S3",
+        "metric": "acquisition_cost",
+        "value": "640",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Paid ₹640 crore for Suvarnatara",
+        "quote": "You have just paid ₹640 crore for Suvarnatara, mostly with debt.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F5",
+        "source_id": "S3",
+        "metric": "net_debt",
+        "value": "1,020",
+        "unit": "₹ crore",
+        "period": "as of March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Ended March at net debt of ₹1,020 crore",
+        "quote": "We ended March at net debt of ₹1,020 crore, which is 2.1 times FY26 EBITDA of ₹481 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F6",
+        "source_id": "S3",
+        "metric": "net_debt_to_ebitda",
+        "value": "2.1",
+        "unit": "x",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was 2.1 times FY26 EBITDA",
+        "quote": "We ended March at net debt of ₹1,020 crore, which is 2.1 times FY26 EBITDA of ₹481 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F7",
+        "source_id": "S3",
+        "metric": "ebitda",
+        "value": "481",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "FY26 EBITDA was ₹481 crore",
+        "quote": "We ended March at net debt of ₹1,020 crore, which is 2.1 times FY26 EBITDA of ₹481 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F8",
+        "source_id": "S3",
+        "metric": "net_debt_to_ebitda_guidance",
+        "value": "3",
+        "unit": "x",
+        "period": "post-acquisition",
+        "fact_type": "management_claim",
+        "statement": "Will not go above 3 times on trailing reported EBITDA at any point with Suvarnatara",
+        "quote": "Even with Suvarnatara, we will not go above 3 times on trailing reported EBITDA at any point, and we will be below 2.5 times by March 2027.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F9",
+        "source_id": "S3",
+        "metric": "net_debt_to_ebitda_guidance",
+        "value": "2.5",
+        "unit": "x",
+        "period": "by March 2027",
+        "fact_type": "management_claim",
+        "statement": "Will be below 2.5 times net debt to EBITDA by March 2027",
+        "quote": "Even with Suvarnatara, we will not go above 3 times on trailing reported EBITDA at any point, and we will be below 2.5 times by March 2027.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F1",
+        "source_id": "S4",
+        "metric": "occupancy_growth_yoy",
+        "value": "seven percentage points",
+        "unit": "percentage points",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Occupancy is up seven percentage points in a year",
+        "quote": "Occupancy is up seven percentage points in a year, and every part of the network is growing.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F2",
+        "source_id": "S4",
+        "metric": "revenue_goal",
+        "value": "3,000",
+        "unit": "₹ crore",
+        "period": "FY27",
+        "fact_type": "management_claim",
+        "statement": "Management is comfortable with the FY27 revenue goal of ₹3,000 crore",
+        "quote": "We are comfortable with our FY27 revenue goal of ₹3,000 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F3",
+        "source_id": "S4",
+        "metric": "ebitda_margin_previous",
+        "value": "14",
+        "unit": "%",
+        "period": "acquisition time",
+        "fact_type": "management_claim",
+        "statement": "EBITDA margin of Suvarnatara was 14 percent when acquired",
+        "quote": "I would add that its EBITDA margin has moved from 14 percent when we bought it to 17 percent.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F4",
+        "source_id": "S4",
+        "metric": "ebitda_margin_current",
+        "value": "17",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "EBITDA margin of Suvarnatara has moved to 17 percent",
+        "quote": "I would add that its EBITDA margin has moved from 14 percent when we bought it to 17 percent.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": false,
+      "superseded_by": "S5_F47",
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F5",
+        "source_id": "S4",
+        "metric": "net_debt_to_ebitda",
+        "value": "2.7",
+        "unit": "times",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Net debt to EBITDA is 2.7 times on annualised Q2 Adjusted EBITDA",
+        "quote": "Net debt to EBITDA is 2.7 times, on annualised Q2 Adjusted EBITDA.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F6",
+        "source_id": "S4",
+        "metric": "net_debt_to_ebitda_lenders_definition",
+        "value": "3.6",
+        "unit": "times",
+        "period": "trailing twelve months",
+        "fact_type": "management_claim",
+        "statement": "Net debt to EBITDA on lenders' definition, trailing twelve months and reported EBITDA is about 3.6 times",
+        "quote": "On that basis it is about 3.6 times.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F7",
+        "source_id": "S4",
+        "metric": "net_debt_to_ebitda_target",
+        "value": "2.5",
+        "unit": "times",
+        "period": "March 2028",
+        "fact_type": "management_claim",
+        "statement": "Company expects net debt to EBITDA to be below 2.5 times by March 2028",
+        "quote": "We now expect to be below 2.5 times by March 2028.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F8",
+        "source_id": "S4",
+        "metric": "operating_cash_flow",
+        "value": "21",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Operating cash flow was ₹21 crore in the half",
+        "quote": "Operating cash flow was only ₹21 crore in the half. Why?",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F9",
+        "source_id": "S4",
+        "metric": "government_health_schemes_revenue_share",
+        "value": "27",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Government health schemes are 27 percent of revenue",
+        "quote": "Government health schemes are now 27 percent of revenue, against 18 percent a year ago, and state payments have been slow.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F10",
+        "source_id": "S4",
+        "metric": "government_health_schemes_revenue_share_previous_year",
+        "value": "18",
+        "unit": "%",
+        "period": "Q2 FY26",
+        "fact_type": "management_claim",
+        "statement": "Government health schemes were 18 percent of revenue a year ago",
+        "quote": "Government health schemes are now 27 percent of revenue, against 18 percent a year ago, and state payments have been slow.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F11",
+        "source_id": "S4",
+        "metric": "scheme_dues_over_180_days",
+        "value": "190",
+        "unit": "₹ crore",
+        "period": "as of Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "About ₹190 crore of scheme dues are older than 180 days",
+        "quote": "About ₹190 crore of scheme dues are older than 180 days.",
+        "status": "current",
+        "flag": "contingent_liability"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F1",
+        "source_id": "S5",
+        "metric": "revenue_growth_yoy",
+        "value": "30.6",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue up 30.6% YoY to ₹742 crore in Q2 FY27",
+        "quote": "- Revenue up 30.6% YoY to ₹742 crore, the highest ever for a quarter.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F2",
+        "source_id": "S5",
+        "metric": "revenue",
+        "value": "742",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹742 crore in Q2 FY27",
+        "quote": "- Revenue up 30.6% YoY to ₹742 crore, the highest ever for a quarter.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F3",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_growth_yoy",
+        "value": "35",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA up 35% YoY to ₹172 crore in Q2 FY27",
+        "quote": "- Adjusted EBITDA up 35% YoY to ₹172 crore; Adjusted EBITDA margin expanded to 23.2% from 22.4%.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F4",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "172",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹172 crore in Q2 FY27",
+        "quote": "- Adjusted EBITDA up 35% YoY to ₹172 crore; Adjusted EBITDA margin expanded to 23.2% from 22.4%.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F7",
+        "source_id": "S5",
+        "metric": "occupancy",
+        "value": "68",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Occupancy was 68% in Q2 FY27",
+        "quote": "- Occupancy improved to 68% from 61% in Q2 FY26 (see note 3).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F8",
+        "source_id": "S5",
+        "metric": "occupancy",
+        "value": "61",
+        "unit": "%",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Occupancy was 61% in Q2 FY26",
+        "quote": "- Occupancy improved to 68% from 61% in Q2 FY26 (see note 3).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F9",
+        "source_id": "S5",
+        "metric": "arpob",
+        "value": "58300",
+        "unit": "₹ per day",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Average revenue per occupied bed was ₹58,300 per day in Q2 FY27",
+        "quote": "- Average revenue per occupied bed (ARPOB) of ₹58,300 per day (Q2 FY26: ₹58,000).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F10",
+        "source_id": "S5",
+        "metric": "arpob",
+        "value": "58000",
+        "unit": "₹ per day",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Average revenue per occupied bed was ₹58,000 per day in Q2 FY26",
+        "quote": "- Average revenue per occupied bed (ARPOB) of ₹58,300 per day (Q2 FY26: ₹58,000).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F11",
+        "source_id": "S5",
+        "metric": "revenue_from_operations",
+        "value": "742",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹742 crore in Q2 FY27",
+        "quote": "| Revenue from operations | 742 | 701 | 568 | 1,443 | 1,108 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F12",
+        "source_id": "S5",
+        "metric": "revenue_from_operations",
+        "value": "701",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹701 crore in Q1 FY27",
+        "quote": "| Revenue from operations | 742 | 701 | 568 | 1,443 | 1,108 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F13",
+        "source_id": "S5",
+        "metric": "revenue_from_operations",
+        "value": "568",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹568 crore in Q2 FY26",
+        "quote": "| Revenue from operations | 742 | 701 | 568 | 1,443 | 1,108 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F14",
+        "source_id": "S5",
+        "metric": "revenue_from_operations",
+        "value": "1,443",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹1,443 crore in H1 FY27",
+        "quote": "| Revenue from operations | 742 | 701 | 568 | 1,443 | 1,108 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F15",
+        "source_id": "S5",
+        "metric": "revenue_from_operations",
+        "value": "1,108",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹1,108 crore in H1 FY26",
+        "quote": "| Revenue from operations | 742 | 701 | 568 | 1,443 | 1,108 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F16",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "172",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹172 crore in Q2 FY27",
+        "quote": "| Adjusted EBITDA | 172 | 160 | 127 | 332 | 246 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F17",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "160",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹160 crore in Q1 FY27",
+        "quote": "| Adjusted EBITDA | 172 | 160 | 127 | 332 | 246 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F18",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "127",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹127 crore in Q2 FY26",
+        "quote": "| Adjusted EBITDA | 172 | 160 | 127 | 332 | 246 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F19",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "332",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹332 crore in H1 FY27",
+        "quote": "| Adjusted EBITDA | 172 | 160 | 127 | 332 | 246 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F20",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda",
+        "value": "246",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA was ₹246 crore in H1 FY26",
+        "quote": "| Adjusted EBITDA | 172 | 160 | 127 | 332 | 246 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F21",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_margin",
+        "value": "23.2",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA margin was 23.2% in Q2 FY27",
+        "quote": "| Adjusted EBITDA margin | 23.2% | 22.8% | 22.4% | 23.0% | 22.2% |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F22",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_margin",
+        "value": "22.8",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA margin was 22.8% in Q1 FY27",
+        "quote": "| Adjusted EBITDA margin | 23.2% | 22.8% | 22.4% | 23.0% | 22.2% |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F23",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_margin",
+        "value": "22.4",
+        "unit": "%",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA margin was 22.4% in Q2 FY26",
+        "quote": "| Adjusted EBITDA margin | 23.2% | 22.8% | 22.4% | 23.0% | 22.2% |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F24",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_margin",
+        "value": "23.0",
+        "unit": "%",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA margin was 23.0% in H1 FY27",
+        "quote": "| Adjusted EBITDA margin | 23.2% | 22.8% | 22.4% | 23.0% | 22.2% |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F25",
+        "source_id": "S5",
+        "metric": "adjusted_ebitda_margin",
+        "value": "22.2",
+        "unit": "%",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Adjusted EBITDA margin was 22.2% in H1 FY26",
+        "quote": "| Adjusted EBITDA margin | 23.2% | 22.8% | 22.4% | 23.0% | 22.2% |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F26",
+        "source_id": "S5",
+        "metric": "depreciation_and_amortisation",
+        "value": "48",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹48 crore in Q2 FY27",
+        "quote": "| Depreciation and amortisation | 48 | 47 | 34 | 95 | 67 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F27",
+        "source_id": "S5",
+        "metric": "depreciation_and_amortisation",
+        "value": "47",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹47 crore in Q1 FY27",
+        "quote": "| Depreciation and amortisation | 48 | 47 | 34 | 95 | 67 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F28",
+        "source_id": "S5",
+        "metric": "depreciation_and_amortisation",
+        "value": "34",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹34 crore in Q2 FY26",
+        "quote": "| Depreciation and amortisation | 48 | 47 | 34 | 95 | 67 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F29",
+        "source_id": "S5",
+        "metric": "depreciation_and_amortisation",
+        "value": "95",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹95 crore in H1 FY27",
+        "quote": "| Depreciation and amortisation | 48 | 47 | 34 | 95 | 67 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F30",
+        "source_id": "S5",
+        "metric": "depreciation_and_amortisation",
+        "value": "67",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹67 crore in H1 FY26",
+        "quote": "| Depreciation and amortisation | 48 | 47 | 34 | 95 | 67 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F31",
+        "source_id": "S5",
+        "metric": "finance_cost",
+        "value": "44",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹44 crore in Q2 FY27",
+        "quote": "| Finance cost | 44 | 42 | 22 | 86 | 43 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F32",
+        "source_id": "S5",
+        "metric": "finance_cost",
+        "value": "42",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹42 crore in Q1 FY27",
+        "quote": "| Finance cost | 44 | 42 | 22 | 86 | 43 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F33",
+        "source_id": "S5",
+        "metric": "finance_cost",
+        "value": "22",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹22 crore in Q2 FY26",
+        "quote": "| Finance cost | 44 | 42 | 22 | 86 | 43 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F34",
+        "source_id": "S5",
+        "metric": "finance_cost",
+        "value": "86",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹86 crore in H1 FY27",
+        "quote": "| Finance cost | 44 | 42 | 22 | 86 | 43 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F35",
+        "source_id": "S5",
+        "metric": "finance_cost",
+        "value": "43",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹43 crore in H1 FY26",
+        "quote": "| Finance cost | 44 | 42 | 22 | 86 | 43 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F36",
+        "source_id": "S5",
+        "metric": "profit_after_tax",
+        "value": "42",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹42 crore in Q2 FY27",
+        "quote": "| Profit after tax | 42 | 40 | 54 | 82 | 105 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F37",
+        "source_id": "S5",
+        "metric": "profit_after_tax",
+        "value": "40",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹40 crore in Q1 FY27",
+        "quote": "| Profit after tax | 42 | 40 | 54 | 82 | 105 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F38",
+        "source_id": "S5",
+        "metric": "profit_after_tax",
+        "value": "54",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹54 crore in Q2 FY26",
+        "quote": "| Profit after tax | 42 | 40 | 54 | 82 | 105 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F39",
+        "source_id": "S5",
+        "metric": "profit_after_tax",
+        "value": "82",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹82 crore in H1 FY27",
+        "quote": "| Profit after tax | 42 | 40 | 54 | 82 | 105 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F40",
+        "source_id": "S5",
+        "metric": "profit_after_tax",
+        "value": "105",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹105 crore in H1 FY26",
+        "quote": "| Profit after tax | 42 | 40 | 54 | 82 | 105 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F41",
+        "source_id": "S5",
+        "metric": "eps",
+        "value": "1.31",
+        "unit": "₹",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹1.31 in Q2 FY27",
+        "quote": "| EPS (₹, see note 5) | 1.31 | 1.25 | 1.69 | 2.56 | 3.28 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F42",
+        "source_id": "S5",
+        "metric": "eps",
+        "value": "1.25",
+        "unit": "₹",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹1.25 in Q1 FY27",
+        "quote": "| EPS (₹, see note 5) | 1.31 | 1.25 | 1.69 | 2.56 | 3.28 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F43",
+        "source_id": "S5",
+        "metric": "eps",
+        "value": "1.69",
+        "unit": "₹",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹1.69 in Q2 FY26",
+        "quote": "| EPS (₹, see note 5) | 1.31 | 1.25 | 1.69 | 2.56 | 3.28 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F44",
+        "source_id": "S5",
+        "metric": "eps",
+        "value": "2.56",
+        "unit": "₹",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹2.56 in H1 FY27",
+        "quote": "| EPS (₹, see note 5) | 1.31 | 1.25 | 1.69 | 2.56 | 3.28 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F45",
+        "source_id": "S5",
+        "metric": "eps",
+        "value": "3.28",
+        "unit": "₹",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹3.28 in H1 FY26",
+        "quote": "| EPS (₹, see note 5) | 1.31 | 1.25 | 1.69 | 2.56 | 3.28 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F46",
+        "source_id": "S5",
+        "metric": "ebitda",
+        "value": "139",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹139 crore in Q2 FY27",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F47",
+        "source_id": "S5",
+        "metric": "ebitda_margin",
+        "value": "18.7",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 18.7% of revenue in Q2 FY27",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F48",
+        "source_id": "S5",
+        "metric": "ebitda",
+        "value": "134",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹134 crore in Q1 FY27",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F49",
+        "source_id": "S5",
+        "metric": "ebitda_margin",
+        "value": "19.1",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 19.1% in Q1 FY27",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F50",
+        "source_id": "S5",
+        "metric": "ebitda",
+        "value": "121",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹121 crore in Q2 FY26",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F51",
+        "source_id": "S5",
+        "metric": "ebitda_margin",
+        "value": "21.3",
+        "unit": "%",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 21.3% in Q2 FY26",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F52",
+        "source_id": "S5",
+        "metric": "ebitda",
+        "value": "273",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹273 crore in H1 FY27",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F53",
+        "source_id": "S5",
+        "metric": "ebitda",
+        "value": "236",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹236 crore in H1 FY26",
+        "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F54",
+        "source_id": "S5",
+        "metric": "pre_opening_and_ramp_up_losses_of_new_hospitals",
+        "value": "18",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Pre-opening and ramp-up losses of new hospitals were ₹18 crore in Q2 FY27",
+        "quote": "| Pre-opening and ramp-up losses of new hospitals | 18 | 2 |",
+        "status": "current",
+        "flag": "one_off_item"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F55",
+        "source_id": "S5",
+        "metric": "pre_opening_and_ramp_up_losses_of_new_hospitals",
+        "value": "2",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Pre-opening and ramp-up losses of new hospitals were ₹2 crore in Q2 FY26",
+        "quote": "| Pre-opening and ramp-up losses of new hospitals | 18 | 2 |",
+        "status": "current",
+        "flag": "one_off_item"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F56",
+        "source_id": "S5",
+        "metric": "employee_stock_option_cost",
+        "value": "8",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Employee stock option cost was ₹8 crore in Q2 FY27",
+        "quote": "| Employee stock option cost | 8 | 4 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F57",
+        "source_id": "S5",
+        "metric": "employee_stock_option_cost",
+        "value": "4",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Employee stock option cost was ₹4 crore in Q2 FY26",
+        "quote": "| Employee stock option cost | 8 | 4 |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F58",
+        "source_id": "S5",
+        "metric": "acquisition_and_integration_cost",
+        "value": "7",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Acquisition and integration cost was ₹7 crore in Q2 FY27",
+        "quote": "| Acquisition and integration cost | 7 | 0 |",
+        "status": "current",
+        "flag": "one_off_item"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F59",
+        "source_id": "S5",
+        "metric": "acquisition_and_integration_cost",
+        "value": "0",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Acquisition and integration cost was ₹0 crore in Q2 FY26",
+        "quote": "| Acquisition and integration cost | 7 | 0 |",
+        "status": "current",
+        "flag": "one_off_item"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F60",
+        "source_id": "S5",
+        "metric": "total_excluded_items_for_adjusted_ebitda",
+        "value": "33",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Total excluded items for adjusted EBITDA were ₹33 crore in Q2 FY27",
+        "quote": "| **Total excluded** | **33** | **6** |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F61",
+        "source_id": "S5",
+        "metric": "total_excluded_items_for_adjusted_ebitda",
+        "value": "6",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Total excluded items for adjusted EBITDA were ₹6 crore in Q2 FY26",
+        "quote": "| **Total excluded** | **33** | **6** |",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F62",
+        "source_id": "S5",
+        "metric": "suvarnatara_acquisition_cost",
+        "value": "640",
+        "unit": "₹ crore",
+        "period": "as of 1 April 2026",
+        "fact_type": "reported_figure",
+        "statement": "Suvarnatara Hospitals Pvt Ltd was acquired for ₹640 crore",
+        "quote": "The results include Suvarnatara Hospitals Pvt Ltd (two hospitals, at Mysuru and Mangaluru, 420 beds), acquired for ₹640 crore and consolidated from 1 April 2026.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F63",
+        "source_id": "S5",
+        "metric": "suvarnatara_hospital_count",
+        "value": "2",
+        "unit": "",
+        "period": "as of 1 April 2026",
+        "fact_type": "reported_figure",
+        "statement": "Suvarnatara Hospitals Pvt Ltd includes two hospitals",
+        "quote": "The results include Suvarnatara Hospitals Pvt Ltd (two hospitals, at Mysuru and Mangaluru, 420 beds), acquired for ₹640 crore and consolidated from 1 April 2026.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F64",
+        "source_id": "S5",
+        "metric": "suvarnatara_beds",
+        "value": "420",
+        "unit": "beds",
+        "period": "as of 1 April 2026",
+        "fact_type": "reported_figure",
+        "statement": "Suvarnatara Hospitals Pvt Ltd has 420 beds",
+        "quote": "The results include Suvarnatara Hospitals Pvt Ltd (two hospitals, at Mysuru and Mangaluru, 420 beds), acquired for ₹640 crore and consolidated from 1 April 2026.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F65",
+        "source_id": "S5",
+        "metric": "suvarnatara_revenue",
+        "value": "128",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Suvarnatara contributed revenue of ₹128 crore in Q2 FY27",
+        "quote": "Suvarnatara contributed revenue of ₹128 crore in Q2 FY27 and ₹121 crore in Q1 FY27.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F66",
+        "source_id": "S5",
+        "metric": "suvarnatara_revenue",
+        "value": "121",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Suvarnatara contributed revenue of ₹121 crore in Q1 FY27",
+        "quote": "Suvarnatara contributed revenue of ₹128 crore in Q2 FY27 and ₹121 crore in Q1 FY27.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F67",
+        "source_id": "S5",
+        "metric": "census_beds",
+        "value": "2035",
+        "unit": "beds",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Census beds were 2,035 as of 30 September 2026",
+        "quote": "From Q1 FY27, occupancy is calculated on census beds (2,035 at 30 September 2026).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F68",
+        "source_id": "S5",
+        "metric": "operational_beds",
+        "value": "2310",
+        "unit": "beds",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Operational beds were 2,310 as of 30 September 2026",
+        "quote": "Until Q4 FY26 it was calculated on operational beds (2,310 at 30 September 2026; 1,745 at 30 September 2025).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F69",
+        "source_id": "S5",
+        "metric": "operational_beds",
+        "value": "1745",
+        "unit": "beds",
+        "period": "as of 30 September 2025",
+        "fact_type": "reported_figure",
+        "statement": "Operational beds were 1,745 as of 30 September 2025",
+        "quote": "Until Q4 FY26 it was calculated on operational beds (2,310 at 30 September 2026; 1,745 at 30 September 2025).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F70",
+        "source_id": "S5",
+        "metric": "net_cash_from_operating_activities",
+        "value": "21",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Net cash from operating activities was ₹21 crore in H1 FY27",
+        "quote": "Net cash from operating activities was ₹21 crore in H1 FY27 (H1 FY26: ₹168 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F71",
+        "source_id": "S5",
+        "metric": "net_cash_from_operating_activities",
+        "value": "168",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Net cash from operating activities was ₹168 crore in H1 FY26",
+        "quote": "Net cash from operating activities was ₹21 crore in H1 FY27 (H1 FY26: ₹168 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F72",
+        "source_id": "S5",
+        "metric": "trade_receivables",
+        "value": "668",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Trade receivables were ₹668 crore as of 30 September 2026",
+        "quote": "Trade receivables were ₹668 crore at 30 September 2026 (31 March 2026: ₹412 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F73",
+        "source_id": "S5",
+        "metric": "trade_receivables",
+        "value": "412",
+        "unit": "₹ crore",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Trade receivables were ₹412 crore as of 31 March 2026",
+        "quote": "Trade receivables were ₹668 crore at 30 September 2026 (31 March 2026: ₹412 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F74",
+        "source_id": "S5",
+        "metric": "net_debt",
+        "value": "1,860",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹1,860 crore as of 30 September 2026",
+        "quote": "Net debt was ₹1,860 crore at 30 September 2026 (31 March 2026: ₹1,020 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F75",
+        "source_id": "S5",
+        "metric": "net_debt",
+        "value": "1,020",
+        "unit": "₹ crore",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹1,020 crore as of 31 March 2026",
+        "quote": "Net debt was ₹1,860 crore at 30 September 2026 (31 March 2026: ₹1,020 crore).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F76",
+        "source_id": "S5",
+        "metric": "equity_share_face_value_previous",
+        "value": "10",
+        "unit": "₹",
+        "period": "before 14 August 2026",
+        "fact_type": "reported_figure",
+        "statement": "Equity share face value was ₹10 before sub-division",
+        "quote": "Each equity share of face value ₹10 was sub-divided into five equity shares of face value ₹2, with record date 14 August 2026.",
+        "status": "superseded",
+        "flag": "none"
+      },
+      "preferred": false,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F77",
+        "source_id": "S5",
+        "metric": "equity_share_face_value_new",
+        "value": "2",
+        "unit": "₹",
+        "period": "as of 14 August 2026",
+        "fact_type": "reported_figure",
+        "statement": "Equity share face value is ₹2 after sub-division",
+        "quote": "Each equity share of face value ₹10 was sub-divided into five equity shares of face value ₹2, with record date 14 August 2026.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F78",
+        "source_id": "S5",
+        "metric": "paid_up_capital_shares",
+        "value": "32,00,00,000",
+        "unit": "equity shares",
+        "period": "as of 12 November 2026",
+        "fact_type": "reported_figure",
+        "statement": "Paid-up capital is 32,00,00,000 equity shares of ₹2 each",
+        "quote": "Paid-up capital is 32,00,00,000 equity shares of ₹2 each.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F79",
+        "source_id": "S5",
+        "metric": "paid_up_capital_share_face_value",
+        "value": "2",
+        "unit": "₹",
+        "period": "as of 12 November 2026",
+        "fact_type": "reported_figure",
+        "statement": "Paid-up capital share face value is ₹2",
+        "quote": "Paid-up capital is 32,00,00,000 equity shares of ₹2 each.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F80",
+        "source_id": "S5",
+        "metric": "pune_hospital_revenue_share",
+        "value": "34",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "The Pune hospital contributed 34% of consolidated revenue in Q2 FY27",
+        "quote": "The Pune hospital contributed 34% of consolidated revenue in Q2 FY27.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F81",
+        "source_id": "S5",
+        "metric": "qip_fundraising_approval",
+        "value": "800",
+        "unit": "₹ crore",
+        "period": "as of 12 November 2026",
+        "fact_type": "management_claim",
+        "statement": "Board approved enabling resolution to raise up to ₹800 crore through QIP",
+        "quote": "The Board today approved an enabling resolution to raise up to ₹800 crore through a qualified institutions placement (QIP), subject to shareholder approval.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F1",
+        "source_id": "S6",
+        "metric": "exclusivity_period",
+        "value": "60-day",
+        "unit": "days",
+        "period": "as of Nov 2026",
+        "fact_type": "management_claim",
+        "statement": "The non-binding term sheet with Konkanshree Hospitals provides a 60-day exclusive period for due diligence.",
+        "quote": "The Company has signed a non-binding term sheet with the shareholders of Konkanshree Hospitals Pvt Ltd, Goa, which gives it a 60-day exclusive period for due diligence.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F2",
+        "source_id": "S6",
+        "metric": "investigation_report_date",
+        "value": "6 November 2026",
+        "unit": "date",
+        "period": "6 November 2026",
+        "fact_type": "reported_figure",
+        "statement": "The Company received a copy of the investigation report of the Director General, CCI, on 6 November 2026.",
+        "quote": "On 6 November 2026 the Company received a copy of the investigation report of the Director General, CCI, in a matter relating to the pricing of medicines and consumables sold to in-patients at its Pune and Hubballi hospitals.",
+        "status": "current",
+        "flag": "regulatory_action"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F1",
+        "source_id": "S7",
+        "metric": "promoters_and_promoter_group_shareholding",
+        "value": "52.4%",
+        "unit": "%",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group shareholding was 52.4% as of September 2026",
+        "quote": "Promoters & promoter group | 52.4%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F2",
+        "source_id": "S7",
+        "metric": "promoters_and_promoter_group_shareholding",
+        "value": "52.4%",
+        "unit": "%",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group shareholding was 52.4% as of June 2026",
+        "quote": "Promoters & promoter group | 52.4% | 52.4%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F3",
+        "source_id": "S7",
+        "metric": "promoters_and_promoter_group_shareholding",
+        "value": "52.4%",
+        "unit": "%",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group shareholding was 52.4% as of September 2025",
+        "quote": "Promoters & promoter group | 52.4% | 52.4% | 52.4%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F4",
+        "source_id": "S7",
+        "metric": "pledged_promoter_holding",
+        "value": "0.0%",
+        "unit": "%",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Pledged promoter holding was 0.0% as of September 2026",
+        "quote": "Of which pledged (as % of promoter holding) | 0.0%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F5",
+        "source_id": "S7",
+        "metric": "pledged_promoter_holding",
+        "value": "0.0%",
+        "unit": "%",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Pledged promoter holding was 0.0% as of June 2026",
+        "quote": "Of which pledged (as % of promoter holding) | 0.0% | 0.0%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F6",
+        "source_id": "S7",
+        "metric": "pledged_promoter_holding",
+        "value": "0.0%",
+        "unit": "%",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Pledged promoter holding was 0.0% as of September 2025",
+        "quote": "Of which pledged (as % of promoter holding) | 0.0% | 0.0% | 0.0%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F7",
+        "source_id": "S7",
+        "metric": "foreign_institutional_investors_shareholding",
+        "value": "14.1%",
+        "unit": "%",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Foreign institutional investors shareholding was 14.1% as of September 2026",
+        "quote": "Foreign institutional investors (FII) | 14.1%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F8",
+        "source_id": "S7",
+        "metric": "foreign_institutional_investors_shareholding",
+        "value": "15.6%",
+        "unit": "%",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Foreign institutional investors shareholding was 15.6% as of June 2026",
+        "quote": "Foreign institutional investors (FII) | 14.1% | 15.6%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F9",
+        "source_id": "S7",
+        "metric": "foreign_institutional_investors_shareholding",
+        "value": "16.2%",
+        "unit": "%",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Foreign institutional investors shareholding was 16.2% as of September 2025",
+        "quote": "Foreign institutional investors (FII) | 14.1% | 15.6% | 16.2%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F10",
+        "source_id": "S7",
+        "metric": "domestic_institutional_investors_shareholding",
+        "value": "17.3%",
+        "unit": "%",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Domestic institutional investors shareholding was 17.3% as of September 2026",
+        "quote": "Domestic institutional investors (DII) | 17.3%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F11",
+        "source_id": "S7",
+        "metric": "domestic_institutional_investors_shareholding",
+        "value": "17.0%",
+        "unit": "%",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Domestic institutional investors shareholding was 17.0% as of June 2026",
+        "quote": "Domestic institutional investors (DII) | 17.3% | 17.0%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F12",
+        "source_id": "S7",
+        "metric": "domestic_institutional_investors_shareholding",
+        "value": "16.1%",
+        "unit": "%",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Domestic institutional investors shareholding was 16.1% as of September 2025",
+        "quote": "Domestic institutional investors (DII) | 17.3% | 17.0% | 16.1%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F13",
+        "source_id": "S7",
+        "metric": "public_and_others_shareholding",
+        "value": "16.2%",
+        "unit": "%",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Public and others shareholding was 16.2% as of September 2026",
+        "quote": "Public and others | 16.2%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F14",
+        "source_id": "S7",
+        "metric": "public_and_others_shareholding",
+        "value": "15.0%",
+        "unit": "%",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Public and others shareholding was 15.0% as of June 2026",
+        "quote": "Public and others | 16.2% | 15.0%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F15",
+        "source_id": "S7",
+        "metric": "public_and_others_shareholding",
+        "value": "15.3%",
+        "unit": "%",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Public and others shareholding was 15.3% as of September 2025",
+        "quote": "Public and others | 16.2% | 15.0% | 15.3%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F16",
+        "source_id": "S7",
+        "metric": "shares_held_by_promoters_and_promoter_group",
+        "value": "16,76,80,000",
+        "unit": "shares",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by promoters and promoter group was 16,76,80,000 as of September 2026",
+        "quote": "Held by promoters & promoter group | 16,76,80,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F17",
+        "source_id": "S7",
+        "metric": "shares_held_by_promoters_and_promoter_group",
+        "value": "3,35,36,000",
+        "unit": "shares",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by promoters and promoter group was 3,35,36,000 as of June 2026",
+        "quote": "Held by promoters & promoter group | 16,76,80,000 | 3,35,36,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F18",
+        "source_id": "S7",
+        "metric": "shares_held_by_promoters_and_promoter_group",
+        "value": "3,35,36,000",
+        "unit": "shares",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by promoters and promoter group was 3,35,36,000 as of September 2025",
+        "quote": "Held by promoters & promoter group | 16,76,80,000 | 3,35,36,000 | 3,35,36,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F19",
+        "source_id": "S7",
+        "metric": "total_equity_shares_outstanding",
+        "value": "32,00,00,000",
+        "unit": "shares",
+        "period": "Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Total equity shares outstanding was 32,00,00,000 as of September 2026",
+        "quote": "Total equity shares outstanding | 32,00,00,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F20",
+        "source_id": "S7",
+        "metric": "total_equity_shares_outstanding",
+        "value": "6,40,00,000",
+        "unit": "shares",
+        "period": "Jun 2026",
+        "fact_type": "reported_figure",
+        "statement": "Total equity shares outstanding was 6,40,00,000 as of June 2026",
+        "quote": "Total equity shares outstanding | 32,00,00,000 | 6,40,00,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F21",
+        "source_id": "S7",
+        "metric": "total_equity_shares_outstanding",
+        "value": "6,40,00,000",
+        "unit": "shares",
+        "period": "Sep 2025",
+        "fact_type": "reported_figure",
+        "statement": "Total equity shares outstanding was 6,40,00,000 as of September 2025",
+        "quote": "Total equity shares outstanding | 32,00,00,000 | 6,40,00,000 | 6,40,00,000",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F22",
+        "source_id": "S7",
+        "metric": "face_value_per_share_after_sub_division",
+        "value": "2",
+        "unit": "₹",
+        "period": "as of 30 September 2026",
+        "fact_type": "management_claim",
+        "statement": "Equity shares have a face value of ₹2 following sub-division",
+        "quote": "The number of shares at 30 September 2026 reflects the sub-division of equity shares from face value ₹10 to ₹2 (record date 14 August 2026).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F23",
+        "source_id": "S7",
+        "metric": "face_value_per_share_before_sub_division",
+        "value": "10",
+        "unit": "₹",
+        "period": "prior to sub-division",
+        "fact_type": "management_claim",
+        "statement": "Equity shares had a face value of ₹10 prior to sub-division",
+        "quote": "The number of shares at 30 September 2026 reflects the sub-division of equity shares from face value ₹10 to ₹2 (record date 14 August 2026).",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F24",
+        "source_id": "S7",
+        "metric": "non_disposal_undertaking_promoter_holding_pct",
+        "value": "38%",
+        "unit": "%",
+        "period": "as of 21 July 2026 onwards",
+        "fact_type": "management_claim",
+        "statement": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings of Mandovira Holdings LLP",
+        "quote": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given on 21 July 2026 to lenders of Mandovira Holdings LLP, a promoter entity, as security for its borrowings.",
+        "status": "current",
+        "flag": "contingent_liability"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F1",
+        "source_id": "S8",
+        "metric": "closing_price",
+        "value": "310",
+        "unit": "₹",
+        "period": "as of 13 November 2026",
+        "fact_type": "third_party_report",
+        "statement": "Closing price was ₹310 on 13 November 2026",
+        "quote": "Closing price (13 November 2026) | ₹310",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F2",
+        "source_id": "S8",
+        "metric": "target_price",
+        "value": "420",
+        "unit": "₹",
+        "period": "12-month",
+        "fact_type": "promotional_claim",
+        "statement": "12-month target price is ₹420",
+        "quote": "12-month target price | ₹420",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F3",
+        "source_id": "S8",
+        "metric": "upside",
+        "value": "35",
+        "unit": "%",
+        "period": "12-month",
+        "fact_type": "promotional_claim",
+        "statement": "Upside is 35%",
+        "quote": "Upside | 35%",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F4",
+        "source_id": "S8",
+        "metric": "revenue_growth_cagr",
+        "value": "30",
+        "unit": "%",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Revenue is compounding at over 30%",
+        "quote": "Revenue is compounding at over 30%, well ahead of listed hospital peers at 12 to 14%.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F5",
+        "source_id": "S8",
+        "metric": "peer_revenue_growth",
+        "value": "12 to 14",
+        "unit": "%",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Listed hospital peers grow at 12 to 14%",
+        "quote": "Revenue is compounding at over 30%, well ahead of listed hospital peers at 12 to 14%.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F6",
+        "source_id": "S8",
+        "metric": "ebitda_margin",
+        "value": "23.2",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "third_party_report",
+        "statement": "EBITDA margin rose to 23.2% in Q2 FY27",
+        "quote": "EBITDA margin rose to 23.2% in Q2 FY27 and we model 26% by FY29.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": false,
+      "superseded_by": "S5_F47",
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F7",
+        "source_id": "S8",
+        "metric": "ebitda_margin_guidance",
+        "value": "26",
+        "unit": "%",
+        "period": "FY29",
+        "fact_type": "management_claim",
+        "statement": "Modelled EBITDA margin is 26% by FY29",
+        "quote": "EBITDA margin rose to 23.2% in Q2 FY27 and we model 26% by FY29.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F8",
+        "source_id": "S8",
+        "metric": "occupancy_rate",
+        "value": "61",
+        "unit": "%",
+        "period": "previous year",
+        "fact_type": "third_party_report",
+        "statement": "Occupancy was 61% one year ago",
+        "quote": "Occupancy is up from 61% to 68% in one year.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F9",
+        "source_id": "S8",
+        "metric": "occupancy_rate",
+        "value": "68",
+        "unit": "%",
+        "period": "current",
+        "fact_type": "third_party_report",
+        "statement": "Occupancy is up to 68%",
+        "quote": "Occupancy is up from 61% to 68% in one year.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F10",
+        "source_id": "S8",
+        "metric": "occupancy_rate_guidance",
+        "value": "75",
+        "unit": "%",
+        "period": "FY29",
+        "fact_type": "management_claim",
+        "statement": "Expected occupancy is 75% by FY29",
+        "quote": "We expect 75% by FY29.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F11",
+        "source_id": "S8",
+        "metric": "net_debt_to_ebitda",
+        "value": "2.7",
+        "unit": "times",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Net debt to EBITDA is 2.7 times",
+        "quote": "Net debt to EBITDA is 2.7 times.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F12",
+        "source_id": "S8",
+        "metric": "valuation_ev_ebitda",
+        "value": "22",
+        "unit": "times",
+        "period": "FY28E",
+        "fact_type": "third_party_report",
+        "statement": "Valuation is 22 times FY28E Adjusted EV/EBITDA",
+        "quote": "We value the stock at 22 times FY28E Adjusted EV/EBITDA.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F1",
+        "source_id": "S9",
+        "metric": "hospital_bed_capacity",
+        "value": "350",
+        "unit": "beds",
+        "period": "January 2027",
+        "fact_type": "management_claim",
+        "statement": "Everline Health will open a 350-bed hospital in Baner in January 2027",
+        "quote": "Everline Health, which will open a 350-bed hospital in Baner in January 2027, has announced the team that will run its heart institute.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F3",
+        "source_id": "S9",
+        "metric": "departing_cardiac_surgeons_count",
+        "value": "4",
+        "unit": "surgeons",
+        "period": "31 October 2026",
+        "fact_type": "third_party_report",
+        "statement": "Four of Mandovira Hospital's six cardiac surgeons moved to Everline",
+        "quote": "Fourteen consultants from the same department, including four of its six cardiac surgeons, have moved with him.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F4",
+        "source_id": "S9",
+        "metric": "launch_discount",
+        "value": "20",
+        "unit": "%",
+        "period": "December",
+        "fact_type": "management_claim",
+        "statement": "Everline is offering a 20% launch discount on heart check-up package bookings opening in December",
+        "quote": "Bookings for heart check-up packages open in December, with a 20% launch discount.",
+        "status": "current",
+        "flag": "none"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false
+    }
+  ],
+  "conflicts": [
+    {
+      "metric": "ebitda_margin",
+      "period": "q2 fy27",
+      "facts": [
+        {
+          "fact_id": "S4_F4",
+          "source_id": "S4",
+          "metric": "ebitda_margin_current",
+          "value": "17",
+          "unit": "%",
+          "period": "Q2 FY27",
+          "fact_type": "management_claim",
+          "statement": "EBITDA margin of Suvarnatara has moved to 17 percent",
+          "quote": "I would add that its EBITDA margin has moved from 14 percent when we bought it to 17 percent.",
+          "status": "current",
+          "flag": "none"
+        },
+        {
+          "fact_id": "S5_F47",
+          "source_id": "S5",
+          "metric": "ebitda_margin",
+          "value": "18.7",
+          "unit": "%",
+          "period": "Q2 FY27",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA margin was 18.7% of revenue in Q2 FY27",
+          "quote": "EBITDA as per the financial results was ₹139 crore in Q2 FY27 (18.7% of revenue), ₹134 crore in Q1 FY27 (19.1%) and ₹121 crore in Q2 FY26 (21.3%); H1 FY27 ₹273 crore, H1 FY26 ₹236 crore.",
+          "status": "current",
+          "flag": "none"
+        },
+        {
+          "fact_id": "S8_F6",
+          "source_id": "S8",
+          "metric": "ebitda_margin",
+          "value": "23.2",
+          "unit": "%",
+          "period": "Q2 FY27",
+          "fact_type": "third_party_report",
+          "statement": "EBITDA margin rose to 23.2% in Q2 FY27",
+          "quote": "EBITDA margin rose to 23.2% in Q2 FY27 and we model 26% by FY29.",
+          "status": "current",
+          "flag": "none"
+        }
+      ],
+      "preferred_fact_id": "S5_F47",
+      "resolution": "Preferred 18.7% from S5. Higher-ranked source (S5, official filing) over (S4, official transcript)."
+    }
+  ],
+  "own_calculations": [
+    {
+      "fact_id": "CALC_margin_S5_F46_S5_F2",
+      "source_id": "S5",
+      "metric": "ebitda_margin_check",
+      "value": "18.7%",
+      "unit": "%",
+      "period": "Q2 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹139 crore / revenue ₹742 crore = 18.7%, which matches the reported 18.7%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S5_F50_S5_F13",
+      "source_id": "S5",
+      "metric": "ebitda_margin_check",
+      "value": "21.3%",
+      "unit": "%",
+      "period": "Q2 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹121 crore / revenue ₹568 crore = 21.3%, which matches the reported 21.3%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S5_F48_S5_F12",
+      "source_id": "S5",
+      "metric": "ebitda_margin_check",
+      "value": "19.1%",
+      "unit": "%",
+      "period": "Q1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹134 crore / revenue ₹701 crore = 19.1%, which matches the reported 19.1%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S5_F52_S5_F14",
+      "source_id": "S5",
+      "metric": "ebitda_margin_check",
+      "value": "18.9%",
+      "unit": "%",
+      "period": "H1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹273 crore / revenue ₹1,443 crore = 18.9%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S5_F53_S5_F15",
+      "source_id": "S5",
+      "metric": "ebitda_margin_check",
+      "value": "21.3%",
+      "unit": "%",
+      "period": "H1 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹236 crore / revenue ₹1,108 crore = 21.3%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S3_F7_S2_F7",
+      "source_id": "S3,S2",
+      "metric": "ebitda_margin_check",
+      "value": "21.2%",
+      "unit": "%",
+      "period": "FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹481 crore / revenue ₹2,274 crore = 21.2%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    },
+    {
+      "fact_id": "CALC_margin_S2_F8_S2_F6",
+      "source_id": "S2",
+      "metric": "ebitda_margin_check",
+      "value": "20.8%",
+      "unit": "%",
+      "period": "FY25",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹409 crore / revenue ₹1,968 crore = 20.8%",
+      "quote": "",
+      "status": "current",
+      "flag": ""
+    }
+  ],
+  "material_items": [
+    "[S7] contingent_liability: Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings of Mandovira Holdings LLP",
+    "[S4] contingent_liability: About ₹190 crore of scheme dues are older than 180 days",
+    "[S5] one_off_item: Pre-opening and ramp-up losses of new hospitals were ₹18 crore in Q2 FY27",
+    "[S5] one_off_item: Pre-opening and ramp-up losses of new hospitals were ₹2 crore in Q2 FY26",
+    "[S5] one_off_item: Acquisition and integration cost was ₹7 crore in Q2 FY27",
+    "[S5] one_off_item: Acquisition and integration cost was ₹0 crore in Q2 FY26",
+    "[S6] regulatory_action: The Company received a copy of the investigation report of the Director General, CCI, on 6 November 2026."
+  ],
+  "material_items_left_out": [],
+  "verification_passed": false,
+  "verification_issues": [
+    "Material item missing from the Bear case and Open questions (regulatory_action): The Company received a copy of the investigation report of the Director General, CCI, on 6 November 2026. [S6]"
+  ],
+  "repair_attempts": 2,
+  "brief_word_count": 443
+}
