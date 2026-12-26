@@ -210,6 +210,45 @@ _RANGE_END_RE = re.compile(
 )
 
 
+_ONES = "one two three four five six seven eight nine".split()
+_TEENS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+_WORD_VALUES = {
+    "zero": 0,
+    **{word: i for i, word in enumerate(_ONES + _TEENS, start=1)},
+    **{word: 10 * i for i, word in enumerate(_TENS, start=2)},
+}
+_BELOW_100 = (
+    rf"(?:(?:{'|'.join(_TENS)})(?:[- ](?:{'|'.join(_ONES)}))?|{'|'.join(_TEENS + _ONES)}|zero)"
+)
+_BELOW_1000 = rf"(?:{_BELOW_100} hundred(?: (?:and )?{_BELOW_100})?|{_BELOW_100})"
+_WORDED_RE = re.compile(
+    rf"\b(?:{_BELOW_1000} thousand(?: (?:and )?{_BELOW_1000})?|{_BELOW_1000})\b", re.IGNORECASE
+)
+
+
+def _worded_value(words: str) -> int:
+    total = part = 0
+    for word in re.findall(r"[a-z]+", words.lower()):
+        if word == "hundred":
+            part *= 100
+        elif word == "thousand":
+            total, part = part * 1000, 0
+        elif word != "and":
+            part += _WORD_VALUES[word]
+    return total + part
+
+
+def words_to_digits(text: str) -> str:
+    """Text with numbers written as words ("Twenty-five stores") changed to digits."""
+    return _WORDED_RE.sub(lambda m: str(_worded_value(m.group())), text)
+
+
+def worded_numbers(text: str) -> set[int]:
+    """The numbers that a text writes as words."""
+    return {_worded_value(m.group()) for m in _WORDED_RE.finditer(text)}
+
+
 def strip_dates_and_tags(text: str) -> str:
     """Blank out dates, periods and source tags, which contain digits but no figures."""
     for pattern in _NOT_FIGURES:

@@ -14,7 +14,7 @@ from .config import (
     WORD_LIMITS,
     WORD_TARGET,
 )
-from .figures import Figure, Quantity, figures_in, quantity
+from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
 from .llm import LLMError, call_llm_json
 from .materiality import (
     INVESTIGATION,
@@ -298,8 +298,8 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
 def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
     found = [fact_quantity(fact)]
-    found += [f.quantity for f in figures_in(fact.value)]
-    found += [f.quantity for f in figures_in(fact.quote)]
+    found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
+    found += [f.quantity for f in figures_in(words_to_digits(fact.quote))]
     return [q for q in found if q.value is not None]
 
 

@@ -10,7 +10,7 @@ import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
 from .entities import assign_entities
-from .figures import NUMBER, normalise_text, strip_dates_and_tags
+from .figures import NUMBER, normalise_text, strip_dates_and_tags, words_to_digits
 from .llm import call_llm_json
 from .metrics import metric_key
 from .models import (
@@ -34,7 +34,6 @@ _CORRECTION_RE = re.compile(
     r"(?:reported|published|stated|disclosed|included)",
     re.IGNORECASE,
 )
-_NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 _LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
 _FALL_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
@@ -115,10 +114,8 @@ def _named_scale(text: str) -> str | None:
 
 def _value_problem(fact: ExtractedFact) -> str | None:
     """Why the fact's value does not follow from its quote, or None if it does."""
-    quote, value = _plain(fact.quote), _plain(fact.value).strip()
-    in_quote = _numbers(quote) | {
-        float(i) for i, word in enumerate(_NUMBER_WORDS) if re.search(rf"\b{word}\b", quote)
-    }
+    quote, value = _plain(words_to_digits(fact.quote)), _plain(fact.value).strip()
+    in_quote = _numbers(quote)
     # Numbers glued to letters in the quote ("Q3", "80MW") are still stated there.
     in_quote |= {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
     # A bare 1950 with a money unit is an amount, not a year.
