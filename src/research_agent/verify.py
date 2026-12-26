@@ -16,7 +16,7 @@ from .config import (
 )
 from .figures import Figure, Quantity, figures_in, quantity
 from .llm import LLMError, call_llm_json
-from .materiality import MaterialCategory, MaterialItem
+from .materiality import INVESTIGATION, REGULATOR, MaterialCategory, MaterialItem
 from .metrics import fact_quantity
 from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
 from .sanitize import one_line
@@ -232,7 +232,7 @@ _CATEGORY_TERMS = {
         r"one[- ]?off|one[- ]time|exceptional|non[- ]recurring|impairment|write[- ]?off|sale of"
     ),
     MaterialCategory.REGULATORY_ACTION: (
-        r"regulator|penalt|\bfined?\b|sebi|closure|warning|restrict|suspen"
+        rf"{REGULATOR}|{INVESTIGATION}|penalt|\bfined?\b|closure|warning|restrict|suspen"
     ),
 }
 

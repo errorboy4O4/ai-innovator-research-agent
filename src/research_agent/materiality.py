@@ -48,6 +48,15 @@ _DEALING = (
 )
 _INSIDER = r"(?:promoters?|directors?|key managerial personnel|group compan\w+)"
 
+# Indian regulators and tribunals, and general words for one.
+REGULATOR = (
+    r"(?:\b(?:sebi|rbi|cci|irdai|trai|cerc|dgca|cdsco|fssai|nppa|ngt|nclt|nclat|sfio)\b"
+    r"|\bregulators?\b|\bregulatory\b|competition (?:commission|authority|regulator|law|act)"
+    r"|anti-?trust|enforcement directorate|pollution control board)"
+)
+# "Under investigation", "an investigation into", but not "will investigate new markets".
+INVESTIGATION = r"(?:\binvestigations?\b|\bprobes?\b|\b(?:being|was|were|is|are) investigated\b)"
+
 # Checked in this order: the first match decides the category.
 _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
     (
@@ -86,8 +95,9 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
         MaterialCategory.REGULATORY_ACTION,
         re.compile(
             r"penalt|closure order|debarred|suspension of|ban on|\bfined\b|\bfine of\b"
-            r"|\b(?:sebi|rbi|regulators?|regulatory)\b[^.]{0,40}"
+            rf"|{REGULATOR}[^.]{{0,40}}"
             r"\b(?:action|order(?:ed)?|warning|notice|investigat\w+|restrict\w+|barred|directed)\b"
+            rf"|{INVESTIGATION}(?: report)?[^.]{{0,40}}(?:\binto\b|{REGULATOR})|under investigation"
         ),
     ),
 ]
