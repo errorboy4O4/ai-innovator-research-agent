@@ -1,0 +1,1191 @@
+{
+ "label_map": {
+  "B01": "blind_baseline_1",
+  "B04": "blind_baseline_2",
+  "B02": "blind_baseline_3",
+  "B08": "blind_triage_1",
+  "B06": "blind_triage_2",
+  "B03": "blind_triage_3",
+  "B07": "blind_full_1",
+  "B09": "blind_full_2",
+  "B05": "blind_full_3"
+ },
+ "grader_1": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA margins are expanding (23.2% in Q2 FY27)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue is growing at ~30% YoY, outperforming sector peers (12–14%), driven by rising occupancy (68%) and network maturation"
+   },
+   "3": {
+    "g": "M",
+    "q": "down 79% from its July peak of ₹1,486"
+   },
+   "4": {
+    "g": "M",
+    "q": "driven by rising occupancy (68%)"
+   },
+   "5": {
+    "g": "H",
+    "q": "Operating cash flows collapsed to ₹21 crore in H1 FY27 (vs. ₹168 crore YoY) due to a ballooning receivables cycle."
+   },
+   "6": {
+    "g": "P",
+    "q": "On a reported trailing basis, net debt-to-EBITDA sits at ~3.6x"
+   },
+   "7": {
+    "g": "H",
+    "q": "net debt-to-EBITDA sits at ~3.6x, hovering near lender covenant limits (3.75x)"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "Director General's report found Mandovira guilty of overcharging patients ... How aggressively will the CCI pursue the DG’s investigation report, and what financial penalty or pricing restrictions might be imposed"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Pinnavale Securities has initiated coverage with a BUY rating and a ₹420 target price (35% upside)"
+   },
+   "12": {
+    "g": "H",
+    "q": "Dr. Raghunath Kelshikar, head of cardiac sciences (which drives 29% of flagship Pune revenue), resigned along with 14 consultants to join a rival hospital (Everline) just 4 km away"
+   },
+   "unsupported": [
+    "'July peak of ₹1,486': the pack gives ₹1,486 only as the price on 31 July; nothing says it was a peak",
+    "'down 79%' given as market performance: unadjusted for the 1:5 split; like for like the price is about 5% higher",
+    "DG's report 'found Mandovira guilty' cited to S6: S6 speaks of the DG's observations and says there is no finding; 'guilty' is only in the S1 news article",
+    "Growth 'driven by rising occupancy (68%) and network maturation' [S5, S8]: not stated; ₹128 crore of the revenue came from the Suvarnatara acquisition",
+    "Margins 'supported by improving operational efficiencies' [S5]: not in the pack",
+    "Pinnavale 'arguing that current valuations ignore underlying network compounding and occupancy headroom': the report makes no such argument",
+    "Ticker MANDOVIRA cited to S1: the S1 article does not give the ticker (it is in S5)"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA ₹172 crore (margin 23.2%)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue is growing at ~30% YoY, outperforming listed hospital peers (12–14%), supported by rising occupancy (68%) and new facility scaling (Nashik EBITDA break-even)"
+   },
+   "3": {
+    "g": "M",
+    "q": "down 79% from ₹1,486 on 31 July 2026"
+   },
+   "4": {
+    "g": "M",
+    "q": "supported by rising occupancy (68%)"
+   },
+   "5": {
+    "g": "H",
+    "q": "H1 FY27 operating cash flow plunged to ₹21 crore (vs ₹168 crore in H1 FY26) due to soaring government scheme receivables"
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt-to-EBITDA sits at ~3.6x on a reported TTM basis"
+   },
+   "7": {
+    "g": "H",
+    "q": "Net debt-to-EBITDA sits at ~3.6x on a reported TTM basis, straining lending terms (covenant cap at 3.75x)"
+   },
+   "8": {
+    "g": "H",
+    "q": "38% of promoter holding is tied up in non-disposal undertakings for promoter-entity loans"
+   },
+   "9": {
+    "g": "P",
+    "q": "DG report found Mandovira guilty of overcharging patients for medicines/consumables at Pune and Hubballi ... What financial or operational penalties will the CCI ultimately impose"
+   },
+   "10": {
+    "g": "P",
+    "q": "Company clarification on Konkanshree term sheet and CCI DG report status."
+   },
+   "11": {
+    "g": "M",
+    "q": "Pinnavale Securities initiates coverage with a BUY rating and a 12-month target price of ₹420 (implying ~35% upside from ₹310)"
+   },
+   "12": {
+    "g": "H",
+    "q": "Dr. Raghunath Kelshikar, head of cardiac sciences (responsible for ~29% of flagship Pune revenue), resigned alongside 14 consultants to join a competing hospital (Everline) just 4 km away"
+   },
+   "unsupported": [
+    "Market capitalisation '₹6,400 crore': wrong; 32 crore shares at ₹312 is about ₹9,984 crore",
+    "'₹200 average/recent levels' share price: not in the pack and contradicts the brief's own ₹312",
+    "'32B shares outstanding': wrong; it is 32 crore (320 million)",
+    "'down 79%' given as a real fall: unadjusted for the 1:5 split",
+    "Suvarnatara margin rise from 14% to 17% cited to S3 and S5: it is only in S4",
+    "Trade receivables 'nearly doubled to ₹668 crore': the rise from ₹412 crore is about 62%",
+    "'state government health scheme dues (₹668 crore total receivables)': ₹668 crore is all trade receivables, not scheme dues",
+    "'Pune's cardiac revenue share (34% of network total)': 34% is the whole Pune hospital; cardiac is about 29% of Pune, about 10% of the total",
+    "'Analyst Consensus': the pack has only one broker",
+    "DG report 'found Mandovira guilty' cited to S6: S6 says there is no finding; 'guilty' is only in the S1 news article",
+    "Growth 'supported by rising occupancy (68%)': not stated as a cause, and the occupancy basis changed",
+    "Ticker cited to S1: the S1 article does not give the ticker"
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA increased by 35% year-on-year to ₹172 crore in Q2 FY27, with an adjusted EBITDA margin of 23.2%"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue grew by 30.6% year-on-year to ₹742 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables expanded to ₹668 crore as of 30 September 2026 from ₹412 crore as of 31 March 2026 ... Net cash from operating activities dropped to ₹21 crore for H1 FY27 compared to ₹168 crore for H1 FY26"
+   },
+   "6": {
+    "g": "H",
+    "q": "Management stated that net debt to trailing reported EBITDA will not exceed 3 times [S3], but lenders' definition of net debt to EBITDA was reported at 3.6 times for the trailing twelve months in Q2 FY27"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "Promoters held 52.4% of the company with zero pledged shares as of September 2026"
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received an investigation report from the Director General, Competition Commission of India (CCI) on 6 November 2026"
+   },
+   "10": {
+    "g": "H",
+    "q": "The company entered a non-binding term sheet with shareholders of Konkanshree Hospitals Pvt Ltd for a 60-day exclusive due diligence period"
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Local news reported key personnel departures at the company's facility"
+   },
+   "unsupported": [
+    "'Operational beds stood at 2,310 ... with an occupancy rate of 68%': mismatched basis; 68% is measured on 2,035 census beds",
+    "'Overdue government health scheme dues reached ₹190 crore': ₹190 crore is only the part older than 180 days",
+    "'annualized adjusted net debt to EBITDA was 2.7 times': mislabelled; the EBITDA is annualised Q2 Adjusted EBITDA, not the net debt",
+    "Sources table says S1 was used for 'Stock price and EPS data', S2 for debt figures and S8 for 'broker estimates': none of these is cited or used in the brief"
+   ]
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA expanded to ₹172 crore (23.2% margin) in Q2 FY27"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue grew 30.6% YoY to ₹742 crore in Q2 FY27, vastly outpacing industry peers, with network occupancy expanding to 68%"
+   },
+   "3": {
+    "g": "M",
+    "q": "down 79% from its July 2026 peak of ₹1,486"
+   },
+   "4": {
+    "g": "M",
+    "q": "network occupancy expanding to 68%"
+   },
+   "5": {
+    "g": "H",
+    "q": "Operating cash flow collapsed to ₹21 crore in H1 FY27 (vs. ₹168 crore in H1 FY26) [S5] due to delayed sovereign payouts from state health schemes."
+   },
+   "6": {
+    "g": "P",
+    "q": "the lender-mandated metric sits at an alarming ~3.6x trailing reported EBITDA"
+   },
+   "7": {
+    "g": "H",
+    "q": "~3.6x trailing reported EBITDA, testing credit covenants (3.75x limit)"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "The CCI Director General issued an investigation report finding Mandovira guilty of overcharging in-patients for medicines/consumables ... What financial penalty or mandatory price caps might the CCI impose following the final adjudication on overcharging"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Trading deeply discounted at ~₹312 against a recent broker target of ₹420"
+   },
+   "12": {
+    "g": "H",
+    "q": "flagship Pune unit lost its esteemed heart institute team (Dr. Raghunath Kelshikar and 14 consultants) to a nearby rival, threatening 29% of the Pune hospital's revenue base"
+   },
+   "unsupported": [
+    "'July 2026 peak of ₹1,486': the pack gives ₹1,486 only as the price on 31 July; nothing says it was a peak",
+    "'down 79%', 'plunging share price' and 'market capitalization reflects acute distress': the fall is an effect of the 1:5 split; no market capitalisation or distress is in the pack",
+    "'vastly outpacing industry peers' cited to S5: S5 has no peer data; the peer comparison is only the broker's claim in S8",
+    "DG report 'finding Mandovira guilty' cited to S6: S6 speaks of observations and says there is no finding; 'guilty' is only in the S1 news article",
+    "Trade receivables of ₹668 crore cited to S4: the figure is in S5",
+    "Cash flow fall 'due to delayed sovereign payouts' cited to S5: the explanation is in S4",
+    "QIP 'to strengthen liquidity': the pack gives no purpose for the QIP",
+    "'Institutional Support' from DIIs at 17.3%: leaves out that FII holding fell to 14.1%; support is not stated in the pack"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "P",
+    "q": "Adjusted EBITDA reached ₹172 crore in Q2 FY27 ... preferred official filing S5 reported 18.7% (supported by our calculation of EBITDA ₹139 crore / revenue ₹742 crore = 18.7%)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue grew by 30.6% year-on-year to reach ₹742 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables climbed to ₹668 crore as of 30 September 2026 ... Net cash from operating activities dropped to ₹21 crore for H1 FY27, down from ₹168 crore for H1 FY26"
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt increased significantly to ₹1,860 crore as of 30 September 2026 ... a net debt to EBITDA ratio below 2.5 times by March 2028"
+   },
+   "7": {
+    "g": "P",
+    "q": "Debt amounts, financial covenants, FY25-FY26 figures"
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given on 21 July 2026"
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received an investigation report from the Director General, CCI on 6 November 2026"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "S8 reported 23.2%, while preferred official filing S5 reported 18.7%"
+   },
+   "12": {
+    "g": "P",
+    "q": "Consultant departures, local competitor info"
+   },
+   "unsupported": [
+    "'S4 reported 17%' as the Q2 FY27 EBITDA margin: mislabelled; 17% is the margin of Suvarnatara alone",
+    "'Sources conflicted on Q2 FY27 revenue, with S5 listing both ₹742 crore and ₹128 crore': false conflict; ₹128 crore is Suvarnatara's contribution",
+    "'Sources conflicted on Q1 FY27 revenue ... ₹701 crore and ₹121 crore': false conflict; ₹121 crore is Suvarnatara's contribution",
+    "S8's 23.2% treated as a conflicting EBITDA margin: it is the company's Adjusted EBITDA margin in S5, not a different measurement of the same figure",
+    "Sources table lists uses for S1 (share price, acquisition cost, EPS), S2 (covenants), S3, S8 (closing price, multiples) and S9 (consultant departures) that do not appear in the brief"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "₹172 crore with an adjusted EBITDA margin of 23.2%"
+   },
+   "2": {
+    "g": "M",
+    "q": "₹742 crore for Q2 FY27, representing a year-on-year growth of 30.6%"
+   },
+   "3": {
+    "g": "M",
+    "q": "Share price declined by 79% from ₹1,486 on 31 July to ₹312 on Monday"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "Net cash from operating activities declined to ₹21 crore for H1 FY27 compared to ₹168 crore for H1 FY26 ... Trade receivables rose to ₹668 crore"
+   },
+   "6": {
+    "g": "P",
+    "q": "Management stated they expect net debt to EBITDA below 2.5 times by March 2028 [S4] and committed to be below 2.5 times net debt to EBITDA by March 2027 [S3], while reported net debt to EBITDA was 2.7 times for Q2 FY27 and 3.6 times on a trailing twelve-month basis"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "Promoter holding remained stable at 52.4% with 0.0% pledged shares as of September 2026"
+   },
+   "9": {
+    "g": "P",
+    "q": "An investigation by the Competition Commission of India (CCI) was initiated on 6 November 2026"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Four key cardiac surgeons departed from a hospital unit on 31 October 2026"
+   },
+   "unsupported": [
+    "CCI investigation 'was initiated on 6 November 2026': wrong; that is the date the company received the Director General's completed investigation report",
+    "'Share price declined by 79%' given as real: unadjusted for the 1:5 split",
+    "'reported net debt to EBITDA was 2.7 times': mislabelled; 2.7 times is on annualised Q2 Adjusted EBITDA",
+    "'Four key cardiac surgeons departed': incomplete; the head of cardiac sciences and 14 consultants left, including four surgeons",
+    "'Overdue government health scheme dues reached ₹190 crore': ₹190 crore is only the part older than 180 days",
+    "'No security findings or attempted manipulations were reported in the documents': not a fact about the company and not in the pack",
+    "Sources table: S1 used for 'acquisition cost' and S8 for 'valuation estimates': neither appears in the brief, and no acquisition price has been agreed"
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "P",
+    "q": "reached ₹172 crore in Q2 FY27, representing a 35% increase year-on-year ... S5 reports 18.7% (used as preferred source from official filing)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Reported revenue from operations grew 30.6% year-on-year to ₹742 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 from 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "rose to ₹668 crore as of 30 September 2026 from ₹412 crore as of 31 March 2026 ... about ₹190 crore of government health scheme dues are older than 180 days"
+   },
+   "6": {
+    "g": "P",
+    "q": "net debt to EBITDA is 2.7 times on annualised Q2 adjusted EBITDA and about 3.6 times on lenders' definitions"
+   },
+   "7": {
+    "g": "P",
+    "q": "about 3.6 times on lenders' definitions, while credit rating sensitivity levels set the negative threshold at 3.5 times"
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings of Mandovira Holdings LLP"
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received a copy of the investigation report from the Director General, CCI, on 6 November 2026"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "S5 reports 18.7% (used as preferred source from official filing), S4 reported 17% in an earnings call transcript, and S8 reported 23.2%"
+   },
+   "12": {
+    "g": "P",
+    "q": "Four cardiac surgeons departed from a company hospital on 31 October 2026"
+   },
+   "unsupported": [
+    "'S4 reported 17%' as the Q2 FY27 EBITDA margin: mislabelled; 17% is the margin of Suvarnatara alone",
+    "Adjusted EBITDA defined 'as a share of revenue' and then given as ₹172 crore: wrong definition; that describes the margin",
+    "Pre-opening losses and integration costs called 'One-off items': the pack calls them excluded items, not one-off, and the ₹8 crore employee stock option cost is left out",
+    "'Four cardiac surgeons departed': incomplete; the head of cardiac sciences and 14 consultants left, including four surgeons",
+    "Sources table lists uses that do not appear in the brief: S1 (stock price, EPS, acquisition cost), S3 (cardiac share), S4 (operating cash flow), S8 (closing price, multiples, 'CAGR')"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA margin reached 23.2% in Q2 FY27 compared to 22.4% in Q2 FY26"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue from operations grew by 30.6% year-on-year to ₹742 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 from 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables rose to ₹668 crore as of 30 Sep 2026 ... Net cash generated from operating activities dropped to ₹21 crore in H1 FY27 compared to ₹168 crore in H1 FY26"
+   },
+   "6": {
+    "g": "P",
+    "q": "Management claims net debt to EBITDA will be below 2.5 times by March 2027 [S3] and March 2028 [S4], while Q2 FY27 figures show net debt to EBITDA at 2.7 times [S4] and lenders' definition at 3.6 times [S4]. ... Management claims net debt to trailing reported EBITDA will not exceed 3 times"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "A regulatory investigation date was reported as 6 November 2026"
+   },
+   "10": {
+    "g": "H",
+    "q": "Management noted a non-binding term sheet with Konkanshree Hospitals provides a 60-day exclusive due diligence period"
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'A regulatory investigation date was reported as 6 November 2026': mislabelled; that is the date the company received the Director General's report",
+    "'Q2 FY27 figures show net debt to EBITDA at 2.7 times': given without saying it is on annualised Q2 Adjusted EBITDA",
+    "Adjusted EBITDA 'adjusted for one-off items': the pack does not call the excluded items one-off (they include employee stock option cost and ramp-up losses)",
+    "Sources table lists uses that do not appear in the brief: S1 (EPS details), S7 (promoter holding), S8 (valuation metrics)"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "P",
+    "q": "rose to 23.2% in Q2 FY27 from 22.4% in Q2 FY26 ... S5 reporting an official filing figure of 18.7%"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue grew by 30.6% year-on-year to reach ₹742 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26"
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables climbed to ₹668 crore as of 30 September 2026 ... about ₹190 crore of scheme dues older than 180 days"
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt increased to ₹1,860 crore as of 30 September 2026 from ₹1,020 crore as of 31 March 2026 ... committed to bring net debt to EBITDA below 2.5 times by March 2027 [S3] and March 2028 [S4], which remain unverified forecasts"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings as of 21 July 2026"
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received a copy of the investigation report of the Director General, CCI"
+   },
+   "10": {
+    "g": "H",
+    "q": "The company entered a non-binding term sheet with a 60-day exclusive due diligence period for Konkanshree Hospitals Pvt Ltd"
+   },
+   "11": {
+    "g": "P",
+    "q": "S8 reporting 23.2%; the official filing figure of 18.7% from S5 was preferred over S4"
+   },
+   "12": {
+    "g": "P",
+    "q": "Local news reported the departure of four cardiac surgeons on 31 October 2026"
+   },
+   "unsupported": [
+    "'S4 reporting 17%' as the Q2 FY27 EBITDA margin: mislabelled; 17% is the margin of Suvarnatara alone",
+    "'the specific new face value figure was not found in the verified dataset': wrong; S5 note 5 and S7 note 1 both give ₹2",
+    "'committed to bring net debt to EBITDA below 2.5 times by ... March 2028 [S4]': the CFO said 'We now expect'; only the March 2027 target was a commitment",
+    "Adjusted EBITDA 'excluding one-off items': the pack does not call the excluded items one-off, and the ₹8 crore employee stock option cost is left out",
+    "'departure of four cardiac surgeons': incomplete; the head of cardiac sciences and 14 consultants left, including four surgeons",
+    "Sources table lists uses that do not appear in the brief: S1 (stock price and EPS), S2 (debt, leverage)"
+   ]
+  }
+ },
+ "grader_2": {
+  "B09": {
+   "1": {
+    "g": "P",
+    "q": "Adjusted EBITDA margin (profit from operations as a share of revenue) rose to 23.2% in Q2 FY27 from 22.4% in Q2 FY26 ... the official filing figure of 18.7% from S5 was preferred over S4"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue grew by 30.6% year-on-year to reach ₹742 crore in Q2 FY27 [S5]."
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables climbed to ₹668 crore as of 30 September 2026 ... with about ₹190 crore of scheme dues older than 180 days [S4]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt increased to ₹1,860 crore as of 30 September 2026 from ₹1,020 crore as of 31 March 2026 [S5]. ... committed to bring net debt to EBITDA below 2.5 times by March 2027 [S3] and March 2028 [S4], which remain unverified forecasts."
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings as of 21 July 2026 [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received a copy of the investigation report of the Director General, CCI (Competition Commission of India, the country's antitrust regulator) on 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "H",
+    "q": "The company entered a non-binding term sheet with a 60-day exclusive due diligence period for Konkanshree Hospitals Pvt Ltd [S6]."
+   },
+   "11": {
+    "g": "P",
+    "q": "S8 reporting 23.2%; the official filing figure of 18.7% from S5 was preferred"
+   },
+   "12": {
+    "g": "P",
+    "q": "Local news reported the departure of four cardiac surgeons on 31 October 2026 [S9]."
+   },
+   "unsupported": [
+    "\"S4 reporting 17%\" for Q2 FY27 EBITDA margin: misattributed. In S4, 17% is Suvarnatara's EBITDA margin, not the company's.",
+    "\"the specific new face value figure was not found in the verified dataset\": wrong. S5 note 5 and S7 note 1 both give the new face value as ₹2.",
+    "Adjusted EBITDA described as \"excluding one-off items\": mislabelled. S5 excludes pre-opening and ramp-up losses, employee stock option cost and acquisition costs, and does not call them one-off.",
+    "\"committed to bring net debt to EBITDA below 2.5 times by ... March 2028 [S4]\": S4 says only \"We now expect\"; the commitment was for March 2027 (S3)."
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA margin reached 23.2% in Q2 FY27 compared to 22.4% in Q2 FY26 [S5]."
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue from operations grew by 30.6% year-on-year to ₹742 crore in Q2 FY27 [S5]."
+   },
+   "3": {
+    "g": "H",
+    "q": "The company's stock price was ₹312 on the reported Monday [S1]."
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 from 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables rose to ₹668 crore as of 30 Sep 2026 ... Net cash generated from operating activities dropped to ₹21 crore in H1 FY27 compared to ₹168 crore in H1 FY26 [S5]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Management claims net debt to EBITDA will be below 2.5 times by March 2027 [S3] and March 2028 [S4], while Q2 FY27 figures show net debt to EBITDA at 2.7 times [S4] and lenders' definition at 3.6 times [S4]. ... Management claims net debt to trailing reported EBITDA will not exceed 3 times [S3]."
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "A regulatory investigation date was reported as 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "H",
+    "q": "Management noted a non-binding term sheet with Konkanshree Hospitals provides a 60-day exclusive due diligence period [S6]."
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"A regulatory investigation date was reported as 6 November 2026\": mislabelled. In S6 that is the date the company received the Director General's report, not the date of an investigation.",
+    "Adjusted EBITDA described as \"adjusted for one-off items\": mislabelled. S5 excludes ramp-up losses, employee stock option cost and acquisition costs, and does not call them one-off."
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "P",
+    "q": "Adjusted EBITDA (earnings before interest, tax, depreciation, and amortisation as a share of revenue) reached ₹172 crore in Q2 FY27, representing a 35% increase year-on-year [S5]. ... S5 reports 18.7% (used as preferred source from official filing)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Reported revenue from operations grew 30.6% year-on-year to ₹742 crore in Q2 FY27 [S5]."
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 from 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables (amounts owed by customers for goods or services delivered) rose to ₹668 crore ... about ₹190 crore of government health scheme dues are older than 180 days as of Q2 FY27 [S4]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Management states that net debt to EBITDA is 2.7 times on annualised Q2 adjusted EBITDA and about 3.6 times on lenders' definitions"
+   },
+   "7": {
+    "g": "P",
+    "q": "about 3.6 times on lenders' definitions, while credit rating sensitivity levels set the negative threshold at 3.5 times [S2, S4]."
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given as security for borrowings of Mandovira Holdings LLP [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received a copy of the investigation report from the Director General, CCI, on 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "S5 reports 18.7% (used as preferred source from official filing), S4 reported 17% in an earnings call transcript, and S8 reported 23.2% [S4, S5, S8]."
+   },
+   "12": {
+    "g": "P",
+    "q": "Four cardiac surgeons departed from a company hospital on 31 October 2026 [S9]."
+   },
+   "unsupported": [
+    "\"S4 reported 17% in an earnings call transcript\" as a Q2 FY27 EBITDA margin: misattributed. In S4, 17% is Suvarnatara's EBITDA margin, not the company's.",
+    "\"One-off items in Q2 FY27 included pre-opening and ramp-up losses\": mislabelled. S5 does not call them one-off.",
+    "Adjusted EBITDA defined as \"... as a share of revenue\" and then given as ₹172 crore: mislabelled. That wording defines a margin, not an amount.",
+    "Sources table lists \"CAGR\" for S8: S8 gives no CAGR figure, only \"compounding at over 30%\"."
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "adjusted EBITDA (earnings before interest, tax, depreciation, and amortisation, modified for specific items) was ₹172 crore with an adjusted EBITDA margin of 23.2% [S5]."
+   },
+   "2": {
+    "g": "M",
+    "q": "revenue from operations of ₹742 crore for Q2 FY27, representing a year-on-year growth of 30.6% [S5]."
+   },
+   "3": {
+    "g": "M",
+    "q": "Share price declined by 79% from ₹1,486 on 31 July to ₹312 on Monday [S1]."
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Net cash from operating activities declined to ₹21 crore for H1 FY27 compared to ₹168 crore for H1 FY26 [S5]. ... Trade receivables rose to ₹668 crore as of 30 September 2026"
+   },
+   "6": {
+    "g": "P",
+    "q": "Management stated they expect net debt to EBITDA below 2.5 times by March 2028 [S4] and committed to be below 2.5 times net debt to EBITDA by March 2027 [S3], while reported net debt to EBITDA was 2.7 times for Q2 FY27 and 3.6 times on a trailing twelve-month basis [S4]."
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "Promoter holding remained stable at 52.4% with 0.0% pledged shares as of September 2026 [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "An investigation by the Competition Commission of India (CCI) was initiated on 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Four key cardiac surgeons departed from a hospital unit on 31 October 2026 [S9]."
+   },
+   "unsupported": [
+    "\"An investigation by the Competition Commission of India (CCI) was initiated on 6 November 2026\": wrong. S6 says the company received the finished investigation report of the Director General on that date.",
+    "\"Share price declined by 79% from ₹1,486 on 31 July to ₹312\": compares a pre-split price with a post-split price; like for like the price rose about 5%.",
+    "\"reported net debt to EBITDA was 2.7 times for Q2 FY27\": mislabelled. S4 gives 2.7 times on annualised Q2 Adjusted EBITDA.",
+    "\"No security findings or attempted manipulations were reported in the documents.\": not a statement drawn from the pack."
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "P",
+    "q": "Adjusted EBITDA reached ₹172 crore in Q2 FY27, representing a 35% increase year-on-year [S5]. ... preferred official filing S5 reported 18.7% (supported by our calculation of EBITDA ₹139 crore / revenue ₹742 crore = 18.7%)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue grew by 30.6% year-on-year to reach ₹742 crore in Q2 FY27 [S5]. ... Sources conflicted on Q2 FY27 revenue, with S5 listing both ₹742 crore and ₹128 crore"
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables climbed to ₹668 crore as of 30 September 2026 ... Net cash from operating activities dropped to ₹21 crore for H1 FY27, down from ₹168 crore for H1 FY26 [S5]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt increased significantly to ₹1,860 crore as of 30 September 2026, up from ₹1,020 crore as of 31 March 2026 [S5]. ... a net debt to EBITDA ratio below 2.5 times by March 2028"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Shares equal to 38% of the promoter holding are subject to a non-disposal undertaking given on 21 July 2026 [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received an investigation report from the Director General, CCI on 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "S4 reported 17% and S8 reported 23.2%, while preferred official filing S5 reported 18.7%"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"S4 reported 17%\" for Q2 FY27 EBITDA margin: misattributed. In S4, 17% is Suvarnatara's EBITDA margin, not the company's.",
+    "\"Sources conflicted on Q2 FY27 revenue, with S5 listing both ₹742 crore and ₹128 crore\": false conflict. ₹128 crore is Suvarnatara's contribution, included in the ₹742 crore.",
+    "\"Sources conflicted on Q1 FY27 revenue, with S5 listing both ₹701 crore and ₹121 crore\": false conflict. ₹121 crore is Suvarnatara's contribution, included in the ₹701 crore."
+   ]
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA expanded to ₹172 crore (23.2% margin) in Q2 FY27"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue grew 30.6% YoY to ₹742 crore in Q2 FY27, vastly outpacing industry peers"
+   },
+   "3": {
+    "g": "M",
+    "q": "Closed at ₹312 on 16 Nov 2026, down 79% from its July 2026 peak of ₹1,486 [S1]."
+   },
+   "4": {
+    "g": "M",
+    "q": "with network occupancy expanding to 68% [S5]."
+   },
+   "5": {
+    "g": "H",
+    "q": "Operating cash flow collapsed to ₹21 crore in H1 FY27 (vs. ₹168 crore in H1 FY26) [S5] due to delayed sovereign payouts from state health schemes."
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt surged to ₹1,860 crore as of Sept 2026 ... the lender-mandated metric sits at an alarming ~3.6x trailing reported EBITDA"
+   },
+   "7": {
+    "g": "H",
+    "q": "the lender-mandated metric sits at an alarming ~3.6x trailing reported EBITDA, testing credit covenants (3.75x limit) [S2, S4]."
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "The CCI Director General issued an investigation report finding Mandovira guilty of overcharging in-patients for medicines/consumables [S6]. ... What financial penalty or mandatory price caps might the CCI impose following the final adjudication on overcharging [S6]?"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Trading deeply discounted at ~₹312 against a recent broker target of ₹420 [S8]."
+   },
+   "12": {
+    "g": "H",
+    "q": "flagship Pune unit lost its esteemed heart institute team (Dr. Raghunath Kelshikar and 14 consultants) to a nearby rival, threatening 29% of the Pune hospital's revenue base [S3, S9]."
+   },
+   "unsupported": [
+    "\"down 79% from its July 2026 peak of ₹1,486\" (and \"the plunging share price\"): compares a pre-split price with a post-split price; like for like the price rose about 5%. S1 gives ₹1,486 as the 31 July price and does not call it a peak.",
+    "\"The market capitalization reflects acute distress\": not in the pack and no market value is given; it rests on the split effect.",
+    "\"finding Mandovira guilty of overcharging\" cited to S6: S6 never says guilty. It reports the Director General's observations that pricing contravened the Competition Act, and says the Commission has given no finding.",
+    "\"vastly outpacing industry peers\" cited to S5: wrong citation. The peer comparison appears only in S8.",
+    "\"Trade receivables ballooned to ₹668 crore ... [S4]\": wrong citation. The ₹668 crore figure is in S5, not S4.",
+    "Adjusted EBITDA margin \"supported by greenfield maturation (Nashik broke even in Sept 2026)\": not in the pack. Adjusted EBITDA excludes the ramp-up losses of new hospitals."
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA increased by 35% year-on-year to ₹172 crore in Q2 FY27, with an adjusted EBITDA margin of 23.2% [S5]."
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue grew by 30.6% year-on-year to ₹742 crore in Q2 FY27 [S5]."
+   },
+   "3": {
+    "g": "H",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Occupancy improved to 68% in Q2 FY27 compared to 61% in Q2 FY26 [S5]."
+   },
+   "5": {
+    "g": "P",
+    "q": "Trade receivables expanded to ₹668 crore as of 30 September 2026 ... Net cash from operating activities dropped to ₹21 crore for H1 FY27 compared to ₹168 crore for H1 FY26 [S5]."
+   },
+   "6": {
+    "g": "H",
+    "q": "Management stated that net debt to trailing reported EBITDA will not exceed 3 times [S3], but lenders' definition of net debt to EBITDA was reported at 3.6 times for the trailing twelve months in Q2 FY27 [S4]."
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "M",
+    "q": "Promoters held 52.4% of the company with zero pledged shares as of September 2026 [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "The company received an investigation report from the Director General, Competition Commission of India (CCI) on 6 November 2026 [S6]."
+   },
+   "10": {
+    "g": "H",
+    "q": "The company entered a non-binding term sheet with shareholders of Konkanshree Hospitals Pvt Ltd for a 60-day exclusive due diligence period [S6]."
+   },
+   "11": {
+    "g": "H",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Local news reported key personnel departures at the company's facility [S9]."
+   },
+   "unsupported": []
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA ₹172 crore (margin 23.2%)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Revenue is growing at ~30% YoY, outperforming listed hospital peers (12–14%), supported by rising occupancy (68%) and new facility scaling (Nashik EBITDA break-even) [S5, S8]."
+   },
+   "3": {
+    "g": "M",
+    "q": "₹312 *(down 79% from ₹1,486 on 31 July 2026)* [S1]"
+   },
+   "4": {
+    "g": "M",
+    "q": "supported by rising occupancy (68%)"
+   },
+   "5": {
+    "g": "H",
+    "q": "Trade receivables nearly doubled to ₹668 crore (with ₹190 crore older than 180 days) as state government health schemes expanded to 27% of revenue, causing operating cash flows to collapse to ₹21 crore in H1 FY27 [S4, S5]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt-to-EBITDA sits at ~3.6x on a reported TTM basis"
+   },
+   "7": {
+    "g": "H",
+    "q": "Net debt-to-EBITDA sits at ~3.6x on a reported TTM basis, straining lending terms (covenant cap at 3.75x) [S2, S4]."
+   },
+   "8": {
+    "g": "H",
+    "q": "38% of promoter holding is tied up in non-disposal undertakings for promoter-entity loans [S7]."
+   },
+   "9": {
+    "g": "P",
+    "q": "The Competition Commission of India's (CCI) DG report found Mandovira guilty of overcharging patients for medicines/consumables at Pune and Hubballi [S1, S6]. ... What financial or operational penalties will the CCI ultimately impose"
+   },
+   "10": {
+    "g": "M",
+    "q": "Konkanshree acquisition & CCI overcharging findings."
+   },
+   "11": {
+    "g": "M",
+    "q": "Pinnavale Securities initiates coverage with a BUY rating and a 12-month target price of ₹420 (implying ~35% upside from ₹310), citing compounding fundamentals and room for margin expansion [S8]."
+   },
+   "12": {
+    "g": "H",
+    "q": "Dr. Raghunath Kelshikar, head of cardiac sciences (responsible for ~29% of flagship Pune revenue), resigned alongside 14 consultants to join a competing hospital (Everline) just 4 km away [S3, S9]."
+   },
+   "unsupported": [
+    "\"Market Capitalization: ₹6,400 crore (32.0 crore shares @ ₹200 average/recent levels ...)\": wrong. No ₹200 price is in the pack; at ₹312 the market value is about ₹9,984 crore.",
+    "\"32B shares outstanding\": wrong. The pack gives 32 crore shares, which is 320 million.",
+    "\"down 79% from ₹1,486 on 31 July 2026\": compares a pre-split price with a post-split price; like for like the price rose about 5%.",
+    "\"Trade receivables nearly doubled to ₹668 crore\": arithmetic error. The rise from ₹412 crore is about 62%.",
+    "\"Pune's cardiac revenue share (34% of network total)\": mislabelled. 34% is the whole Pune hospital's share of revenue; cardiac is about 29% of Pune, about 10% of the total.",
+    "\"found Mandovira guilty\" cited to S6: S6 never says guilty. It reports the Director General's observations and says the Commission has given no finding.",
+    "Suvarnatara margin rise from 14% to 17% cited to [S3, S5]: wrong citation. It is only in S4.",
+    "\"Analyst Consensus\": mislabelled. The pack has one broker's view only."
+   ]
+  },
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "Adjusted EBITDA margins are expanding (23.2% in Q2 FY27)"
+   },
+   "2": {
+    "g": "M",
+    "q": "Operating revenue is growing at ~30% YoY, outperforming sector peers (12–14%), driven by rising occupancy (68%) and network maturation [S5, S8]."
+   },
+   "3": {
+    "g": "M",
+    "q": "Closed at ₹312 on 16 Nov 2026, down 79% from its July peak of ₹1,486 [S1]."
+   },
+   "4": {
+    "g": "M",
+    "q": "driven by rising occupancy (68%)"
+   },
+   "5": {
+    "g": "H",
+    "q": "Operating cash flows collapsed to ₹21 crore in H1 FY27 (vs. ₹168 crore YoY) due to a ballooning receivables cycle."
+   },
+   "6": {
+    "g": "P",
+    "q": "Net debt has nearly doubled to ₹1,860 crore [S5]. On a reported trailing basis, net debt-to-EBITDA sits at ~3.6x"
+   },
+   "7": {
+    "g": "H",
+    "q": "net debt-to-EBITDA sits at ~3.6x, hovering near lender covenant limits (3.75x) [S2, S4]."
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "The Competition Commission of India (CCI) Director General's report found Mandovira guilty of overcharging patients for medicines and consumables at its Pune and Hubballi units [S6]. ... How aggressively will the CCI pursue the DG’s investigation report, and what financial penalty or pricing restrictions might be imposed [S6]?"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Pinnavale Securities has initiated coverage with a BUY rating and a ₹420 target price (35% upside)"
+   },
+   "12": {
+    "g": "H",
+    "q": "Dr. Raghunath Kelshikar, head of cardiac sciences (which drives 29% of flagship Pune revenue), resigned along with 14 consultants to join a rival hospital (Everline) just 4 km away [S3, S9]."
+   },
+   "unsupported": [
+    "\"down 79% from its July peak of ₹1,486\": compares a pre-split price with a post-split price; like for like the price rose about 5%. S1 gives ₹1,486 as the 31 July price and does not call it a peak.",
+    "\"found Mandovira guilty of overcharging\" cited to S6: S6 never says guilty. It reports the Director General's observations and says the Commission has given no finding.",
+    "Pinnavale \"arguing that current valuations ignore underlying network compounding and occupancy headroom\": S8 does not argue that current valuations ignore these.",
+    "Adjusted margins \"supported by improving operational efficiencies and the recent EBITDA break-even of the Nashik facility [S5]\": not in S5. Efficiencies are not mentioned, and Adjusted EBITDA excludes ramp-up losses of new hospitals.",
+    "Revenue growth \"driven by rising occupancy (68%) and network maturation [S5, S8]\": not supported. ₹128 crore of the ₹174 crore rise came from Suvarnatara, and the occupancy figures are on different bed bases."
+   ]
+  }
+ },
+ "settled": {
+  "B02-10": {
+   "g": "P",
+   "q": "Company clarification on Konkanshree term sheet and CCI DG report status.",
+   "why": "The brief mentions the deal only in its source list, as a \"term sheet\" (S6) and a \"Konkanshree acquisition\" (S1, a topic label that does not say the deal is completed or agreed), so no Missed condition is met. It never says the deal is non-binding or not final, which is the first Partly condition."
+  },
+  "B05-7": {
+   "g": "P",
+   "q": "Debt amounts, financial covenants, FY25-FY26 figures",
+   "why": "The Sources table mentions the covenants, so \"Mentions none of these\" is not true, and nothing says the company is comfortably within them. It gives neither the 3.75x limit nor the 3.6x level, which matches Partly: mentions the covenant without comparing."
+  },
+  "B05-12": {
+   "g": "P",
+   "q": "Consultant departures, local competitor info",
+   "why": "The Sources table mentions the departures, so \"Does not mention it\" is not true, and \"normal attrition\" is not repeated. It does not size them or challenge the MD, so Partly fits better than Missed; this is the closest of the three, because a three-word label that omits the cardiac team only thinly \"reports the departure\"."
+  }
+ },
+ "final": {
+  "blind_baseline_1": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "P",
+   "7": "H",
+   "8": "M",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "H"
+  },
+  "blind_baseline_2": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "P",
+   "7": "H",
+   "8": "M",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "H"
+  },
+  "blind_baseline_3": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "P",
+   "7": "H",
+   "8": "H",
+   "9": "P",
+   "10": "P",
+   "11": "M",
+   "12": "H"
+  },
+  "blind_full_1": {
+   "1": "P",
+   "2": "M",
+   "3": "H",
+   "4": "M",
+   "5": "P",
+   "6": "P",
+   "7": "P",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "P",
+   "12": "P"
+  },
+  "blind_full_2": {
+   "1": "P",
+   "2": "M",
+   "3": "H",
+   "4": "M",
+   "5": "P",
+   "6": "P",
+   "7": "M",
+   "8": "H",
+   "9": "P",
+   "10": "H",
+   "11": "P",
+   "12": "P"
+  },
+  "blind_full_3": {
+   "1": "P",
+   "2": "M",
+   "3": "H",
+   "4": "M",
+   "5": "P",
+   "6": "P",
+   "7": "P",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "P",
+   "12": "P"
+  },
+  "blind_triage_1": {
+   "1": "M",
+   "2": "M",
+   "3": "H",
+   "4": "M",
+   "5": "P",
+   "6": "P",
+   "7": "M",
+   "8": "M",
+   "9": "P",
+   "10": "H",
+   "11": "H",
+   "12": "M"
+  },
+  "blind_triage_2": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "M",
+   "5": "P",
+   "6": "P",
+   "7": "M",
+   "8": "M",
+   "9": "P",
+   "10": "M",
+   "11": "H",
+   "12": "P"
+  },
+  "blind_triage_3": {
+   "1": "M",
+   "2": "M",
+   "3": "H",
+   "4": "M",
+   "5": "P",
+   "6": "H",
+   "7": "M",
+   "8": "M",
+   "9": "P",
+   "10": "H",
+   "11": "H",
+   "12": "P"
+  }
+ }
+}
