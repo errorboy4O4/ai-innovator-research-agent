@@ -297,13 +297,13 @@ def check_figures(
 
     Sections 1-3: from a current (or historical) fact of a source cited in the same
     sentence, or from one of our calculations, labelled as such. Open questions may also
-    use figures that lost a conflict.
+    use figures that lost a conflict, still with the right source.
     """
     usable: dict[str, list[Quantity]] = {}
-    everything: list[Quantity] = []
+    by_source: dict[str, list[Quantity]] = {}
     for vf in facts:
         known = _known_quantities(vf.fact)
-        everything += known
+        by_source.setdefault(vf.fact.source_id, []).extend(known)
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)
     # Sections 1-3 may use a result, but not one worked out from a rejected figure, nor
@@ -313,13 +313,17 @@ def check_figures(
     ]
     in_calculations = [f.quantity for c in own_calcs for f in figures_in(c.statement)]
     all_usable = [q for known in usable.values() for q in known]
+    everything = [q for known in by_source.values() for q in known]
 
     issues = []
     sections = split_sections(brief)
     for number in (1, 2, 3, 4):
         for sentence in _sentences(sections.get(number, "")):
             text = _UNIT_EXPLANATION_RE.sub(" ", sentence)
-            cited = [q for sid in cited_ids(sentence) for q in usable.get(sid, [])]
+            sources = usable if number < 4 else by_source
+            cited = [q for sid in cited_ids(sentence) for q in sources.get(sid, [])]
+            if number == 4 and not cited_ids(sentence):
+                cited = everything
             labelled = "our calculation" in sentence.lower()
             for figure in figures_in(text):
                 value = figure.quantity.value
@@ -328,7 +332,7 @@ def check_figures(
                 ):
                     continue  # "3 plants", or "divided by 100" in an explanation
                 where = f"in section {number}: '{sentence[:80]}'"
-                if any(_states(figure, q) for q in (cited if number < 4 else everything)):
+                if any(_states(figure, q) for q in cited):
                     continue
                 allowed = calculated if number < 4 else calculated + in_calculations
                 if any(_states(figure, q) for q in allowed):
@@ -337,9 +341,7 @@ def check_figures(
                     issues.append(
                         f"Figure {figure.text} must be labelled (our calculation) {where}"
                     )
-                elif number == 4:
-                    issues.append(f"Figure {figure.text} is not in the facts, {where}")
-                elif any(_states(figure, q) for q in all_usable):
+                elif any(_states(figure, q) for q in (all_usable if number < 4 else everything)):
                     issues.append(f"Figure {figure.text} is not from the source cited {where}")
                 elif any(_states(figure, q) for q in everything):
                     issues.append(

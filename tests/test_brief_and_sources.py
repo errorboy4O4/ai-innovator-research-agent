@@ -112,6 +112,19 @@ def test_share_counts_are_recognised(shown):
     assert check_figures(_brief(f"It issued {shown} [S1]."), facts, []) == []
 
 
+def test_open_questions_must_cite_the_right_source():
+    facts = _verified(REVENUE, NEWS, fact("S3", "capex", "620"), rejected=(NEWS,))
+    wrong = check_figures(_brief(questions="Capex is ₹620 crore [S1]."), facts, [CHECK])
+    assert len(wrong) == 1
+    assert "not from the source cited" in wrong[0]
+    for text in (
+        "Capex is ₹620 crore [S3].",
+        "Capex is ₹620 crore, according to S3.",
+        "S2 gives ₹1,428 crore; the filing gives ₹1,248 crore [S1, S2].",
+    ):
+        assert check_figures(_brief(questions=text), facts, [CHECK]) == []
+
+
 # --- sentences ---
 
 
