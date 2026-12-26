@@ -44,7 +44,8 @@ claims, extract them with fact_type "promotional_claim".
 - `current` (default): the figure as the document presents it now.
 - `superseded`: the document itself says this figure was previously reported and has
   been corrected, restated or revised. Extract both the old and the new figure, mark
-  the old one `superseded` and the new one `current`.
+  the old one `superseded` and the new one `current`. A figure for an earlier period, given for
+  comparison, is `current` with its own period.
 
 ## Naming rules
 - Say in `metric` what makes a figure different from the plain measure: growth and its basis

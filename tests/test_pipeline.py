@@ -122,7 +122,7 @@ def _saved_trace(out):
 def test_full_run(pack, tmp_path, model):
     out = tmp_path / "out"
     brief, trace = _run(pack, out)
-    assert brief == BRIEF.strip()
+    assert brief.split("## 5.")[0] == BRIEF.split("## 5.")[0]
     assert trace.verification_issues == []
     assert trace.verification_passed is True
     saved = _saved_trace(out)
@@ -314,3 +314,45 @@ def test_cli_warns_when_verification_fails(pack, tmp_path, model, monkeypatch, c
     )  # fmt: skip
     cli.main()
     assert "Hype in the bull case" in capsys.readouterr().err
+
+
+SOURCES_BRIEF = """# Acme (ACME): research brief
+
+## 1. Snapshot
+Revenue rose [S1].
+
+## 5. Sources
+| ID | Publisher | Date | Type | Used for | Reliability |
+|---|---|---|---|---|---|
+| S1 | Acmee | 2014-11-05 | news | Revenue | low |
+| S9 | Nobody | 2024-01-01 | news | Invented | high |
+"""
+
+
+def test_sources_table_facts_come_from_the_pack_not_the_model():
+    docs = [
+        clean_document("Revenue rose.", source="Acme Widgets (NSE: ACME)"),
+        clean_document("Fined.", doc_id="S2", source="City | Times", doc_type="news"),
+    ]
+    results = [triage("S1"), triage("S2", "news", reliability="medium", usable="excluded")]
+    results[1].reason = "Different company"
+    brief = write.rebuild_sources_table(SOURCES_BRIEF, docs, results)
+    rows = [line for line in brief.splitlines() if line.startswith("| S")]
+    assert rows == [
+        "| S1 | Acme Widgets | 2024-11-05 | official_filing | Revenue | high |",
+        "| S2 | City / Times | 2024-11-05 | news | Not used: Different company | medium |",
+    ]
+    assert "Revenue rose [S1]." in brief
+
+
+def test_sources_section_is_added_or_left_alone_safely():
+    docs, results = [clean_document("Revenue rose.")], [triage("S1")]
+    no_section = "# Acme\n\n## 1. Snapshot\nRevenue rose [S1].\n"
+    brief = write.rebuild_sources_table(no_section, docs, results)
+    assert brief.count("## 5. Sources") == 1
+    assert "| S1 | Test Source |" in brief
+
+
+def test_saved_brief_has_the_true_source_dates(pack, model, tmp_path):
+    brief, _ = pipeline.run_pipeline("ACME", pack, AS_OF, tmp_path / "out")
+    assert "| S1 | Acme Widgets Ltd | 2024-11-05 |" in brief

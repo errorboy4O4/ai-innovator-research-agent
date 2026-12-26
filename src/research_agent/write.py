@@ -220,6 +220,41 @@ def clean_brief(text: str) -> str:
     return text[title.start() :] if title and "## " not in before else text
 
 
+def rebuild_sources_table(
+    brief: str, docs: list[SanitisedDocument], triage_results: list[TriageResult]
+) -> str:
+    """Replace the Sources table with one built from the pack.
+
+    Publisher, date, type and reliability are known facts, and the model sometimes copies
+    them wrongly. Only its "Used for" note is kept.
+    """
+    heading = re.search(r"^## 5\. Sources.*$", brief, re.MULTILINE)
+    body = brief[: heading.start()] if heading else brief
+    notes = {}
+    for line in brief[heading.end() :].splitlines() if heading else []:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 6 and (sid := re.fullmatch(r"[\[*]*(S\d+)[\]*]*", cells[0])):
+            notes[sid.group(1)] = cells[4]
+
+    triage = {t.doc_id: t for t in triage_results}
+    rows = [
+        "| ID | Publisher | Date | Type | Used for | Reliability |",
+        "|---|---|---|---|---|---|",
+    ]
+    for doc in docs:
+        t = triage[doc.id]
+        publisher = _cell(re.sub(r"\s*\(.*?\)", "", doc.source)) or _cell(doc.filename)
+        note = _cell(notes.get(doc.id, "")) or "Not cited"
+        if t.usable == Usability.EXCLUDED:
+            note = f"Not used: {_cell(t.reason)}"
+        reliability = t.reliability.value + (", old" if t.is_stale else "")
+        rows.append(
+            f"| {doc.id} | {publisher} | {doc.published} | {t.source_class.value} | "
+            f"{note} | {reliability} |"
+        )
+    return body.rstrip() + "\n\n## 5. Sources\n" + "\n".join(rows) + "\n"
+
+
 def write_brief(payload: str) -> str:
     """Generate the research brief from the assembled payload."""
     brief = clean_brief(call_llm(writer_prompt(), payload, temperature=TEMPERATURE["write"]))

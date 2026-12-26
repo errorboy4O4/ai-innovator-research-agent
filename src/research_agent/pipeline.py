@@ -20,6 +20,7 @@ from .verify import count_words, verify_and_repair
 from .write import (
     build_writer_payload,
     clean_brief,
+    rebuild_sources_table,
     write_brief,
     write_brief_baseline,
     writer_prompt,
@@ -91,7 +92,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         items,
         reconciled=full,
     )
-    brief = write_brief(payload)
+    brief = rebuild_sources_table(write_brief(payload), docs, triage_results)
     if not full:
         return brief
 
@@ -100,7 +101,9 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         brief,
         triage_results,
         {d.id for d in docs},
-        lambda draft, defects: _repair(payload, draft, defects),
+        lambda draft, defects: rebuild_sources_table(
+            _repair(payload, draft, defects), docs, triage_results
+        ),
         material_items=items,
         facts=verified,
         own_calcs=trace.own_calculations,

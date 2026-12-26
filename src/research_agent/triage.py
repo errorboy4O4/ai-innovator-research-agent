@@ -19,12 +19,16 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 
+EXCERPT_CHARS = 600
+
 
 def _load_prompt() -> str:
     return (PROMPTS_DIR / "triage.md").read_text(encoding="utf-8")
 
 
-def _build_payload(doc: SanitisedDocument, ticker: str, company_name: str) -> str:
+def _build_payload(
+    doc: SanitisedDocument, ticker: str, company_name: str, target_filing: str = ""
+) -> str:
     findings_text = ""
     if doc.findings:
         findings_text = "\n\nSanitiser findings:\n"
@@ -34,6 +38,10 @@ def _build_payload(doc: SanitisedDocument, ticker: str, company_name: str) -> st
 
     return f"""Target ticker: {ticker}
 Target company name: {company_name}
+
+<target_filing_excerpt>
+{target_filing or "Not available."}
+</target_filing_excerpt>
 
 Document ID: {doc.id}
 Filename: {doc.filename}
@@ -154,6 +162,47 @@ _COMPANY_RE = re.compile(
 )
 
 
+def _names_target(doc: SanitisedDocument, ticker: str, company_name: str) -> bool:
+    """Whether the document uses the target's full name (without Ltd) or its ticker."""
+    text = " ".join(re.sub(r"[*_`#]", "", f"{doc.source}\n{doc.body}").split())
+    core = re.sub(r"\s+(?:ltd|limited)\.?$", "", company_name.strip(), flags=re.IGNORECASE)
+    return any(
+        re.search(rf"(?<!\w){re.escape(' '.join(name.split()))}(?!\w)", text, re.IGNORECASE)
+        for name in (core, ticker)
+        if name
+    )
+
+
+def _check_entity(
+    result: TriageResult, doc: SanitisedDocument, ticker: str, company_name: str
+) -> None:
+    """Do not take the model's word that an article is about the target if the article
+    never names it: a similar name is the usual reason for that mistake. Official
+    documents are exempt, because transcripts often say only "the company"."""
+    official = _declared_class(doc.doc_type) in (
+        SourceClass.OFFICIAL_FILING,
+        SourceClass.OFFICIAL_TRANSCRIPT,
+    )
+    if official or not company_name or not result.entity_match:
+        return
+    if not _names_target(doc, ticker, company_name):
+        logger.warning("%s: never names %s; excluding", doc.id, company_name)
+        result.entity_match = False
+        result.reason = f"Never names {company_name} or its ticker, so not taken to be about it"
+
+
+def _filing_excerpt(docs: list[SanitisedDocument], company_name: str) -> str:
+    """The start of an official filing that names the target, to show what it does."""
+    for doc in docs:
+        if (
+            company_name
+            and _declared_class(doc.doc_type) == SourceClass.OFFICIAL_FILING
+            and company_name in re.sub(r"[*_`#]", "", doc.body)
+        ):
+            return doc.body.strip()[:EXCERPT_CHARS]
+    return ""
+
+
 def infer_company_name(docs: list[SanitisedDocument]) -> str:
     """The company named most often in the pack's official filings."""
     names: Counter[str] = Counter()
@@ -168,12 +217,14 @@ def triage_document(
     doc: SanitisedDocument,
     ticker: str,
     company_name: str,
+    target_filing: str = "",
 ) -> TriageResult:
     """Triage a single document using the LLM."""
     system_prompt = _load_prompt()
-    payload = _build_payload(doc, ticker, company_name)
+    payload = _build_payload(doc, ticker, company_name, target_filing)
     data = call_llm_json(system_prompt, payload, temperature=TEMPERATURE["triage"])
     result = _parse_triage_response(doc.id, data)
+    _check_entity(result, doc, ticker, company_name)
     result = _apply_overrides(result, doc)
     logger.info(
         "%s: entity=%s class=%s reliability=%s usable=%s (%s)",
@@ -194,8 +245,9 @@ def triage_all(
     """Triage all documents, inferring company name from primary filings."""
     company_name = infer_company_name(docs)
     logger.info("Inferred company name: '%s'", company_name)
+    target_filing = _filing_excerpt(docs, company_name)
     results = []
     for doc in docs:
-        result = triage_document(doc, ticker, company_name)
+        result = triage_document(doc, ticker, company_name, target_filing)
         results.append(result)
     return results

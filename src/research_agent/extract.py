@@ -24,6 +24,13 @@ from .models import (
 logger = logging.getLogger(__name__)
 
 _SUPERSEDED_WORDS = {"superseded", "restated", "revised", "corrected", "replaced", "outdated"}
+# A document that replaces figures says so in words like these.
+_CORRECTION_RE = re.compile(
+    r"corrig|errat|restat|\brevis(?:ed|ion)|\bcorrect(?:ed|ion|ing)\b|supersed|\breplac"
+    r"|re-?group|re-?class|(?:earlier|previously|originally|inadvertently|wrongly) "
+    r"(?:reported|published|stated|disclosed|included)",
+    re.IGNORECASE,
+)
 _NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 _LOSS_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
@@ -194,6 +201,9 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
             continue
         if triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
             fact.fact_type = FactType.PROMOTIONAL_CLAIM
+        if fact.status == FactStatus.SUPERSEDED and not _CORRECTION_RE.search(doc.body):
+            logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
+            fact.status = FactStatus.CURRENT
         kept.append(fact)
 
     dropped = len(_entries(data)) - len(kept)

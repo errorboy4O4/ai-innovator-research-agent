@@ -18,6 +18,7 @@ Order book stood at ₹2,400 crore as of 30 September 2024, up from ₹1,900 cro
 Of the promoter holding, 12.5% is pledged. Management said it has \u201cno plans\u201d to sell.
 Revenue grew 11.7% while debt fell sharply. Margins were down 90 basis points.
 Capacity is 12 crore units. The April\u2013June quarter was weak. Cash was ₹\u00a0185 crore.
+Some earlier figures have been restated.
 """
 
 
@@ -136,3 +137,26 @@ def test_unreadable_entries_are_counted_as_dropped(monkeypatch):
 @pytest.mark.parametrize("reply", [None, {"facts": None}, {}, "text"])
 def test_reply_without_facts_is_empty(monkeypatch, reply):
     assert _extract(monkeypatch, reply) == ([], 0)
+
+
+def _status_of(monkeypatch, body, quote, value):
+    reply = [{"metric": "days", "value": value, "quote": quote, "status": "superseded"}]
+    monkeypatch.setattr(extract, "call_llm_json", lambda *a, **k: reply)
+    facts, _ = extract.extract_facts(clean_document(body), triage("S1"))
+    return facts[0].status
+
+
+def test_a_prior_year_figure_is_not_a_corrected_one(monkeypatch):
+    # The model marked last year's figure as replaced. Nothing in the document says so.
+    body = "MD: Yes, receivable days increased from 60 to 75 over the last year."
+    quote = "receivable days increased from 60 to 75"
+    assert _status_of(monkeypatch, body, quote, "60") == FactStatus.CURRENT
+
+
+@pytest.mark.parametrize(
+    "notice",
+    ["Corrigendum to the results.", "Figures have been restated.", "This replaces our release."],
+)
+def test_a_document_that_corrects_figures_can_mark_them_superseded(monkeypatch, notice):
+    body = f"{notice} Receivable days | 60 | 75"
+    assert _status_of(monkeypatch, body, "Receivable days | 60 | 75", "60") == FactStatus.SUPERSEDED
