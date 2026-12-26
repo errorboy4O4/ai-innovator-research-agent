@@ -93,7 +93,8 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
 _ROUTINE_RE = re.compile(
     r"auditors?'? remuneration|audit fees?|auditors? (?:was |were )?re-?appoint"
     r"|re-?appoint\w* (?:of |as )?(?:the )?(?:statutory )?auditor"
-    r"|un(?:modified|qualified) (?:audit )?opinion|\b(?:no|nil|without|excluding|before) (?:any )?(?:exceptional|one[- ]?off|one[- ]time"
+    r"|un(?:modified|qualified) (?:audit )?opinion"
+    r"|\b(?:no|nil|without|excluding|before) (?:any )?(?:exceptional|one[- ]?off|one[- ]time"
     r"|non[- ]recurring|penalt|contingent|related)"
 )
 _CATEGORY_ORDER = [c for c, _ in _PATTERNS]
