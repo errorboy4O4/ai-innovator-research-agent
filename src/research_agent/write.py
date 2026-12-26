@@ -6,9 +6,10 @@ import logging
 import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
-from .figures import display
+from .figures import display, parse_numeric
 from .llm import call_llm
 from .materiality import MaterialItem
+from .metrics import metric_key, signed_quantity
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -42,7 +43,13 @@ def _cell(text: str) -> str:
 
 
 def _figure(fact: ExtractedFact) -> str:
-    return _cell(display(fact.value, fact.unit))
+    """The figure as shown to the writer. A fall reported without a minus sign says so."""
+    text = _cell(display(fact.value, fact.unit))
+    if "_change" in metric_key(fact):
+        signed, known = signed_quantity(fact)
+        if known and signed.value < 0 and parse_numeric(fact.value) > 0:
+            text += " (a fall)"
+    return text
 
 
 def _format_triage_table(triage_results: list[TriageResult], docs: list[SanitisedDocument]) -> str:

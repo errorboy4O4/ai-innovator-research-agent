@@ -210,8 +210,13 @@ def check_word_count(brief: str) -> list[str]:
     low, high = WORD_LIMITS
     if low <= words <= high:
         return []
-    problem = "short" if words < low else "long"
-    return [f"Brief is too {problem}: {words} words (target {WORD_TARGET[0]}-{WORD_TARGET[1]})"]
+    aim_low, aim_high = WORD_TARGET
+    if words < low:
+        return [f"Brief is too short: {words} words (target {aim_low}-{aim_high})"]
+    return [
+        f"Brief is too long: {words} words (target {aim_low}-{aim_high}). Cut at least "
+        f"{words - aim_high} words: drop the least important points and shorten the others"
+    ]
 
 
 _CATEGORY_TERMS = {

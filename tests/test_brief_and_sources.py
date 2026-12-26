@@ -16,6 +16,7 @@ from research_agent.verify import (
     check_forbidden_phrases,
     check_material_items,
     check_tags,
+    check_word_count,
 )
 from research_agent.write import build_writer_payload
 
@@ -410,3 +411,31 @@ def test_output_path_is_checked_before_any_model_call(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         run_pipeline("ACME", pack, date(2024, 12, 1), out)
     assert calls == []
+
+
+# --- what the writer is told ---
+
+
+@pytest.mark.parametrize(
+    "metric, value, unit, statement, falls",
+    [
+        ("share_price_change", "3.2", "%", "Shares fell 3.2% on Friday.", True),
+        ("ebitda_margin_change", "170", "bps", "Margin contracted by 170 bps.", True),
+        ("share_price_change", "-3.2", "%", "Shares fell 3.2% on Friday.", False),
+        ("share_price_change", "3.2", "%", "Shares rose 3.2% on Friday.", False),
+        ("net_debt", "35", "₹ crore", "Net debt fell to ₹35 crore.", False),
+    ],
+)
+def test_a_fall_without_a_sign_is_named_as_a_fall(metric, value, unit, statement, falls):
+    facts = _verified(fact("S1", metric, value, unit, statement=statement))
+    doc = clean_document("x")
+    payload = build_writer_payload("ACME", "1 Dec 2024", [triage("S1")], facts, [], [], [doc])
+    line = next(x for x in payload.splitlines() if metric in x)
+    assert ("(a fall)" in line) == falls
+
+
+def test_a_long_brief_is_told_how_much_to_cut():
+    issue = check_word_count(_brief("word " * 530))[0]
+    assert "too long" in issue
+    assert "543 words" in issue
+    assert "Cut at least 93 words" in issue  # down to the 450-word target
