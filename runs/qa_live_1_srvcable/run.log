@@ -1,0 +1,116 @@
+18:23:01 INFO  research_agent.ingest: Loaded S1: businessdaily_2026-08-09.md (news article, age 45 days)
+18:23:01 INFO  research_agent.ingest: Loaded S2: ir_concall_2026-08-11.md (official company transcript, age 43 days)
+18:23:01 INFO  research_agent.ingest: Loaded S3: ir_press_release_2026-08-08.md (official company filing, age 46 days)
+18:23:01 INFO  research_agent.ingest: Loaded S4: marketwatchindia_2024-03-18.md (news article, age 919 days)
+18:23:01 INFO  research_agent.ingest: Loaded S5: multibaggeralerts_2026-08-12.md (blog post, age 42 days)
+18:23:01 INFO  research_agent.ingest: Loaded S6: nagpurcitytimes_2026-08-20.md (news article, age 34 days)
+18:23:01 INFO  research_agent.ingest: Loaded S7: nse_announcement_2026-09-02.md (official exchange filing, age 21 days)
+18:23:01 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2026-07-15.md (official exchange filing, age 70 days)
+18:23:01 INFO  research_agent.pipeline: === Sanitise ===
+18:23:01 WARNING research_agent.sanitize: S5: 5 findings (html_comment, injection_phrase, injection_phrase, injection_phrase, injection_phrase)
+18:23:01 INFO  research_agent.pipeline: === Triage ===
+18:23:01 INFO  research_agent.triage: Inferred company name: 'Sarvottam Cables Ltd'
+18:23:02 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:04 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+18:23:04 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+18:23:06 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:07 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:07 INFO  research_agent.triage: S1: entity=True class=news reliability=medium usable=full (Reputable news article reporting on official quarterly financial results.)
+18:23:07 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:08 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:08 INFO  research_agent.triage: S2: entity=True class=official_transcript reliability=high usable=full (Official earnings conference call transcript providing direct guidance and financial metrics from company management.)
+18:23:08 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:09 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+18:23:09 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 
+18:23:11 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:13 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:13 INFO  research_agent.triage: S3: entity=True class=official_filing reliability=high usable=full (Official company press release providing financial and operational highlights for the target entity.)
+18:23:13 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:14 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:14 INFO  research_agent.triage: S4: marking usability as LIMITED (stale: 919 days old)
+18:23:14 INFO  research_agent.triage: S4: entity=True class=news reliability=medium usable=limited (Reputable financial news article reporting on exchange data regarding the target company)
+18:23:14 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:18 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:18 INFO  research_agent.triage: S5: entity=True class=blog reliability=low usable=limited (Promotional stock-picking blog post with detected prompt injection attempts and low reliability.)
+18:23:18 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:19 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:19 INFO  research_agent.triage: S6: entity=True class=news reliability=medium usable=full (Reputable local news report about a municipal penalty on the target company.)
+18:23:19 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:20 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:23:20 INFO  research_agent.triage: S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing from the company disclosing a regulatory demand order.)
+18:23:20 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:20 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:23:20 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:23:22 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:22 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:23:22 WARNING research_agent.llm: Temporary API error (attempt 2/6), retrying in 4s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:23:26 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:27 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:23:27 WARNING research_agent.llm: Temporary API error (attempt 3/6), retrying in 8s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:23:35 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:35 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:23:35 WARNING research_agent.llm: Temporary API error (attempt 4/6), retrying in 16s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:23:51 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:23:51 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:23:51 WARNING research_agent.llm: Temporary API error (attempt 5/6), retrying in 32s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:24:23 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:24 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:24 INFO  research_agent.triage: S8: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing direct shareholding data for the target company)
+18:24:24 INFO  research_agent.pipeline: === Extract ===
+18:24:24 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:27 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:27 INFO  research_agent.extract: S1: extracted 9 facts (0 dropped)
+18:24:27 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:31 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:31 INFO  research_agent.extract: S2: extracted 8 facts (0 dropped)
+18:24:31 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:38 INFO  research_agent.extract: S3: extracted 17 facts (0 dropped)
+18:24:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:40 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:40 INFO  research_agent.extract: S4: extracted 2 facts (0 dropped)
+18:24:40 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:41 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:41 INFO  research_agent.extract: S5: extracted 3 facts (0 dropped)
+18:24:41 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:44 INFO  research_agent.extract: S6: extracted 4 facts (0 dropped)
+18:24:44 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:46 INFO  research_agent.extract: S7: extracted 1 facts (0 dropped)
+18:24:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:24:54 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:24:54 INFO  research_agent.extract: S8: extracted 15 facts (0 dropped)
+18:24:54 INFO  research_agent.pipeline: === Reconcile ===
+18:24:54 INFO  research_agent.reconcile: Reconciled: 59 facts, 2 conflicts, 6 own calculations
+18:24:54 INFO  research_agent.pipeline: === Write ===
+18:24:54 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:00 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:00 INFO  research_agent.write: Brief generated (3217 chars)
+18:25:00 INFO  research_agent.pipeline: === Verify ===
+18:25:00 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:00 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+18:25:00 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 
+18:25:02 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:06 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:06 WARNING research_agent.verify: Draft 1 has 2 issues
+18:25:06 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (regulatory_action): The operator had ignored three notices over the past year. [S6]
+18:25:06 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (regulatory_action): Company owner stated the firm would pay the fine and remove the cables within 30 days. [S6]
+18:25:06 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:10 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:10 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:12 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:12 WARNING research_agent.verify: Draft 2 has 2 issues
+18:25:12 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (regulatory_action): The operator had ignored three notices over the past year. [S6]
+18:25:12 WARNING research_agent.verify:   - Critic: Section 2 states: 'Promoter pledged holding declined to 4.1% in June 2026 down from 11.5% in June 2025' but the evidence for promoter pledged holding is S8, not S4 (S4 is historical context for a different date).
+18:25:12 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:16 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:16 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+18:25:18 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+18:25:18 WARNING research_agent.verify: Draft 3 has 1 issues
+18:25:18 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (regulatory_action): The operator had ignored three notices over the past year. [S6]
+18:25:18 INFO  research_agent.pipeline: Saved ..\live1\traces\SRVCABLE_full_20261226_182301_745351.json
+18:25:18 INFO  research_agent.pipeline: Saved ..\live1\briefs\SRVCABLE_full_20261226_182301_745351.md
+
+WARNING: this brief did not pass verification:
+  - Material item missing from the Bear case and Open questions (regulatory_action): The operator had ignored three notices over the past year. [S6]

@@ -13,23 +13,24 @@ deterministic flow — no routing, branching, or agent loops that would justify 
 
 **Alternatives considered:** Passing all documents to the writer, passing summaries.
 
-**Reason:** The writer receives only the verified fact table, triage metadata, and
-conflict records. This is the main defence against prompt injection: the writer does
-not read document bodies. One gap: the "Security findings" block of the writer payload
-(`write.py`, `_format_findings_summary`) includes the sanitiser's excerpts, which quote up
-to 200 characters of the flagged text. So the writer does see the injected instruction,
-labelled as a finding. Passing only the finding kind and location would close this. It also forces
-the writer to ground every claim in a verified fact rather than hallucinating from
-raw text.
+**Reason:** The writer receives only the fact table, triage metadata and conflict
+records. This is the main defence against prompt injection: the writer does not read
+document bodies. Security findings reach it as a kind and a document ID only. (Until
+26 Dec 2026 they also quoted up to 200 characters of the flagged text.) The writer is
+also pushed to ground its claims in facts from the table, and the verifier checks that
+the figures it uses are there. This is not a complete barrier: triage and extraction
+read the sanitised text, and the quotes they return are passed on.
 
-## 3. Quotes must be exact substrings
+## 3. Quotes must be found in the source
 
 **Alternatives considered:** Fuzzy matching, semantic similarity.
 
-**Reason:** Requiring the LLM's extracted quote to appear as an exact substring
-(whitespace-normalised) in the source document catches hallucinated facts at extract
-time. If the LLM paraphrases or invents a quote, the fact is dropped and logged.
-This is a simple, deterministic check that adds real safety.
+**Reason:** The extracted quote must appear in the source document as one unbroken
+passage of whole words. Only case, spacing and punctuation style are normalised. The
+fact's value must also appear in the quote, so a real quote with a changed figure is
+rejected. A fact that fails is dropped and logged. The check is simple and
+deterministic, but it cannot tell whether a genuine quote was given the wrong label or
+period.
 
 ## 4. Source priority encoded as data, not prose
 
@@ -38,7 +39,8 @@ This is a simple, deterministic check that adds real safety.
 **Reason:** The priority table in `config.py` is a dictionary mapping source class
 to numeric rank. This makes the reconciliation logic testable in plain Python without
 an LLM. The prompt also describes the rule so the LLM understands it, but the code
-enforces it.
+enforces it. A correction filing is the one exception to rank and date: it replaces the
+figure it corrects.
 
 ## 5. Separate system prompt file
 
@@ -53,7 +55,7 @@ easy to version, compare between runs, and iterate on independently of the code.
 **Alternatives considered:** Default temperature for all calls.
 
 **Reason:** Low temperature (0.1) for triage and extraction, where we want
-deterministic, factual output. Slightly higher (0.3) for the writer, where
+literal, repeatable output. Low temperature reduces variation but does not remove it. Slightly higher (0.3) for the writer, where
 some fluency variation is acceptable. The critic uses 0.2 to balance
 thoroughness with consistency.
 
@@ -63,8 +65,8 @@ thoroughness with consistency.
 
 **Reason:** Management statements are inherently self-serving. Guidance, forecasts,
 and qualitative claims must be attributed ("management says") so the reader can
-judge their reliability. This is enforced both in the system prompt and checked
-by the critic.
+judge their reliability. The system prompt asks for this and the
+critic checks it. Both are LLM steps, so it is not guaranteed.
 
 ## 8. Treatment of stale sources
 

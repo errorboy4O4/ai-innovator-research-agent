@@ -16,7 +16,7 @@ This file contains the exact text blocks ready to be pasted into the Super Inves
 
 ## 2. Research Brief for Sarvottam Cables Ltd (SRVCABLE)
 
-> **Disclosure (17 Dec 2026).** This brief comes from run 3 (`runs/run_3_verify/`), whose prompts named this pack's answers (see `docs/TEST_LOG.md`), and it was then edited by hand as listed below. It is not a clean measure of the pipeline. The latest output from the leak-free prompts, unedited, is `runs/run_6_full_generic/brief.md`.
+> **Disclosure (17 Dec 2026).** This brief comes from run 3 (`runs/run_3_verify/`), whose prompts named this pack's answers (see `docs/TEST_LOG.md`), and it was then edited by hand as listed below. It is not a clean measure of the pipeline. The latest scored output from the leak-free prompts, unedited, is `runs/v2_srvcable_full_3/brief.md`.
 
 ```markdown
 # Sarvottam Cables Ltd (SRVCABLE): research brief
@@ -58,12 +58,12 @@ Sarvottam Cables Ltd manufactures cables and wire products. In Q1 FY27, revenue 
 | S8 | NSE shareholding pattern | 2026-07-15 | official_filing | Shareholding and promoter pledge data | High |
 ```
 
-**Edited by hand:** Minor editorial precision refinements applied to the generated output (`runs/run_3_verify/brief.md` preserves the unedited 356-word pipeline artifact):
+**Edited by hand:** Changes applied to the generated output (`runs/run_3_verify/brief.md` preserves the unedited 356-word pipeline artifact):
 1. **Snapshot:** Restored "+18.0% year-on-year" revenue growth figure from source [S3].
-2. **Bear case:** Specified "Copper prices rose nearly 14%" to match the literal scope of source [S1] rather than generic raw materials.
-3. **Bear case:** Clarified that promoter pledge is "4.1% of promoter holdings" from source [S8].
-4. **Bear case:** Labeled the ₹46.3 crore GST demand comparison as "(our calculation; scale comparison)" and added management's stance ("plans to appeal") from source [S7].
-5. **Open questions & Sources:** Clarified that S3's figures are internally consistent (its EBITDA and margin agree with its revenue), added the market data disclosure gaps (missing live valuation multiples, full-year cash flow figures, and absolute balance sheet debt/cash figures), and added "net debt" to the [S2] Sources table row.
+2. **Bear case:** Specified "Copper prices rose nearly 14%" to match the literal scope of source [S1] rather than "raw material costs increased by 14%".
+3. **Bull case:** Clarified that promoter pledge is "4.1% of promoter holdings" from source [S8].
+4. **Bear case:** Reworded the ₹46.3 crore GST demand bullet, labelled the comparison "(our calculation; scale comparison)", and added a bullet with management's stance ("plans to appeal") from source [S7].
+5. **Open questions & Sources:** Clarified that S3's figures are internally consistent (its EBITDA and margin agree with its revenue), added the market data disclosure gaps (missing live valuation multiples, full-year cash flow figures, and absolute balance sheet debt/cash figures), and updated the "Used for" cells of S1, S2 and S7 in the Sources table. The model's own sentence said S3's revenue "was independently verified by arithmetic checks against reported margins".
 
 ---
 
@@ -87,18 +87,20 @@ All scores are **self-graded by the author** against 13 traps, using one rubric 
 
    | Variant | SRVCABLE (13) | TAMFINE (12) |
    |---|---|---|
-   | Baseline | 7.3 (7–8) / 1.0 | 6.7 (6–7) / 1.0 |
+   | Baseline | 7.3 (7–8) / 1.0 | 7.3 (7–8) / 1.0 |
    | Triage + extraction | 8.0 (7–9) / 1.7 | 5.0 (5–5) / 2.7 |
    | Full pipeline | 8.0 (8–8) / 0.7 | 6.5 (6–7) / 0.0 |
 
-   On SRVCABLE the full pipeline is slightly ahead of the baseline, within noise. On TAMFINE it ties on Handled and has no Missed traps (it scored 2 / 5 / 5 before). The fixes were designed from TAMFINE's failures, so **TAMFINE is no longer a held-out pack**. A fresh blind pack is needed.
+   On SRVCABLE the full pipeline is slightly ahead of the baseline, within noise. On TAMFINE it is behind on Handled (6.5 against 7.3) and ahead on Missed, with none (it scored 2 / 5 / 5 before). The fixes were designed from TAMFINE's failures, so **TAMFINE is no longer a held-out pack**. A fresh blind pack is needed.
 
-Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](docs/TEST_LOG.md).
+6. **Full test pass (26 Dec 2026).** Every stage was tested again and many bugs were fixed. The scores above describe the code before those fixes and have not been re-measured.
+
+Full scorecards, rubric and analysis: [`docs/TEST_LOG.md`](TEST_LOG.md).
 
 ---
 
 ## 4. Screen Recording
 
-- **Video URL:** `<RECORDING_URL_PLACEHOLDER>`
+- **Video URL:** not recorded yet; add the link here before submitting
 - **Duration:** 2 to 3 minutes
-- **Script Followed:** [`docs/RECORDING_SCRIPT.md`](docs/RECORDING_SCRIPT.md)
+- **Script Followed:** [`docs/RECORDING_SCRIPT.md`](RECORDING_SCRIPT.md)
