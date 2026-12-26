@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections import defaultdict
 from datetime import date
 
@@ -135,6 +136,35 @@ def _superseded_facts(
             ):
                 out.add(f.fact_id)
     return out
+
+
+_VERSION_RE = re.compile(
+    r"_?(?:old|new|previous(?:ly)?|prior|earlier|original(?:ly)?|revised|corrected|restated"
+    r"|updated|current|latest|reported)(?=_|$)"
+)
+
+
+def _named_replacement(
+    old: ExtractedFact, facts: list[ExtractedFact], published: dict[str, date]
+) -> ExtractedFact | None:
+    """The corrected figure for a superseded one when the document's facts name them
+    differently, as in "stock_old" and "stock_new"."""
+
+    def name(fact: ExtractedFact) -> str:
+        return _VERSION_RE.sub("", metric_key(fact)).strip("_")
+
+    matches = [
+        f
+        for f in facts
+        if f.source_id == old.source_id
+        and f.status != FactStatus.SUPERSEDED
+        and metric_key(f) != metric_key(old)
+        and name(f) == name(old)
+        and _period_key(f, published) == _period_key(old, published)
+        and _quantity(f).kind == _quantity(old).kind
+        and not _same_value(f, old)
+    ]
+    return matches[0] if len(matches) == 1 else None
 
 
 def _unlabelled_adjusted(
@@ -456,6 +486,11 @@ def reconcile(
                 continue
             if winner and (f.fact_id in corrected or not _same_value(f, winner)):
                 replaced_by[f.fact_id] = winner.fact_id
+
+    for f in facts:
+        if f.fact_id in corrected and f.fact_id not in replaced_by:
+            if new := _named_replacement(f, facts, published):
+                replaced_by[f.fact_id] = new.fact_id
 
     verified = [
         VerifiedFact(

@@ -34,6 +34,17 @@ _CORRECTION_RE = re.compile(
     r"(?:reported|published|stated|disclosed|included)",
     re.IGNORECASE,
 )
+# "Figures have not been restated" is not a correction.
+_NOT_CORRECTED_RE = re.compile(
+    r"\b(?:not?|never|without|nor)\b(?: \w+){0,3} (?:restat|revis|correct|re-?group|re-?class)\w*",
+    re.IGNORECASE,
+)
+# A split, bonus issue or consolidation changes the shares; the old terms were not wrong.
+_SHARE_CHANGE_RE = re.compile(
+    r"sub-?\s?divi|\b(?:stock|share) split|\bsplit (?:of|in)|\bbonus (?:issue|shares?)"
+    r"|consolidation of (?:\w+ )?shares",
+    re.IGNORECASE,
+)
 _LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
 _FALL_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
@@ -177,6 +188,13 @@ def _sign_problem(fact: ExtractedFact, value: str, places: list[tuple[str, str]]
     return f"value {fact.value!r} drops the minus sign in the quote"
 
 
+def _is_correction(fact: ExtractedFact, body: str) -> bool:
+    """Whether the document can have corrected this figure, as the model says it did."""
+    if _SHARE_CHANGE_RE.search(f"{fact.metric.replace('_', ' ')} {fact.statement} {fact.quote}"):
+        return False
+    return bool(_CORRECTION_RE.search(_NOT_CORRECTED_RE.sub(" ", body)))
+
+
 def _build_payload(doc: SanitisedDocument, triage: TriageResult) -> str:
     usability_note = ""
     if triage.usable == Usability.LIMITED:
@@ -265,7 +283,7 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
             continue
         if triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
             fact.fact_type = FactType.PROMOTIONAL_CLAIM
-        if fact.status == FactStatus.SUPERSEDED and not _CORRECTION_RE.search(doc.body):
+        if fact.status == FactStatus.SUPERSEDED and not _is_correction(fact, doc.body):
             logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
             fact.status = FactStatus.CURRENT
         kept.append(fact)
