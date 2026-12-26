@@ -12,7 +12,8 @@ _DASH_CLASS = re.escape(_DASHES)
 # A sign counts only at the start or after a space, bracket or currency mark, so the
 # dash in a range such as "15-17" is not read as a minus.
 _NUMBER_RE = re.compile(
-    rf"(?:(?<![^\s(\u20b9$|])(?P<sign>[+{_DASH_CLASS}])\s?\u20b9?\s?)?(?P<num>{NUMBER})"
+    rf"(?:(?<![^\s(\u20b9$|])(?P<sign>[+{_DASH_CLASS}])\s?(?:\u20b9|rs\.?|inr)?\s?)?(?P<num>{NUMBER})",
+    re.IGNORECASE,
 )
 _ACCOUNTING_NEGATIVE_RE = re.compile(
     rf"^\W*\(\s*(?:\u20b9|rs\.?)?\s*({NUMBER})\s*%?\s*\)", re.IGNORECASE
@@ -37,7 +38,8 @@ _NOT_FIGURES = [
         rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{MONTHS})\b(?:,?\s+'?\d{{2,4}}\b)?",
         rf"\b(?:{MONTHS})\s+\d{{1,2}}(?:st|nd|rd|th)?,\s+20\d\d\b",
         rf"\b(?:{MONTHS})[\s'-]+(?:20)?\d\d\b(?!{_UNIT_AFTER})",
-        r"(?:\b(?:q[1-4]|h[12]|9m|[1-4]q|[12]h)\s*)?fy\s*'?\d{2,4}(?:\s*[-\u2013/]\s*\d{2,4})?",
+        r"(?:\b(?:q[1-4]|h[12]|9m|[1-4]q|[12]h)\s*)?fy\s*'?\d{2,4}"
+        rf"(?:[-\u2013/](?:20)?\d\d(?!\d|[.,]\d|{_UNIT_AFTER}))?",
         r"\b(?:q[1-4]|h[12]|9m|[1-4]q|[12]h)\b",
         r"\b\d+[- ](?:months?|quarters?|years?)\b",
         rf"(?<![\u20b9\d.,])\b(?:19|20)\d\d(?:\s*[-\u2013]\s*\d\d)?\b(?!{_UNIT_AFTER})(?![.,]?\d)",
@@ -102,6 +104,7 @@ _CURRENCIES = [
     (r"\u20ac|\beur\b|\beuros?\b", "eur"),
     (r"\u00a3|\bgbp\b", "gbp"),
 ]
+_FOREIGN_BEFORE_RE = re.compile(r"(\$|\busd|\u20ac|\beur|\u00a3|\bgbp)\s*$", re.IGNORECASE)
 _COUNTED = re.compile(
     r"\b(share|tonne|unit|customer|employee|store|plant|metre|litre|barrel|mw|gw|mtpa|tpa|kg|km)s?\b"
 )
@@ -121,6 +124,9 @@ def _classify(text: str) -> tuple[str, float] | None:
     if "%" in t or re.search(r"\bper\s?cent", t):
         return "pct", 1.0
     scale = _scale(t)
+    if re.search(r"(?:\bper|/)\s*(?:equity )?share\b", t):
+        foreign = next((name for pattern, name in _CURRENCIES if re.search(pattern, t)), "inr")
+        return f"{foreign} per share", 1.0
     if re.search(r"\bper\b|/", t):
         return t, 1.0
     for pattern, name in _CURRENCIES:
@@ -144,11 +150,19 @@ def quantity(value: str, unit: str = "") -> Quantity:
     """The first figure in `value`, using the unit written beside it, else `unit`."""
     number = parse_numeric(value)
     match = _NUMBER_RE.search(value or "")
-    beside = ""
+    foreign = beside = ""
     if match:
         beside = re.split(r"\d", value[match.end() :], maxsplit=1)[0].rstrip("(")
-        # "₹45,00,000" with no unit field is rupees; "₹ 45" with "₹ crore" is crore.
-    found = _classify(beside) or _classify(unit or "") or _classify(value or "")
+        # "$45 million" is dollars although the unit after the number names no currency.
+        lead = _FOREIGN_BEFORE_RE.search(value[: match.start("num")])
+        foreign = lead.group(1) if lead else ""
+    # "₹45,00,000" with no unit field is rupees; "₹ 45" with "₹ crore" is crore.
+    for text in (beside, unit or ""):
+        found = _classify(text) and _classify(f"{foreign} {text}")
+        if found:
+            break
+    else:
+        found = _classify(value or "")
     kind, scale = found or ((unit or "").strip().lower() or "none", 1.0)
     tolerance = 0.5 * 10 ** -_decimals(value) * scale
     return Quantity(kind, None if number is None else number * scale, tolerance)
@@ -157,8 +171,13 @@ def quantity(value: str, unit: str = "") -> Quantity:
 def display(value: str, unit: str) -> str:
     """A value with its unit, without repeating a unit the value already names."""
     value, unit = value.strip(), unit.strip()
-    if not unit or _classify(value):
+    if not unit:
         return value
+    if _classify(value):
+        # "₹2,310" with "₹ crore" names the currency but not the scale.
+        bare = re.fullmatch(rf"\W*(?:rs\.?|inr|usd)?\s*{NUMBER}\)?", value, re.IGNORECASE)
+        rest = re.sub(r"^(?:\u20b9|\$|rs\.?(?!\w)|inr\b|usd\b)\s*", "", unit, flags=re.IGNORECASE)
+        return f"{value} {rest}" if bare and _classify(rest) else value
     if unit.startswith("\u20b9") and "\u20b9" not in value:
         return f"\u20b9{value} {unit[1:].strip()}".strip()
     if unit == "%":
@@ -176,7 +195,8 @@ class Figure:
 
 
 _FIGURE_RE = re.compile(
-    rf"(?P<cur>[\u20b9$\u20ac]|\brs\.?)?\s?(?<![\w.])(?P<num>{NUMBER})"
+    rf"(?:(?P<cur>\bus\$|[\u20b9$\u20ac\u00a3]|\b(?:rs\.?|inr|usd|eur|gbp))\s?|(?<![\w.]))"
+    rf"(?P<num>{NUMBER})"
     r"(?P<unit>\s?%|[\s-]?(?:per\s?cent|bps|basis points?|percentage points?|pp|lakh crores?"
     r"|(?:lakhs?|crores?|cr|millions?|mn|billions?|bn)(?: (?:shares|tonnes|units|customers))?"
     r"|days?|times|x|tonnes|shares|units|mw|gw)\b)?",
@@ -197,7 +217,7 @@ def figures_in(text: str) -> list[Figure]:
     for match in _FIGURE_RE.finditer(strip_dates_and_tags(text)):
         currency, unit = match.group("cur") or "", match.group("unit") or ""
         unit_text = unit.strip(" -") if unit else currency
-        if currency and currency[0] in "$\u20ac":
+        if _FOREIGN_BEFORE_RE.search(currency):
             unit_text = f"{currency} {unit}"
         number = match.group("num").rstrip(",")
         out.append(

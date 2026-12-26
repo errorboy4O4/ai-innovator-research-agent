@@ -68,7 +68,9 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
     (
         MaterialCategory.CONTINGENT_LIABILITY,
         re.compile(
-            r"contingent liabilit|(?:tax|gst|duty|excise|customs)[^.]{0,30}\bdemand"
+            r"contingent liabilit|\b(?:tax|gst|duty|excise|customs)"
+            r"(?: (?!boost|lift|cut|drove|driv|spur|hurt|help|improv|increas)\w+){0,2}"
+            r" demand\b(?! for\b)"
             r"|demand (?:order|notice)|\bdemand (?:of|for) (?:₹|rs)|show[- ]cause"
             r"|litigation|claim against|arbitration"
         ),
@@ -92,8 +94,8 @@ _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
 # Routine statements that use the same words.
 _ROUTINE_RE = re.compile(
     r"auditors?'? remuneration|audit fees?|auditors? (?:was |were )?re-?appoint"
-    r"|re-?appoint\w* (?:of |as )?(?:the )?(?:statutory )?auditor"
-    r"|un(?:modified|qualified) (?:audit )?opinion"
+    r"|re-?appoint\w*[^.;]{0,60}auditors?"
+    r"|(?:auditors?\b[^.;]{0,40})?\bun(?:modified|qualified) (?:audit )?opinion"
     r"|\b(?:no|nil|without|excluding|before) (?:any )?(?:exceptional|one[- ]?off|one[- ]time"
     r"|non[- ]recurring|penalt|contingent|related)"
 )
@@ -112,8 +114,7 @@ def categorise(fact: ExtractedFact) -> MaterialCategory | None:
     if flag in {c.value for c in MaterialCategory}:
         return MaterialCategory(flag)
     text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
-    if _ROUTINE_RE.search(text):
-        return None
+    text = _ROUTINE_RE.sub(" ", text)
     return next((category for category, pattern in _PATTERNS if pattern.search(text)), None)
 
 

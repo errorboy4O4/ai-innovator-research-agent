@@ -11,6 +11,7 @@ import re
 from .config import PROMPTS_DIR, TEMPERATURE
 from .figures import NUMBER, normalise_text, strip_dates_and_tags
 from .llm import call_llm_json
+from .metrics import metric_key
 from .models import (
     ExtractedFact,
     FactStatus,
@@ -32,7 +33,8 @@ _CORRECTION_RE = re.compile(
     re.IGNORECASE,
 )
 _NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
-_LOSS_WORDS = re.compile(
+_LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
+_FALL_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
 )
 
@@ -77,41 +79,103 @@ def _quote_matches(quote: str, body: str) -> bool:
     return False
 
 
+_RUPEE_RE = re.compile(r"\b(?:rs\.?|inr)\s*(?=\d)", re.IGNORECASE)
+_SCALE_AFTER_RE = re.compile(
+    r"\s*(lakh crores?|thousand crores?|crores?|cr|lakhs?|lacs?|millions?|mn|billions?|bn"
+    r"|bps|basis points?|percentage points?|%|per ?cent)(?!\w)"
+)
+_SCALES = {
+    "lakh crore": "lakh crore", "thousand crore": "thousand crore", "crore": "crore",
+    "cr": "crore", "lakh": "lakh", "lac": "lakh", "million": "million", "mn": "million",
+    "billion": "billion", "bn": "billion", "bps": "bps", "basis point": "bps",
+    # "Fell by 2%" is often meant as 2 percentage points, so these two are not told apart.
+    "percentage point": "%", "%": "%", "per cent": "%", "percent": "%",
+}  # fmt: skip
+
+
+def _plain(text: str) -> str:
+    """Lower-case text with one spelling for rupees and no thousands separators."""
+    text = _RUPEE_RE.sub("\u20b9", normalise_text(text).lower())
+    return re.sub(r"(?<=\d),(?=\d)", "", text)
+
+
 def _numbers(text: str) -> set[float]:
-    text = re.sub(r"(?<=\d),(?=\d)", "", normalise_text(text))
-    return {float(n) for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", text)}
+    return {float(n) for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", _plain(text))}
+
+
+def _named_scale(text: str) -> str | None:
+    match = re.search(rf"(?<![a-z]){_SCALE_AFTER_RE.pattern}", text)
+    if not match:
+        return None
+    name = match.group(1)
+    return _SCALES.get(name) or _SCALES[name.removesuffix("s")]
 
 
 def _value_problem(fact: ExtractedFact) -> str | None:
     """Why the fact's value does not follow from its quote, or None if it does."""
-    quote = normalise_text(fact.quote).lower()
+    quote, value = _plain(fact.quote), _plain(fact.value).strip()
     in_quote = _numbers(quote) | {
         float(i) for i, word in enumerate(_NUMBER_WORDS) if re.search(rf"\b{word}\b", quote)
     }
     # Numbers glued to letters in the quote ("Q3", "80MW") are still stated there.
-    in_quote |= {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
-    missing = _numbers(strip_dates_and_tags(fact.value)) - in_quote
-    if missing:
-        return f"value {fact.value!r} is not in the quote"
+    in_quote |= {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
+    # A bare 1950 with a money unit is an amount, not a year.
+    is_amount = bool(fact.unit) and re.fullmatch(rf"[-+(\u20b9\s]*{NUMBER}\)?", value)
+    if missing := _numbers(value if is_amount else strip_dates_and_tags(value)) - in_quote:
+        return f"value {fact.value!r} is not in the quote ({sorted(missing)[0]:g})"
 
-    scales = ("lakh", "crore", "million", "billion")
-    named = f"{fact.value} {fact.unit}".lower()
-    in_unit = {s for s in scales if s in named}
-    in_text = {s for s in scales if s in quote}
-    if in_unit and in_text and not in_unit & in_text:
+    number = re.search(NUMBER, value)
+    if not number:
+        return None
+    # Every place the quote states this number: (text before it, text after it).
+    places = [
+        (quote[: m.start()], quote[m.end() :])
+        for m in re.finditer(rf"(?<![\d.]){re.escape(number.group())}(?!\d|\.\d)", quote)
+    ]
+    return _scale_problem(fact, f"{value} {_plain(fact.unit)}", quote, places) or _sign_problem(
+        fact, value, places
+    )
+
+
+def _scale_problem(
+    fact: ExtractedFact, named: str, quote: str, places: list[tuple[str, str]]
+) -> str | None:
+    """Whether the fact's scale (crore, lakh, %, bps) differs from the quote's."""
+    scale = _named_scale(named)
+    if not scale or not places:
+        return None
+    beside = [_SCALE_AFTER_RE.match(after) for _, after in places]
+    stated = {_named_scale(m.group()) for m in beside if m}
+    if None in beside and scale not in stated:
+        # A table states its scale once, in a heading, so look at the whole quote.
+        stated = {s for s in _SCALES.values() if re.search(rf"\b{s}s?\b", quote)}
+        stated -= {"%", "bps"}
+    if stated and scale not in stated:
         return f"unit {fact.unit!r} contradicts the quote"
-
-    # "(71)" and "-71" in a results table are losses, so a bare 71 misstates them.
-    value = normalise_text(fact.value).strip()
-    if re.fullmatch(rf"\u20b9?\s*{NUMBER}", value):
-        number = re.escape(value.lstrip("\u20b9 ").replace(",", ""))
-        plain = quote.replace(",", "")
-        negative = re.search(rf"\(\u20b9?{number}\)|(?<![\w.)])-\s?\u20b9?{number}(?![\d.])", plain)
-        positive = re.search(rf"(?<![\d.(-]){number}(?![\d.])", plain)
-        described = f"{fact.metric} {fact.statement} {quote}".lower()
-        if negative and not positive and not _LOSS_WORDS.search(described):
-            return f"value {fact.value!r} drops the minus sign in the quote"
     return None
+
+
+def _sign_problem(fact: ExtractedFact, value: str, places: list[tuple[str, str]]) -> str | None:
+    """Whether a loss in the quote, "(71)" or "-71", is given as a plain 71."""
+    if re.match(r"\W*[-(]", value) or not places:
+        return None
+
+    def negative(before: str, after: str) -> bool:
+        if re.search(r"(?<![\w.)])-\s?\u20b9?\s?$", before):
+            return True
+        # In a sentence "(21%)" is an aside; in a table row it is a negative.
+        in_table = "|" in before or "|" in after
+        closing = r"\s*%?\s*\)" if in_table else r"\s*\)"
+        return bool(re.search(r"\(\s*\u20b9?\s*$", before) and re.match(closing, after))
+
+    if not all(negative(*place) for place in places):
+        return None
+    described = f"{fact.metric} {fact.statement}".lower().replace("_", " ")
+    described = re.sub(r"/\s*\(?loss\)?|\(loss\)", " ", described)
+    is_change = "_change" in metric_key(fact)
+    if (_FALL_WORDS if is_change else _LOSS_WORDS).search(described):
+        return None
+    return f"value {fact.value!r} drops the minus sign in the quote"
 
 
 def _build_payload(doc: SanitisedDocument, triage: TriageResult) -> str:

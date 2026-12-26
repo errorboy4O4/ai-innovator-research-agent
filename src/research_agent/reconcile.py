@@ -7,8 +7,8 @@ from collections import defaultdict
 from datetime import date
 
 from .config import SOURCE_PRIORITY
-from .figures import Quantity, display, parse_numeric, quantity
-from .metrics import is_state_metric, metric_key, signed_quantity
+from .figures import Quantity, display, parse_numeric
+from .metrics import fact_quantity, is_state_metric, metric_key, signed_quantity
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -29,7 +29,7 @@ GroupKey = tuple[str, str, str]
 
 
 def _quantity(fact: ExtractedFact) -> Quantity:
-    return quantity(fact.value, fact.unit)
+    return fact_quantity(fact)
 
 
 def _show(fact: ExtractedFact) -> str:
@@ -103,6 +103,7 @@ def _preference_key(
         triage.is_stale,
         -published,
         fact.source_id,
+        len(fact.fact_id),  # F2 before F10: the order the document lists them in
         fact.fact_id,
     )
 

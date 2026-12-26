@@ -22,15 +22,19 @@ _FY_RE = re.compile(
     r"(?:fy|f\.y\.|financial year|fiscal year|fiscal)\s*'?\s*(\d{4}|\d{2})(?!\d)"
     r"(?:\s*[-/]\s*(\d{4}|\d{2})(?!\d))?"
 )
+_FY_RANGE_RE = re.compile(r"\bfy\s*'?\d{2,4}\s*(?:-|/|to|and)\s*fy\s*'?\d")
 _BARE_FY_RE = re.compile(r"\b(20\d\d)\s*[-/]\s*(\d{4}|\d{2})\b(?!\s*[-/]\s*\d)")
 _QUARTERS = [
-    re.compile(rf"{_START}q{n}(?!\d)|{_START}{n}q(?!\d)|\b{word} quarter\b")
-    for n, word in enumerate(["first", "second", "third", "fourth"], start=1)
+    re.compile(
+        rf"{_START}q\s?{n}(?!\d)|{_START}{n}q(?!\d)|\b(?:{word})[- ](?:quarter|qtr)\b"
+        rf"|\b(?:quarter|qtr)[- ]?{n}(?!\d|\s*(?:{MONTHS}))"
+    )
+    for n, word in enumerate(["first|1st", "second|2nd", "third|3rd", "fourth|4th"], start=1)
 ]
 _SPANS = [
     ("9m", re.compile(rf"{_START}9\s?m(?![a-eg-z])|\b(nine|9)[- ]months?\b")),
-    ("h1", re.compile(rf"{_START}(h1|1h)(?!\d)|\bfirst half\b")),
-    ("h2", re.compile(rf"{_START}(h2|2h)(?!\d)|\bsecond half\b")),
+    ("h1", re.compile(rf"{_START}(h\s?1|1h)(?!\d)|\b(first|1st)[- ]half\b")),
+    ("h2", re.compile(rf"{_START}(h\s?2|2h)(?!\d)|\b(second|2nd)[- ]half\b")),
     ("half", re.compile(r"\bhalf[- ]year(ly)?\b|\b(six|6)[- ]months?\b")),
     ("year", re.compile(r"\byear(ly)?\b|\bannual\b|\b(twelve|12)[- ]months?\b")),
 ]
@@ -64,6 +68,8 @@ def _latest_year_ending(month: int, ref: date) -> int:
 
 def _find_fiscal_year(s: str) -> tuple[int | None, bool]:
     """(four-digit fiscal year, whether the text is unusable, such as a range of years)."""
+    if _FY_RANGE_RE.search(s):
+        return None, True
     match = _FY_RE.search(s) or _BARE_FY_RE.search(s)
     if not match:
         return None, False
@@ -164,6 +170,9 @@ def _resolve(s: str, ref: date | None, years_back: int) -> str | None:
             return f"{_MONTH_NAMES[end_month - 1]} {calendar_year}"
         return _key(f"q{(end_month - 4) % 12 // 3 + 1}", year)
 
+    if re.search(r"\b(quarter|qtr|half)", s):
+        # Part of a year, but not clear which part.
+        return None
     return _key("", fy) if fy else None
 
 
