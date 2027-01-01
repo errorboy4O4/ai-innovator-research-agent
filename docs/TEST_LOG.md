@@ -772,7 +772,7 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. What was don
 
 ## Fixing the nine follow-ups (1 Jan 2027)
 
-**No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack for them. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
+**No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack while they were made. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
 
 Code fixes have regression tests that failed first, all on made-up data. The suite grew from 892 tests to 952. Changes to wording in `prompts/` cannot be tested that way; what was measured is below.
 
@@ -816,7 +816,7 @@ Two more gaps were found in separate work on follow-up 1 (pull request 13) and f
 
 ### Still open
 
-- **Not checked live:** the customer fix, and whether anything broke on SRVCABLE and TAMFINE. Both runs were stopped by the daily limit.
+- **Checked live later,** after the daily limit had stopped the first attempts: the customer fix, and one run each on SRVCABLE and TAMFINE; see [Live runs of the combined code](#live-runs-of-the-combined-code).
 - **Links between facts** are still the model's judgement.
 - **More must be said in the same space.** With up to eight items and three points, the first new brief had 510 words, near the limit of 520, and needed two repairs.
 - **Endings are recognised by words** such as lease, licence, contract and "ends" or "until". Others will be missed by the list of items, though the writer still sees the fact.
@@ -825,7 +825,7 @@ Two more gaps were found in separate work on follow-up 1 (pull request 13) and f
 
 ## Reading again what extraction left out (1 Jan 2027)
 
-Two fixes for follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) were made separately and are now combined: the separate list of terms described in the section above, and the second reading described here. **No score is claimed, and the combined code has not been run with the live model yet:** the daily limit of the API was used up first.
+Two fixes for follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) were made separately and are now combined: the separate list of terms described in the section above, and the second reading described here. **No score is claimed.** The combined code was run live afterwards; see [Live runs of the combined code](#live-runs-of-the-combined-code).
 
 **Cause.** The model returned the figures of a table row or paragraph and passed over what had no figure. A better prompt alone helped, but not evenly: 16 and 12 of the 18 facts below.
 
@@ -850,14 +850,38 @@ Two fixes for follow-up 1 of the [third blind evaluation](#third-blind-evaluatio
 
 ### Checks of the combined code
 
-These use saved replies, not the live model.
+These came first and use saved replies, not the live model.
 
 - **Would the second reading catch what the list missed?** The list's final wording missed three facts in six runs on the two companies of `runs/terms_check/`. All three sentences are on the list for the second reading. Whether the model then returns them is not tested.
 - **Extra calls.** On those runs, three of four documents of the first company would be read again, and none of the three of the second. A bold heading on a line of its own no longer causes a second reading.
-- **Tests.** All tests of both fixes pass together, with two new ones for the combination. The suite is now 969 tests.
+- **Tests.** All tests of both fixes pass together, with two new ones for the combination. The suite is now 970 tests.
+
+### Live runs of the combined code
+
+Done on 1 Jan 2027 with the code at `f966234`. The briefs are in `runs/qa_live_8_<company>/`. **These are not scores:** the packs were used while fixing, no blind grader read the briefs, and there is no run of the same code without the second reading.
+
+| Pack | Runs | Passed its own verifier | Second readings (documents) | New facts from them |
+|---|---|---|---|---|
+| SRVCABLE | 1 | yes | 5 of 6 | 6 |
+| TAMFINE | 1 | yes | 7 of 9 | 4 |
+| KAVERIPURA (made up) | 1 | yes | 3 of 4 | 3 |
+| MALWADX (made up) | 1 | yes | 1 of 3 | 0 |
+| SHIKHARVAH | 2 | yes, no | 8 of 9, 8 of 9 | 9, 17 |
+
+- **The missed facts now reach the brief.** Both SHIKHARVAH briefs say that the largest concession ends in March 2028, that it has no renewal clause and goes to open bids, that the tax holiday ends in March 2027, and that lost revenue is not insured. No full brief of the blind evaluation said any of these. Both also give the minority's share of the profit.
+- **That gain comes from the list of terms, not from the second reading.** In both runs the first reading had already found all of these facts.
+- **The second reading adds a little.** Useful facts that only it found: no new terms agreed with the largest customer and its bids from two rivals (KAVERIPURA), that the repayment of a deposit depends on the borrower (TAMFINE), and the company's plan to appeal a tax demand (SRVCABLE). All of these reached the brief. On SHIKHARVAH nothing that it added made a clear difference; many facts were of little use, such as "do not give guidance".
+- **It also adds noise.** "Bad weather" was flagged as a contingent liability in one SHIKHARVAH run, took one of the eight places for items that the brief must mention, and led to a repair. One fact was given twice, with its value in other words. That was fixed after the runs: a fact with the same statement as an earlier one is now dropped.
+- **Cost.** 32 of the 150 model calls in these six runs were second readings.
+- **Extraction alone,** also live: three runs on each of the two made-up companies of `runs/terms_check/`: 13 of 13 every time. Without the second reading it was 12, 13, 11 and 13, 13, 13.
+- **Sales to one customer** are no longer taken as the company's revenue: the ₹147 crore belongs to "one customer" and does not conflict with ₹612 crore.
+- **Points in the briefs,** counted with `count_briefs.py`: 7 of 7 for both made-up companies, the same as with the list alone.
+- **Runs that stopped.** Two SHIKHARVAH runs and three extraction runs were refused by the API because of a spending limit, while three jobs ran at once. They gave no result and were run again one at a time. Nothing else was repeated.
 
 ### Still open
 
-- **Complete runs.** It is not known whether the writer uses the new facts, or whether the longer list of facts makes it leave out others. Follow-ups 2 and 3 suggest that it may: some facts were left out of the brief although they had been extracted.
-- **More calls.** There is up to one more model call per document, so the free daily limit (500 calls) allows fewer runs.
-- **Live runs of the combined code,** including one on each of the two original packs.
+- **Half of a fact can mislead.** The TAMFINE brief says that a plant "faced" a closure order, and not that the order was lifted in August 2025, although that was extracted and was on the list of items to mention. Two older briefs did the same. Code does not check that a brief says an order was lifted.
+- **Left out of both SHIKHARVAH briefs:** the lock-in that ends within two weeks, and the revenue of two years ago. The 41-day closure is mentioned, but not as a reason for the 40% growth.
+- **Length.** One SHIKHARVAH brief had 551 words and did not pass for that reason. More facts must fit in the same space.
+- **A false discrepancy.** KAVERIPURA's EBITDA of ₹91 crore and the plants' total of ₹99 crore are reported as one, although the report says that ₹8 crore of head-office costs is not in the table. Older code does the same.
+- **No score.** Whether the full pipeline now beats the baseline needs a fourth new pack.

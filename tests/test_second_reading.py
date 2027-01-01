@@ -126,6 +126,15 @@ def test_second_reading_is_told_which_date_is_unused(monkeypatch):
     assert [f.value for f in facts] == ["212", "31 May 2029"]
 
 
+def test_second_reading_cannot_repeat_a_statement_with_another_value(monkeypatch):
+    """Bug: "not received" and "no letter received" were kept as two facts."""
+    said = "The permit cannot be extended."
+    first = [_item("no extension", "permit cannot", statement=said)]
+    again = [_item("not possible", "The Nandgaon permit cannot be extended", statement=said[:-1])]
+    facts, _, _ = _run(monkeypatch, first, again)
+    assert [f.value for f in facts] == ["no extension"]
+
+
 def test_second_reading_skips_what_the_terms_list_has(monkeypatch):
     first = {"terms": [_item("not extendable", "permit cannot be extended")], "facts": FIRST}
     facts, _, calls = _run(monkeypatch, first, {"terms": [_item("31 May 2029", ROW)], "facts": []})

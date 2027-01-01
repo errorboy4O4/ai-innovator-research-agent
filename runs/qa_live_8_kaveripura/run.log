@@ -1,0 +1,109 @@
+20:43:21 INFO  research_agent.ingest: Loaded S1: annual_report_2024-07-18.md (official company filing, age 44 days)
+20:43:21 INFO  research_agent.ingest: Loaded S2: fire_2024-08-20.md (official exchange filing, age 11 days)
+20:43:21 INFO  research_agent.ingest: Loaded S3: shareholding_2024-07-12.md (official exchange filing, age 50 days)
+20:43:21 INFO  research_agent.ingest: Loaded S4: supply_agreement_2024-08-05.md (official exchange filing, age 26 days)
+20:43:21 INFO  research_agent.pipeline: === Sanitise ===
+20:43:21 INFO  research_agent.pipeline: === Triage ===
+20:43:21 INFO  research_agent.triage: Inferred company name: 'Kaveripura Print & Pack Ltd'
+20:43:22 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:23 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:23 INFO  research_agent.triage: S1: entity=True class=official_filing reliability=high usable=full (Official annual report filing containing financial and operational data for the target entity.)
+20:43:23 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:24 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:24 INFO  research_agent.triage: S2: entity=True class=official_filing reliability=high usable=full (Official exchange filing from the target company detailing a warehouse fire and operational impact.)
+20:43:24 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:24 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:24 INFO  research_agent.triage: S3: entity=True class=official_filing reliability=high usable=full (Official exchange shareholding pattern filing for the target company.)
+20:43:24 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:25 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:25 INFO  research_agent.triage: S4: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing direct material updates on the target company's customer contracts and financial commitments.)
+20:43:25 INFO  research_agent.pipeline: === Extract ===
+20:43:25 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:32 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:32 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:33 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:33 INFO  research_agent.extract: S1: second reading of 1 passages: 0 new
+20:43:33 INFO  research_agent.extract: S1: extracted 33 facts (0 dropped)
+20:43:33 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:35 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:35 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:36 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:36 INFO  research_agent.extract: S2: second reading of 1 passages: 0 new
+20:43:36 INFO  research_agent.extract: S2: extracted 10 facts (0 dropped)
+20:43:36 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:38 INFO  research_agent.extract: S3: extracted 9 facts (0 dropped)
+20:43:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:40 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:40 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:41 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:41 INFO  research_agent.extract: S4: second reading of 4 passages: 3 new
+20:43:41 INFO  research_agent.extract: S4: extracted 9 facts (0 dropped)
+20:43:41 INFO  research_agent.pipeline: === Reconcile ===
+20:43:41 INFO  research_agent.reconcile: Reconciled: 61 facts, 1 conflicts, 1 own calculations
+20:43:41 WARNING research_agent.materiality: Material item left out for space: Banyan Capital Fund may not sell its shares before 15 September 2024
+20:43:41 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:43 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:43 INFO  research_agent.compare: Found 5 sets of facts to read together
+20:43:43 INFO  research_agent.pipeline: === Write ===
+20:43:43 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:45 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:45 INFO  research_agent.write: Brief generated (3569 chars)
+20:43:45 INFO  research_agent.pipeline: === Verify ===
+20:43:45 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:46 WARNING research_agent.verify: Draft 1 has 1 issues
+20:43:46 WARNING research_agent.verify:   - Brief is too long: 534 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+20:43:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:48 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:48 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:49 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:49 WARNING research_agent.verify: Draft 2 has 2 issues
+20:43:49 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (one_off_item): A fire occurred on 18 August 2024 [S2]
+20:43:49 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (ending): The state tax refund is available until 31 March 2025 [S1]
+20:43:49 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:51 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:51 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:43:51 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:43:51 INFO  research_agent.verify: No defects to repair in draft 3
+20:43:51 INFO  research_agent.pipeline: Saved xout\kav\traces\KAVERIPURA_full_20270101_204321_908641.json
+20:43:51 INFO  research_agent.pipeline: Saved xout\kav\briefs\KAVERIPURA_full_20270101_204321_908641.md
+
+============================================================
+BRIEF (full variant, 449 words)
+============================================================
+
+# Kaveripura Print & Pack Ltd (KAVERIPURA): research brief
+*As of 31 Aug 2024. For information only; this is not investment advice.*
+
+## 1. Snapshot
+Kaveripura Print & Pack Ltd manufactures packaging products across three plants in Hosur, Baddi, and Silvassa [S1]. For FY24, the company reported revenue of ₹612 crore and an EBITDA margin (profit from operations as a share of revenue) of 14.9% (our calculation), with reported EBITDA of ₹91 crore [S1]. Total manufacturing capacity stood at 7,000 tonnes a month in FY24 [S1].
+
+## 2. Bull case
+- Baddi and Silvassa land leases can be renewed for 30 years at the company's option [S1], and the Baddi lease runs until 31 March 2061 [S1].
+- Promoters held 4,10,00,000 shares, representing a 54.7% stake as of 30 June 2024 [S3].
+- Banyan Capital Fund held 1,20,00,000 shares, representing 16.0% of the company as of 30 June 2024 [S3].
+
+## 3. Bear case
+- One customer provided ₹147 crore or 24% of FY24 revenue under an agreement ending 30 November 2024, and has invited bids from two other suppliers with no new terms agreed [S4].
+- A fire destroyed paper stock worth ₹17 crore at the Silvassa warehouse on 18 August 2024, insurance covers cost, but the company bears the first ₹1 crore and nothing for lost orders while shut [S2].
+- The Silvassa plant, which generated ₹150 crore in revenue and ₹22 crore in EBITDA, has been shut since the fire, and state fire department approval has not yet been filed [S1, S2].
+- The company guarantees a ₹36 crore loan for its joint venture Nandi Labels, which made a loss of ₹4 crore in FY24 [S4].
+- The Hosur plant generated ₹274 crore in revenue, but its land lease ends on 30 June 2026 with no right to renew, and the landlord plans to develop housing [S1].
+- Promoters have pledged 82,00,000 shares to lenders as of 30 June 2024 [S3].
+
+## 4. Open questions
+- Management expects to restart the plant in October 2024, though this is conditioned on receiving state fire department approval [S2].
+- The ₹36 crore loan guarantee for Nandi Labels falls away once the joint venture has been profitable for two years in a row [S4].
+- The state tax refund is available only until 31 March 2025 [S1].
+- Talks on a new supply agreement with a national biscuit maker have begun, but no terms have been agreed [S4].
+- Annual report source S1 contains an internal discrepancy, presenting a reported EBITDA figure of ₹91 crore alongside an alternative plant total of ₹99 crore [S1].
+
+## 5. Sources
+| ID | Publisher | Date | Type | Used for | Reliability |
+|---|---|---|---|---|---|
+| S1 | Kaveripura Print & Pack Ltd, annual report FY24 | 2024-07-18 | official_filing | Financials, plant capacity, leases, tax refund | high |
+| S2 | NSE corporate announcement, filed by Kaveripura Print & Pack Ltd | 2024-08-20 | official_filing | Fire incident, destroyed stock, plant shutdown | high |
+| S3 | NSE shareholding pattern filing | 2024-07-12 | official_filing | Shareholding and promoter pledges | high |
+| S4 | NSE corporate announcement, filed by Kaveripura Print & Pack Ltd | 2024-08-05 | official_filing | Customer concentration and joint venture commitments | high |
+

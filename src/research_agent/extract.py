@@ -311,7 +311,10 @@ def _is_new(fact: ExtractedFact, kept: list[ExtractedFact], passages: list[Passa
     texts = [plain_layout(p.text) for p in passages]
     if not any(quote in text or text.rstrip(". ") in quote for text in texts):
         return False
+    statement = plain_layout(fact.statement).rstrip(". ")
     for other in kept:
+        if statement == plain_layout(other.statement).rstrip(". "):
+            return False
         known = plain_layout(other.quote).rstrip(". ")
         if value == plain_layout(other.value) and (known in quote or quote in known):
             return False
