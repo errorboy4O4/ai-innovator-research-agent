@@ -511,6 +511,7 @@ def check_part_figures(
     """
     parts = _parts_with_a_total(facts, triage_results)
     own = [vf.fact for vf in facts if not vf.fact.entity]
+    owned = [vf.fact for vf in facts if vf.fact.entity]
     sections = split_sections(brief)
     issues = []
     for line in "\n".join(sections.get(n, "") for n in (1, 2, 3, 4)).splitlines():
@@ -526,7 +527,7 @@ def check_part_figures(
                     owners
                     and not is_plain_count(figure)
                     and not any(given(f) for f in own)
-                    and not any(_names_part(line, owner) for owner in owners)
+                    and not any(_names_part(line, f.entity) for f in owned if given(f))
                 ):
                     issues.append(
                         f"Figure {figure.text} is for {one_line(' or '.join(owners))} only, not "

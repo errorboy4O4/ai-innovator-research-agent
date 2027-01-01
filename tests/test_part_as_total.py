@@ -95,6 +95,14 @@ def test_the_source_cited_decides():
     assert len(_issues("- Revenue was ₹520 crore [S2].", facts=facts)) == 1
 
 
+def test_any_owner_of_the_figure_may_be_named():
+    # One figure, recorded for a segment and for the business bought into that segment.
+    facts = [*FACTS, _fact("S2", "acquisition_revenue_contribution", "520", "Velmora Foods")]
+    assert _issues("- Newly bought Velmora Foods added ₹520 crore [S2].", facts=facts) == []
+    assert _issues("- Revenue in Karnataka was ₹520 crore [S2].", facts=facts) == []
+    assert len(_issues("- Revenue was ₹520 crore [S2].", facts=facts)) == 1
+
+
 def test_different_periods_are_not_confused():
     facts = [
         _fact("S1", "revenue", "1,000", period="Q2 FY25"),
