@@ -618,14 +618,14 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. All eight we
 
 ## Fixing the eight follow-ups (1 Jan 2027)
 
-**No score is claimed for these fixes.** They were designed from failures on the HIRANVEDA pack, so that pack can no longer score them fairly, and the live model was not run on either blind pack again. Whether the full pipeline now beats the baseline is not known. That needs another new pack.
+**No score is claimed for these fixes.** They were designed from failures on the HIRANVEDA pack, so that pack can no longer score them fairly, and the live model was not run on either blind pack for these fixes. (It was run once on HIRANVEDA later, to try out one more check, and not scored; see [below](#a-check-for-part-figures-in-the-brief-1-jan-2027).) Whether the full pipeline now beats the baseline is not known. That needs another new pack.
 
 Each fix has regression tests that failed before it. They use made-up companies. The suite grew from 666 tests to 792.
 
 | # | Problem | What changed | Commit |
 |---|---|---|---|
 | 1 | Figures for a state or segment were taken as conflicting totals | When figures disagree, the code checks whether the statement or the table row names a part of the company, or whether the rows add up to another figure. Parts get their own metric. If parts cannot be named, a source that gives several figures ranks below an equal one that gives a single figure. | `8ced488` |
-| 2 | The verifier passed that brief | The wrong total no longer reaches the fact table in the cases seen, because rows that add up to a total are recognised before conflicts are resolved. There is still no separate check in the verifier. | `8ced488` |
+| 2 | The verifier passed that brief | The wrong total no longer reaches the fact table in the cases seen, because rows that add up to a total are recognised before conflicts are resolved. A check in the verifier was added later; see [below](#a-check-for-part-figures-in-the-brief-1-jan-2027). | `8ced488` |
 | 3 | Industry news that does not name the company was thrown away | It is used with caution and marked as industry news. Code accepts it only for a news or third-party article that is not about one company. Its figures never compete with the company's. | `8ced488` |
 | 4 | The material-item check raised false alarms | An item without a figure is also found by its own words, in a sentence with its source. A gain given before and after tax counts as one item. | `3868265`, `465003d` |
 | 5 | Important items were mislabelled, and few were picked | Ordinary sales are no longer "related party", nor share issues an "acquisition". The list of categories was not widened. Facts such as a fall in volume are now raised by the new comparison step instead. | `3868265` |
@@ -658,3 +658,14 @@ Each fix has regression tests that failed before it. They use made-up companies.
 - **Briefs still repeat themselves.** The target and the bought business sometimes appear in both the Bear case and Open questions.
 - **Parts of the company** are recognised from the wording, a table row or a sum. If a source gives only some parts, without naming them, a false conflict can still appear.
 - **Cost:** one more model call per full run.
+
+### A check for part figures in the brief (1 Jan 2027)
+
+Fix 1 keeps a state's figure out of the company's total in the fact table. The writer could still give it as the company's: "Revenue for H1 FY27 was ₹1,531 crore [S6]", which is Maharashtra alone, passed, because the figure is in the facts and the source is right.
+
+`check_part_figures` in `verify.py` now reports a figure that belongs only to a part of the company, or to another company, if the bullet does not name it. It looks only at figures that could be taken for the company's: those for which the company has a figure of its own for the same measure and period. If a figure is recorded for two owners, such as a segment and the business bought into it, either name will do. It has 24 tests on made-up data, and the suite is now 816 tests.
+
+- **Saved briefs.** The check was run on the 26 saved triage and full briefs for which the facts are known, from all four packs. It reports 4 of them: the HIRANVEDA brief that exposed the bug (full run 2), two MANDOVIRA briefs that set a subsidiary's figures against the group's, and one HIRANVEDA triage brief. The last is a matter of taste: it gives the ₹265 crore spent on gold without saying that it was spent on gold. The other 22 have no reports.
+- **Fifteen more live briefs** were checked in a review by another agent. 14 had no reports. The other, `runs/compare_check/after_3.md`, had two false alarms about a business that was named, which led to the rule for two owners.
+- **One live run on HIRANVEDA,** to see whether the check raises false alarms in use. It raised none. This is not a score, because that pack has been used for fixes. The brief did not pass for two other reasons, and one is a false alarm: ₹12,900 per gram was called "not in the facts".
+- **Limits.** Industry figures are not checked. Nor are counts up to 31 without a unit, such as 24 stores, or a figure that the cited source also gives for the company under any other measure or period. In the HIRANVEDA brief, one of the four wrong money figures (₹112 crore) is missed for this reason.
