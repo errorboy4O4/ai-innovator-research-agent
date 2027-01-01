@@ -669,3 +669,17 @@ Fix 1 keeps a state's figure out of the company's total in the fact table. The w
 - **Fifteen more live briefs** were checked in a review by another agent. 14 had no reports. The other, `runs/compare_check/after_3.md`, had two false alarms about a business that was named, which led to the rule for two owners.
 - **One live run on HIRANVEDA,** to see whether the check raises false alarms in use. It raised none. This is not a score, because that pack has been used for fixes. The brief did not pass for two other reasons, and one is a false alarm: ₹12,900 per gram was called "not in the facts".
 - **Limits.** Industry figures are not checked. Nor are counts up to 31 without a unit, such as 24 stores, or a figure that the cited source also gives for the company under any other measure or period. In the HIRANVEDA brief, one of the four wrong money figures (₹112 crore) is missed for this reason.
+
+### Prices per unit, and right numbers in wrong units (1 Jan 2027)
+
+The false alarm above is fixed. In running text only "per share" was read, so "₹12,900 per gram" became plain rupees and did not match the fact, whose unit is "₹ per gram".
+
+- **Any unit is now read,** written as "per gram", "/gram" or "a gram". The usual spellings of weights, volumes, areas, energy and periods count as one unit, and lakh and crore are converted. A brief may leave the unit out. Two different units, such as gram and kg, or day and month, do not match.
+- **A second hole came up while testing this.** Most facts keep the number and the unit apart. The bare number, in the value or in a quoted table row, matched a figure in any unit, so "₹12,900 crore" passed for a price of ₹12,900 per gram. Such a number now has the unit of its fact.
+
+There are 76 new tests on made-up data, and the suite is now 892 tests.
+
+- **The facts that exposed the bug.** On the saved HIRANVEDA facts, "₹12,900 per gram", "₹12,900/gram" and "₹12,900" are accepted. "₹12,900 per kg", "₹12,900 crore" and "₹12,990 per gram" are reported.
+- **Saved briefs, old code against new.** The figure checks give the same reports on all 57 briefs for which the facts are saved, 32 of them in `runs/`. Conflicts, sums and material items are the same in all 26 saved runs that were replayed. So the stricter check raised no new false alarm there.
+- **No model was called** and no pack was scored again.
+- **Limits.** Units that are not measures are not compared, because one thing has many names: "per store" and "per outlet" match, but so do "per store" and "per customer". Nor is a time compared with another kind of unit, because a rate can have both: "per bed" and "per day". A bare number in a quote that is no fact's value still matches any unit.

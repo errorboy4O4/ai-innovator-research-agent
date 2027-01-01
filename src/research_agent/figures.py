@@ -160,7 +160,7 @@ _BESIDE_RE = re.compile(
 
 
 def _measure(text: str) -> str:
-    """What a rate is per, in one spelling: "gms of gold" is "gram", "stores" is "store"."""
+    """What a rate is per, in one spelling: "gms of yarn" is "gram", "stores" is "store"."""
     for name, pattern in _MEASURES.items():
         if match := re.match(rf"({_COUNT})(?:{pattern})\b", text):
             return f"{match.group(1).strip()} {name}".strip()
