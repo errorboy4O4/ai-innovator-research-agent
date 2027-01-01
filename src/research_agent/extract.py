@@ -112,6 +112,12 @@ _SCALES = {
 }  # fmt: skip
 
 
+# A value that is only a date: "31 May 2029", "May 2029".
+_DATE_VALUE_RE = re.compile(
+    rf"(?:\d{{1,2}}(?:st|nd|rd|th)? )?(?:{MONTHS})\.?,? (?:\d{{1,2}},? )?(\d{{4}})"
+)
+
+
 def _plain(text: str) -> str:
     """Lower-case text with one spelling for rupees and no thousands separators."""
     text = _RUPEE_RE.sub("\u20b9", normalise_text(text).lower())
@@ -140,6 +146,11 @@ def _value_problem(fact: ExtractedFact) -> str | None:
     is_amount = bool(fact.unit) and re.fullmatch(rf"[-+(\u20b9\s]*{NUMBER}\)?", value)
     if missing := _numbers(value if is_amount else strip_dates_and_tags(value)) - in_quote:
         return f"value {fact.value!r} is not in the quote ({sorted(missing)[0]:g})"
+
+    # Dates are not figures, so the check above skips them. A wrong year still matters.
+    date, years = _DATE_VALUE_RE.fullmatch(value), re.findall(r"\b(?:19|20)\d{2}\b", quote)
+    if date and years and date.group(1) not in years:
+        return f"date {fact.value!r} is not in the quote"
 
     number = re.search(NUMBER, value)
     if not number:

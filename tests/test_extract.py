@@ -64,7 +64,8 @@ def test_false_quotes_are_rejected(quote):
 
 
 def _extract(monkeypatch, items):
-    monkeypatch.setattr(extract, "call_llm_json", lambda *a, **k: items)
+    replies = iter([items, []])  # the second reading finds nothing
+    monkeypatch.setattr(extract, "call_llm_json", lambda *a, **k: next(replies))
     return extract.extract_facts(clean_document(BODY), triage("S1"))
 
 
@@ -90,6 +91,13 @@ def test_value_must_be_in_the_quote(monkeypatch):
 def test_unit_must_not_contradict_the_quote(monkeypatch):
     facts, dropped = _extract(monkeypatch, [_item(unit="₹ lakh")])
     assert (facts, dropped) == ([], 1)
+
+
+@pytest.mark.parametrize("value, kept", [("30 September 2024", 1), ("30 September 2025", 0)])
+def test_a_date_must_have_the_year_in_the_quote(monkeypatch, value, kept):
+    quote = "Order book stood at ₹2,400 crore as of 30 September 2024"
+    facts, dropped = _extract(monkeypatch, [_item(value=value, unit="", quote=quote)])
+    assert (len(facts), dropped) == (kept, 1 - kept)
 
 
 def test_value_may_drop_the_sign_or_name_a_period(monkeypatch):

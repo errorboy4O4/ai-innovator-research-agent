@@ -774,7 +774,7 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. What was don
 
 **No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack for them. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
 
-Code fixes have regression tests that failed first, all on made-up data. The suite grew from 892 tests to 945. Changes to wording in `prompts/` cannot be tested that way; what was measured is below.
+Code fixes have regression tests that failed first, all on made-up data. The suite grew from 892 tests to 952. Changes to wording in `prompts/` cannot be tested that way; what was measured is below.
 
 | # | Problem | What changed |
 |---|---|---|
@@ -789,6 +789,8 @@ Code fixes have regression tests that failed first, all on made-up data. The sui
 | 9 | A blank Sources table | The "Used for" column is found by its heading. A cited source without a note shows the sections that cite it. The original cause is still not known, because that table was not saved. |
 
 One more bug came up in the live runs below, in old and new code alike: sales to one customer (₹147 crore) were taken as a rival figure for the company's revenue (₹612 crore), **and preferred**. They now belong to the customer.
+
+Two more gaps were found in separate work on follow-up 1 (pull request 13) and fixed here with its tests: a date with a year that is not in its quote was accepted, and two worded facts from one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict. That work also reads each document a second time for what the first reading left out. It is not included, because it can cost one more model call per document and the two have not been compared.
 
 ### Checks
 
@@ -810,7 +812,7 @@ One more bug came up in the live runs below, in old and new code alike: sales to
 
   **Three runs each were planned. The daily limit of the free API tier ended them early,** so the new code has one brief per company and the old code two and one. The new brief on the first company still had the customer's sales as the preferred revenue; the fix came afterwards.
 - This is weaker evidence than a blind score. The author of the fixes wrote both companies, and they test the kind of fact that the fix looks for.
-- **Saved facts, old code against new.** In the 26 runs replayed from the other four packs, conflicts, sums and items did not change. In the SHIKHARVAH runs the false conflicts are gone, and the lock-in, the debentures and the minority's profit are now items. The stricter checks report briefs from that pack for facts that the graders also found missing.
+- **Saved facts, old code against new.** In 25 of the 26 runs replayed from the other four packs, conflicts, sums and items did not change. In the other, a false conflict ("440" against "Nil", two lines of one table) is gone. The date check rejects none of the saved facts. In the SHIKHARVAH runs the false conflicts are gone, and the lock-in, the debentures and the minority's profit are now items. The stricter checks report briefs from that pack for facts that the graders also found missing.
 
 ### Still open
 

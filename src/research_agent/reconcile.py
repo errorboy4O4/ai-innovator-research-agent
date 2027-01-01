@@ -8,7 +8,7 @@ from collections import defaultdict
 from datetime import date
 
 from .config import SOURCE_PRIORITY
-from .figures import Quantity, display, parse_numeric
+from .figures import Quantity, display, parse_numeric, strip_dates_and_tags
 from .metrics import fact_quantity, is_state_metric, metric_key, signed_quantity
 from .models import (
     ConflictRecord,
@@ -57,7 +57,15 @@ def group_facts_by_metric(
     return groups
 
 
+def _is_worded(fact: ExtractedFact) -> bool:
+    """Whether the value is a date or words, such as "no renewal clause"."""
+    return not re.search(r"\d", strip_dates_and_tags(fact.value))
+
+
 def _same_value(a: ExtractedFact, b: ExtractedFact) -> bool:
+    both_current = a.status == b.status == FactStatus.CURRENT
+    if both_current and a.source_id == b.source_id and (_is_worded(a) or _is_worded(b)):
+        return True  # One document says two things under one name, such as two permit terms.
     (qa, known_a), (qb, known_b) = signed_quantity(a), signed_quantity(b)
     if qa.value is None or qb.value is None:
         return a.value.strip().lower() == b.value.strip().lower()
