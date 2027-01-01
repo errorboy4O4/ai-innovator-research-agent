@@ -406,11 +406,32 @@ def check_one_offs(brief: str, own_calcs: list[ExtractedFact]) -> list[str]:
     ]
 
 
-def known_quantities(fact: ExtractedFact) -> list[Quantity]:
-    """Every figure a fact supports: its value, and any other in its verified quote."""
+def _same_quote(a: ExtractedFact, b: ExtractedFact) -> bool:
+    words = [re.findall(r"\w+", f.quote.lower()) for f in (a, b)]
+    return a.source_id == b.source_id and words[0] == words[1]
+
+
+def known_quantities(fact: ExtractedFact, others: Iterable[ExtractedFact] = ()) -> list[Quantity]:
+    """Every figure a fact supports: its value, and any other in its verified quote.
+
+    A bare number in the value is in the fact's unit. So is the same number in the quote,
+    often a table row that `others` quote too; without this, "7,350" would support that
+    figure in any unit.
+    """
     found = [fact_quantity(fact)]
-    found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
-    found += [f.quantity for f in figures_in(words_to_digits(fact.quote))]
+    unit_known = set()
+    for f in (fact, *(o for o in others if _same_quote(fact, o))):
+        for figure in figures_in(words_to_digits(f.value)):
+            if f is fact:
+                bare = not figure.has_unit
+                found.append(quantity(figure.text, f.unit) if bare else figure.quantity)
+            if f.unit and not figure.has_unit:
+                unit_known.add(figure.quantity.value)
+    found += [
+        f.quantity
+        for f in figures_in(words_to_digits(fact.quote))
+        if f.has_unit or f.quantity.value not in unit_known
+    ]
     return [q for q in found if q.value is not None]
 
 
@@ -428,7 +449,7 @@ def check_figures(
     usable: dict[str, list[Quantity]] = {}
     by_source: dict[str, list[Quantity]] = {}
     for vf in facts:
-        known = known_quantities(vf.fact)
+        known = known_quantities(vf.fact, (other.fact for other in facts))
         by_source.setdefault(vf.fact.source_id, []).extend(known)
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)

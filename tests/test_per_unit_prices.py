@@ -142,3 +142,53 @@ def test_one_price_written_two_ways_is_compared(unit):
     ]
     assert quantity("7,900", unit).kind == quantity("7,350", "₹ per gram").kind
     assert len(reconcile(facts, [triage("S1"), triage("S2")])[1]) == 1
+
+
+# --- a bare number is in its fact's unit ---
+
+ROW = "Average price (₹ per gram) | 7,350 | 6,100"
+
+
+def _row_issues(line):
+    facts = [
+        fact("S1", "average_price", "7,350", "₹ per gram", quote=ROW),
+        fact("S1", "average_price", "6,100", "₹ per gram", "Q2 FY24", quote=f"| {ROW} |"),
+    ]
+    brief = f"## 1. Snapshot\n- The average price was {line} [S1]."
+    return check_figures(brief, [VerifiedFact(fact=f, preferred=True) for f in facts], [])
+
+
+@pytest.mark.parametrize("line", ["₹7,350 per gram against ₹6,100", "₹7,350/gm", "7,350"])
+def test_prices_from_one_table_row_are_accepted(line):
+    assert _row_issues(line) == []
+
+
+@pytest.mark.parametrize(
+    "shown, value, unit",
+    [
+        ("₹7,350 per kg", "7,350", "₹ per gram"),
+        ("₹7,350/kg", "7,350", "₹ per gram"),
+        ("₹7,350 a tonne", "7,350", "₹ per gram"),
+        ("₹7,350 per gram", "7,350", "₹ per 10 grams"),
+        ("₹7,350 per share", "7,350", "₹ per gram"),
+        ("₹31,000 per month", "31,000", "₹ per day"),
+        ("₹7,350 crore", "7,350", "₹ per gram"),  # wrong scale
+        ("₹2.5 per tonne", "2.5", "₹ lakh per tonne"),
+        ("$7,350 per gram", "7,350", "₹ per gram"),  # wrong currency
+        ("₹400 to ₹415 per kg", "400 to 415", "₹ per litre"),
+    ],
+)
+def test_right_number_in_a_wrong_unit_is_reported(shown, value, unit):
+    issues = _issues(shown, value, unit)
+    assert issues and all("not in the facts" in i for i in issues)
+
+
+@pytest.mark.parametrize("line", ["₹7,350 per kg", "₹6,100 per kg", "₹7,350 crore", "6,100 tonnes"])
+def test_wrong_unit_is_reported_for_a_number_in_a_table_row(line):
+    assert len(_row_issues(line)) == 1
+
+
+def test_other_number_in_a_table_row_is_still_accepted():
+    f = fact("S1", "revenue", "1,000", quote="Revenue | 1,000 | 880")
+    brief = "## 1. Snapshot\n- Revenue was ₹1,000 crore against ₹880 crore [S1]."
+    assert check_figures(brief, [VerifiedFact(fact=f, preferred=True)], []) == []
