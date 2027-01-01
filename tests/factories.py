@@ -30,6 +30,7 @@ def fact(
     status: FactStatus = FactStatus.CURRENT,
     fact_type: FactType = FactType.REPORTED_FIGURE,
     flag: str = "",
+    entity: str = "",
 ) -> ExtractedFact:
     return ExtractedFact(
         fact_id=fact_id or f"{source_id}_{metric}_{value}_{period}",
@@ -43,6 +44,7 @@ def fact(
         quote=quote or f"{metric} {value}",
         status=status,
         flag=flag,
+        entity=entity,
     )
 
 

@@ -197,6 +197,17 @@ def _unlabelled_adjusted(
     return out
 
 
+def _unclear_sources(facts: list[ExtractedFact]) -> set[str]:
+    """Sources that give two different values for one measure and period. A document
+    seldom contradicts itself, so its figures are probably for different things."""
+    return {
+        a.source_id
+        for i, a in enumerate(facts)
+        for b in facts[i + 1 :]
+        if a.source_id == b.source_id and not _same_value(a, b)
+    }
+
+
 def _reason(best: TriageResult, runner_up: TriageResult) -> str:
     def name(t: TriageResult) -> str:
         return f"{t.doc_id}, {t.source_class.value.replace('_', ' ')}"
@@ -223,10 +234,14 @@ def resolve_conflict(
     """
     adjusted = adjusted or {}
     superseded = _superseded_facts(facts, triage_by_id)
-    ranked = sorted(
-        (f for f in facts if f.fact_id not in superseded and f.fact_id not in adjusted),
-        key=lambda f: _preference_key(f, triage_by_id),
-    )
+    current = [f for f in facts if f.fact_id not in superseded and f.fact_id not in adjusted]
+    unclear = _unclear_sources(current)
+
+    def preference(f: ExtractedFact) -> tuple:
+        stale_first, authority, *rest = _preference_key(f, triage_by_id)
+        return (stale_first, authority, f.source_id in unclear, *rest)
+
+    ranked = sorted(current, key=preference)
     old = ", ".join(
         sorted({f"{_show(f)} ({f.source_id})" for f in facts if f.fact_id in superseded})
     )
@@ -255,8 +270,19 @@ def resolve_conflict(
         )
     if superseded:
         reasons.append(f"Corrected/restated figure; superseded values: {old}.")
-    if loser:
-        reasons.append(_reason(pref_triage, triage_by_id[loser.source_id]))
+    if loser and preferred.source_id in unclear:
+        reasons.append(
+            f"{preferred.source_id} gives more than one figure, perhaps for parts of the "
+            "company, so none of them is confirmed as the total."
+        )
+    elif loser:
+        other = triage_by_id[loser.source_id]
+        if loser.source_id in unclear and _authority(other) == _authority(pref_triage):
+            reasons.append(
+                f"{loser.source_id} gives more than one figure, perhaps for parts of the company."
+            )
+        else:
+            reasons.append(_reason(pref_triage, other))
     return ConflictRecord(
         metric=metric,
         period=period,
@@ -270,7 +296,7 @@ def resolve_conflict(
 # --- arithmetic checks -----------------------------------------------------------------
 
 
-def _own_calculation(
+def own_calculation(
     fact_id: str, metric: str, value: str, period: str, statement: str, inputs: list[ExtractedFact]
 ) -> ExtractedFact:
     return ExtractedFact(
@@ -333,7 +359,7 @@ def _check_margins(
                 verb = "matches" if fits else "does not match"
                 note = f", which {verb} the reported {_show(reported)}"
             label = " (the figure not preferred)" if rev.fact_id in rejected else ""
-            calc = _own_calculation(
+            calc = own_calculation(
                 f"CALC_margin_{ebitda.fact_id}_{rev.fact_id}",
                 "ebitda_margin_check",
                 f"{margin:.1f}%",
@@ -359,7 +385,7 @@ def _check_order_book(find, periods: list[str]) -> list[ExtractedFact]:
     _, new, old = max(pairs, key=lambda p: (recency(p[0])[1:], p[0]))
     growth = (_quantity(new).value / _quantity(old).value - 1) * 100
     return [
-        _own_calculation(
+        own_calculation(
             "CALC_ob_growth",
             "order_book_growth_yoy",
             f"{growth:.1f}%",
@@ -400,7 +426,7 @@ def _check_demands(facts: list[ExtractedFact], find, periods: list[str]) -> list
         ratio = _quantity(demand).value / profit_value * 100
         name = demand.metric.replace("_", " ")
         out.append(
-            _own_calculation(
+            own_calculation(
                 f"CALC_demand_pat_ratio_{demand.fact_id}",
                 f"{demand.metric}_to_pat_ratio",
                 f"{ratio:.1f}%",

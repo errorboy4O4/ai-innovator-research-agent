@@ -17,6 +17,7 @@ from .config import (
 from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
 from .llm import LLMError, call_llm_json
 from .materiality import (
+    COMMON_WORDS,
     INVESTIGATION,
     PENDING_DEAL,
     REGULATOR,
@@ -24,7 +25,7 @@ from .materiality import (
     MaterialItem,
 )
 from .metrics import fact_quantity
-from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
+from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
 from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
@@ -166,6 +167,20 @@ def check_forbidden_phrases(brief: str) -> list[str]:
     return issues
 
 
+# Labels from the writer's input that mean nothing to a reader.
+_INTERNAL_RE = re.compile(
+    r"(?<!raw )\bmaterial items?\b|\(preferred\b|\bverified facts?\b|\bfact table\b"
+    r"|\b(?:payload|source_data|triage table)\b",
+    re.IGNORECASE,
+)
+
+
+def check_internal_wording(brief: str) -> list[str]:
+    """No labels from the data given to the writer."""
+    found = dict.fromkeys(m.group().strip("(") for m in _INTERNAL_RE.finditer(body_text(brief)))
+    return [f"Internal label in the brief; say it in plain words: '{label}'" for label in found]
+
+
 _DATED_RE = re.compile(r"\b(?:19|20)\d\d\b|\bfy\s*'?\d\d|historical|at that time", re.IGNORECASE)
 
 
@@ -251,7 +266,7 @@ def _per_share(q: Quantity) -> Quantity:
     return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
 
 
-def _states(figure: Figure, wanted: Quantity) -> bool:
+def states(figure: Figure, wanted: Quantity) -> bool:
     """Whether a figure in the brief is the wanted one, however it is written.
 
     A figure may be shown with fewer decimals than its source, but not more precisely.
@@ -268,10 +283,32 @@ def _states(figure: Figure, wanted: Quantity) -> bool:
     return abs(abs(q.value) - abs(wanted.value)) <= slack * 1.0001
 
 
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|nil|without)\b")
+
+
+def _states_in_words(fact: ExtractedFact, text: str) -> bool:
+    """Whether one sentence, tagged with the fact's source, says what the fact says."""
+
+    def words(s: str) -> set[str]:
+        return set(re.findall(r"[a-z]{3,}", s.lower())) - COMMON_WORDS - {"not"}
+
+    wanted, negative = words(fact.statement), bool(_NEGATION_RE.search(fact.statement.lower()))
+    return bool(wanted) and any(
+        fact.source_id in cited_ids(sentence)
+        and len(wanted & words(sentence)) >= 0.6 * len(wanted)
+        and bool(_NEGATION_RE.search(sentence.lower())) == negative
+        for sentence in _sentences(text)
+    )
+
+
+# "₹20 crore (₹16 crore net of tax)"
+NET_AMOUNT_RE = re.compile(r"₹\s?[\d,.]+ (?:crore|lakh),? (?=net of tax|after[- ]tax|post[- ]tax)")
+
+
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     """Each material item must appear in the Bear case or Open questions: by its figure
-    if it has one, otherwise by a term for its category. For a deal that is not final, the
-    brief must say so; a figure alone would make it look done."""
+    if it has one, otherwise by a term for its category or by its own words. For a deal that
+    is not final, the brief must say so; a figure alone would make it look done."""
     sections = split_sections(brief)
     text = f"{sections.get(3, '')}\n{sections.get(4, '')}"
     figures = figures_in(text)
@@ -284,9 +321,13 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
         ):
             found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
         elif wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
-            found = any(_states(figure, wanted) for figure in figures)
+            same = [wanted]
+            if NET_AMOUNT_RE.search(f.quote.lower()):  # before and after tax: either will do
+                same += [g.quantity for g in figures_in(f.quote) if g.quantity.kind == "inr"]
+            found = any(states(figure, q) for figure in figures for q in same)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
+            found = found or _states_in_words(f, text)
         if not found:
             issues.append(
                 f"Material item missing from the Bear case and Open questions "
@@ -295,7 +336,65 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     return issues
 
 
-def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
+def is_plain_count(figure: Figure) -> bool:
+    """A small whole number without a unit: "3 plants", or 100 in an explanation."""
+    value = figure.quantity.value
+    return value is None or (
+        not figure.has_unit and value == int(value) and (value <= 31 or value == 100)
+    )
+
+
+def check_points(brief: str, points: list[Point]) -> list[str]:
+    """The facts of each point must stand in one bullet of sections 2 to 4, or 3 and 4 for a
+    risk: two of its figures, or all its sources if it has fewer."""
+    sections = split_sections(brief)
+    issues = []
+    for point in points:
+        numbers = (3, 4) if point.is_risk else (2, 3, 4)
+        lines = [line for n in numbers for line in sections.get(n, "").splitlines()]
+        wanted = [f.quantity for f in figures_in(point.text) if not is_plain_count(f)]
+
+        def covers(line: str) -> bool:
+            if len(wanted) < 2:
+                return set(point.source_ids) <= cited_ids(line)
+            shown = figures_in(line)
+            return sum(any(states(f, q) for f in shown) for q in wanted) >= 2
+
+        if not any(map(covers, lines)):
+            where = ""
+            if point.is_risk:
+                where = " of the Bear case or Open questions, not in the Bull case"
+            issues.append(
+                "Facts that belong together are missing or in separate bullets; say this in one "
+                f"bullet{where}: {point.text} [{', '.join(point.source_ids)}]"
+            )
+    return issues
+
+
+_RESULT_RE = re.compile(r"\b(?:profits?|pat|pbt|ebitda|earnings)\b")
+_ROSE_RE = re.compile(
+    r"\b(?:rose|risen|grew|grown|growth|up|increas\w+|improv\w+|higher|jump\w*)\b"
+)
+_ONE_OFF_RE = re.compile(r"\b(?:one-?\s?(?:off|time)|exceptional|without|excluding|includ\w+)\b")
+
+
+def check_one_offs(brief: str, own_calcs: list[ExtractedFact]) -> list[str]:
+    """Growth in profit that came from a one-off gain is not a strength, unless the same
+    bullet says so."""
+    fell = [c for c in own_calcs if c.fact_id.startswith("CALC_without_") and "fell" in c.statement]
+    if not fell:
+        return []
+    return [
+        f"Say in the same bullet that the growth came from a one-off gain ({fell[0].statement}), "
+        f"or leave it out of the Bull case: '{line.strip()[:80]}'"
+        for line in split_sections(brief).get(2, "").splitlines()
+        if _RESULT_RE.search(line.lower())
+        and _ROSE_RE.search(line.lower())
+        and not _ONE_OFF_RE.search(line.lower())
+    ]
+
+
+def known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
     found = [fact_quantity(fact)]
     found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
@@ -317,7 +416,7 @@ def check_figures(
     usable: dict[str, list[Quantity]] = {}
     by_source: dict[str, list[Quantity]] = {}
     for vf in facts:
-        known = _known_quantities(vf.fact)
+        known = known_quantities(vf.fact)
         by_source.setdefault(vf.fact.source_id, []).extend(known)
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)
@@ -325,6 +424,13 @@ def check_figures(
     # the inputs: those need a tag and a preferred fact like any other figure.
     calculated = [
         quantity(c.value, c.unit) for c in own_calcs if "not preferred" not in c.statement
+    ]
+    # These are worked out from preferred figures only, and the amount is a result too.
+    calculated += [
+        f.quantity
+        for c in own_calcs
+        if c.fact_id.startswith(("CALC_without_", "CALC_needs_"))
+        for f in figures_in(c.statement)
     ]
     in_calculations = [f.quantity for c in own_calcs for f in figures_in(c.statement)]
     all_usable = [q for known in usable.values() for q in known]
@@ -341,24 +447,21 @@ def check_figures(
                 cited = everything
             labelled = "our calculation" in sentence.lower()
             for figure in figures_in(text):
-                value = figure.quantity.value
-                if value is None or (
-                    not figure.has_unit and value == int(value) and (value <= 31 or value == 100)
-                ):
-                    continue  # "3 plants", or "divided by 100" in an explanation
+                if is_plain_count(figure):
+                    continue
                 where = f"in section {number}: '{sentence[:80]}'"
-                if any(_states(figure, q) for q in cited):
+                if any(states(figure, q) for q in cited):
                     continue
                 allowed = calculated if number < 4 else calculated + in_calculations
-                if any(_states(figure, q) for q in allowed):
+                if any(states(figure, q) for q in allowed):
                     if labelled or number == 4:
                         continue
                     issues.append(
                         f"Figure {figure.text} must be labelled (our calculation) {where}"
                     )
-                elif any(_states(figure, q) for q in (all_usable if number < 4 else everything)):
+                elif any(states(figure, q) for q in (all_usable if number < 4 else everything)):
                     issues.append(f"Figure {figure.text} is not from the source cited {where}")
-                elif any(_states(figure, q) for q in everything):
+                elif any(states(figure, q) for q in everything):
                     issues.append(
                         f"Figure {figure.text} was replaced or rejected, but used {where}"
                     )
@@ -374,16 +477,20 @@ def code_verify(
     material_items: list[MaterialItem] | None = None,
     facts: list[VerifiedFact] | None = None,
     own_calcs: list[ExtractedFact] | None = None,
+    points: list[Point] | None = None,
 ) -> list[str]:
     """Run all code-based verification checks. Figures are checked when facts are given."""
     issues = check_headings(brief)
     issues += check_citations(brief, all_source_ids)
     issues += check_tags(brief)
     issues += check_forbidden_phrases(brief)
+    issues += check_internal_wording(brief)
     issues += check_source_use(brief, triage_results)
     issues += check_word_count(brief)
     issues += check_all_sources_in_table(brief, all_source_ids)
     issues += check_material_items(brief, material_items or [])
+    issues += check_points(brief, points or [])
+    issues += check_one_offs(brief, own_calcs or [])
     if facts is not None:
         issues += check_figures(brief, facts, own_calcs or [])
     return issues
@@ -423,6 +530,7 @@ def verify_and_repair(
     facts: list[VerifiedFact] | None = None,
     own_calcs: list[ExtractedFact] | None = None,
     evidence: str = "",
+    points: list[Point] | None = None,
 ) -> tuple[str, list[str], int]:
     """Check the brief and ask for repairs. Returns (best draft, its open issues, repairs).
 
@@ -433,7 +541,7 @@ def verify_and_repair(
     repairs = 0
     while True:
         code_issues = code_verify(
-            brief, triage_results, all_source_ids, material_items, facts, own_calcs
+            brief, triage_results, all_source_ids, material_items, facts, own_calcs, points
         )
         unchecked: list[str] = []
         critic_issues: list[str] = []

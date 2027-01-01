@@ -17,6 +17,7 @@ from datetime import date
 from enum import Enum
 
 from .config import SOURCE_PRIORITY
+from .entities import INDUSTRY
 from .figures import MONTHS, quantity
 from .metrics import fact_quantity, metric_key
 from .models import (
@@ -70,6 +71,19 @@ PENDING_DEAL = (
     r"|no definitive agreement|definitive agreement[^.]{0,30}\bnot\b"
 )
 _BOUGHT_RE = re.compile(r"\bacqui(?:red|sition)\b|\bbought\b")
+
+# Ordinary business that the model has labelled as one of these. A label is overruled only
+# by such words, because a deal with an insider may be described without naming the link.
+_NOT_THE_FLAG = {
+    MaterialCategory.RELATED_PARTY: re.compile(
+        r"(?:sales?|sold|supplie[ds]|dispatch\w*) to (?:its |the |our )?(?:\w+ )?"
+        r"(?:dealers?|distributors?|retailers?|customers?|stores?|outlets?)\b"
+    ),
+    MaterialCategory.ACQUISITION: re.compile(
+        r"shares? (?:were |was )?(?:allotted|issued)|rights issue|\bipo\b|bonus issue"
+        r"|(?:institutional?|institutions|private) placement|preferential (?:issue|allotment)"
+    ),
+}
 
 # Checked in this order: the first match decides the category.
 _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
@@ -159,9 +173,12 @@ def categorise(fact: ExtractedFact, acquired: Set[str] = frozenset()) -> Materia
     if _is_contribution(fact, acquired):
         return MaterialCategory.ACQUISITION
     flag = re.sub(r"[\s-]+", "_", fact.flag.strip().lower())
-    if flag in {c.value for c in MaterialCategory}:
-        return MaterialCategory(flag)
     text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
+    if flag in {c.value for c in MaterialCategory}:
+        category = MaterialCategory(flag)
+        overruled = _NOT_THE_FLAG.get(category)
+        if not overruled or not overruled.search(text):
+            return category
     text = _ROUTINE_RE.sub(" ", text)
     found = next((category for category, pattern in _PATTERNS if pattern.search(text)), None)
     if not found and fact.entity and _BOUGHT_RE.search(text) and fact_quantity(fact).kind == "inr":
@@ -193,10 +210,11 @@ def _eligible(fact: ExtractedFact, triage: TriageResult | None) -> bool:
         and not triage.is_stale
         and fact.fact_type not in {FactType.PROMOTIONAL_CLAIM, FactType.OWN_CALCULATION}
         and fact.status != FactStatus.SUPERSEDED
+        and fact.entity != INDUSTRY
     )
 
 
-_COMMON_WORDS = set(
+COMMON_WORDS = set(
     "the a an of to for in on and was were is are be by with from its it has had that this as at "
     "company crore lakh received order amount limited ltd".split()
 )
@@ -204,7 +222,7 @@ _COMMON_WORDS = set(
 
 def _words(fact: ExtractedFact) -> set[str]:
     text = f"{fact.metric.replace('_', ' ')} {fact.statement}".lower()
-    return set(re.findall(r"[a-z]{3,}", text)) - _COMMON_WORDS
+    return set(re.findall(r"[a-z]{3,}", text)) - COMMON_WORDS
 
 
 def _same_item(a: MaterialItem, b: MaterialItem) -> bool:

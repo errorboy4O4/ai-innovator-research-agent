@@ -29,7 +29,7 @@ claims, extract them with fact_type "promotional_claim".
       "quote": "exact substring from the document supporting this fact",
       "status": "current" | "superseded",
       "flag": "related_party" | "one_off_item" | "contingent_liability" | "regulatory_action" | "auditor_event" | "debt_covenant" | "acquisition" | "none",
-      "entity": "name of the other company the figure is about, or an empty string"
+      "entity": "the other company, or the part of this one, that the figure is about, or an empty string"
     }
   ]
 }
@@ -73,6 +73,13 @@ often there. Extract each of these as a separate fact, with a few words as its `
 - If a figure belongs only to a subsidiary, an acquired business, an associate or any other
   company, give that company's name in `entity` and in `statement`: "Revenue of Zenith Yarns
   was ₹40 crore". Without the name it would be read as the whole company's figure.
+- Do the same for a figure that covers only one state, region, segment, product line or type of
+  outlet: `entity` is "Coastal region" in "Revenue in the Coastal region was ₹90 crore".
+
+- An event, such as the sale of an asset, is not an `entity`. A gain that is part of the
+  company's own profit has an empty `entity`.
+- A figure for the whole industry or market, or a rule that applies to every company in it, has
+  `entity` "industry".
 
 ## Flag rules
 Set `flag` when the fact is one of these; otherwise `none`:

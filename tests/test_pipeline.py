@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 from factories import clean_document, fact, triage
 
-from research_agent import cli, extract, pipeline, verify, write
+from research_agent import cli, compare, extract, pipeline, verify, write
 from research_agent import triage as triage_module
 from research_agent.llm import LLMError
 from research_agent.models import ConflictRecord, FactStatus, VerifiedFact
@@ -86,6 +86,7 @@ def model(monkeypatch):
         "triage": {"entity_match": True, "source_class": "official_filing", "reliability": "high",
                    "usable": "full", "reason": "ok", "entity_note": ""},
         "extract": FACT_REPLY,
+        "compare": {"points": []},
         "write": BRIEF,
         "repair": BRIEF,
         "critic": {"passed": True, "defects": []},
@@ -103,6 +104,7 @@ def model(monkeypatch):
 
     monkeypatch.setattr(triage_module, "call_llm_json", stage("triage"))
     monkeypatch.setattr(extract, "call_llm_json", stage("extract"))
+    monkeypatch.setattr(compare, "call_llm_json", stage("compare"))
     monkeypatch.setattr(write, "call_llm", stage("write"))
     monkeypatch.setattr(pipeline, "call_llm", stage("repair"))
     monkeypatch.setattr(verify, "call_llm_json", stage("critic"))
@@ -162,6 +164,23 @@ def test_no_facts_stops_before_writing(pack, tmp_path, model):
     with pytest.raises(RuntimeError, match="[Nn]o usable facts"):
         _run(pack, tmp_path / "out")
     assert model["payloads"]["write"] == []
+
+
+def test_facts_to_read_together_reach_the_writer_and_the_check(pack, tmp_path, model):
+    text = "The tax demand of ₹22 crore compares with revenue of ₹500 crore."
+    model["compare"] = {"points": [{"facts": ["S1_F1", "S1_F2"], "point": text}]}
+    _, trace = _run(pack, tmp_path / "out")
+    assert text in model["payloads"]["write"][0]
+    assert [p.text for p in trace.points] == [text]
+    assert any("belong together" in i for i in trace.verification_issues)
+    # Code checks the points. The critic took the notes on them as more rules to enforce.
+    critic = model["payloads"]["critic"][0]
+    assert "Revenue was ₹500 crore" in critic and "Facts to read together" not in critic
+
+
+def test_the_triage_variant_does_not_compare(pack, tmp_path, model):
+    _run(pack, tmp_path / "out", "triage")
+    assert model["payloads"]["compare"] == []
 
 
 def test_failed_repair_still_saves_the_draft(pack, tmp_path, model):

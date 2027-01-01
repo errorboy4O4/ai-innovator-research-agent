@@ -46,7 +46,7 @@ research-agent run --ticker SRVCABLE --pack data/research_pack --dry-run
 ```
 
 ### Full Production Pipeline
-Run the complete 7-stage pipeline (ingest, sanitise, triage, extract, reconcile, write, verify):
+Run the complete 8-stage pipeline (ingest, sanitise, triage, extract, reconcile, compare, write, verify):
 ```bash
 research-agent run --ticker SRVCABLE --pack data/research_pack --as-of 2026-09-23
 
@@ -96,10 +96,13 @@ research_pack/*.md
 [5 Reconcile] (code)  group by metric, period and unit; source priority; arithmetic checks
       |
       v
-[6 Write]    (LLM)    draft brief from verified fact table only (writer never sees raw docs)
+[6 Compare]  (code + LLM) sums that put figures in context; facts that belong together
       |
       v
-[7 Verify]   (code + LLM) citations, figures, forbidden phrases, structure, critic; up to 2 repairs
+[7 Write]    (LLM)    draft brief from verified fact table only (writer never sees raw docs)
+      |
+      v
+[8 Verify]   (code + LLM) citations, figures, forbidden phrases, structure, critic; up to 2 repairs
       |
       v
 out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
@@ -110,7 +113,8 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 2. **Quote Verification as Code:** Every extracted fact needs a quote that Python finds in the source as one unbroken, whole-word passage (ignoring case, spacing and punctuation style), and the fact's value must appear in that quote. Facts that fail are dropped and logged. This catches invented quotes and changed figures. It cannot tell whether a genuine quote was given the wrong label or period.
 3. **Deterministic Reconciliation:** Source priority is a numeric mapping in `config.py` rather than a prompt instruction. Figures are compared only when metric, period and kind of unit match, and a correction filing replaces the figure it corrects.
 4. **Arithmetic Cross-Checks:** Source rank decides which figure is used. Python then checks the choice where it can (EBITDA ₹140 cr / revenue ₹1,248 cr gives the reported 11.2% margin, while ₹1,428 cr gives 9.8%) and passes the result to the writer as evidence.
-5. **Post-Verification:** Code checks that tags point to real, usable sources, that figures in the brief match the fact table or our own calculations, that sentences with figures carry a tag, and that no advice or promotional phrases appear. An LLM critic then reviews attribution. A brief that still fails is kept but reported as not passed.
+5. **Comparison Before Writing:** Code works out profit without one-off items, the growth a full-year target still needs, and year-on-year changes that nobody reported. A model then picks facts that mean more together, such as higher revenue and lower volume. Code keeps a point only if it rests on at least two facts and every figure in it comes from them. It cannot tell whether the link the model draws is right. If this step fails, the brief is written without it.
+6. **Post-Verification:** Code checks that tags point to real, usable sources, that figures in the brief match the fact table or our own calculations, that sentences with figures carry a tag, and that no advice or promotional phrases appear. An LLM critic then reviews attribution. A brief that still fails is kept but reported as not passed.
 
 ---
 
@@ -127,7 +131,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 | Full pipeline | 4.3 (3.0–5.0) | 2.0 | 5.3 |
 
 - **Full misses fewer traps but explains fewer of them.** It extracts nearly all the key facts, then lists them without comparing them.
-- **One full run went badly wrong:** it took one state's figures for the whole company's, and the verifier passed it. This is a bug, listed in the test log and not yet fixed.
+- **One full run went badly wrong:** it took one state's figures for the whole company's, and the verifier passed it. This bug and the others found have since been [fixed](docs/TEST_LOG.md#fixing-the-eight-follow-ups-1-jan-2027), but the fixed version has not been scored.
 - **The baseline connects documents better,** but repeats a broker's target price and a misleading news headline without question.
 - **All variants did poorly,** with under half marks.
 - **Grading:** two AI agents graded the briefs without knowing which variant wrote which, and agreed on all 108 grades. No person has graded them.
@@ -225,6 +229,7 @@ ai-innovator-research-agent/
 │   ├── system_prompt.md      <- Core system prompt
 │   ├── triage.md             <- Document triage prompt
 │   ├── extract.md            <- Fact extraction prompt
+│   ├── compare.md            <- Prompt for facts that belong together
 │   ├── write_brief.md        <- Research brief writing prompt
 │   └── critic.md             <- Verification critic prompt
 ├── src/research_agent/
@@ -237,11 +242,12 @@ ai-innovator-research-agent/
 │   ├── llm.py                <- Gemini API client with retries
 │   ├── triage.py             <- Document classifier and entity checker
 │   ├── extract.py            <- Atomic fact extractor and quote matcher
-│   ├── entities.py           <- Tells a subsidiary's figures from the company's own
+│   ├── entities.py           <- Tells figures for a subsidiary, state, segment or the industry from the company's own
 │   ├── figures.py            <- Reads numbers and units (₹, lakh, crore, %, bps)
 │   ├── periods.py            <- Puts quarters, years and dates in one form
 │   ├── metrics.py            <- Matches different names for one metric
 │   ├── reconcile.py          <- Unit- and period-aware conflict resolver, arithmetic checks
+│   ├── compare.py            <- Sums and facts that mean more when read together
 │   ├── materiality.py        <- Picks material items the brief must include
 │   ├── write.py              <- Brief generator (fact table grounded)
 │   ├── verify.py             <- Citations, rules, and critic verifier
@@ -255,7 +261,9 @@ ai-innovator-research-agent/
 │   ├── factories.py, conftest.py <- Shared helpers; no test calls the API
 │   ├── test_ingest.py, test_sanitize*.py, test_triage.py, test_extract.py
 │   ├── test_reconcile*.py, test_materiality.py
-│   ├── test_entities.py, test_measures.py, test_material_deals.py, ... <- Bugs from the blind evaluation
+│   ├── test_entities.py, test_measures.py, test_material_deals.py, ... <- Bugs from the first blind evaluation
+│   ├── test_parts_of_the_company.py, test_industry_news.py, test_compare.py,
+│   │   test_second_blind_fixes.py <- Bugs from the second
 │   ├── test_verify*.py, test_llm.py
 │   └── test_pipeline.py      <- Whole pipeline and CLI with a scripted model
 ├── runs/
@@ -265,7 +273,8 @@ ai-innovator-research-agent/
 │   ├── run_4..6_*_generic/   <- Re-runs with leak-free prompts (17 Dec 2026)
 │   ├── heldout_*/            <- First runs on TAMFINE (before the bug fixes)
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
-│   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass (1-5) and bug fixes (6), not scored
+│   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass (1-5) and bug fixes (6, 7), not scored
+│   ├── compare_check/        <- Briefs before and after the comparison step, on a made-up company
 │   ├── blind_<variant>_<n>/  <- 3 runs per variant on the blind pack (26 Dec 2026)
 │   ├── blind_grading/        <- Grader instructions and every grade with its quote
 │   ├── blind2_<variant>_<n>/ <- 3 runs per variant on the second blind pack (1 Jan 2027)
@@ -309,13 +318,13 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (666 tests):
+# Run the full unit test suite (792 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
-# ============================= 666 passed =============================
+# ============================= 792 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/

@@ -14,6 +14,7 @@ from .models import (
     ConflictRecord,
     ExtractedFact,
     FactType,
+    Point,
     SanitisedDocument,
     TriageResult,
     Usability,
@@ -62,10 +63,13 @@ def _format_triage_table(triage_results: list[TriageResult], docs: list[Sanitise
         doc = doc_map.get(t.doc_id)
         source = _cell(doc.source) if doc else "Unknown"
         date = str(doc.published) if doc else "Unknown"
+        reason = _cell(t.reason)
+        if t.is_industry:
+            reason = f"industry news; does not name the company. {reason}"
         lines.append(
             f"| {t.doc_id} | {source} | {date} | {t.source_class.value} | "
             f"{t.reliability.value} | {t.usable.value} | {'yes' if t.is_stale else 'no'} | "
-            f"{_cell(t.reason)} |"
+            f"{reason} |"
         )
     return "\n".join(lines)
 
@@ -108,9 +112,12 @@ def _format_conflicts(conflicts: list[ConflictRecord], title: str = "Conflict") 
     lines = []
     for c in conflicts:
         lines.append(f"\n{title}: {_cell(c.metric)} ({_cell(c.period)})")
+        sources = [f.source_id for f in c.facts]
         for f in c.facts:
             preferred = " <- PREFERRED" if f.fact_id == c.preferred_fact_id else ""
-            lines.append(f"  - [{f.source_id}] {_figure(f)}{preferred}")
+            # Two figures from one source are often for different things.
+            meaning = f" -- {_cell(f.statement)}" if sources.count(f.source_id) > 1 else ""
+            lines.append(f"  - [{f.source_id}] {_figure(f)}{meaning}{preferred}")
         lines.append(f"  Resolution: {' '.join(c.resolution.split())}")
     return "\n".join(lines)
 
@@ -120,9 +127,8 @@ def _format_material_items(items: list[MaterialItem]) -> str:
     for item in items:
         f = item.fact
         period = f" ({_cell(f.period)})" if f.period else ""
-        lines.append(
-            f"- [{f.source_id}] {item.category.value}: {_cell(f.statement)} -- {_figure(f)}{period}"
-        )
+        # Without the category: writers have repeated a wrong one as if it were a fact.
+        lines.append(f"- [{f.source_id}] {_cell(f.statement)} -- {_figure(f)}{period}")
     return "\n".join(lines)
 
 
@@ -156,6 +162,7 @@ def build_writer_payload(
     docs: list[SanitisedDocument],
     material_items: list[MaterialItem] | None = None,
     reconciled: bool = True,
+    points: list[Point] | None = None,
 ) -> str:
     """Assemble the payload for the writer LLM. Never includes raw documents.
 
@@ -190,6 +197,15 @@ def build_writer_payload(
         parts.append(
             "## Material items (each must appear in the Bear case or Open questions, "
             "with its figure and source tag)\n" + _format_material_items(material_items)
+        )
+    if points:
+        parts.append(
+            "## Facts to read together (most important first; what each bullet should explain)\n"
+            + "\n".join(
+                f"- {_cell(p.text)} [{', '.join(p.source_ids)}]"
+                + (" (not for the Bull case)" if p.is_risk else "")
+                for p in points
+            )
         )
     parts.append(f"## Source triage table\n{_format_triage_table(triage_results, docs)}")
     title = (
@@ -241,9 +257,13 @@ As-of date: {as_of}
 Write the research brief now, following the output skeleton exactly."""
 
 
+_LABEL_RE = re.compile(r"^(\s*[-*] )\**Material items?\b:?\**:?\s*", re.MULTILINE | re.IGNORECASE)
+
+
 def clean_brief(text: str) -> str:
-    """The brief alone: without a code fence or chat before the title or after the fence."""
-    text = text.strip()
+    """The brief alone: without a code fence, chat before the title or after the fence, or
+    a "Material item:" label copied from the input."""
+    text = _LABEL_RE.sub(r"\1", text.strip())
     fence = re.search(r"^(```|~~~)\w*[ \t]*\n(.*?)^\1[ \t]*$", text, re.DOTALL | re.MULTILINE)
     if fence and "## 1." in fence.group(2):
         text = fence.group(2).strip()

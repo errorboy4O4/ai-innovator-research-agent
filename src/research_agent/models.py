@@ -79,6 +79,8 @@ class TriageResult(BaseModel):
     usable: Usability
     reason: str
     published: date | None = None
+    # News about the whole industry that does not name the company.
+    is_industry: bool = False
 
 
 class FactType(str, Enum):
@@ -110,7 +112,8 @@ class ExtractedFact(BaseModel):
     status: FactStatus = FactStatus.CURRENT
     # Optional materiality hint from extraction (see materiality.MaterialCategory).
     flag: str = ""
-    # The other company the figure is about, such as a subsidiary; empty for the company.
+    # What the figure is about if not the whole company: another company, a state or product
+    # line, or the industry.
     entity: str = ""
 
 
@@ -135,6 +138,16 @@ class VerifiedFact(BaseModel):
     is_unlabelled_adjusted: bool = False
 
 
+class Point(BaseModel):
+    """What two or more facts mean when they are read together."""
+
+    text: str
+    fact_ids: list[str]
+    source_ids: list[str]
+    # It makes the company look worse, so it does not belong in the Bull case.
+    is_risk: bool = False
+
+
 class PipelineTrace(BaseModel):
     """Full trace of a pipeline run, enough to audit the brief it produced."""
 
@@ -155,6 +168,7 @@ class PipelineTrace(BaseModel):
     facts: list[VerifiedFact] = Field(default_factory=list)
     conflicts: list[ConflictRecord] = Field(default_factory=list)
     own_calculations: list[ExtractedFact] = Field(default_factory=list)
+    points: list[Point] = Field(default_factory=list)
     material_items: list[str] = Field(default_factory=list)
     material_items_left_out: list[str] = Field(default_factory=list)
     # None when the variant has no verification stage.
