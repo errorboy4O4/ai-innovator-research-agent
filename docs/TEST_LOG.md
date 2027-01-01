@@ -772,7 +772,7 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. What was don
 
 ## Fixing the nine follow-ups (1 Jan 2027)
 
-**No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack for them. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
+**No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack while they were made. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
 
 Code fixes have regression tests that failed first, all on made-up data. The suite grew from 892 tests to 952. Changes to wording in `prompts/` cannot be tested that way; what was measured is below.
 
@@ -790,7 +790,7 @@ Code fixes have regression tests that failed first, all on made-up data. The sui
 
 One more bug came up in the live runs below, in old and new code alike: sales to one customer (₹147 crore) were taken as a rival figure for the company's revenue (₹612 crore), **and preferred**. They now belong to the customer.
 
-Two more gaps were found in separate work on follow-up 1 (pull request 13) and fixed here with its tests: a date with a year that is not in its quote was accepted, and two worded facts from one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict. That work also reads each document a second time for what the first reading left out. It is not included, because it can cost one more model call per document and the two have not been compared.
+Two more gaps were found in separate work on follow-up 1 (pull request 13) and fixed here with its tests: a date with a year that is not in its quote was accepted, and two worded facts from one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict. That work also reads each document a second time for what the first reading left out. It was added afterwards; see [Reading again what extraction left out](#reading-again-what-extraction-left-out-1-jan-2027).
 
 ### Checks
 
@@ -816,7 +816,72 @@ Two more gaps were found in separate work on follow-up 1 (pull request 13) and f
 
 ### Still open
 
-- **Not checked live:** the customer fix, and whether anything broke on SRVCABLE and TAMFINE. Both runs were stopped by the daily limit.
+- **Checked live later,** after the daily limit had stopped the first attempts: the customer fix, and one run each on SRVCABLE and TAMFINE; see [Live runs of the combined code](#live-runs-of-the-combined-code).
 - **Links between facts** are still the model's judgement.
 - **More must be said in the same space.** With up to eight items and three points, the first new brief had 510 words, near the limit of 520, and needed two repairs.
 - **Endings are recognised by words** such as lease, licence, contract and "ends" or "until". Others will be missed by the list of items, though the writer still sees the fact.
+
+---
+
+## Reading again what extraction left out (1 Jan 2027)
+
+Two fixes for follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) were made separately and are now combined: the separate list of terms described in the section above, and the second reading described here. **No score is claimed.** The combined code was run live afterwards; see [Live runs of the combined code](#live-runs-of-the-combined-code).
+
+**Cause.** The model returned the figures of a table row or paragraph and passed over what had no figure. A better prompt alone helped, but not evenly: 16 and 12 of the 18 facts below.
+
+**Fix.** Code finds the sentences and table rows that no fact quotes, and those with a date that no fact states. The model reads that list once more, with `prompts/extract_second.md`, and the new facts pass the same checks as the others. Blogs and promotional posts are not read again. If the second reading fails, the run goes on without it. This version also named two more kinds of fact in the first prompt; the list of terms has replaced them.
+
+**Why both.** The list finds most of these facts in the first call. The second reading is for what it still misses, and is not needed when nothing is left.
+
+### Checks of the second reading without the list of terms
+
+- **One made-up company, old code against new,** in `runs/extract_check/`. Its four documents hold 18 facts of the kind that was skipped. `count.py` counts them; its list and patterns were fixed before any run.
+
+| Code | Facts found, of 18: runs 1/2/3 |
+|---|---|
+| Before (`fbbf436`) | 6, 6, 7 |
+| After (`0f043ab`) | 17, 17, 18 |
+
+  The author of the fix also chose the 18 facts, so this is weaker evidence than a blind score.
+- **The pack that showed the problem.** Only the four official documents of SHIKHARVAH were extracted, three times. All five facts behind traps 4, 9 and 10 were found in every run: the end of the Kalindeshwari concession, no renewal clause, open bids, the end of the tax holiday, and no cover for lost revenue. In the nine staged runs of the evaluation, the first was found once and the others never. This pack was used while fixing, so it shows that the bug is fixed, not how well the agent does.
+- **A first version was measured and replaced.** It missed the end of the concession in one run of three, because a fact about revenue had quoted the whole table row, so the date in it counted as read. A date now counts as read only if a fact states it.
+- **Two faults found on the way,** each fixed with a test. A date with the wrong year was accepted although its quote gave another. And two things said by one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict.
+- **Saved runs.** The facts of 71 earlier runs were put through the old and the new conflict check. One run differs: "Nil" spent on gold no longer conflicts with an amount for another purpose.
+
+### Checks of the combined code
+
+These came first and use saved replies, not the live model.
+
+- **Would the second reading catch what the list missed?** The list's final wording missed three facts in six runs on the two companies of `runs/terms_check/`. All three sentences are on the list for the second reading. Whether the model then returns them is not tested.
+- **Extra calls.** On those runs, three of four documents of the first company would be read again, and none of the three of the second. A bold heading on a line of its own no longer causes a second reading.
+- **Tests.** All tests of both fixes pass together, with two new ones for the combination. The suite is now 970 tests.
+
+### Live runs of the combined code
+
+Done on 1 Jan 2027 with the code at `f966234`. The briefs are in `runs/qa_live_8_<company>/`. **These are not scores:** the packs were used while fixing, no blind grader read the briefs, and there is no run of the same code without the second reading.
+
+| Pack | Runs | Passed its own verifier | Second readings (documents) | New facts from them |
+|---|---|---|---|---|
+| SRVCABLE | 1 | yes | 5 of 6 | 6 |
+| TAMFINE | 1 | yes | 7 of 9 | 4 |
+| KAVERIPURA (made up) | 1 | yes | 3 of 4 | 3 |
+| MALWADX (made up) | 1 | yes | 1 of 3 | 0 |
+| SHIKHARVAH | 2 | yes, no | 8 of 9, 8 of 9 | 9, 17 |
+
+- **The missed facts now reach the brief.** Both SHIKHARVAH briefs say that the largest concession ends in March 2028, that it has no renewal clause and goes to open bids, that the tax holiday ends in March 2027, and that lost revenue is not insured. No full brief of the blind evaluation said any of these. Both also give the minority's share of the profit.
+- **That gain comes from the list of terms, not from the second reading.** In both runs the first reading had already found all of these facts.
+- **The second reading adds a little.** Useful facts that only it found: no new terms agreed with the largest customer and its bids from two rivals (KAVERIPURA), that the repayment of a deposit depends on the borrower (TAMFINE), and the company's plan to appeal a tax demand (SRVCABLE). All of these reached the brief. On SHIKHARVAH nothing that it added made a clear difference; many facts were of little use, such as "do not give guidance".
+- **It also adds noise.** "Bad weather" was flagged as a contingent liability in one SHIKHARVAH run, took one of the eight places for items that the brief must mention, and led to a repair. One fact was given twice, with its value in other words. That was fixed after the runs: a fact with the same statement as an earlier one is now dropped.
+- **Cost.** 32 of the 150 model calls in these six runs were second readings.
+- **Extraction alone,** also live: three runs on each of the two made-up companies of `runs/terms_check/`: 13 of 13 every time. Without the second reading it was 12, 13, 11 and 13, 13, 13.
+- **Sales to one customer** are no longer taken as the company's revenue: the ₹147 crore belongs to "one customer" and does not conflict with ₹612 crore.
+- **Points in the briefs,** counted with `count_briefs.py`: 7 of 7 for both made-up companies, the same as with the list alone.
+- **Runs that stopped.** Two SHIKHARVAH runs and three extraction runs were refused by the API because of a spending limit, while three jobs ran at once. They gave no result and were run again one at a time. Nothing else was repeated.
+
+### Still open
+
+- **Half of a fact can mislead.** The TAMFINE brief says that a plant "faced" a closure order, and not that the order was lifted in August 2025, although that was extracted and was on the list of items to mention. Two older briefs did the same. Code does not check that a brief says an order was lifted.
+- **Left out of both SHIKHARVAH briefs:** the lock-in that ends within two weeks, and the revenue of two years ago. The 41-day closure is mentioned, but not as a reason for the 40% growth.
+- **Length.** One SHIKHARVAH brief had 551 words and did not pass for that reason. More facts must fit in the same space.
+- **A false discrepancy.** KAVERIPURA's EBITDA of ₹91 crore and the plants' total of ₹99 crore are reported as one, although the report says that ₹8 crore of head-office costs is not in the table. Older code does the same.
+- **No score.** Whether the full pipeline now beats the baseline needs a fourth new pack.

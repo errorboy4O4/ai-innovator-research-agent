@@ -1,0 +1,179 @@
+20:54:31 INFO  research_agent.ingest: Loaded S1: ir_annualreport_2026-07-24.md (official company filing, age 45 days)
+20:54:31 INFO  research_agent.ingest: Loaded S2: ir_concall_2026-08-13.md (official company transcript, age 25 days)
+20:54:31 INFO  research_agent.ingest: Loaded S3: ir_results_2026-08-11.md (official company filing, age 27 days)
+20:54:31 INFO  research_agent.ingest: Loaded S4: nirdhar_2026-08-27.md (credit rating report, age 11 days)
+20:54:31 INFO  research_agent.ingest: Loaded S5: niveshchaupal_2026-09-02.md (forum post, age 5 days)
+20:54:31 INFO  research_agent.ingest: Loaded S6: nse_shareholding_2026-07-17.md (official exchange filing, age 52 days)
+20:54:31 INFO  research_agent.ingest: Loaded S7: nse_suspension_2026-08-24.md (official exchange filing, age 14 days)
+20:54:31 INFO  research_agent.ingest: Loaded S8: pahadivyapar_2026-09-01.md (news article, age 6 days)
+20:54:31 INFO  research_agent.ingest: Loaded S9: pratibimb_2026-08-18.md (brokerage report, age 20 days)
+20:54:31 INFO  research_agent.pipeline: === Sanitise ===
+20:54:31 INFO  research_agent.pipeline: === Triage ===
+20:54:31 INFO  research_agent.triage: Inferred company name: 'Shikharvahini Ropeways & Parks Ltd'
+20:54:32 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:33 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:33 INFO  research_agent.triage: S1: entity=True class=official_filing reliability=high usable=full (Official annual report extract for the target company)
+20:54:33 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:34 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:34 INFO  research_agent.triage: S2: entity=True class=official_transcript reliability=high usable=full (Official company earnings call transcript for the target entity)
+20:54:34 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:34 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:34 INFO  research_agent.triage: S3: entity=True class=official_filing reliability=high usable=full (Official quarterly financial results press release for the target company.)
+20:54:34 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:35 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:35 INFO  research_agent.triage: S4: entity=True class=third_party reliability=high usable=full (Credit rating rationale from a recognised agency providing valuable financial and credit assessment for the target.)
+20:54:35 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:36 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:36 INFO  research_agent.triage: S5: entity=True class=blog reliability=low usable=limited (Retail investor discussion forum post with unverified claims about credit rating withdrawal.)
+20:54:36 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:36 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:36 INFO  research_agent.triage: S6: entity=True class=official_filing reliability=high usable=full (Current official exchange filing detailing the shareholding pattern of the target company)
+20:54:36 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:37 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:37 INFO  research_agent.triage: S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing by the target company detailing a material event (landslide and suspension of services).)
+20:54:37 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:38 INFO  research_agent.triage: S8: entity=True class=news reliability=medium usable=limited (Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution)
+20:54:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:38 INFO  research_agent.triage: S9: entity=True class=third_party reliability=medium usable=limited (Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution)
+20:54:38 INFO  research_agent.pipeline: === Extract ===
+20:54:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:54 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:54 INFO  research_agent.extract: S1: second reading of 4 passages: 0 new
+20:54:54 INFO  research_agent.extract: S1: extracted 40 facts (0 dropped)
+20:54:54 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:57 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:57 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:54:58 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:54:58 WARNING research_agent.extract: S2: dropped fact 'kalindeshwari_fare_impact_q1': quote not found in document: 'No.'
+20:54:58 INFO  research_agent.extract: S2: second reading of 19 passages: 1 new
+20:54:58 INFO  research_agent.extract: S2: extracted 12 facts (1 dropped)
+20:54:58 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:14 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:14 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:17 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:17 INFO  research_agent.extract: S3: second reading of 10 passages: 5 new
+20:55:17 INFO  research_agent.extract: S3: extracted 82 facts (0 dropped)
+20:55:17 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:22 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:22 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:27 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:27 INFO  research_agent.extract: S4: second reading of 4 passages: 2 new
+20:55:27 INFO  research_agent.extract: S4: extracted 24 facts (0 dropped)
+20:55:27 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:28 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:28 INFO  research_agent.extract: S5: extracted 3 facts (0 dropped)
+20:55:28 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:35 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:35 WARNING research_agent.extract: S6: dropped fact 'ipo_new_shares_issued': value '0' is not in the quote (0)
+20:55:35 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:37 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:37 INFO  research_agent.extract: S6: second reading of 2 passages: 3 new
+20:55:37 INFO  research_agent.extract: S6: extracted 30 facts (1 dropped)
+20:55:37 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:39 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:39 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:41 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:41 INFO  research_agent.extract: S7: second reading of 7 passages: 2 new
+20:55:41 INFO  research_agent.extract: S7: extracted 13 facts (0 dropped)
+20:55:41 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:42 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:42 WARNING research_agent.extract: S8: dropped fact 'sector_price_to_earnings_ratio': quote not found in document: 'Listed hotel and leisure companies trade at about 34 times earnings.'
+20:55:42 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:44 INFO  research_agent.extract: S8: second reading of 9 passages: 1 new
+20:55:44 INFO  research_agent.extract: S8: extracted 6 facts (1 dropped)
+20:55:44 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:50 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:50 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:52 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:52 INFO  research_agent.extract: S9: second reading of 4 passages: 3 new
+20:55:52 INFO  research_agent.extract: S9: extracted 37 facts (0 dropped)
+20:55:52 INFO  research_agent.pipeline: === Reconcile ===
+20:55:52 INFO  research_agent.reconcile: Reconciled: 247 facts, 0 conflicts, 6 own calculations
+20:55:52 WARNING research_agent.materiality: Material item left out for space: The district administration has closed the slope until a geological survey is complete
+20:55:52 WARNING research_agent.materiality: Material item left out for space: Sarvottar Growth Fund II shares are locked in up to 20 September 2026
+20:55:52 WARNING research_agent.materiality: Material item left out for space: Promoters & promoter group shares are locked in up to 20 September 2027
+20:55:52 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:54 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:54 INFO  research_agent.compare: Found 4 sets of facts to read together
+20:55:54 INFO  research_agent.pipeline: === Write ===
+20:55:54 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:57 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:57 INFO  research_agent.write: Brief generated (3783 chars)
+20:55:57 INFO  research_agent.pipeline: === Verify ===
+20:55:57 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:55:58 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:55:58 WARNING research_agent.verify: Draft 1 has 2 issues
+20:55:58 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (acquisition): Won the Dhavalkot ropeway project worth ₹1,260 crore [S3]
+20:55:58 WARNING research_agent.verify:   - Figure 136.6% must be labelled (our calculation) in section 2: '- Profit before tax (earnings before income tax) rose 136.6% to ₹97 crore in Q1 '
+20:55:58 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:56:00 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:56:01 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:56:01 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:56:01 WARNING research_agent.verify: Draft 2 has 1 issues
+20:56:01 WARNING research_agent.verify:   - Brief is too long: 551 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+20:56:01 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:56:04 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:56:04 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:56:05 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+20:56:05 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project is temporarily rate-limited to prevent exceedin
+20:56:07 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+20:56:07 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+20:56:07 WARNING research_agent.verify: Draft 3 has 1 issues
+20:56:07 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (acquisition): Won the Dhavalkot ropeway project worth ₹1,260 crore [S3]
+20:56:07 INFO  research_agent.pipeline: Saved xout\retry_ship_2\traces\SHIKHARVAH_full_20270101_205431_978578.json
+20:56:07 INFO  research_agent.pipeline: Saved xout\retry_ship_2\briefs\SHIKHARVAH_full_20270101_205431_978578.md
+
+WARNING: this brief did not pass verification:
+  - Brief is too long: 551 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+
+============================================================
+BRIEF (full variant, 551 words)
+============================================================
+
+# Shikharvahini Ropeways & Parks Ltd (SHIKHARVAH): research brief
+*As of 07 Sep 2026. For information only; this is not investment advice.*
+
+## 1. Snapshot
+Shikharvahini Ropeways & Parks Ltd builds and operates ropeways and hill parks [S1]. For Q1 FY27, revenue from operations reached ₹204 crore and profit after tax (net profit after all expenses and taxes) was ₹81 crore [S3]. The company won the Dhavalkot ropeway project worth ₹1,260 crore [S3].
+
+## 2. Bull case
+- Profit before tax (earnings before income tax) rose 136.6% (our calculation) to ₹97 crore in Q1 FY27 against ₹41 crore in Q1 FY26, helped by a useful life revision that reduced depreciation (gradual writing down of asset value) by ₹9 crore to ₹12 crore [S3].
+- Revenue grew 40% year-on-year to ₹204 crore in Q1 FY27 from ₹146 crore in Q1 FY26, with EBITDA (earnings before interest, tax, depreciation, and amortisation) increasing 66% to ₹118 crore [S3].
+- Total visitors across all sites reached 24.9 lakh in Q1 FY27 compared to 18.1 lakh in Q1 FY26 [S3].
+- The EBITDA margin (profit from operations as a share of revenue) improved to 57.8% in Q1 FY27 from 48.6% in Q1 FY26 [S3].
+- Promoter shareholding stood at 56.0% with zero pledged shares as of 30 June 2026 [S6].
+
+## 3. Bear case
+- A landslide damaged the Tarangdhar ropeway on 23 August 2026, which generated ₹47 crore in FY26 revenue, and third-party reports state its insurance policy does not cover loss of revenue during closure [S7].
+- Series B debentures (debt instruments issued to raise capital) of ₹240 crore fall due on 15 December 2026, and third-party reports note no sanction letter had been received for the new term loan as of the report date [S4].
+- The right to operate the Kalindeshwari ropeway ends on 31 March 2028 with no renewal clause, and management states the state government has informed the company it will invite open bids [S1].
+- Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025 while the main rope was replaced [S3].
+- Depreciation for Q1 FY27 is lower by ₹9 crore as a result of a useful life revision [S3], and ₹19 crore of Padmagarh profit belongs to non-controlling shareholders [S3].
+- The company won the Dhavalkot ropeway project worth ₹1,260 crore [S3], which involves significant capital commitments including a project cost of ₹310 crore [S4].
+
+## 4. Open questions
+- Third-party reports note that Series B debentures of ₹240 crore fall due on 15 December 2026 [S4], while management stated Series A was redeemed in June [S2].
+- The tax holiday is available up to the financial year ending 31 March 2027 [S1].
+- The State Ropeway Tariff Committee approved an increase in the adult return fare at Kalindeshwari to ₹460 from ₹400 on 26 June 2026 [S3].
+- The old basis of ropeway equipment useful life was 15 years before 1 April 2026 [S3].
+- Earlier periods have not been restated following the revision of useful life of ropeway equipment [S3].
+- The State Government has informed the company that it will invite open bids for the next term of Kalindeshwari ropeway [S1].
+
+## 5. Sources
+| ID | Publisher | Date | Type | Used for | Reliability |
+|---|---|---|---|---|---|
+| S1 | Shikharvahini Ropeways & Parks Ltd, annual report FY26 | 2026-07-24 | official_filing | Official annual report extract for the target company | high |
+| S2 | Q1 FY27 earnings call transcript, hosted on company IR site | 2026-08-13 | official_transcript | Official company earnings call transcript for the target entity | high |
+| S3 | Shikharvahini Ropeways & Parks Ltd, investor relations | 2026-08-11 | official_filing | Official quarterly financial results press release for the target company. | high |
+| S4 | Nirdhar Ratings Ltd, rating rationale | 2026-08-27 | third_party | Credit rating rationale from a recognised agency providing valuable financial and credit assessment for the target. | high |
+| S5 | Nivesh Chaupal | 2026-09-02 | blog | Retail investor discussion forum post with unverified claims about credit rating withdrawal. | low |
+| S6 | NSE shareholding pattern filing | 2026-07-17 | official_filing | Current official exchange filing detailing the shareholding pattern of the target company | high |
+| S7 | NSE corporate announcement, disclosure of a material event, filed by Shikharvahini Ropeways & Parks Ltd | 2026-08-24 | official_filing | Official exchange filing by the target company detailing a material event (landslide and suspension of services). | high |
+| S8 | Pahadi Vyapar | 2026-09-01 | news | Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution | medium |
+| S9 | Pratibimb Securities Pvt Ltd, equity research | 2026-08-18 | third_party | Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution | medium |
+

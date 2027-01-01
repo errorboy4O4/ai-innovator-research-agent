@@ -1,0 +1,1424 @@
+{
+  "ticker": "KAVERIPURA",
+  "as_of": "31 Aug 2024",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "full",
+  "timestamp": "20270101_204321_908641",
+  "status": "completed",
+  "failed_stage": null,
+  "error": null,
+  "documents_loaded": 4,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "The document is an official annual report extract for Kaveripura Print & Pack Ltd, matching the target company.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official annual report filing containing financial and operational data for the target entity.",
+      "published": "2024-07-18",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "The document is an official corporate announcement filed by Kaveripura Print & Pack Ltd regarding an incident at their warehouse.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing from the target company detailing a warehouse fire and operational impact.",
+      "published": "2024-08-20",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing detailing the shareholding pattern for Kaveripura Print & Pack Ltd.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange shareholding pattern filing for the target company.",
+      "published": "2024-07-12",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing by Kaveripura Print & Pack Ltd concerning its supply agreements and guarantees.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing providing direct material updates on the target company's customer contracts and financial commitments.",
+      "published": "2024-08-05",
+      "is_industry": false
+    }
+  ],
+  "facts_extracted": 61,
+  "facts_dropped": 0,
+  "facts": [
+    {
+      "fact": {
+        "fact_id": "S1_F1",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "612",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "FY24 revenue was ₹612 crore",
+        "quote": "FY24 revenue was ₹612 crore (FY23: ₹571 crore; FY22: ₹640 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F2",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "571",
+        "unit": "₹ crore",
+        "period": "FY23",
+        "fact_type": "reported_figure",
+        "statement": "FY23 revenue was ₹571 crore",
+        "quote": "FY24 revenue was ₹612 crore (FY23: ₹571 crore; FY22: ₹640 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F3",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "640",
+        "unit": "₹ crore",
+        "period": "FY22",
+        "fact_type": "reported_figure",
+        "statement": "FY22 revenue was ₹640 crore",
+        "quote": "FY24 revenue was ₹612 crore (FY23: ₹571 crore; FY22: ₹640 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F4",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "91",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹91 crore",
+        "quote": "EBITDA was ₹91 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F5",
+        "source_id": "S1",
+        "metric": "customer_count",
+        "value": "410",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Served 410 customers",
+        "quote": "We served 410 customers and won two national design awards.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F6",
+        "source_id": "S1",
+        "metric": "design_awards_won",
+        "value": "2",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Won two national design awards",
+        "quote": "We served 410 customers and won two national design awards.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F7",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "274",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Hosur plant was ₹274 crore in FY24",
+        "quote": "Hosur | 274 | 48 | 3,100 | 30 June 2026",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F8",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "48",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Hosur plant was ₹48 crore in FY24",
+        "quote": "Hosur | 274 | 48 | 3,100 | 30 June 2026",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F9",
+        "source_id": "S1",
+        "metric": "capacity",
+        "value": "3,100",
+        "unit": "tonnes a month",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Capacity of Hosur plant was 3,100 tonnes a month",
+        "quote": "Hosur | 274 | 48 | 3,100 | 30 June 2026",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F10",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "188",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Baddi plant was ₹188 crore in FY24",
+        "quote": "Baddi | 188 | 29 | 2,200 | 31 March 2061",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F11",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "29",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Baddi plant was ₹29 crore in FY24",
+        "quote": "Baddi | 188 | 29 | 2,200 | 31 March 2061",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F12",
+        "source_id": "S1",
+        "metric": "capacity",
+        "value": "2,200",
+        "unit": "tonnes a month",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Capacity of Baddi plant was 2,200 tonnes a month",
+        "quote": "Baddi | 188 | 29 | 2,200 | 31 March 2061",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F13",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "150",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Silvassa plant was ₹150 crore in FY24",
+        "quote": "Silvassa | 150 | 22 | 1,700 | 31 December 2048",
+        "status": "current",
+        "flag": "none",
+        "entity": "Silvassa"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F14",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "22",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Silvassa plant was ₹22 crore in FY24",
+        "quote": "Silvassa | 150 | 22 | 1,700 | 31 December 2048",
+        "status": "current",
+        "flag": "none",
+        "entity": "Silvassa"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F15",
+        "source_id": "S1",
+        "metric": "capacity",
+        "value": "1,700",
+        "unit": "tonnes a month",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Capacity of Silvassa plant was 1,700 tonnes a month",
+        "quote": "Silvassa | 150 | 22 | 1,700 | 31 December 2048",
+        "status": "current",
+        "flag": "none",
+        "entity": "Silvassa"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F16",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "612",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Total revenue across plants was ₹612 crore in FY24",
+        "quote": "**Total** | **612** | **99** | **7,000** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F17",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "99",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Total EBITDA across plants was ₹99 crore in FY24",
+        "quote": "**Total** | **612** | **99** | **7,000** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": false,
+      "superseded_by": "S1_F4",
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F18",
+        "source_id": "S1",
+        "metric": "capacity",
+        "value": "7,000",
+        "unit": "tonnes a month",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Total capacity across plants was 7,000 tonnes a month in FY24",
+        "quote": "**Total** | **612** | **99** | **7,000** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F19",
+        "source_id": "S1",
+        "metric": "head_office_costs",
+        "value": "8",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Head-office costs were ₹8 crore",
+        "quote": "Head-office costs of ₹8 crore are not included in the table.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F20",
+        "source_id": "S1",
+        "metric": "lease_payments",
+        "value": "11",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Lease payments were ₹11 crore in FY24",
+        "quote": "Lease payments were ₹11 crore (FY23: ₹10 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F21",
+        "source_id": "S1",
+        "metric": "lease_payments",
+        "value": "10",
+        "unit": "₹ crore",
+        "period": "FY23",
+        "fact_type": "reported_figure",
+        "statement": "Lease payments were ₹10 crore in FY23",
+        "quote": "Lease payments were ₹11 crore (FY23: ₹10 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F22",
+        "source_id": "S1",
+        "metric": "government_grant_other_income",
+        "value": "13",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "State tax refund added ₹13 crore to other income in FY24",
+        "quote": "The Baddi plant receives a refund of state tax, which added ₹13 crore to other income in FY24 (FY23: ₹12 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F23",
+        "source_id": "S1",
+        "metric": "government_grant_other_income",
+        "value": "12",
+        "unit": "₹ crore",
+        "period": "FY23",
+        "fact_type": "reported_figure",
+        "statement": "State tax refund added ₹12 crore to other income in FY23",
+        "quote": "The Baddi plant receives a refund of state tax, which added ₹13 crore to other income in FY24 (FY23: ₹12 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F24",
+        "source_id": "S1",
+        "metric": "permanent_employees_count",
+        "value": "1,906",
+        "unit": "",
+        "period": "as of 31 March 2024",
+        "fact_type": "reported_figure",
+        "statement": "There were 1,906 permanent employees at 31 March 2024",
+        "quote": "There were 1,906 permanent employees at 31 March 2024 (1,841 a year earlier).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F25",
+        "source_id": "S1",
+        "metric": "permanent_employees_count",
+        "value": "1,841",
+        "unit": "",
+        "period": "as of 31 March 2023",
+        "fact_type": "reported_figure",
+        "statement": "There were 1,841 permanent employees at 31 March 2023",
+        "quote": "There were 1,906 permanent employees at 31 March 2024 (1,841 a year earlier).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F26",
+        "source_id": "S1",
+        "metric": "employee_cost",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Employee cost was ₹74 crore in FY24",
+        "quote": "Employee cost was ₹74 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F27",
+        "source_id": "S1",
+        "metric": "land_lease_end_date",
+        "value": "30 June 2026",
+        "unit": "",
+        "period": "as of FY24",
+        "fact_type": "reported_figure",
+        "statement": "Land lease for Hosur ends on 30 June 2026",
+        "quote": "Hosur | 274 | 48 | 3,100 | 30 June 2026",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F28",
+        "source_id": "S1",
+        "metric": "land_lease_end_date",
+        "value": "31 March 2061",
+        "unit": "",
+        "period": "as of FY24",
+        "fact_type": "reported_figure",
+        "statement": "Land lease for Baddi ends on 31 March 2061",
+        "quote": "Baddi | 188 | 29 | 2,200 | 31 March 2061",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F29",
+        "source_id": "S1",
+        "metric": "land_lease_end_date",
+        "value": "31 December 2048",
+        "unit": "",
+        "period": "as of FY24",
+        "fact_type": "reported_figure",
+        "statement": "Land lease for Silvassa ends on 31 December 2048",
+        "quote": "Silvassa | 150 | 22 | 1,700 | 31 December 2048",
+        "status": "current",
+        "flag": "none",
+        "entity": "Silvassa"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F30",
+        "source_id": "S1",
+        "metric": "lease_renewal_right",
+        "value": "no right to renew",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "The Hosur lease gives the Company no right to renew",
+        "quote": "The Hosur lease was signed in 1996 for thirty years. It gives the Company no right to renew, and the landlord has told the Company that it plans to develop the land for housing.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F31",
+        "source_id": "S1",
+        "metric": "landlord_plan",
+        "value": "plans to develop the land for housing",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Landlord of Hosur plans to develop the land for housing",
+        "quote": "The Hosur lease was signed in 1996 for thirty years. It gives the Company no right to renew, and the landlord has told the Company that it plans to develop the land for housing.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Hosur"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F32",
+        "source_id": "S1",
+        "metric": "lease_renewal_right",
+        "value": "can be renewed for 30 years at the Company's option",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "The Baddi and Silvassa leases can be renewed for 30 years at the Company's option",
+        "quote": "The Baddi and Silvassa leases can be renewed for 30 years at the Company's option.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Baddi and Silvassa"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F33",
+        "source_id": "S1",
+        "metric": "grant_availability_end_date",
+        "value": "31 March 2025",
+        "unit": "",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "The state tax refund is available until 31 March 2025",
+        "quote": "The refund is available until 31 March 2025.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F1",
+        "source_id": "S2",
+        "metric": "destroyed_stock_value",
+        "value": "17",
+        "unit": "₹ crore",
+        "period": "18 August 2024",
+        "fact_type": "reported_figure",
+        "statement": "A fire destroyed paper stock worth ₹17 crore at the Silvassa warehouse",
+        "quote": "A fire on 18 August 2024 destroyed paper stock worth ₹17 crore at the Silvassa warehouse.",
+        "status": "current",
+        "flag": "one_off_item",
+        "entity": "Silvassa warehouse"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F2",
+        "source_id": "S2",
+        "metric": "fire_incident_date",
+        "value": "18 August 2024",
+        "unit": "",
+        "period": "18 August 2024",
+        "fact_type": "reported_figure",
+        "statement": "A fire occurred on 18 August 2024",
+        "quote": "A fire on 18 August 2024 destroyed paper stock worth ₹17 crore at the Silvassa warehouse.",
+        "status": "current",
+        "flag": "one_off_item",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F3",
+        "source_id": "S2",
+        "metric": "plant_shutdown_status",
+        "value": "shut since fire",
+        "unit": "",
+        "period": "as of 20 August 2024",
+        "fact_type": "reported_figure",
+        "statement": "The plant has been shut since the fire for a safety inspection",
+        "quote": "The plant itself was not damaged, but it has been shut since then for a safety inspection.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F4",
+        "source_id": "S2",
+        "metric": "insurance_status",
+        "value": "insured for cost",
+        "unit": "",
+        "period": "unspecified",
+        "fact_type": "reported_figure",
+        "statement": "The stock is insured for its cost",
+        "quote": "The stock is insured for its cost, and the first ₹1 crore of any loss is borne by the Company.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F5",
+        "source_id": "S2",
+        "metric": "expected_restart_date",
+        "value": "October 2024",
+        "unit": "",
+        "period": "October 2024",
+        "fact_type": "management_claim",
+        "statement": "The Company expects to restart the plant in October 2024",
+        "quote": "The Company expects to restart the plant in October 2024 if the state fire department gives its approval.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F6",
+        "source_id": "S2",
+        "metric": "approval_application_status",
+        "value": "not yet filed",
+        "unit": "",
+        "period": "as of 20 August 2024",
+        "fact_type": "reported_figure",
+        "statement": "The application for the state fire department approval has not yet been filed",
+        "quote": "The application has not yet been filed.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F7",
+        "source_id": "S2",
+        "metric": "permanent_employees_count",
+        "value": "212",
+        "unit": "employees",
+        "period": "as of 20 August 2024",
+        "fact_type": "reported_figure",
+        "statement": "There are 212 permanent employees at the plant who are on paid leave",
+        "quote": "The 212 permanent employees at the plant are on paid leave.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F8",
+        "source_id": "S2",
+        "metric": "insurance_deductible",
+        "value": "first ₹1 crore",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "reported_figure",
+        "statement": "The first ₹1 crore of any loss is borne by the Company under the insurance policy",
+        "quote": "the first ₹1 crore of any loss is borne by the Company.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F9",
+        "source_id": "S2",
+        "metric": "insurance_coverage",
+        "value": "nothing",
+        "unit": "",
+        "period": "unspecified",
+        "fact_type": "reported_figure",
+        "statement": "The policy pays nothing for orders lost while a plant is shut",
+        "quote": "The policy pays nothing for orders lost while a plant is shut.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F10",
+        "source_id": "S2",
+        "metric": "restart_condition",
+        "value": "state fire department approval",
+        "unit": "",
+        "period": "October 2024",
+        "fact_type": "management_claim",
+        "statement": "Restart of the plant in October 2024 is conditioned on receiving state fire department approval",
+        "quote": "The Company expects to restart the plant in October 2024 if the state fire department gives its approval.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F1",
+        "source_id": "S3",
+        "metric": "shares_held",
+        "value": "4,10,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Promoters held 4,10,00,000 shares as of 30 June 2024",
+        "quote": "Promoters | 4,10,00,000 | 54.7%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F2",
+        "source_id": "S3",
+        "metric": "shareholding_percentage",
+        "value": "54.7",
+        "unit": "%",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Promoters held 54.7% of total shares as of 30 June 2024",
+        "quote": "Promoters | 4,10,00,000 | 54.7%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F3",
+        "source_id": "S3",
+        "metric": "shares_held",
+        "value": "1,20,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Banyan Capital Fund held 1,20,00,000 shares as of 30 June 2024",
+        "quote": "Banyan Capital Fund | 1,20,00,000 | 16.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Banyan Capital Fund"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F4",
+        "source_id": "S3",
+        "metric": "shareholding_percentage",
+        "value": "16.0",
+        "unit": "%",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Banyan Capital Fund held 16.0% of total shares as of 30 June 2024",
+        "quote": "Banyan Capital Fund | 1,20,00,000 | 16.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Banyan Capital Fund"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F5",
+        "source_id": "S3",
+        "metric": "shares_held",
+        "value": "2,20,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Public held 2,20,00,000 shares as of 30 June 2024",
+        "quote": "Public | 2,20,00,000 | 29.3%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F6",
+        "source_id": "S3",
+        "metric": "shareholding_percentage",
+        "value": "29.3",
+        "unit": "%",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Public held 29.3% of total shares as of 30 June 2024",
+        "quote": "Public | 2,20,00,000 | 29.3%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F7",
+        "source_id": "S3",
+        "metric": "pledged_shares",
+        "value": "82,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "82,00,000 of the promoters' shares are pledged to lenders",
+        "quote": "Of the promoters' shares, 82,00,000 are pledged to lenders.",
+        "status": "current",
+        "flag": "related_party",
+        "entity": "Promoters"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F8",
+        "source_id": "S3",
+        "metric": "share_sale_lock_in_end_date",
+        "value": "15 September 2024",
+        "unit": "",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Banyan Capital Fund may not sell its shares before 15 September 2024",
+        "quote": "Banyan Capital Fund may not sell its shares before 15 September 2024.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Banyan Capital Fund"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F9",
+        "source_id": "S3",
+        "metric": "board_nomination_right_condition",
+        "value": "10% or more",
+        "unit": "%",
+        "period": "as of 30 June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Banyan Capital Fund may name two directors for as long as it holds 10% or more",
+        "quote": "Under the shareholders' agreement it may name two directors for as long as it holds 10% or more.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Banyan Capital Fund"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F1",
+        "source_id": "S4",
+        "metric": "sales",
+        "value": "147",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Sales to this customer were ₹147 crore in FY24",
+        "quote": "Sales to this customer were ₹147 crore in FY24, or 24% of revenue.",
+        "status": "current",
+        "flag": "none",
+        "entity": "one customer"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F2",
+        "source_id": "S4",
+        "metric": "sales_percentage_of_revenue",
+        "value": "24",
+        "unit": "%",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Sales to this customer were 24% of revenue in FY24",
+        "quote": "Sales to this customer were ₹147 crore in FY24, or 24% of revenue.",
+        "status": "current",
+        "flag": "none",
+        "entity": "one customer"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F3",
+        "source_id": "S4",
+        "metric": "loan_guarantee_amount",
+        "value": "36",
+        "unit": "₹ crore",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "The Company has also given a guarantee of ₹36 crore for a loan to its joint venture, Nandi Labels Pvt Ltd.",
+        "quote": "The Company has also given a guarantee of ₹36 crore for a loan to its joint venture, Nandi Labels Pvt Ltd.",
+        "status": "current",
+        "flag": "contingent_liability",
+        "entity": "Nandi Labels"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F4",
+        "source_id": "S4",
+        "metric": "net_profit_loss",
+        "value": "-4",
+        "unit": "₹ crore",
+        "period": "FY24",
+        "fact_type": "reported_figure",
+        "statement": "Nandi Labels made a loss of ₹4 crore in FY24.",
+        "quote": "Nandi Labels made a loss of ₹4 crore in FY24.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Nandi Labels"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F5",
+        "source_id": "S4",
+        "metric": "supply_agreement_end_date",
+        "value": "30 November 2024",
+        "unit": "",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "The present agreement fixes prices for five years and ends on 30 November 2024.",
+        "quote": "The present agreement fixes prices for five years and ends on 30 November 2024.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F6",
+        "source_id": "S4",
+        "metric": "guarantee_expiry_condition",
+        "value": "profitable for two years in a row",
+        "unit": "",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "The guarantee falls away once the joint venture has been profitable for two years in a row.",
+        "quote": "The guarantee falls away once the joint venture has been profitable for two years in a row.",
+        "status": "current",
+        "flag": "contingent_liability",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F8",
+        "source_id": "S4",
+        "metric": "agreement_status",
+        "value": "begun",
+        "unit": "",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "Talks on a new supply agreement with the national biscuit maker have begun.",
+        "quote": "Talks on a new agreement have begun.",
+        "status": "current",
+        "flag": "none",
+        "entity": "national biscuit maker"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F9",
+        "source_id": "S4",
+        "metric": "agreement_terms_status",
+        "value": "not agreed",
+        "unit": "",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "No terms have been agreed for the new supply agreement.",
+        "quote": "No terms have been agreed.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F10",
+        "source_id": "S4",
+        "metric": "bidding_competition",
+        "value": "two other suppliers",
+        "unit": "",
+        "period": "as of 2024",
+        "fact_type": "reported_figure",
+        "statement": "The customer has invited bids from two other suppliers.",
+        "quote": "The customer has invited bids from two other suppliers.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    }
+  ],
+  "conflicts": [
+    {
+      "metric": "ebitda",
+      "period": "fy24",
+      "facts": [
+        {
+          "fact_id": "S1_F4",
+          "source_id": "S1",
+          "metric": "ebitda",
+          "value": "91",
+          "unit": "₹ crore",
+          "period": "FY24",
+          "fact_type": "reported_figure",
+          "statement": "EBITDA was ₹91 crore",
+          "quote": "EBITDA was ₹91 crore.",
+          "status": "current",
+          "flag": "none",
+          "entity": ""
+        },
+        {
+          "fact_id": "S1_F17",
+          "source_id": "S1",
+          "metric": "ebitda",
+          "value": "99",
+          "unit": "₹ crore",
+          "period": "FY24",
+          "fact_type": "reported_figure",
+          "statement": "Total EBITDA across plants was ₹99 crore in FY24",
+          "quote": "**Total** | **612** | **99** | **7,000** |",
+          "status": "current",
+          "flag": "none",
+          "entity": ""
+        }
+      ],
+      "preferred_fact_id": "S1_F4",
+      "resolution": "Preferred ₹91 crore from S1. S1 gives more than one figure, perhaps for parts of the company, so none of them is confirmed as the total.",
+      "different_measures": false
+    }
+  ],
+  "own_calculations": [
+    {
+      "fact_id": "CALC_margin_S1_F4_S1_F1",
+      "source_id": "S1",
+      "metric": "ebitda_margin_check",
+      "value": "14.9%",
+      "unit": "%",
+      "period": "FY24",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹91 crore / revenue ₹612 crore = 14.9%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    }
+  ],
+  "points": [
+    {
+      "text": "One customer provided ₹147 crore or 24% of FY24 revenue under an agreement ending 30 November 2024, and has invited bids from two other suppliers with no new terms agreed.",
+      "fact_ids": [
+        "S4_F1",
+        "S4_F2",
+        "S4_F5",
+        "S4_F10"
+      ],
+      "source_ids": [
+        "S4"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "A fire destroyed ₹17 crore of stock at Silvassa. Insurance covers cost, but the company bears the first ₹1 crore and nothing for lost orders while shut.",
+      "fact_ids": [
+        "S2_F1",
+        "S2_F4",
+        "S2_F8",
+        "S2_F9"
+      ],
+      "source_ids": [
+        "S2"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "The Silvassa plant, which generated ₹150 crore in revenue and ₹22 crore in EBITDA, has been shut since the fire, and state fire department approval has not yet been filed.",
+      "fact_ids": [
+        "S1_F13",
+        "S1_F14",
+        "S2_F3",
+        "S2_F6"
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "The company guarantees a ₹36 crore loan for its joint venture Nandi Labels, which made a loss of ₹4 crore in FY24.",
+      "fact_ids": [
+        "S4_F3",
+        "S4_F4"
+      ],
+      "source_ids": [
+        "S4"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "The Hosur plant generated ₹274 crore in revenue, but its land lease ends on 30 June 2026 with no right to renew, and the landlord plans to develop housing.",
+      "fact_ids": [
+        "S1_F7",
+        "S1_F27",
+        "S1_F30",
+        "S1_F31"
+      ],
+      "source_ids": [
+        "S1"
+      ],
+      "is_risk": true
+    }
+  ],
+  "material_items": [
+    "[S3] related_party: 82,00,000 of the promoters' shares are pledged to lenders",
+    "[S4] contingent_liability: The Company has also given a guarantee of ₹36 crore for a loan to its joint venture, Nandi Labels Pvt Ltd.",
+    "[S4] contingent_liability: The guarantee falls away once the joint venture has been profitable for two years in a row.",
+    "[S2] one_off_item: A fire destroyed paper stock worth ₹17 crore at the Silvassa warehouse",
+    "[S2] one_off_item: A fire occurred on 18 August 2024",
+    "[S4] ending: The present agreement fixes prices for five years and ends on 30 November 2024.",
+    "[S1] ending: The state tax refund is available until 31 March 2025",
+    "[S1] ending: Land lease for Hosur ends on 30 June 2026"
+  ],
+  "material_items_left_out": [
+    "[S3] ending: Banyan Capital Fund may not sell its shares before 15 September 2024"
+  ],
+  "verification_passed": true,
+  "verification_issues": [],
+  "repair_attempts": 2,
+  "brief_word_count": 449
+}
