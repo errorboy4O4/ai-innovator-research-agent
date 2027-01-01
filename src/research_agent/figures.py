@@ -53,8 +53,8 @@ class Quantity:
     """A value normalised to a comparable kind and scale.
 
     kind: "inr" (rupees, in crore), "pct" (a percentage), "pp" (percentage points,
-    including bps / 100), "days", "x" (times), a counted thing ("shares"), or the raw
-    unit text.
+    including bps / 100), "days", "x" (times), a counted thing ("shares"), any of these
+    per something ("inr per gram", in plain rupees), or the raw unit text.
     tolerance: half of the last stated digit, so "about 7" and "6.8" compare equal.
     """
 
@@ -106,9 +106,92 @@ _CURRENCIES = [
     (r"\u00a3|\bgbp\b", "gbp"),
 ]
 _FOREIGN_BEFORE_RE = re.compile(r"(\$|\busd|\u20ac|\beur|\u00a3|\bgbp)\s*$", re.IGNORECASE)
+_CURRENCY_BEFORE_RE = re.compile(
+    r"(\$|\busd|\u20ac|\beur|\u00a3|\bgbp|\u20b9|\brs\.?|\binr)\s*$", re.IGNORECASE
+)
 _COUNTED = re.compile(
     r"\b(share|tonne|unit|customer|employee|store|plant|metre|litre|barrel|mw|gw|mtpa|tpa|kg|km)s?\b"
 )
+
+
+# What a price or rate can be per, by its usual spellings.
+_TIMES = {
+    "hour": r"hours?|hrs?",
+    "day": r"days?",
+    "week": r"weeks?",
+    "month": r"months?",
+    "quarter": r"quarters?",
+    "year": r"years?|yrs?|annum",
+}
+_AMOUNTS = {
+    "share": r"(?:equity )?shares?",
+    "gram": r"grams?|gms?|g",
+    "kg": r"kilograms?|kilos?|kgs?",
+    "quintal": r"quintals?",
+    "tonne": r"(?:metric )?(?:tonnes?|tons?)|mt",
+    "ounce": r"(?:troy )?ounces?|oz",
+    "carat": r"carats?",
+    "litre": r"lit(?:re|er)s?|ltrs?|l",
+    "barrel": r"barrels?|bbls?",
+    "metre": r"met(?:re|er)s?",
+    "km": r"kilomet(?:re|er)s?|kms?",
+    "sq ft": r"(?:sq\.? ?|square )(?:ft|feet|foot)",
+    "sq m": r"(?:sq\.? ?|square )(?:m|met(?:re|er)s?)",
+    "acre": r"acres?",
+    "kwh": r"kwh|kilowatt[- ]hours?",
+    "mwh": r"mwh|megawatt[- ]hours?",
+    "mw": r"mw|megawatts?",
+    "mmbtu": r"mmbtu",
+}
+_MEASURES = _TIMES | _AMOUNTS
+_MEASURE = rf"(?:{'|'.join(_MEASURES.values())})\b"
+_COUNT = r"(?:\d[\d,]*\s?)?"  # "per 10 grams"
+# "₹48 a litre", but not "₹500 crore a year ago".
+_A_MEASURE = (
+    rf"\ban?\s+(?={_COUNT}{_MEASURE}(?!\s+(?:ago|earlier|before|back|later|prior|previously)\b))"
+)
+_PER_RE = re.compile(
+    rf"\bper[ -](?!(?:the|its|our|this)\b)|/ ?(?=[a-z]|{_COUNT}{_MEASURE})|{_A_MEASURE}"
+)
+# What follows a number, up to the next one that is not part of its unit ("per 10 grams").
+_BESIDE_RE = re.compile(
+    rf"(?:\D|(?<=per )\d[\d,]*|(?<=/)\d[\d,]*(?=\s?{_MEASURE}))*", re.IGNORECASE
+)
+
+
+def _measure(text: str) -> str:
+    """What a rate is per, in one spelling: "gms of yarn" is "gram", "stores" is "store"."""
+    for name, pattern in _MEASURES.items():
+        if match := re.match(rf"({_COUNT})(?:{pattern})\b", text):
+            return f"{match.group(1).strip()} {name}".strip()
+    return re.sub(r"(?<=[a-z]{2}[^\Ws])s$", "", text.strip(" .,;:()"))
+
+
+def _per(kind: str) -> tuple[str, list[str]]:
+    """("inr", ["bed", "day"]) for "inr per bed per day"."""
+    top, *rest = re.split(r"(?:^| )per ", kind)
+    return top, rest
+
+
+def is_rate(quantity: Quantity) -> bool:
+    return bool(_per(quantity.kind)[1])
+
+
+def units_agree(a: Quantity, b: Quantity) -> bool:
+    """Whether two units can be the same one, perhaps with a part left out.
+
+    "₹7,350" can be "₹7,350 per gram", and "per bed" can be "per bed per day". Two different
+    measures of amount ("gram", "kg") or of time ("day", "month") cannot. Other words are
+    not compared, because one thing has many names ("store", "outlet").
+    """
+    (top_a, per_a), (top_b, per_b) = _per(a.kind), _per(b.kind)
+    if top_a and top_b and top_a != top_b:
+        return False
+    for measures in (_TIMES, _AMOUNTS):
+        named = [{p for p in per if p.lstrip("0123456789, ") in measures} for per in (per_a, per_b)]
+        if all(named) and named[0].isdisjoint(named[1]):
+            return False
+    return True
 
 
 def _scale(text: str) -> float | None:
@@ -117,19 +200,24 @@ def _scale(text: str) -> float | None:
 
 def _classify(text: str) -> tuple[str, float] | None:
     """Kind and scale named in a piece of text, or None if it names no unit."""
-    t = " ".join(text.lower().split())
+    t = " ".join(text.lower().replace("/-", " ").split())
     if "bps" in t or "basis point" in t:
         return "pp", 0.01
     if "percentage point" in t or re.search(r"\b(pp|ppt|pts?)\b", t):
         return "pp", 1.0
     if "%" in t or re.search(r"\bper\s?cent", t):
         return "pct", 1.0
+    top, *rest = _PER_RE.split(t)
+    if rest:
+        top = top.strip(" -(")
+        per = [_measure(part.strip()) for part in rest]
+        kind, scale = _classify(top) or (top, 1.0)
+        if kind == "inr":
+            scale *= 1e7  # a rate is in plain rupees, not in crore
+        if not kind and per == ["share"]:
+            kind = "inr"
+        return " per ".join([kind, *per]).strip(), scale
     scale = _scale(t)
-    if re.search(r"(?:\bper|/)\s*(?:equity )?share\b", t):
-        foreign = next((name for pattern, name in _CURRENCIES if re.search(pattern, t)), "inr")
-        return f"{foreign} per share", 1.0
-    if re.search(r"\bper\b|/", t):
-        return t, 1.0
     for pattern, name in _CURRENCIES:
         if re.search(pattern, t):
             return name, scale or 1.0
@@ -151,15 +239,15 @@ def quantity(value: str, unit: str = "") -> Quantity:
     """The first figure in `value`, using the unit written beside it, else `unit`."""
     number = parse_numeric(value)
     match = _NUMBER_RE.search(value or "")
-    foreign = beside = ""
+    currency = beside = ""
     if match:
-        beside = re.split(r"\d", value[match.end() :], maxsplit=1)[0].rstrip("(")
+        beside = _BESIDE_RE.match(value[match.end() :]).group().rstrip("(")
         # "$45 million" is dollars although the unit after the number names no currency.
-        lead = _FOREIGN_BEFORE_RE.search(value[: match.start("num")])
-        foreign = lead.group(1) if lead else ""
+        lead = _CURRENCY_BEFORE_RE.search(value[: match.start("num")])
+        currency = lead.group(1) if lead else ""
     # "₹45,00,000" with no unit field is rupees; "₹ 45" with "₹ crore" is crore.
     for text in (beside, unit or ""):
-        found = _classify(text) and _classify(f"{foreign} {text}")
+        found = _classify(text) and _classify(f"{currency} {text}")
         if found:
             break
     else:
@@ -195,13 +283,21 @@ class Figure:
     has_unit: bool
 
 
+_PER_WORDS = (
+    rf"[\s-]?per[\s-](?!(?:the|its|our|this)\b){_COUNT}(?:{_MEASURE}|[a-z]+\b)"
+    rf"|/[a-z]+\b"
+    rf"|\s?/\s?{_COUNT}{_MEASURE}"
+    rf"|\s{_A_MEASURE}{_COUNT}{_MEASURE}"
+)
 _FIGURE_RE = re.compile(
     rf"(?:(?P<cur>\bus\$|[\u20b9$\u20ac\u00a3]|\b(?:rs\.?|inr|usd|eur|gbp))\s?|(?<![\w.]))"
-    rf"(?P<num>{NUMBER})"
+    rf"(?P<num>{NUMBER})(?:/-)?"
     r"(?P<unit>\s?%|[\s-]?(?:per\s?cent|bps|basis points?|percentage points?|pp|lakh crores?"
     r"|(?:lakhs?|crores?|cr|millions?|mn|billions?|bn)"
     r"(?: (?:(?:equity )?shares|tonnes|units|customers))?"
-    r"|days?|times|x|tonnes|shares|units|mw|gw|per (?:equity )?share)\b)?",
+    r"|days?|times|x|tonnes|shares|units|mw|gw|per (?:equity )?share)\b)?"
+    # Only after a currency or a unit: "12 per store" stays a plain count.
+    rf"(?P<per>(?(cur)|(?(unit)|(?!)))(?:{_PER_WORDS})+)?",
     re.IGNORECASE,
 )
 # The unit after "600-650 crore" or "₹600 to ₹650 crore" belongs to both numbers.
@@ -261,13 +357,15 @@ def figures_in(text: str) -> list[Figure]:
     out = []
     text = strip_dates_and_tags(text)
     for match in _FIGURE_RE.finditer(text):
-        currency, unit = match.group("cur") or "", match.group("unit") or ""
-        if not unit and (link := _RANGE_END_RE.match(text, match.end())):
+        currency = match.group("cur") or ""
+        unit, per = match.group("unit") or "", match.group("per") or ""
+        if not (unit or per) and (link := _RANGE_END_RE.match(text, match.end())):
             end = _FIGURE_RE.match(text, link.end())
-            unit = (end.group("unit") if end else "") or ""
+            if end:
+                unit, per = end.group("unit") or "", end.group("per") or ""
         unit_text = unit.strip(" -") if unit else currency
-        if _FOREIGN_BEFORE_RE.search(currency):
-            unit_text = f"{currency} {unit}"
+        if per or _FOREIGN_BEFORE_RE.search(currency):
+            unit_text = f"{currency} {unit}{per}"
         number = match.group("num").rstrip(",")
         out.append(
             Figure(

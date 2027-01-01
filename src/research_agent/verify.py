@@ -15,7 +15,15 @@ from .config import (
     WORD_TARGET,
 )
 from .entities import INDUSTRY
-from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
+from .figures import (
+    Figure,
+    Quantity,
+    figures_in,
+    is_rate,
+    quantity,
+    units_agree,
+    words_to_digits,
+)
 from .llm import LLMError, call_llm_json
 from .materiality import (
     COMMON_WORDS,
@@ -262,10 +270,10 @@ _CATEGORY_TERMS = {
 }
 
 
-def _per_share(q: Quantity) -> Quantity:
+def _in_rupees(q: Quantity) -> Quantity:
     if q.kind != "inr" or q.value is None:
         return q
-    return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
+    return Quantity("inr", q.value * 1e7, q.tolerance * 1e7)
 
 
 def states(figure: Figure, wanted: Quantity) -> bool:
@@ -274,14 +282,16 @@ def states(figure: Figure, wanted: Quantity) -> bool:
     A figure may be shown with fewer decimals than its source, but not more precisely.
     """
     q = figure.quantity
-    # "₹12.4" and "₹12.4 per share" are the same price or earnings figure.
-    if {q.kind, wanted.kind} == {"inr", "inr per share"}:
-        q, wanted = _per_share(q), _per_share(wanted)
+    # "₹12.4" and "₹12.4 per share" are the same figure, but rates are in plain rupees.
+    if is_rate(q) or is_rate(wanted):
+        q, wanted = _in_rupees(q), _in_rupees(wanted)
     if q.value is None or wanted.value is None:
         return False
-    if q.kind != wanted.kind and figure.has_unit and wanted.kind not in ("", "none"):
+    if figure.has_unit and wanted.kind not in ("", "none") and not units_agree(q, wanted):
         return False
-    slack = max(q.tolerance, 1e-9) if q.tolerance >= wanted.tolerance else 1e-9
+    rounding = 1e-9 * max(1.0, abs(wanted.value))
+    as_exact = q.tolerance >= wanted.tolerance * (1 - 1e-9)
+    slack = max(q.tolerance, rounding) if as_exact else rounding
     return abs(abs(q.value) - abs(wanted.value)) <= slack * 1.0001
 
 
@@ -396,11 +406,32 @@ def check_one_offs(brief: str, own_calcs: list[ExtractedFact]) -> list[str]:
     ]
 
 
-def known_quantities(fact: ExtractedFact) -> list[Quantity]:
-    """Every figure a fact supports: its value, and any other in its verified quote."""
+def _same_quote(a: ExtractedFact, b: ExtractedFact) -> bool:
+    words = [re.findall(r"\w+", f.quote.lower()) for f in (a, b)]
+    return a.source_id == b.source_id and words[0] == words[1]
+
+
+def known_quantities(fact: ExtractedFact, others: Iterable[ExtractedFact] = ()) -> list[Quantity]:
+    """Every figure a fact supports: its value, and any other in its verified quote.
+
+    A bare number in the value is in the fact's unit. So is the same number in the quote,
+    often a table row that `others` quote too; without this, "7,350" would support that
+    figure in any unit.
+    """
     found = [fact_quantity(fact)]
-    found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
-    found += [f.quantity for f in figures_in(words_to_digits(fact.quote))]
+    unit_known = set()
+    for f in (fact, *(o for o in others if _same_quote(fact, o))):
+        for figure in figures_in(words_to_digits(f.value)):
+            if f is fact:
+                bare = not figure.has_unit
+                found.append(quantity(figure.text, f.unit) if bare else figure.quantity)
+            if f.unit and not figure.has_unit:
+                unit_known.add(figure.quantity.value)
+    found += [
+        f.quantity
+        for f in figures_in(words_to_digits(fact.quote))
+        if f.has_unit or f.quantity.value not in unit_known
+    ]
     return [q for q in found if q.value is not None]
 
 
@@ -418,7 +449,7 @@ def check_figures(
     usable: dict[str, list[Quantity]] = {}
     by_source: dict[str, list[Quantity]] = {}
     for vf in facts:
-        known = known_quantities(vf.fact)
+        known = known_quantities(vf.fact, (other.fact for other in facts))
         by_source.setdefault(vf.fact.source_id, []).extend(known)
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)
