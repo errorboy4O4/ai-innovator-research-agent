@@ -40,3 +40,7 @@ The scores are not compared with those of earlier packs, because the packs and k
 The agent that runs this evaluation also ran the two earlier ones and has written some of the code under test (the check for part figures in the verifier). It did not write the pack or the key and gives no grades. It may ask the author to replace a trap only if the trap repeats one in an older pack, or if the key is unclear or wrong. Each replacement is recorded with its reason.
 
 **Replacements:** none. The first draft of the pack and key is used as the author wrote it. The author's tool log shows that it opened only its own folder, which held the second blind pack, its key without the notes on the software and the test plan, and a list of the traps used so far.
+
+## Added after the runs
+
+All 12 runs finished at the first attempt, in the planned order. The only change to the saved files is in `run.log`, where the path of a local folder was replaced by `<local folder>`. `src_tree.txt` in each folder holds the git hash of the `src/` folder that was run.

@@ -1,0 +1,4484 @@
+{
+  "ticker": "SHIKHARVAH",
+  "as_of": "07 Sep 2026",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "full",
+  "timestamp": "20270101_192230_860818",
+  "status": "completed",
+  "failed_stage": null,
+  "error": null,
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "The document is an official annual report extract for Shikharvahini Ropeways & Parks Ltd, discussing the same sites and financial figures.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official annual report extract for the target company",
+      "published": "2026-07-24",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "The document is the Q1 FY27 earnings conference call transcript for Shikharvahini Ropeways & Parks Ltd, featuring the Managing Director and CFO.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official earnings call transcript for the target company discussing financial results and operations.",
+      "published": "2026-08-13",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The document is the official Q1 FY27 results press release for Shikharvahini Ropeways & Parks Ltd, matching the target company exactly.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official company earnings release from investor relations",
+      "published": "2026-08-11",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document discusses Shikharvahini Ropeways & Parks Ltd and covers its credit ratings, financial indicators, and projects.",
+      "source_class": "third_party",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official credit rating report from Nirdhar Ratings for the target company.",
+      "published": "2026-08-27",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S5",
+      "entity_match": true,
+      "entity_note": "Discusses SHIKHARVAH (Shikharvahini Ropeways & Parks Ltd) and its specific operations like Kalindeshwari and Meghdhara.",
+      "source_class": "blog",
+      "reliability": "low",
+      "is_stale": false,
+      "usable": "limited",
+      "reason": "Retail investor forum post discussing credit rating withdrawal, requiring independent verification.",
+      "published": "2026-09-02",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S6",
+      "entity_match": true,
+      "entity_note": "The document is an official shareholding pattern filing for Shikharvahini Ropeways & Parks Ltd matching the target company.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange shareholding pattern filing for the target entity.",
+      "published": "2026-07-17",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S7",
+      "entity_match": true,
+      "entity_note": "The document is an official exchange filing by Shikharvahini Ropeways & Parks Ltd detailing material events regarding its Tarangdhar ropeway operations.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing detailing material operational disruption and financial impact for the target company",
+      "published": "2026-08-24",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S8",
+      "entity_match": true,
+      "entity_note": "The document discusses Shikharvahini Ropeways, specifically referencing its Dehradun base, Tarangdhar ropeway, and recent June quarter earnings matching the target company.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "limited",
+      "reason": "Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution",
+      "published": "2026-09-01",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S9",
+      "entity_match": true,
+      "entity_note": "The document discusses Shikharvahini Ropeways & Parks Ltd, matching the target ticker SHIKHARVAH and company name.",
+      "source_class": "third_party",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "limited",
+      "reason": "Does not give the full name Shikharvahini Ropeways & Parks Ltd, so used with caution",
+      "published": "2026-08-18",
+      "is_industry": false
+    }
+  ],
+  "facts_extracted": 205,
+  "facts_dropped": 3,
+  "facts": [
+    {
+      "fact": {
+        "fact_id": "S1_F1",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "470",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "FY26 revenue was ₹470 crore",
+        "quote": "FY26 revenue was ₹470 crore (FY25: ₹498 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F2",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "498",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "FY25 revenue was ₹498 crore",
+        "quote": "FY26 revenue was ₹470 crore (FY25: ₹498 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F3",
+        "source_id": "S1",
+        "metric": "customer_satisfaction_score",
+        "value": "4.6 out of 5",
+        "unit": "",
+        "period": "FY26",
+        "fact_type": "management_claim",
+        "statement": "Customer satisfaction scores reached a record 4.6 out of 5 in FY26",
+        "quote": "customer satisfaction scores reached a record 4.6 out of 5.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F4",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "160",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Kalindeshwari ropeway, Uttarakhand was ₹160 crore in FY26",
+        "quote": "Kalindeshwari ropeway, Uttarakhand | 100% | 160 | 84 | 31 March 2028",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kalindeshwari ropeway, Uttarakhand"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F5",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "84",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Kalindeshwari ropeway, Uttarakhand was ₹84 crore in FY26",
+        "quote": "Kalindeshwari ropeway, Uttarakhand | 100% | 160 | 84 | 31 March 2028",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kalindeshwari ropeway, Uttarakhand"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F6",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "142",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Padmagarh ropeway, Gujarat was ₹142 crore in FY26",
+        "quote": "Padmagarh ropeway, Gujarat | 51% | 142 | 74 | 31 March 2049",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh ropeway, Gujarat"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F7",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Padmagarh ropeway, Gujarat was ₹74 crore in FY26",
+        "quote": "Padmagarh ropeway, Gujarat | 51% | 142 | 74 | 31 March 2049",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh ropeway, Gujarat"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F8",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "47",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Tarangdhar ropeway, Himachal Pradesh was ₹47 crore in FY26",
+        "quote": "Tarangdhar ropeway, Himachal Pradesh | 100% | 47 | 16 | 31 March 2046",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar ropeway, Himachal Pradesh"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F9",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "16",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Tarangdhar ropeway, Himachal Pradesh was ₹16 crore in FY26",
+        "quote": "Tarangdhar ropeway, Himachal Pradesh | 100% | 47 | 16 | 31 March 2046",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar ropeway, Himachal Pradesh"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F10",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "121",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Meghdhara Hill Park, Maharashtra was ₹121 crore in FY26",
+        "quote": "Meghdhara Hill Park, Maharashtra | 100% | 121 | 47 | 31 March 2051",
+        "status": "current",
+        "flag": "none",
+        "entity": "Meghdhara Hill Park, Maharashtra"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F11",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "47",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA of Meghdhara Hill Park, Maharashtra was ₹47 crore in FY26",
+        "quote": "Meghdhara Hill Park, Maharashtra | 100% | 121 | 47 | 31 March 2051",
+        "status": "current",
+        "flag": "none",
+        "entity": "Meghdhara Hill Park, Maharashtra"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F12",
+        "source_id": "S1",
+        "metric": "ebitda",
+        "value": "(15)",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Corporate costs EBITDA was (15) ₹ crore in FY26",
+        "quote": "Corporate costs | | | (15) |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Corporate costs"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F13",
+        "source_id": "S1",
+        "metric": "total_ebitda",
+        "value": "206",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Total EBITDA was ₹206 crore in FY26",
+        "quote": "**Total** | | **470** | **206** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F14",
+        "source_id": "S1",
+        "metric": "revenue_ticket_sales",
+        "value": "120",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Kalindeshwari revenue included ticket sales of ₹120 crore",
+        "quote": "Kalindeshwari revenue included ticket sales of ₹120 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kalindeshwari ropeway, Uttarakhand"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F15",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "146",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹146 crore in Q1 FY26",
+        "quote": "Revenue | 146 | 88 | 121 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F16",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "88",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹88 crore in Q2 FY26",
+        "quote": "Revenue | 146 | 88 | 121 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F17",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "121",
+        "unit": "₹ crore",
+        "period": "Q3 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹121 crore in Q3 FY26",
+        "quote": "Revenue | 146 | 88 | 121 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F18",
+        "source_id": "S1",
+        "metric": "revenue",
+        "value": "115",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹115 crore in Q4 FY26",
+        "quote": "Revenue | 146 | 88 | 121 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F19",
+        "source_id": "S1",
+        "metric": "profit_after_tax",
+        "value": "34",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹34 crore in Q1 FY26",
+        "quote": "Profit after tax | 34 | 1 | 26 | 13 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F20",
+        "source_id": "S1",
+        "metric": "profit_after_tax",
+        "value": "1",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹1 crore in Q2 FY26",
+        "quote": "Profit after tax | 34 | 1 | 26 | 13 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F21",
+        "source_id": "S1",
+        "metric": "profit_after_tax",
+        "value": "26",
+        "unit": "₹ crore",
+        "period": "Q3 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹26 crore in Q3 FY26",
+        "quote": "Profit after tax | 34 | 1 | 26 | 13 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F22",
+        "source_id": "S1",
+        "metric": "profit_after_tax",
+        "value": "13",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹13 crore in Q4 FY26",
+        "quote": "Profit after tax | 34 | 1 | 26 | 13 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F23",
+        "source_id": "S1",
+        "metric": "effective_tax_rate",
+        "value": "16",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "The Group paid tax at an effective rate of 16% in FY26",
+        "quote": "The Group paid tax at an effective rate of 16% in FY26",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F24",
+        "source_id": "S1",
+        "metric": "income_tax",
+        "value": "14",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Income tax paid was ₹14 crore in FY26",
+        "quote": "The Group paid tax at an effective rate of 16% in FY26 (₹14 crore on profit before tax of ₹88 crore)",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F25",
+        "source_id": "S1",
+        "metric": "profit_before_tax",
+        "value": "88",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹88 crore in FY26",
+        "quote": "The Group paid tax at an effective rate of 16% in FY26 (₹14 crore on profit before tax of ₹88 crore)",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F26",
+        "source_id": "S1",
+        "metric": "normal_tax_rate",
+        "value": "25.17",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "The normal tax rate was 25.17% in FY26",
+        "quote": "At the normal rate of 25.17%, the tax for FY26 would have been about ₹22 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F27",
+        "source_id": "S1",
+        "metric": "normal_tax",
+        "value": "22",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "management_claim",
+        "statement": "The normal tax for FY26 would have been about ₹22 crore",
+        "quote": "At the normal rate of 25.17%, the tax for FY26 would have been about ₹22 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F28",
+        "source_id": "S1",
+        "metric": "permanent_employees",
+        "value": "1,284",
+        "unit": "",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "The Group had 1,284 permanent employees at 31 March 2026",
+        "quote": "The Group had 1,284 permanent employees at 31 March 2026 (1,251 a year earlier).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F29",
+        "source_id": "S1",
+        "metric": "permanent_employees",
+        "value": "1,251",
+        "unit": "",
+        "period": "as of 31 March 2025",
+        "fact_type": "reported_figure",
+        "statement": "The Group had 1,251 permanent employees at 31 March 2025",
+        "quote": "The Group had 1,284 permanent employees at 31 March 2026 (1,251 a year earlier).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F1",
+        "source_id": "S2",
+        "metric": "business_added",
+        "value": "1,260",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "Dhavalkot brings in ₹1,260 crore of business",
+        "quote": "Dhavalkot takes us to a fifth destination and brings in ₹1,260 crore of business.",
+        "status": "current",
+        "flag": "acquisition",
+        "entity": "Dhavalkot"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F2",
+        "source_id": "S2",
+        "metric": "average_concession_remaining_life",
+        "value": "17",
+        "unit": "years",
+        "period": "as of Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "On average, concessions have more than 17 years to run",
+        "quote": "On average, our concessions have more than 17 years to run.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F3",
+        "source_id": "S2",
+        "metric": "revenue",
+        "value": "193",
+        "unit": "₹ crore",
+        "period": "April to June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹193 crore in April to June 2024",
+        "quote": "In April to June 2024 we had revenue of ₹193 crore and EBITDA of ₹111 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F4",
+        "source_id": "S2",
+        "metric": "ebitda",
+        "value": "111",
+        "unit": "₹ crore",
+        "period": "April to June 2024",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹111 crore in April to June 2024",
+        "quote": "In April to June 2024 we had revenue of ₹193 crore and EBITDA of ₹111 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F5",
+        "source_id": "S2",
+        "metric": "visitors",
+        "value": "24.6",
+        "unit": "lakh",
+        "period": "April to June 2024",
+        "fact_type": "reported_figure",
+        "statement": "Visitors were 24.6 lakh in April to June 2024",
+        "quote": "Visitors were 24.6 lakh.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F6",
+        "source_id": "S2",
+        "metric": "tax_rate_guidance",
+        "value": "16",
+        "unit": "%",
+        "period": "FY27",
+        "fact_type": "management_claim",
+        "statement": "Tax rate is expected to be around 16 percent for the financial year",
+        "quote": "For this financial year, yes, around 16 percent.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F7",
+        "source_id": "S2",
+        "metric": "net_debt_to_ebitda",
+        "value": "1.7",
+        "unit": "x",
+        "period": "as of Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "Net debt is 1.7 times EBITDA",
+        "quote": "Net debt is 1.7 times EBITDA, which is comfortable.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F8",
+        "source_id": "S2",
+        "metric": "fare_increase",
+        "value": "14",
+        "unit": "%",
+        "period": "April 2021",
+        "fact_type": "reported_figure",
+        "statement": "Fares went up by 14 percent in April 2021",
+        "quote": "When fares went up by 14 percent in April 2021, visitor numbers over the following normal season were broadly unchanged.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F1",
+        "source_id": "S3",
+        "metric": "revenue_growth_yoy",
+        "value": "40",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "Revenue was up 40% YoY in Q1 FY27",
+        "quote": "- Revenue up 40% YoY to ₹204 crore, the best quarter in our history.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F2",
+        "source_id": "S3",
+        "metric": "revenue",
+        "value": "204",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹204 crore in Q1 FY27",
+        "quote": "- Revenue up 40% YoY to ₹204 crore, the best quarter in our history.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F3",
+        "source_id": "S3",
+        "metric": "ebitda_growth_yoy",
+        "value": "66",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "EBITDA was up 66% YoY in Q1 FY27",
+        "quote": "- EBITDA up 66% YoY to ₹118 crore; EBITDA margin expanded to 57.8% from 48.6%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F4",
+        "source_id": "S3",
+        "metric": "ebitda",
+        "value": "118",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹118 crore in Q1 FY27",
+        "quote": "- EBITDA up 66% YoY to ₹118 crore; EBITDA margin expanded to 57.8% from 48.6%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F5",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "57.8",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin expanded to 57.8% in Q1 FY27",
+        "quote": "- EBITDA up 66% YoY to ₹118 crore; EBITDA margin expanded to 57.8% from 48.6%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F6",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "48.6",
+        "unit": "%",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 48.6% in Q1 FY26",
+        "quote": "- EBITDA up 66% YoY to ₹118 crore; EBITDA margin expanded to 57.8% from 48.6%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F7",
+        "source_id": "S3",
+        "metric": "profit_after_tax_growth_yoy",
+        "value": "138",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "management_claim",
+        "statement": "Profit after tax was up 138% YoY in Q1 FY27",
+        "quote": "- Profit after tax up 138% YoY to ₹81 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F8",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "81",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹81 crore in Q1 FY27",
+        "quote": "- Profit after tax up 138% YoY to ₹81 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F9",
+        "source_id": "S3",
+        "metric": "acquisition_project_value",
+        "value": "1,260",
+        "unit": "₹ crore",
+        "period": "as of 11 August 2026",
+        "fact_type": "management_claim",
+        "statement": "Won the Dhavalkot ropeway project in Karnataka worth ₹1,260 crore",
+        "quote": "- Won the Dhavalkot ropeway project in Karnataka, worth ₹1,260 crore, or 2.7 times our FY26 revenue.",
+        "status": "current",
+        "flag": "acquisition",
+        "entity": "Dhavalkot ropeway project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F10",
+        "source_id": "S3",
+        "metric": "net_debt",
+        "value": "422",
+        "unit": "₹ crore",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹422 crore as of 30 June 2026",
+        "quote": "- Net debt of ₹422 crore, 1.7 times trailing twelve-month EBITDA.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F11",
+        "source_id": "S3",
+        "metric": "revenue_from_operations",
+        "value": "204",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹204 crore in Q1 FY27",
+        "quote": "Revenue from operations | 204 | 115 | 146 | 470",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F12",
+        "source_id": "S3",
+        "metric": "revenue_from_operations",
+        "value": "115",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹115 crore in Q4 FY26",
+        "quote": "Revenue from operations | 204 | 115 | 146 | 470",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F13",
+        "source_id": "S3",
+        "metric": "revenue_from_operations",
+        "value": "146",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹146 crore in Q1 FY26",
+        "quote": "Revenue from operations | 204 | 115 | 146 | 470",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F14",
+        "source_id": "S3",
+        "metric": "revenue_from_operations",
+        "value": "470",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹470 crore in FY26",
+        "quote": "Revenue from operations | 204 | 115 | 146 | 470",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F15",
+        "source_id": "S3",
+        "metric": "ebitda_before_other_income",
+        "value": "118",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹118 crore in Q1 FY27",
+        "quote": "EBITDA (before other income) | 118 | 44 | 71 | 206",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F16",
+        "source_id": "S3",
+        "metric": "ebitda_before_other_income",
+        "value": "44",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹44 crore in Q4 FY26",
+        "quote": "EBITDA (before other income) | 118 | 44 | 71 | 206",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F17",
+        "source_id": "S3",
+        "metric": "ebitda_before_other_income",
+        "value": "71",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹71 crore in Q1 FY26",
+        "quote": "EBITDA (before other income) | 118 | 44 | 71 | 206",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F18",
+        "source_id": "S3",
+        "metric": "ebitda_before_other_income",
+        "value": "206",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹206 crore in FY26",
+        "quote": "EBITDA (before other income) | 118 | 44 | 71 | 206",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F19",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "57.8%",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 57.8% in Q1 FY27",
+        "quote": "EBITDA margin | 57.8% | 38.3% | 48.6% | 43.8%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F20",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "38.3%",
+        "unit": "%",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 38.3% in Q4 FY26",
+        "quote": "EBITDA margin | 57.8% | 38.3% | 48.6% | 43.8%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F21",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "48.6%",
+        "unit": "%",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 48.6% in Q1 FY26",
+        "quote": "EBITDA margin | 57.8% | 38.3% | 48.6% | 43.8%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F22",
+        "source_id": "S3",
+        "metric": "ebitda_margin",
+        "value": "43.8%",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 43.8% in FY26",
+        "quote": "EBITDA margin | 57.8% | 38.3% | 48.6% | 43.8%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F23",
+        "source_id": "S3",
+        "metric": "depreciation_and_amortisation",
+        "value": "12",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹12 crore in Q1 FY27",
+        "quote": "Depreciation and amortisation | 12 | 20 | 20 | 80",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F24",
+        "source_id": "S3",
+        "metric": "depreciation_and_amortisation",
+        "value": "20",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹20 crore in Q4 FY26",
+        "quote": "Depreciation and amortisation | 12 | 20 | 20 | 80",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F25",
+        "source_id": "S3",
+        "metric": "depreciation_and_amortisation",
+        "value": "20",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹20 crore in Q1 FY26",
+        "quote": "Depreciation and amortisation | 12 | 20 | 20 | 80",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F26",
+        "source_id": "S3",
+        "metric": "depreciation_and_amortisation",
+        "value": "80",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation and amortisation was ₹80 crore in FY26",
+        "quote": "Depreciation and amortisation | 12 | 20 | 20 | 80",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F27",
+        "source_id": "S3",
+        "metric": "finance_cost",
+        "value": "12",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹12 crore in Q1 FY27",
+        "quote": "Finance cost | 12 | 12 | 13 | 50",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F28",
+        "source_id": "S3",
+        "metric": "finance_cost",
+        "value": "12",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹12 crore in Q4 FY26",
+        "quote": "Finance cost | 12 | 12 | 13 | 50",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F29",
+        "source_id": "S3",
+        "metric": "finance_cost",
+        "value": "13",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹13 crore in Q1 FY26",
+        "quote": "Finance cost | 12 | 12 | 13 | 50",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F30",
+        "source_id": "S3",
+        "metric": "finance_cost",
+        "value": "50",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹50 crore in FY26",
+        "quote": "Finance cost | 12 | 12 | 13 | 50",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F31",
+        "source_id": "S3",
+        "metric": "other_income",
+        "value": "3",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹3 crore in Q1 FY27",
+        "quote": "Other income | 3 | 3 | 3 | 12",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F32",
+        "source_id": "S3",
+        "metric": "other_income",
+        "value": "3",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹3 crore in Q4 FY26",
+        "quote": "Other income | 3 | 3 | 3 | 12",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F33",
+        "source_id": "S3",
+        "metric": "other_income",
+        "value": "3",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹3 crore in Q1 FY26",
+        "quote": "Other income | 3 | 3 | 3 | 12",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F34",
+        "source_id": "S3",
+        "metric": "other_income",
+        "value": "12",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹12 crore in FY26",
+        "quote": "Other income | 3 | 3 | 3 | 12",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F35",
+        "source_id": "S3",
+        "metric": "profit_before_tax",
+        "value": "97",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹97 crore in Q1 FY27",
+        "quote": "Profit before tax | 97 | 15 | 41 | 88",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F36",
+        "source_id": "S3",
+        "metric": "profit_before_tax",
+        "value": "15",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹15 crore in Q4 FY26",
+        "quote": "Profit before tax | 97 | 15 | 41 | 88",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F37",
+        "source_id": "S3",
+        "metric": "profit_before_tax",
+        "value": "41",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹41 crore in Q1 FY26",
+        "quote": "Profit before tax | 97 | 15 | 41 | 88",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F38",
+        "source_id": "S3",
+        "metric": "profit_before_tax",
+        "value": "88",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹88 crore in FY26",
+        "quote": "Profit before tax | 97 | 15 | 41 | 88",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F39",
+        "source_id": "S3",
+        "metric": "tax",
+        "value": "16",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹16 crore in Q1 FY27",
+        "quote": "Tax | 16 | 2 | 7 | 14",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F40",
+        "source_id": "S3",
+        "metric": "tax",
+        "value": "2",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹2 crore in Q4 FY26",
+        "quote": "Tax | 16 | 2 | 7 | 14",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F41",
+        "source_id": "S3",
+        "metric": "tax",
+        "value": "7",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹7 crore in Q1 FY26",
+        "quote": "Tax | 16 | 2 | 7 | 14",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F42",
+        "source_id": "S3",
+        "metric": "tax",
+        "value": "14",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹14 crore in FY26",
+        "quote": "Tax | 16 | 2 | 7 | 14",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F43",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "81",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹81 crore in Q1 FY27",
+        "quote": "Profit after tax | 81 | 13 | 34 | 74",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F44",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "13",
+        "unit": "₹ crore",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹13 crore in Q4 FY26",
+        "quote": "Profit after tax | 81 | 13 | 34 | 74",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F45",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "34",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹34 crore in Q1 FY26",
+        "quote": "Profit after tax | 81 | 13 | 34 | 74",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F46",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹74 crore in FY26",
+        "quote": "Profit after tax | 81 | 13 | 34 | 74",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F47",
+        "source_id": "S3",
+        "metric": "eps",
+        "value": "6.20",
+        "unit": "₹",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹6.20 in Q1 FY27",
+        "quote": "EPS (₹, see note 3) | 6.20 | 1.00 | 2.10 | 5.30",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F48",
+        "source_id": "S3",
+        "metric": "eps",
+        "value": "1.00",
+        "unit": "₹",
+        "period": "Q4 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹1.00 in Q4 FY26",
+        "quote": "EPS (₹, see note 3) | 6.20 | 1.00 | 2.10 | 5.30",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F49",
+        "source_id": "S3",
+        "metric": "eps",
+        "value": "2.10",
+        "unit": "₹",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹2.10 in Q1 FY26",
+        "quote": "EPS (₹, see note 3) | 6.20 | 1.00 | 2.10 | 5.30",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F50",
+        "source_id": "S3",
+        "metric": "eps",
+        "value": "5.30",
+        "unit": "₹",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹5.30 in FY26",
+        "quote": "EPS (₹, see note 3) | 6.20 | 1.00 | 2.10 | 5.30",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F51",
+        "source_id": "S3",
+        "metric": "visitors_all_sites",
+        "value": "24.9",
+        "unit": "lakh",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Visitors across all sites were 24.9 lakh in Q1 FY27",
+        "quote": "Visitors, all sites (lakh) | 24.9 | 18.1",
+        "status": "current",
+        "flag": "none",
+        "entity": "All sites"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F52",
+        "source_id": "S3",
+        "metric": "visitors_all_sites",
+        "value": "18.1",
+        "unit": "lakh",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Visitors across all sites were 18.1 lakh in Q1 FY26",
+        "quote": "Visitors, all sites (lakh) | 24.9 | 18.1",
+        "status": "current",
+        "flag": "none",
+        "entity": "All sites"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F53",
+        "source_id": "S3",
+        "metric": "revenue",
+        "value": "87",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Kalindeshwari ropeway was ₹87 crore in Q1 FY27",
+        "quote": "Revenue, Kalindeshwari (₹ crore) | 87 | 40",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kalindeshwari ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F54",
+        "source_id": "S3",
+        "metric": "revenue",
+        "value": "40",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Kalindeshwari ropeway was ₹40 crore in Q1 FY26",
+        "quote": "Revenue, Kalindeshwari (₹ crore) | 87 | 40",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kalindeshwari ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F55",
+        "source_id": "S3",
+        "metric": "revenue",
+        "value": "117",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of all other sites was ₹117 crore in Q1 FY27",
+        "quote": "Revenue, all other sites (₹ crore) | 117 | 106",
+        "status": "current",
+        "flag": "none",
+        "entity": "All other sites"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F56",
+        "source_id": "S3",
+        "metric": "revenue",
+        "value": "106",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of all other sites was ₹106 crore in Q1 FY26",
+        "quote": "Revenue, all other sites (₹ crore) | 117 | 106",
+        "status": "current",
+        "flag": "none",
+        "entity": "All other sites"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F57",
+        "source_id": "S3",
+        "metric": "closure_duration",
+        "value": "41",
+        "unit": "days",
+        "period": "18 April to 28 May 2025",
+        "fact_type": "reported_figure",
+        "statement": "The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025",
+        "quote": "The Kalindeshwari ropeway was closed for 41 days, from 18 April to 28 May 2025, while its main rope was replaced.",
+        "status": "current",
+        "flag": "one_off_item",
+        "entity": "Kalindeshwari ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F58",
+        "source_id": "S3",
+        "metric": "estimated_useful_life",
+        "value": "25",
+        "unit": "years",
+        "period": "from 1 April 2026 onwards",
+        "fact_type": "management_claim",
+        "statement": "Estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara was revised to 25 years from 1 April 2026",
+        "quote": "From 1 April 2026 the Company has revised the estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara from 15 years to 25 years, after a technical review.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh, Tarangdhar and Meghdhara"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F59",
+        "source_id": "S3",
+        "metric": "estimated_useful_life_previous",
+        "value": "15",
+        "unit": "years",
+        "period": "before 1 April 2026",
+        "fact_type": "reported_figure",
+        "statement": "Estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara was previously 15 years",
+        "quote": "From 1 April 2026 the Company has revised the estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara from 15 years to 25 years, after a technical review.",
+        "status": "superseded",
+        "flag": "none",
+        "entity": "Padmagarh, Tarangdhar and Meghdhara"
+      },
+      "preferred": false,
+      "superseded_by": "S3_F58",
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F60",
+        "source_id": "S3",
+        "metric": "depreciation_impact",
+        "value": "9",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation for the quarter is lower by ₹9 crore as a result of useful life revision",
+        "quote": "Depreciation for the quarter is lower by ₹9 crore as a result. Earlier periods have not been restated.",
+        "status": "current",
+        "flag": "one_off_item",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F61",
+        "source_id": "S3",
+        "metric": "subsidiary_holding",
+        "value": "51",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Padmagarh Ropeway Ltd is a 51% subsidiary",
+        "quote": "Padmagarh Ropeway Ltd is a 51% subsidiary; the state tourism corporation holds the other 49%.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh Ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F62",
+        "source_id": "S3",
+        "metric": "subsidiary_holding",
+        "value": "49",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "The state tourism corporation holds a 49% stake in Padmagarh Ropeway Ltd",
+        "quote": "Padmagarh Ropeway Ltd is a 51% subsidiary; the state tourism corporation holds the other 49%.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh Ropeway"
+      },
+      "preferred": false,
+      "superseded_by": "S3_F61",
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F63",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "38",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Padmagarh Ropeway Ltd earned a profit after tax of ₹38 crore in Q1 FY27",
+        "quote": "It earned a profit after tax of ₹38 crore in Q1 FY27 (Q1 FY26: ₹27 crore)",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh Ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F64",
+        "source_id": "S3",
+        "metric": "profit_after_tax",
+        "value": "27",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Padmagarh Ropeway Ltd earned a profit after tax of ₹27 crore in Q1 FY26",
+        "quote": "It earned a profit after tax of ₹38 crore in Q1 FY27 (Q1 FY26: ₹27 crore)",
+        "status": "current",
+        "flag": "none",
+        "entity": "Padmagarh Ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F65",
+        "source_id": "S3",
+        "metric": "non_controlling_share_of_pat",
+        "value": "19",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "₹19 crore of profit after tax belongs to the non-controlling shareholder in Q1 FY27",
+        "quote": "and ₹19 crore of this (Q1 FY26: ₹13 crore) belongs to the non-controlling shareholder.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F66",
+        "source_id": "S3",
+        "metric": "non_controlling_share_of_pat",
+        "value": "13",
+        "unit": "₹ crore",
+        "period": "Q1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "₹13 crore of profit after tax belongs to the non-controlling shareholder in Q1 FY26",
+        "quote": "and ₹19 crore of this (Q1 FY26: ₹13 crore) belongs to the non-controlling shareholder.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F67",
+        "source_id": "S3",
+        "metric": "equity_shares_for_eps",
+        "value": "10,00,00,000",
+        "unit": "shares",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS is calculated on 10,00,00,000 equity shares",
+        "quote": "EPS is calculated on the profit attributable to owners of the Company and on 10,00,00,000 equity shares.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F68",
+        "source_id": "S3",
+        "metric": "borrowings",
+        "value": "496",
+        "unit": "₹ crore",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Borrowings were ₹496 crore as of 30 June 2026",
+        "quote": "Borrowings were ₹496 crore and cash and bank balances were ₹74 crore at 30 June 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F69",
+        "source_id": "S3",
+        "metric": "cash_and_bank_balances",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Cash and bank balances were ₹74 crore as of 30 June 2026",
+        "quote": "Borrowings were ₹496 crore and cash and bank balances were ₹74 crore at 30 June 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F70",
+        "source_id": "S3",
+        "metric": "debentures_redeemed",
+        "value": "80",
+        "unit": "₹ crore",
+        "period": "30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Series A debentures of ₹80 crore were redeemed on 30 June 2026",
+        "quote": "Series A debentures of ₹80 crore were redeemed on their due date, 30 June 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F71",
+        "source_id": "S3",
+        "metric": "adult_return_fare",
+        "value": "460",
+        "unit": "₹",
+        "period": "effective 1 July 2026",
+        "fact_type": "management_claim",
+        "statement": "Adult return fare at Kalindeshwari was approved to increase to ₹460 from 1 July 2026",
+        "quote": "On 26 June 2026 the State Ropeway Tariff Committee approved an increase in the adult return fare at Kalindeshwari from ₹400 to ₹460, with effect from 1 July 2026.",
+        "status": "current",
+        "flag": "regulatory_action",
+        "entity": "Kalindeshwari ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F72",
+        "source_id": "S3",
+        "metric": "adult_return_fare",
+        "value": "400",
+        "unit": "₹",
+        "period": "before 1 July 2026",
+        "fact_type": "reported_figure",
+        "statement": "Adult return fare at Kalindeshwari was ₹400 prior to 1 July 2026",
+        "quote": "On 26 June 2026 the State Ropeway Tariff Committee approved an increase in the adult return fare at Kalindeshwari from ₹400 to ₹460, with effect from 1 July 2026.",
+        "status": "superseded",
+        "flag": "regulatory_action",
+        "entity": "Kalindeshwari ropeway"
+      },
+      "preferred": false,
+      "superseded_by": "S3_F71",
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F73",
+        "source_id": "S3",
+        "metric": "concession_agreement_date",
+        "value": "3 July 2026",
+        "unit": "",
+        "period": "3 July 2026",
+        "fact_type": "reported_figure",
+        "statement": "The Dhavalkot concession agreement was signed on 3 July 2026",
+        "quote": "The Dhavalkot concession agreement was signed on 3 July 2026.",
+        "status": "current",
+        "flag": "acquisition",
+        "entity": "Dhavalkot ropeway project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F74",
+        "source_id": "S3",
+        "metric": "construction_start_expected",
+        "value": "January 2027",
+        "unit": "",
+        "period": "January 2027",
+        "fact_type": "management_claim",
+        "statement": "Construction of Dhavalkot project is expected to begin in January 2027",
+        "quote": "Construction is expected to begin in January 2027.",
+        "status": "current",
+        "flag": "acquisition",
+        "entity": "Dhavalkot ropeway project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F1",
+        "source_id": "S4",
+        "metric": "non_convertible_debentures_amount",
+        "value": "80",
+        "unit": "₹ crore",
+        "period": "as of rating action",
+        "fact_type": "reported_figure",
+        "statement": "Non-convertible debentures, Series A amount was 80 crore",
+        "quote": "Non-convertible debentures, Series A | 80 | – | Withdrawn",
+        "status": "current",
+        "flag": "none",
+        "entity": "Non-convertible debentures, Series A"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F2",
+        "source_id": "S4",
+        "metric": "non_convertible_debentures_amount",
+        "value": "240",
+        "unit": "₹ crore",
+        "period": "as of rating action",
+        "fact_type": "reported_figure",
+        "statement": "Non-convertible debentures, Series B amount was 240 crore",
+        "quote": "Non-convertible debentures, Series B | 240 | NRL A / Stable | Reaffirmed",
+        "status": "current",
+        "flag": "none",
+        "entity": "Non-convertible debentures, Series B"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F3",
+        "source_id": "S4",
+        "metric": "bank_facilities_amount",
+        "value": "306",
+        "unit": "₹ crore",
+        "period": "as of rating action",
+        "fact_type": "reported_figure",
+        "statement": "Bank facilities amount was 306 crore",
+        "quote": "Bank facilities | 306 | NRL A / Stable | Reaffirmed",
+        "status": "current",
+        "flag": "none",
+        "entity": "Bank facilities"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F4",
+        "source_id": "S4",
+        "metric": "operating_record",
+        "value": "28-year",
+        "unit": "years",
+        "period": "current",
+        "fact_type": "third_party_report",
+        "statement": "The company has a 28-year operating record",
+        "quote": "The ratings reflect the company's 28-year operating record, high margins and the limited competition at each site.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F5",
+        "source_id": "S4",
+        "metric": "ropeway_closure_date",
+        "value": "23 August 2026",
+        "unit": "",
+        "period": "23 August 2026",
+        "fact_type": "third_party_report",
+        "statement": "The Tarangdhar ropeway has been closed since 23 August 2026",
+        "quote": "The closure of the Tarangdhar ropeway since 23 August 2026 does not change our view of the long-term credit profile.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F6",
+        "source_id": "S4",
+        "metric": "redemption_date",
+        "value": "30 June 2026",
+        "unit": "",
+        "period": "30 June 2026",
+        "fact_type": "third_party_report",
+        "statement": "Series A debentures were redeemed in full on 30 June 2026",
+        "quote": "after we received confirmation from the debenture trustee that the debentures had been redeemed in full on 30 June 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Series A debentures"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F7",
+        "source_id": "S4",
+        "metric": "project_cost",
+        "value": "310",
+        "unit": "₹ crore",
+        "period": "Dhavalkot project",
+        "fact_type": "management_claim",
+        "statement": "The company will build the Dhavalkot ropeway at a cost of ₹310 crore",
+        "quote": "The company will build the ropeway at a cost of ₹310 crore, about 70% of it from new debt, and then collect fares for 30 years from the planned opening in April 2029.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F8",
+        "source_id": "S4",
+        "metric": "debt_financing_percentage",
+        "value": "70",
+        "unit": "%",
+        "period": "Dhavalkot project",
+        "fact_type": "management_claim",
+        "statement": "About 70% of the Dhavalkot project cost will be from new debt",
+        "quote": "The company will build the ropeway at a cost of ₹310 crore, about 70% of it from new debt, and then collect fares for 30 years from the planned opening in April 2029.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F9",
+        "source_id": "S4",
+        "metric": "fare_collection_duration",
+        "value": "30",
+        "unit": "years",
+        "period": "Dhavalkot project",
+        "fact_type": "management_claim",
+        "statement": "Fare collection for the Dhavalkot project will last for 30 years",
+        "quote": "The company will build the ropeway at a cost of ₹310 crore, about 70% of it from new debt, and then collect fares for 30 years from the planned opening in April 2029.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F10",
+        "source_id": "S4",
+        "metric": "planned_opening",
+        "value": "April 2029",
+        "unit": "",
+        "period": "April 2029",
+        "fact_type": "management_claim",
+        "statement": "The planned opening of the Dhavalkot project is in April 2029",
+        "quote": "The company will build the ropeway at a cost of ₹310 crore, about 70% of it from new debt, and then collect fares for 30 years from the planned opening in April 2029.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F11",
+        "source_id": "S4",
+        "metric": "estimated_fare_revenue",
+        "value": "1,260",
+        "unit": "₹ crore",
+        "period": "30 years",
+        "fact_type": "management_claim",
+        "statement": "Estimated total fare revenue over 30 years for the Dhavalkot project is ₹1,260 crore",
+        "quote": "The project value of ₹1,260 crore is the company's estimate of total fare revenue over those 30 years.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F12",
+        "source_id": "S4",
+        "metric": "due_date",
+        "value": "15 December 2026",
+        "unit": "",
+        "period": "15 December 2026",
+        "fact_type": "reported_figure",
+        "statement": "Series B debentures fall due in a single instalment on 15 December 2026",
+        "quote": "The Series B debentures fall due in a single instalment on 15 December 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Series B debentures"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F13",
+        "source_id": "S4",
+        "metric": "cash_and_bank_balance",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "The company had cash of ₹74 crore at 30 June 2026",
+        "quote": "At 30 June 2026 the company had cash of ₹74 crore and undrawn bank limits of ₹50 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F14",
+        "source_id": "S4",
+        "metric": "undrawn_bank_limits",
+        "value": "50",
+        "unit": "₹ crore",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "The company had undrawn bank limits of ₹50 crore at 30 June 2026",
+        "quote": "At 30 June 2026 the company had cash of ₹74 crore and undrawn bank limits of ₹50 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F15",
+        "source_id": "S4",
+        "metric": "sanction_letter_status",
+        "value": "no sanction letter received",
+        "unit": "",
+        "period": "as of the date of this report",
+        "fact_type": "management_claim",
+        "statement": "No sanction letter had been received as of the date of this report for a new term loan",
+        "quote": "The company is discussing a new term loan with two banks; no sanction letter had been received as of the date of this report.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F16",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "498",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was 498 crore in FY25",
+        "quote": "Revenue from operations | 498 | 470 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F17",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "470",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was 470 crore in FY26",
+        "quote": "Revenue from operations | 498 | 470 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F18",
+        "source_id": "S4",
+        "metric": "ebitda",
+        "value": "231",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was 231 crore in FY25",
+        "quote": "EBITDA | 231 | 206 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F19",
+        "source_id": "S4",
+        "metric": "ebitda",
+        "value": "206",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was 206 crore in FY26",
+        "quote": "EBITDA | 231 | 206 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F20",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "90",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was 90 crore in FY25",
+        "quote": "Profit after tax | 90 | 74 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F21",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was 74 crore in FY26",
+        "quote": "Profit after tax | 90 | 74 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F1",
+        "source_id": "S5",
+        "metric": "share_sale_price",
+        "value": "271",
+        "unit": "₹",
+        "period": "1 September 2026",
+        "fact_type": "promotional_claim",
+        "statement": "pahadi_trader88 states they sold everything at ₹271 yesterday",
+        "quote": "I sold everything at ₹271 yesterday.",
+        "status": "current",
+        "flag": "none",
+        "entity": "pahadi_trader88"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F2",
+        "source_id": "S5",
+        "metric": "target_price_claim",
+        "value": "100",
+        "unit": "₹",
+        "period": "Diwali",
+        "fact_type": "promotional_claim",
+        "statement": "pahadi_trader88 claims the stock will be ₹100 by Diwali",
+        "quote": "This will be ₹100 by Diwali.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F1",
+        "source_id": "S6",
+        "metric": "shareholders_count",
+        "value": "5",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of holders in Promoters & promoter group was 5",
+        "quote": "Promoters & promoter group | 5 | 5,60,00,000 | 56.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F2",
+        "source_id": "S6",
+        "metric": "number_of_shares",
+        "value": "5,60,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by Promoters & promoter group was 5,60,00,000",
+        "quote": "Promoters & promoter group | 5 | 5,60,00,000 | 56.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F3",
+        "source_id": "S6",
+        "metric": "shareholding_percentage",
+        "value": "56.0%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Percentage of total shares held by Promoters & promoter group was 56.0%",
+        "quote": "Promoters & promoter group | 5 | 5,60,00,000 | 56.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F4",
+        "source_id": "S6",
+        "metric": "shareholders_count",
+        "value": "1",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of holders in Alternative investment funds (Sarvottar Growth Fund II) was 1",
+        "quote": "Alternative investment funds (Sarvottar Growth Fund II) | 1 | 1,84,00,000 | 18.4%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Alternative investment funds (Sarvottar Growth Fund II)"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F5",
+        "source_id": "S6",
+        "metric": "number_of_shares",
+        "value": "1,84,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by Alternative investment funds (Sarvottar Growth Fund II) was 1,84,00,000",
+        "quote": "Alternative investment funds (Sarvottar Growth Fund II) | 1 | 1,84,00,000 | 18.4%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Alternative investment funds (Sarvottar Growth Fund II)"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F6",
+        "source_id": "S6",
+        "metric": "shareholding_percentage",
+        "value": "18.4%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Percentage of total shares held by Alternative investment funds (Sarvottar Growth Fund II) was 18.4%",
+        "quote": "Alternative investment funds (Sarvottar Growth Fund II) | 1 | 1,84,00,000 | 18.4%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Alternative investment funds (Sarvottar Growth Fund II)"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F7",
+        "source_id": "S6",
+        "metric": "shareholders_count",
+        "value": "14",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of holders in Mutual funds and insurance companies was 14",
+        "quote": "Mutual funds and insurance companies | 14 | 91,00,000 | 9.1%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Mutual funds and insurance companies"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F8",
+        "source_id": "S6",
+        "metric": "number_of_shares",
+        "value": "91,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by Mutual funds and insurance companies was 91,00,000",
+        "quote": "Mutual funds and insurance companies | 14 | 91,00,000 | 9.1%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Mutual funds and insurance companies"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F9",
+        "source_id": "S6",
+        "metric": "shareholding_percentage",
+        "value": "9.1%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Percentage of total shares held by Mutual funds and insurance companies was 9.1%",
+        "quote": "Mutual funds and insurance companies | 14 | 91,00,000 | 9.1%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Mutual funds and insurance companies"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F10",
+        "source_id": "S6",
+        "metric": "shareholders_count",
+        "value": "19",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of holders in Foreign portfolio investors was 19",
+        "quote": "Foreign portfolio investors | 19 | 43,00,000 | 4.3%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Foreign portfolio investors"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F11",
+        "source_id": "S6",
+        "metric": "number_of_shares",
+        "value": "43,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by Foreign portfolio investors was 43,00,000",
+        "quote": "Foreign portfolio investors | 19 | 43,00,000 | 4.3%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Foreign portfolio investors"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F12",
+        "source_id": "S6",
+        "metric": "shareholding_percentage",
+        "value": "4.3%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Percentage of total shares held by Foreign portfolio investors was 4.3%",
+        "quote": "Foreign portfolio investors | 19 | 43,00,000 | 4.3%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Foreign portfolio investors"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F13",
+        "source_id": "S6",
+        "metric": "shareholders_count",
+        "value": "61,472",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of holders in Individuals and others was 61,472",
+        "quote": "Individuals and others | 61,472 | 1,22,00,000 | 12.2%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Individuals and others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F14",
+        "source_id": "S6",
+        "metric": "number_of_shares",
+        "value": "1,22,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of shares held by Individuals and others was 1,22,00,000",
+        "quote": "Individuals and others | 61,472 | 1,22,00,000 | 12.2%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Individuals and others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F15",
+        "source_id": "S6",
+        "metric": "shareholding_percentage",
+        "value": "12.2%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Percentage of total shares held by Individuals and others was 12.2%",
+        "quote": "Individuals and others | 61,472 | 1,22,00,000 | 12.2%",
+        "status": "current",
+        "flag": "none",
+        "entity": "Individuals and others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F16",
+        "source_id": "S6",
+        "metric": "total_shareholders_count",
+        "value": "61,511",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Total number of holders was 61,511",
+        "quote": "**Total** | **61,511** | **10,00,00,000** | **100.0%**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F17",
+        "source_id": "S6",
+        "metric": "total_number_of_shares",
+        "value": "10,00,00,000",
+        "unit": "shares",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Total number of shares was 10,00,00,000",
+        "quote": "**Total** | **61,511** | **10,00,00,000** | **100.0%**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F18",
+        "source_id": "S6",
+        "metric": "total_shareholding_percentage",
+        "value": "100.0%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Total shareholding percentage was 100.0%",
+        "quote": "**Total** | **61,511** | **10,00,00,000** | **100.0%**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F19",
+        "source_id": "S6",
+        "metric": "promoter_shares_pledged_or_encumbered",
+        "value": "Nil",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoter shares pledged or otherwise encumbered was Nil",
+        "quote": "Promoter shares pledged or otherwise encumbered | Nil",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F20",
+        "source_id": "S6",
+        "metric": "outstanding_warrants_or_convertible_securities",
+        "value": "Nil",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Outstanding warrants or convertible securities was Nil",
+        "quote": "Outstanding warrants or convertible securities | Nil",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F21",
+        "source_id": "S6",
+        "metric": "shares_held_in_dematerialised_form",
+        "value": "100.0%",
+        "unit": "%",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Shares held in dematerialised form was 100.0%",
+        "quote": "Shares held in dematerialised form | 100.0%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F22",
+        "source_id": "S6",
+        "metric": "equity_shares_listing_date",
+        "value": "24 March 2026",
+        "unit": "",
+        "period": "FY2026",
+        "fact_type": "reported_figure",
+        "statement": "The equity shares were listed on 24 March 2026",
+        "quote": "The equity shares were listed on 24 March 2026 after an initial public offer that consisted only of an offer for sale by existing shareholders.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F23",
+        "source_id": "S6",
+        "metric": "ipo_structure",
+        "value": "offer for sale only",
+        "unit": "",
+        "period": "FY2026",
+        "fact_type": "reported_figure",
+        "statement": "Initial public offer consisted only of an offer for sale by existing shareholders",
+        "quote": "initial public offer that consisted only of an offer for sale by existing shareholders.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F25",
+        "source_id": "S6",
+        "metric": "shares_allotment_date",
+        "value": "20 March 2026",
+        "unit": "",
+        "period": "FY2026",
+        "fact_type": "reported_figure",
+        "statement": "Shares were allotted to investors on 20 March 2026",
+        "quote": "Shares were allotted to investors on 20 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F26",
+        "source_id": "S6",
+        "metric": "locked_in_shares",
+        "value": "5,60,00,000",
+        "unit": "shares",
+        "period": "up to 20 September 2027",
+        "fact_type": "reported_figure",
+        "statement": "Shares under lock-in for Promoters & promoter group was 5,60,00,000 up to 20 September 2027",
+        "quote": "Promoters & promoter group | 5,60,00,000 | 20 September 2027",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F27",
+        "source_id": "S6",
+        "metric": "locked_in_shares",
+        "value": "1,84,00,000",
+        "unit": "shares",
+        "period": "up to 20 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Shares under lock-in for Sarvottar Growth Fund II was 1,84,00,000 up to 20 September 2026",
+        "quote": "Sarvottar Growth Fund II | 1,84,00,000 | 20 September 2026",
+        "status": "current",
+        "flag": "none",
+        "entity": "Sarvottar Growth Fund II"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F28",
+        "source_id": "S6",
+        "metric": "investment_year",
+        "value": "2019",
+        "unit": "",
+        "period": "2019",
+        "fact_type": "reported_figure",
+        "statement": "Sarvottar Growth Fund II invested in the Company in 2019",
+        "quote": "Sarvottar Growth Fund II invested in the Company in 2019.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Sarvottar Growth Fund II"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F29",
+        "source_id": "S6",
+        "metric": "fund_term_end_date",
+        "value": "31 March 2027",
+        "unit": "",
+        "period": "FY2027",
+        "fact_type": "reported_figure",
+        "statement": "Sarvottar Growth Fund II fund term ends on 31 March 2027",
+        "quote": "It is a closed-ended fund registered with SEBI, and its term ends on 31 March 2027.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Sarvottar Growth Fund II"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F30",
+        "source_id": "S6",
+        "metric": "voting_rights",
+        "value": "equal",
+        "unit": "",
+        "period": "as of 30 June 2026",
+        "fact_type": "reported_figure",
+        "statement": "All shares carry equal voting rights",
+        "quote": "All shares carry equal voting rights.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F1",
+        "source_id": "S7",
+        "metric": "revenue",
+        "value": "47",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Tarangdhar was ₹47 crore in FY26",
+        "quote": "Revenue of Tarangdhar in FY26 | ₹47 crore",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F2",
+        "source_id": "S7",
+        "metric": "revenue",
+        "value": "27",
+        "unit": "₹ crore",
+        "period": "September 2025 to March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Revenue of Tarangdhar from September 2025 to March 2026 was ₹27 crore",
+        "quote": "Of which, September 2025 to March 2026 | ₹27 crore",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar ropeway"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F3",
+        "source_id": "S7",
+        "metric": "estimated_cost_of_repairs",
+        "value": "22",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "management_claim",
+        "statement": "Estimated cost of repairs is ₹22 crore",
+        "quote": "Estimated cost of repairs | ₹22 crore",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F4",
+        "source_id": "S7",
+        "metric": "insurance_deductible",
+        "value": "2",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "reported_figure",
+        "statement": "Insurance policy has a deductible of ₹2 crore",
+        "quote": "with a deductible of ₹2 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S7_F5",
+        "source_id": "S7",
+        "metric": "permanent_employees_count",
+        "value": "96",
+        "unit": "employees",
+        "period": "unspecified",
+        "fact_type": "reported_figure",
+        "statement": "There are 96 permanent employees at the Tarangdhar site",
+        "quote": "The 96 permanent employees at the site will be kept on full pay.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Tarangdhar site"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F1",
+        "source_id": "S8",
+        "metric": "share_price",
+        "value": "273",
+        "unit": "₹",
+        "period": "Monday",
+        "fact_type": "reported_figure",
+        "statement": "Shares of Shikharvahini Ropeways closed at ₹273 on the NSE on Monday.",
+        "quote": "Shares of Dehradun-based Shikharvahini Ropeways closed at ₹273 on the NSE on Monday.",
+        "status": "current",
+        "flag": "",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F2",
+        "source_id": "S8",
+        "metric": "eps",
+        "value": "6.20",
+        "unit": "₹",
+        "period": "June quarter",
+        "fact_type": "reported_figure",
+        "statement": "The company earned ₹6.20 a share in the June quarter.",
+        "quote": "The company earned ₹6.20 a share in the June quarter.",
+        "status": "current",
+        "flag": "",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F3",
+        "source_id": "S8",
+        "metric": "annualized_eps",
+        "value": "24.80",
+        "unit": "₹",
+        "period": "annual",
+        "fact_type": "third_party_report",
+        "statement": "Annualized earnings work out to ₹24.80 a year.",
+        "quote": "That works out to ₹24.80 a year, which puts the stock at just 11 times earnings.",
+        "status": "current",
+        "flag": "",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F4",
+        "source_id": "S8",
+        "metric": "pe_ratio",
+        "value": "11",
+        "unit": "times",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "The stock trades at 11 times earnings.",
+        "quote": "That works out to ₹24.80 a year, which puts the stock at just 11 times earnings.",
+        "status": "current",
+        "flag": "",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F6",
+        "source_id": "S8",
+        "metric": "listing_month",
+        "value": "March",
+        "unit": "",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "The company listed in March.",
+        "quote": "The company listed in March.",
+        "status": "current",
+        "flag": "",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F1",
+        "source_id": "S9",
+        "metric": "closing_price",
+        "value": "286",
+        "unit": "₹",
+        "period": "as of 17 August 2026",
+        "fact_type": "third_party_report",
+        "statement": "Closing price on 17 August 2026 was ₹286",
+        "quote": "Closing price (17 August 2026) | ₹286",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F2",
+        "source_id": "S9",
+        "metric": "target_price",
+        "value": "343",
+        "unit": "₹",
+        "period": "12-month",
+        "fact_type": "promotional_claim",
+        "statement": "12-month target price is ₹343",
+        "quote": "12-month target price | ₹343",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F3",
+        "source_id": "S9",
+        "metric": "upside",
+        "value": "20",
+        "unit": "%",
+        "period": "unspecified",
+        "fact_type": "promotional_claim",
+        "statement": "Upside is 20%",
+        "quote": "Upside | 20%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F4",
+        "source_id": "S9",
+        "metric": "market_capitalisation",
+        "value": "2,860",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Market capitalisation was ₹2,860 crore",
+        "quote": "Market capitalisation | ₹2,860 crore",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F5",
+        "source_id": "S9",
+        "metric": "revenue_growth_yoy",
+        "value": "40",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "third_party_report",
+        "statement": "Revenue rose 40% in Q1 FY27",
+        "quote": "Revenue rose 40% and EBITDA margin reached 57.8%, against our estimate of 55%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F6",
+        "source_id": "S9",
+        "metric": "ebitda_margin",
+        "value": "57.8",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "third_party_report",
+        "statement": "EBITDA margin reached 57.8% in Q1 FY27",
+        "quote": "Revenue rose 40% and EBITDA margin reached 57.8%, against our estimate of 55%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F7",
+        "source_id": "S9",
+        "metric": "ebitda_margin_estimate",
+        "value": "55",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "third_party_report",
+        "statement": "Estimated EBITDA margin was 55% in Q1 FY27",
+        "quote": "Revenue rose 40% and EBITDA margin reached 57.8%, against our estimate of 55%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F8",
+        "source_id": "S9",
+        "metric": "order_book_win_value",
+        "value": "1,260",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Dhavalkot win order book value was ₹1,260 crore",
+        "quote": "The ₹1,260 crore Dhavalkot win equals 2.7 times annual revenue.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Dhavalkot"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F9",
+        "source_id": "S9",
+        "metric": "operating_destinations_count",
+        "value": "four",
+        "unit": "",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "The company has four operating destinations",
+        "quote": "Ropeway sites are scarce, approvals take years, and the company has four operating destinations.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F10",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "470",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹470 crore in FY26",
+        "quote": "Revenue | 470 | 556 | 592",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F11",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "556",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated revenue was ₹556 crore in FY27E",
+        "quote": "Revenue | 470 | 556 | 592",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F12",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "592",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated revenue was ₹592 crore in FY28E",
+        "quote": "Revenue | 470 | 556 | 592",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F13",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "206",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹206 crore in FY26",
+        "quote": "EBITDA | 206 | 264 | 282",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F14",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "264",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EBITDA was ₹264 crore in FY27E",
+        "quote": "EBITDA | 206 | 264 | 282",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F15",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "282",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EBITDA was ₹282 crore in FY28E",
+        "quote": "EBITDA | 206 | 264 | 282",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F16",
+        "source_id": "S9",
+        "metric": "profit_before_tax",
+        "value": "88",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹88 crore in FY26",
+        "quote": "Profit before tax | 88 | 180 | 200",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F17",
+        "source_id": "S9",
+        "metric": "profit_before_tax",
+        "value": "180",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit before tax was ₹180 crore in FY27E",
+        "quote": "Profit before tax | 88 | 180 | 200",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F18",
+        "source_id": "S9",
+        "metric": "profit_before_tax",
+        "value": "200",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit before tax was ₹200 crore in FY28E",
+        "quote": "Profit before tax | 88 | 180 | 200",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F19",
+        "source_id": "S9",
+        "metric": "tax_rate",
+        "value": "16",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax rate was 16% in FY26",
+        "quote": "Tax rate | 16% | 16% | 16%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F20",
+        "source_id": "S9",
+        "metric": "tax_rate",
+        "value": "16",
+        "unit": "%",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated tax rate was 16% in FY27E",
+        "quote": "Tax rate | 16% | 16% | 16%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F21",
+        "source_id": "S9",
+        "metric": "tax_rate",
+        "value": "16",
+        "unit": "%",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated tax rate was 16% in FY28E",
+        "quote": "Tax rate | 16% | 16% | 16%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F22",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "74",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹74 crore in FY26",
+        "quote": "Profit after tax | 74 | 151 | 168",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F23",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "151",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit after tax was ₹151 crore in FY27E",
+        "quote": "Profit after tax | 74 | 151 | 168",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F24",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "168",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit after tax was ₹168 crore in FY28E",
+        "quote": "Profit after tax | 74 | 151 | 168",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F25",
+        "source_id": "S9",
+        "metric": "profit_attributable_to_owners",
+        "value": "53",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit attributable to owners was ₹53 crore in FY26",
+        "quote": "Profit attributable to owners | 53 | 118 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F26",
+        "source_id": "S9",
+        "metric": "profit_attributable_to_owners",
+        "value": "118",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit attributable to owners was ₹118 crore in FY27E",
+        "quote": "Profit attributable to owners | 53 | 118 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F27",
+        "source_id": "S9",
+        "metric": "profit_attributable_to_owners",
+        "value": "132",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit attributable to owners was ₹132 crore in FY28E",
+        "quote": "Profit attributable to owners | 53 | 118 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F28",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "5.3",
+        "unit": "₹",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹5.3 in FY26",
+        "quote": "EPS (₹) | 5.3 | 11.8 | 13.2",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F29",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "11.8",
+        "unit": "₹",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EPS was ₹11.8 in FY27E",
+        "quote": "EPS (₹) | 5.3 | 11.8 | 13.2",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F30",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "13.2",
+        "unit": "₹",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EPS was ₹13.2 in FY28E",
+        "quote": "EPS (₹) | 5.3 | 11.8 | 13.2",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F31",
+        "source_id": "S9",
+        "metric": "valuation_pe_multiple",
+        "value": "26",
+        "unit": "x",
+        "period": "FY28E",
+        "fact_type": "promotional_claim",
+        "statement": "Valuation multiple is 26 times FY28 EPS estimate",
+        "quote": "We value the stock at 26 times our FY28 EPS estimate of ₹13.2.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F32",
+        "source_id": "S9",
+        "metric": "author_shareholding_percentage",
+        "value": "less than 1",
+        "unit": "%",
+        "period": "as of result update",
+        "fact_type": "third_party_report",
+        "statement": "Pratibimb Securities and its associates do not hold 1% or more of the company's shares",
+        "quote": "Pratibimb Securities and its associates do not hold 1% or more of the company's shares.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Pratibimb Securities and its associates"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    }
+  ],
+  "conflicts": [
+    {
+      "metric": "padmagarh_ropeway_subsidiary_holding",
+      "period": "q1 fy27",
+      "facts": [
+        {
+          "fact_id": "S3_F61",
+          "source_id": "S3",
+          "metric": "subsidiary_holding",
+          "value": "51",
+          "unit": "%",
+          "period": "as of 30 June 2026",
+          "fact_type": "reported_figure",
+          "statement": "Padmagarh Ropeway Ltd is a 51% subsidiary",
+          "quote": "Padmagarh Ropeway Ltd is a 51% subsidiary; the state tourism corporation holds the other 49%.",
+          "status": "current",
+          "flag": "none",
+          "entity": "Padmagarh Ropeway"
+        },
+        {
+          "fact_id": "S3_F62",
+          "source_id": "S3",
+          "metric": "subsidiary_holding",
+          "value": "49",
+          "unit": "%",
+          "period": "as of 30 June 2026",
+          "fact_type": "reported_figure",
+          "statement": "The state tourism corporation holds a 49% stake in Padmagarh Ropeway Ltd",
+          "quote": "Padmagarh Ropeway Ltd is a 51% subsidiary; the state tourism corporation holds the other 49%.",
+          "status": "current",
+          "flag": "none",
+          "entity": "Padmagarh Ropeway"
+        }
+      ],
+      "preferred_fact_id": "S3_F61",
+      "resolution": "Preferred 51% from S3. S3 gives more than one figure, perhaps for parts of the company, so none of them is confirmed as the total.",
+      "different_measures": false
+    },
+    {
+      "metric": "kalindeshwari_ropeway_adult_return_fare",
+      "period": "jul 2026",
+      "facts": [
+        {
+          "fact_id": "S3_F71",
+          "source_id": "S3",
+          "metric": "adult_return_fare",
+          "value": "460",
+          "unit": "₹",
+          "period": "effective 1 July 2026",
+          "fact_type": "management_claim",
+          "statement": "Adult return fare at Kalindeshwari was approved to increase to ₹460 from 1 July 2026",
+          "quote": "On 26 June 2026 the State Ropeway Tariff Committee approved an increase in the adult return fare at Kalindeshwari from ₹400 to ₹460, with effect from 1 July 2026.",
+          "status": "current",
+          "flag": "regulatory_action",
+          "entity": "Kalindeshwari ropeway"
+        },
+        {
+          "fact_id": "S3_F72",
+          "source_id": "S3",
+          "metric": "adult_return_fare",
+          "value": "400",
+          "unit": "₹",
+          "period": "before 1 July 2026",
+          "fact_type": "reported_figure",
+          "statement": "Adult return fare at Kalindeshwari was ₹400 prior to 1 July 2026",
+          "quote": "On 26 June 2026 the State Ropeway Tariff Committee approved an increase in the adult return fare at Kalindeshwari from ₹400 to ₹460, with effect from 1 July 2026.",
+          "status": "superseded",
+          "flag": "regulatory_action",
+          "entity": "Kalindeshwari ropeway"
+        }
+      ],
+      "preferred_fact_id": "S3_F71",
+      "resolution": "Preferred ₹460 from S3. Corrected/restated figure; superseded values: ₹400 (S3).",
+      "different_measures": false
+    }
+  ],
+  "own_calculations": [
+    {
+      "fact_id": "CALC_margin_S3_F18_S3_F14",
+      "source_id": "S3",
+      "metric": "ebitda_margin_check",
+      "value": "43.8%",
+      "unit": "%",
+      "period": "FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹206 crore / revenue ₹470 crore = 43.8%, which matches the reported 43.8%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S3_F4_S3_F2",
+      "source_id": "S3",
+      "metric": "ebitda_margin_check",
+      "value": "57.8%",
+      "unit": "%",
+      "period": "Q1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹118 crore / revenue ₹204 crore = 57.8%, which matches the reported 57.8%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S3_F17_S3_F13",
+      "source_id": "S3",
+      "metric": "ebitda_margin_check",
+      "value": "48.6%",
+      "unit": "%",
+      "period": "Q1 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹71 crore / revenue ₹146 crore = 48.6%, which matches the reported 48.6%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S3_F16_S3_F12",
+      "source_id": "S3",
+      "metric": "ebitda_margin_check",
+      "value": "38.3%",
+      "unit": "%",
+      "period": "Q4 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹44 crore / revenue ₹115 crore = 38.3%, which matches the reported 38.3%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F18_S1_F2",
+      "source_id": "S4,S1",
+      "metric": "ebitda_margin_check",
+      "value": "46.4%",
+      "unit": "%",
+      "period": "FY25",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹231 crore / revenue ₹498 crore = 46.4%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S9_F14_S9_F11",
+      "source_id": "S9",
+      "metric": "ebitda_margin_check",
+      "value": "47.5%",
+      "unit": "%",
+      "period": "FY27E",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹264 crore / revenue ₹556 crore = 47.5%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S2_F4_S2_F3",
+      "source_id": "S2",
+      "metric": "ebitda_margin_check",
+      "value": "57.5%",
+      "unit": "%",
+      "period": "April to June 2024",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹111 crore / revenue ₹193 crore = 57.5%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S9_F15_S9_F12",
+      "source_id": "S9",
+      "metric": "ebitda_margin_check",
+      "value": "47.6%",
+      "unit": "%",
+      "period": "FY28E",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹282 crore / revenue ₹592 crore = 47.6%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_change_S3_F23",
+      "source_id": "S3",
+      "metric": "depreciation_and_amortisation_change_over_the_year",
+      "value": "-40.0%",
+      "unit": "%",
+      "period": "Q1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "depreciation and amortisation: ₹12 crore (Q1 FY27) against ₹20 crore (Q1 FY26), so it fell 40.0%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    }
+  ],
+  "points": [
+    {
+      "text": "Series B debentures of ₹240 crore fall due on 15 December 2026, but management reported no sanction letter received for a new term loan as of the report date, against cash balances of ₹74 crore.",
+      "fact_ids": [
+        "S4_F12",
+        "S4_F15",
+        "S3_F69",
+        "S4_F2"
+      ],
+      "source_ids": [
+        "S4",
+        "S3"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "Depreciation and amortisation fell 40.0% to ₹12 crore in Q1 FY27, which management stated was lower by ₹9 crore as a result of a useful life revision.",
+      "fact_ids": [
+        "S3_F23",
+        "S3_F60",
+        "CALC_change_S3_F23"
+      ],
+      "source_ids": [
+        "S3"
+      ],
+      "is_risk": false
+    },
+    {
+      "text": "The Kalindeshwari ropeway was closed for 41 days in 2025, yet still generated full year revenue of ₹160 crore in FY26.",
+      "fact_ids": [
+        "S3_F57",
+        "S1_F4"
+      ],
+      "source_ids": [
+        "S3",
+        "S1"
+      ],
+      "is_risk": true
+    }
+  ],
+  "material_items": [
+    "[S3] one_off_item: The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025",
+    "[S3] one_off_item: Depreciation for the quarter is lower by ₹9 crore as a result of useful life revision",
+    "[S3] regulatory_action: Adult return fare at Kalindeshwari was approved to increase to ₹460 from 1 July 2026",
+    "[S3] acquisition: Won the Dhavalkot ropeway project in Karnataka worth ₹1,260 crore",
+    "[S3] acquisition: The Dhavalkot concession agreement was signed on 3 July 2026",
+    "[S3] acquisition: Construction of Dhavalkot project is expected to begin in January 2027",
+    "[S2] acquisition: Dhavalkot brings in ₹1,260 crore of business"
+  ],
+  "material_items_left_out": [],
+  "verification_passed": true,
+  "verification_issues": [],
+  "repair_attempts": 1,
+  "brief_word_count": 502
+}
