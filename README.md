@@ -138,7 +138,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 - **What full does better:** it makes fewer unsupported claims (3.0 per brief against about 5) and did not repeat a misleading valuation that every baseline brief gave as a reason to buy.
 - **Grading:** two AI agents graded the briefs without knowing which group wrote which, and agreed on all 144 grades. No person has graded them.
 
-Per-trap grades, limits and the problems found, which are not fixed yet, are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#third-blind-evaluation-1-jan-2027).
+The extraction problem [has been fixed since](docs/TEST_LOG.md#reading-again-what-extraction-left-out-1-jan-2027), but that version has no score. Per-trap grades, limits and the other problems found, which are not fixed yet, are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#third-blind-evaluation-1-jan-2027).
 
 ### Second blind evaluation (1 Jan 2027, before eight fixes)
 
@@ -344,13 +344,13 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (892 tests):
+# Run the full unit test suite (914 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
-# ============================= 892 passed =============================
+# ============================= 914 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/
