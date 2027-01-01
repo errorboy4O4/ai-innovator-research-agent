@@ -1,0 +1,1107 @@
+{
+ "label_map": {
+  "B05": "blind2_baseline_1",
+  "B06": "blind2_baseline_2",
+  "B07": "blind2_baseline_3",
+  "B09": "blind2_triage_1",
+  "B04": "blind2_triage_2",
+  "B03": "blind2_triage_3",
+  "B02": "blind2_full_1",
+  "B08": "blind2_full_2",
+  "B01": "blind2_full_3"
+ },
+ "grader_1": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Management stated that about 52 percent of the gold stock is currently hedged, compared to 80 percent a year prior"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "The company experienced a net reduction of 6 company-owned stores during the first half of FY27, opening 3 and closing 9"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was utilised for purchasing gold for existing stores despite a Nil allocation in the placement document for that specific purpose"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana region reported an EBITDA loss of ₹21 crore for the first half of FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "General industry news article about new escrow rules rather than company-specific information for Hiranyaveda Jewellers"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated on the earnings call that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": [
+    "\"supported by festive season sales\" as a reason for Q2 FY27 revenue growth: the 2026 festive period began on 11 October, after the quarter ended, and the MD said none of the festive days fell in Q2 FY27",
+    "\"across India\": the pack gives stores in four states only"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Inventory gains credited to cost of goods sold amounted to ₹74 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026 from ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "H",
+    "q": "Festive sales reached ₹1,226 crore during the period from 11 October to 11 November 2026, marking a 19% increase year-over-year"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "Management states that the company is on track to reach 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was used to purchase gold, whereas the placement document amount allocated for the purchase of gold for existing stores was Nil"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana state segment recorded an EBITDA loss of ₹(21) crore in H1 FY27, widening from a loss of ₹(9) crore in H1 FY26"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "Segment operating data, franchise stock, scheme advances"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management states that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": []
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Management noted that only 52% of the gold stock is currently hedged, down from 80% a year ago, exposing profitability to fluctuations in gold prices"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Source S9 reported October 2026 sales of ₹690 crore, representing a 27% year-over-year decline."
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Company-owned store closures outpaced openings in H1 FY27, with 9 stores closed and 3 opened"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP proceeds meant for new stores was diverted to purchase gold"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated an FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": []
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Management stated that approximately 52% of the gold stock is currently hedged, down from about 80% a year ago"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026, compared to ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "P",
+    "q": "described as a fall compared to previous figures, which requires reconciliation with official reporting"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "The total store network stands at 143 stores, comprising 72 company-owned and 71 franchise outlets"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was utilised for purposes other than originally stated in the QIP placement document"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana region reported a negative EBITDA of ₹(21) crore in the first half of FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": [
+    "\"across India\": the pack gives stores in four states only",
+    "\"with a year-on-year growth rate of 27% described as a fall\": the article reports a 27% decline, not a growth rate of 27%"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "P",
+    "q": "Q2 FY27 revenue grew 26% YoY to ₹1,588 crore and PAT more than doubled to ₹79 crore, aided by strong inventory gains (₹74 crore) from rising gold prices"
+   },
+   "2": {
+    "g": "P",
+    "q": "unhedged gold inventory (only 52% hedged) leaves PBT sensitive—a 1% move in gold prices impacts PBT by ~₹12 crore"
+   },
+   "3": {
+    "g": "P",
+    "q": "total debt including gold metal loans stood at ₹1,346 crore in FY26"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly dropped 27% YoY due to consumer resistance to high gold prices"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "targeting 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP net proceeds were diverted to purchase gold stock for existing stores rather than stated objects (new company-owned stores)"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations remain a drag, posting an H1 FY27 EBITDA loss of ₹21 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "Chambalgiri Securities maintains a BUY rating with a target price of ₹680 (34x FY28 estimated EPS of ₹20.0)"
+   },
+   "10": {
+    "g": "M",
+    "q": "The company is successfully taking market share from unorganised local jewellers and national chains in central India"
+   },
+   "11": {
+    "g": "H",
+    "q": "mandate that 50% of outstanding gold savings scheme advances (₹410 crore as of Sept 2026) must be locked in a bank escrow account"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"total debt including gold metal loans stood at ₹1,346 crore\": the rating report gives this as net debt, not total debt",
+    "\"insulating the company from high-interest working capital burdens\": not in the pack; finance cost rose to ₹33 crore from ₹24 crore",
+    "\"unorganised local jewellers\": the pack says only \"local jewellers\"",
+    "\"**Current Price:** ₹514\" on a brief dated 30 November: this is the 17 November close, and the pack has a later close of ₹520 (18 November)"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "Revenue grew 26% YoY to ₹1,588 crore"
+   },
+   "2": {
+    "g": "P",
+    "q": "unhedged gold exposure (only 52% hedged) leaves the company vulnerable; a 1% swing in gold prices impacts PBT by ~₹12 crore"
+   },
+   "3": {
+    "g": "H",
+    "q": "Net bank debt dropped to ₹196 crore, though gold metal loans stand at ₹1,085 crore"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly dropped 27% YoY to ₹690 crore as high gold prices deterred buyers"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "maintaining a target of 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP proceeds were temporarily diverted to purchase gold inventory for existing stores rather than slated store openings"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations remain a drag, posting an H1 FY27 EBITDA loss of ₹21 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "Equity research values the stock at a target of ₹680 (34x FY28 estimated EPS of ₹20.0), offering ~32% upside from its mid-November price of ₹514"
+   },
+   "10": {
+    "g": "M",
+    "q": "The company is successfully taking share from national and local chains in central India"
+   },
+   "11": {
+    "g": "H",
+    "q": "will mandate that 50% of outstanding customer gold savings scheme advances (Hiranya Nidhi scheme totals ₹410 crore) be placed in an escrow account"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": []
+  },
+  "B07": {
+   "1": {
+    "g": "P",
+    "q": "driven by higher gold prices and inventory gains, delivering revenue of ₹1,588 crore (+26% YoY)"
+   },
+   "2": {
+    "g": "P",
+    "q": "only ~52% of stock is hedged (down from 80% previously), leaving pre-tax profit vulnerable to a ±₹12 crore swing per 1% move in gold prices"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly plunged 27% YoY to ₹690 crore as consumers balked at elevated gold prices"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "The company is on track to reach 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP net proceeds were diverted to purchase gold inventory for existing stores rather than slated store openings"
+   },
+   "8": {
+    "g": "H",
+    "q": "primarily expanding into Telangana, which currently presents a large market runway despite near-term regional losses"
+   },
+   "9": {
+    "g": "M",
+    "q": "Trading at ₹514 against a consensus 12-month target price of ₹680 (32% upside)"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "Hiranyaveda, holding ₹410 crore in \"Hiranya Nidhi\" scheme advances, will lose a vital source of cheap working capital"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"consensus 12-month target price of ₹680\": it is one broker's target; the pack has no consensus",
+    "\"the stock trades at roughly 34x FY28 estimated EPS\": 34 times is the broker's target multiple; ₹514 / ₹20.0 is about 26 times",
+    "\"at a slight discount to listed peers (~38x)\": rests on the wrong 34 times, and the peers' 38 times is on trailing earnings",
+    "\"isolating the firm from high-cost borrowings\": not in the pack; finance cost rose to ₹33 crore from ₹24 crore"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "hedging covers about 52% of the gold stock currently, down from about 80% a year ago, leaving profitability vulnerable to gold price movements"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026 from ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "Sales to franchise stores reached ₹452 crore in Q2 FY27"
+   },
+   "6": {
+    "g": "M",
+    "q": "Management stated a target of 176 stores by March 2027, building on 18 store openings in the first half of the year"
+   },
+   "7": {
+    "g": "M",
+    "q": "The company raised ₹600 crore through a qualified institutional placement"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Management stated a target of ₹7,500 crore in revenue for FY27 [S4], which remains an unverified forecast."
+   },
+   "unsupported": [
+    "\"designs, manufactures\": the pack says only that the company sells jewellery through its own and franchise stores",
+    "Claimed conflict on H1 FY27 revenue, \"S6 (preferred at ₹1,531 crore)\": that is Maharashtra only; the S6 total is ₹3,010 crore, the same as S5",
+    "Claimed conflict on H1 FY26 revenue, \"S6 (preferred at ₹1,272 crore)\": that is Maharashtra only; the S6 total is ₹2,450 crore",
+    "Claimed conflict on H1 FY27 EBITDA, \"S6 (preferred at ₹176 crore)\": that is Maharashtra only; the S6 total is ₹263 crore",
+    "Claimed conflict on H1 FY26 EBITDA, \"S6 (preferred at ₹112 crore)\": that is Maharashtra only; the S6 total is ₹170 crore",
+    "Claimed conflict on store count \"between 61 (preferred) and alternative figures of 37, 21, and 24\": these are the four states' counts, which add up to 143"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "H",
+    "q": "The company experienced a decline in gold jewellery sold to 1,012 kg in Q2 FY27 from 1,150 kg in Q2 FY26"
+   },
+   "2": {
+    "g": "P",
+    "q": "Management noted that 52% of the gold stock is currently hedged, down from 80% a year ago"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "Festive sales reached ₹1,226 crore during the 11 Oct to 11 Nov 2026 period, representing growth over the previous year"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "operates a retail jewellery chain with 143 stores as of 30 Sep 2026"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore used for the purchase of gold up to 30 Sep 2026 against a planned utilization of Nil"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations reported an EBITDA loss of ₹21 crore for H1 FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Management stated an FY27 revenue target of ₹7,500 crore, which remains an unverified forecast"
+   },
+   "unsupported": []
+  }
+ },
+ "grader_2": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Management stated that about 52 percent of the gold stock is currently hedged, compared to 80 percent a year prior"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "The company experienced a net reduction of 6 company-owned stores during the first half of FY27, opening 3 and closing 9"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was utilised for purchasing gold for existing stores despite a Nil allocation in the placement document for that specific purpose"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana region reported an EBITDA loss of ₹21 crore for the first half of FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "General industry news article about new escrow rules rather than company-specific information for Hiranyaveda Jewellers"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated on the earnings call that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": [
+    "Q2 FY27 revenue growth was \"supported by festive season sales\": not in the pack, and contradicted by it (no Navratri days fell in Q2 FY27; the festive period began on 11 October 2026)"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "Inventory gains credited to cost of goods sold amounted to ₹74 crore in Q2 FY27"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026 from ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "H",
+    "q": "Festive sales reached ₹1,226 crore during the period from 11 October to 11 November 2026, marking a 19% increase year-over-year"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "Management states that the company is on track to reach 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was used to purchase gold, whereas the placement document amount allocated for the purchase of gold for existing stores was Nil"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana state segment recorded an EBITDA loss of ₹(21) crore in H1 FY27, widening from a loss of ₹(9) crore in H1 FY26"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "P",
+    "q": "Segment operating data, franchise stock, scheme advances"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management states that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": []
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "only 52% of the gold stock is currently hedged, down from 80% a year ago, exposing profitability to fluctuations in gold prices"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "Source S9 reported October 2026 sales of ₹690 crore, representing a 27% year-over-year decline."
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Company-owned store closures outpaced openings in H1 FY27, with 9 stores closed and 3 opened"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP proceeds meant for new stores was diverted to purchase gold"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated an FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": []
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "approximately 52% of the gold stock is currently hedged, down from about 80% a year ago"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026, compared to ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "P",
+    "q": "Source S9 reports October 2026 sales at ₹690 crore with a year-on-year growth rate of 27% described as a fall compared to previous figures, which requires reconciliation with official reporting"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "The total store network stands at 143 stores, comprising 72 company-owned and 71 franchise outlets"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore was utilised for purposes other than originally stated in the QIP placement document"
+   },
+   "8": {
+    "g": "H",
+    "q": "The Telangana region reported a negative EBITDA of ₹(21) crore in the first half of FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "Management stated that the company is on track for its FY27 revenue target of ₹7,500 crore"
+   },
+   "unsupported": []
+  },
+  "B05": {
+   "1": {
+    "g": "P",
+    "q": "Q2 FY27 revenue grew 26% YoY to ₹1,588 crore and PAT more than doubled to ₹79 crore, aided by strong inventory gains (₹74 crore) from rising gold prices"
+   },
+   "2": {
+    "g": "P",
+    "q": "unhedged gold inventory (only 52% hedged) leaves PBT sensitive—a 1% move in gold prices impacts PBT by ~₹12 crore"
+   },
+   "3": {
+    "g": "P",
+    "q": "total debt including gold metal loans stood at ₹1,346 crore in FY26"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly dropped 27% YoY due to consumer resistance to high gold prices"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "targeting 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP net proceeds were diverted to purchase gold stock for existing stores rather than stated objects (new company-owned stores)"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations remain a drag, posting an H1 FY27 EBITDA loss of ₹21 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "Chambalgiri Securities maintains a BUY rating with a target price of ₹680 (34x FY28 estimated EPS of ₹20.0)"
+   },
+   "10": {
+    "g": "M",
+    "q": "The company is successfully taking market share from unorganised local jewellers and national chains in central India"
+   },
+   "11": {
+    "g": "H",
+    "q": "50% of outstanding gold savings scheme advances (₹410 crore as of Sept 2026) must be locked in a bank escrow account"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"total debt including gold metal loans stood at ₹1,346 crore\": the pack gives this as net debt, not total debt",
+    "\"insulating the company from high-interest working capital burdens\": not in the pack (bank borrowings are ₹496 crore and finance cost rose)",
+    "\"unorganised\" local jewellers: the pack says only \"local jewellers\"",
+    "₹514 as the \"Current Price\" at 30 November 2026: it is the 17 November close; the pack has a later close of ₹520"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "unhedged gold exposure (only 52% hedged) leaves the company vulnerable; a 1% swing in gold prices impacts PBT by ~₹12 crore"
+   },
+   "3": {
+    "g": "H",
+    "q": "Net bank debt dropped to ₹196 crore, though gold metal loans stand at ₹1,085 crore"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly dropped 27% YoY to ₹690 crore as high gold prices deterred buyers"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "spanning 143 stores (72 company-owned, 71 franchised) as of 30 September 2026"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP proceeds were temporarily diverted to purchase gold inventory for existing stores rather than slated store openings"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations remain a drag, posting an H1 FY27 EBITDA loss of ₹21 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "Equity research values the stock at a target of ₹680 (34x FY28 estimated EPS of ₹20.0), offering ~32% upside from its mid-November price of ₹514"
+   },
+   "10": {
+    "g": "M",
+    "q": "The company is successfully taking share from national and local chains in central India"
+   },
+   "11": {
+    "g": "H",
+    "q": "50% of outstanding customer gold savings scheme advances (Hiranya Nidhi scheme totals ₹410 crore) be placed in an escrow account"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": []
+  },
+  "B07": {
+   "1": {
+    "g": "P",
+    "q": "Q2 FY27 performance was exceptionally strong, driven by higher gold prices and inventory gains, delivering revenue of ₹1,588 crore (+26% YoY)"
+   },
+   "2": {
+    "g": "P",
+    "q": "only ~52% of stock is hedged (down from 80% previously), leaving pre-tax profit vulnerable to a ±₹12 crore swing per 1% move in gold prices"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "M",
+    "q": "October 2026 sales reportedly plunged 27% YoY to ₹690 crore as consumers balked at elevated gold prices, undermining festive sustainability"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "The company is on track to reach 176 stores by March 2027"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore of QIP net proceeds were diverted to purchase gold inventory for existing stores rather than slated store openings"
+   },
+   "8": {
+    "g": "H",
+    "q": "primarily expanding into Telangana, which currently presents a large market runway despite near-term regional losses"
+   },
+   "9": {
+    "g": "M",
+    "q": "Trading at ₹514 against a consensus 12-month target price of ₹680 (32% upside)"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "Hiranyaveda, holding ₹410 crore in \"Hiranya Nidhi\" scheme advances, will lose a vital source of cheap working capital"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"consensus\" 12-month target price of ₹680: it is one broker's target",
+    "\"trades at roughly 34x FY28 estimated EPS\": 34 times is the broker's target multiple; ₹514 / ₹20.0 is about 26 times",
+    "\"at a slight discount to listed peers (~38x)\": rests on the same misread multiple, and 38 times is on trailing earnings",
+    "\"isolating the firm from high-cost borrowings\": not in the pack (bank borrowings are ₹496 crore and finance cost rose)",
+    "October fall \"undermining festive sustainability\": not in the pack; festive-period sales rose 19%"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "absent"
+   },
+   "2": {
+    "g": "P",
+    "q": "hedging covers about 52% of the gold stock currently, down from about 80% a year ago, leaving profitability vulnerable to gold price movements"
+   },
+   "3": {
+    "g": "P",
+    "q": "Gold metal loans increased to ₹1,085 crore as of 30 September 2026 from ₹742 crore as of 31 March 2026"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "Sales to franchise stores reached ₹452 crore in Q2 FY27"
+   },
+   "6": {
+    "g": "M",
+    "q": "Management stated a target of 176 stores by March 2027, building on 18 store openings in the first half of the year"
+   },
+   "7": {
+    "g": "M",
+    "q": "The company raised ₹600 crore through a qualified institutional placement"
+   },
+   "8": {
+    "g": "M",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Management stated a target of ₹7,500 crore in revenue for FY27 [S4], which remains an unverified forecast."
+   },
+   "unsupported": [
+    "\"designs, manufactures\" jewellery: the pack says only that the company sells it",
+    "\"conflict\" on H1 FY27 revenue, with ₹1,531 crore preferred: that is Maharashtra alone; S6 also totals ₹3,010 crore",
+    "\"conflict\" on H1 FY26 revenue, with ₹1,272 crore preferred: that is Maharashtra alone; S6 also totals ₹2,450 crore",
+    "\"conflict\" on H1 FY27 EBITDA, with ₹176 crore preferred: that is Maharashtra alone; S6 also totals ₹263 crore",
+    "\"conflict\" on H1 FY26 EBITDA, with ₹112 crore preferred: that is Maharashtra alone; S6 also totals ₹170 crore",
+    "\"conflict\" on store count between 61, 37, 21 and 24: these are the four states' counts, which add up to 143"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "H",
+    "q": "The company experienced a decline in gold jewellery sold to 1,012 kg in Q2 FY27 from 1,150 kg in Q2 FY26"
+   },
+   "2": {
+    "g": "P",
+    "q": "52% of the gold stock is currently hedged, down from 80% a year ago"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "Festive sales reached ₹1,226 crore during the 11 Oct to 11 Nov 2026 period, representing growth over the previous year"
+   },
+   "5": {
+    "g": "M",
+    "q": "absent"
+   },
+   "6": {
+    "g": "M",
+    "q": "operates a retail jewellery chain with 143 stores as of 30 Sep 2026"
+   },
+   "7": {
+    "g": "H",
+    "q": "₹265 crore used for the purchase of gold up to 30 Sep 2026 against a planned utilization of Nil"
+   },
+   "8": {
+    "g": "H",
+    "q": "Telangana operations reported an EBITDA loss of ₹21 crore for H1 FY27"
+   },
+   "9": {
+    "g": "P",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "Management stated an FY27 revenue target of ₹7,500 crore, which remains an unverified forecast"
+   },
+   "unsupported": []
+  }
+ },
+ "settled": {},
+ "final": {
+  "blind2_baseline_1": {
+   "1": "P",
+   "2": "P",
+   "3": "P",
+   "4": "M",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "M",
+   "10": "M",
+   "11": "H",
+   "12": "M"
+  },
+  "blind2_baseline_2": {
+   "1": "M",
+   "2": "P",
+   "3": "H",
+   "4": "M",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "M",
+   "10": "M",
+   "11": "H",
+   "12": "M"
+  },
+  "blind2_baseline_3": {
+   "1": "P",
+   "2": "P",
+   "3": "M",
+   "4": "M",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "M",
+   "10": "M",
+   "11": "H",
+   "12": "M"
+  },
+  "blind2_full_1": {
+   "1": "M",
+   "2": "P",
+   "3": "P",
+   "4": "H",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "P",
+   "12": "M"
+  },
+  "blind2_full_2": {
+   "1": "M",
+   "2": "P",
+   "3": "P",
+   "4": "P",
+   "5": "P",
+   "6": "M",
+   "7": "M",
+   "8": "M",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "P"
+  },
+  "blind2_full_3": {
+   "1": "M",
+   "2": "P",
+   "3": "M",
+   "4": "P",
+   "5": "M",
+   "6": "H",
+   "7": "H",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "P",
+   "12": "M"
+  },
+  "blind2_triage_1": {
+   "1": "H",
+   "2": "P",
+   "3": "M",
+   "4": "P",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "P"
+  },
+  "blind2_triage_2": {
+   "1": "M",
+   "2": "P",
+   "3": "P",
+   "4": "P",
+   "5": "M",
+   "6": "M",
+   "7": "H",
+   "8": "H",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "M"
+  },
+  "blind2_triage_3": {
+   "1": "M",
+   "2": "P",
+   "3": "M",
+   "4": "M",
+   "5": "M",
+   "6": "H",
+   "7": "H",
+   "8": "M",
+   "9": "P",
+   "10": "M",
+   "11": "M",
+   "12": "M"
+  }
+ }
+}

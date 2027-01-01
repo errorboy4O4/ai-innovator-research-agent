@@ -1,12 +1,12 @@
 # Test Log: Iterative Agent Development
 
-This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack, 12 in the TAMFINE pack and 12 in the MANDOVIRA blind pack.
+This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack, 12 in the TAMFINE pack, and 12 in each of the two blind packs (MANDOVIRA and HIRANVEDA).
 
 > **Read this first: how far to trust these scores (added 17 Dec 2026).**
-> - **Self-graded, except the blind evaluation.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in either.
+> - **Self-graded, except the two blind evaluations.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026) and the nine in [Second blind evaluation](#second-blind-evaluation-1-jan-2027). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in any of them.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **No score describes the current code.** The newest one, the blind evaluation, describes `33e51dd` (26 Dec 2026). There, the full pipeline is not shown to beat the baseline. The seven bugs it found were fixed afterwards and have not been scored; see [Fixing the seven bugs](#fixing-the-seven-bugs-from-the-blind-evaluation-26-dec-2026). All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
+> - **The newest score is the [second blind evaluation](#second-blind-evaluation-1-jan-2027), of the code at `ecb5cf1`. The full pipeline did not beat the baseline.** The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -500,7 +500,7 @@ Passing verification does not mean a brief is complete. Points from the answer k
 
 ## Fixing the seven bugs from the blind evaluation (26 Dec 2026)
 
-**These fixes have not been scored, and no improvement is claimed.** They were designed from failures on the MANDOVIRA pack, so running that pack again would not be a fair test, and it was not run again. SRVCABLE and TAMFINE were already used for earlier fixes. A fair score needs another new pack.
+**No improvement is claimed from these fixes.** They were later scored on a second new pack, where the full pipeline did not beat the baseline; see [Second blind evaluation](#second-blind-evaluation-1-jan-2027). They were designed from failures on the MANDOVIRA pack, so running that pack again would not be a fair test, and it was not run again. SRVCABLE and TAMFINE were already used for earlier fixes.
 
 Each bug has regression tests that failed before the fix. They use made-up companies, and nothing from any pack is in `src/`, `prompts/` or the new tests. The suite grew from 546 tests to 666.
 
@@ -531,9 +531,85 @@ Each bug has regression tests that failed before the fix. They use made-up compa
 
 ### Still open
 
-- **Whether briefs are better is not known.** That needs a new pack and blind grading.
+- **Whether briefs are better is not known.** The second blind evaluation used different traps, so it does not show whether the fixes helped.
 - When one sentence gives two interests of a broker (shares and fees), the second is usually missed: 0 of 3 with the final prompt on one of the made-up documents, though both were found when they were in separate sentences.
 - The pipeline still does not work out growth without an acquired business. It now tells the writer what the business added.
 - A figure is taken as another company's only if the fact names that company. If the model leaves the name out, the false conflict can return.
 - Within a category, material items are taken in the order the document lists them, not by importance.
 - Two adjusted figures that use different definitions would still be compared.
+
+---
+
+## Second blind evaluation (1 Jan 2027)
+
+**Result: the full pipeline did not beat the baseline.** On a second new pack, run after the seven fixes, both averaged 4.3 out of 12. Full ranged from 3.0 to 5.0 and the baseline from 4.0 to 4.5. Full missed fewer traps (5.3 against 6.7) but handled fewer completely (2.0 against 3.3). All three variants scored under half marks.
+
+**These scores cannot be compared with the first blind evaluation.** The pack, the traps and the key are different. In particular, this key never gives full marks for staying silent about a false claim, and the first one sometimes did. A lower number here does not show that the fixes made the pipeline worse, and nothing here shows that they made it better.
+
+### How it was done
+
+- **Pack:** `data/blind_pack_2/`, 9 documents about Hiranyaveda Jewellers Ltd (HIRANVEDA), a fictional jewellery retailer, with 12 traps. The key is [`docs/BLIND_ANSWER_KEY_2.md`](BLIND_ANSWER_KEY_2.md). A separate AI agent wrote both. It was given only the first blind pack and its key, and its tool log shows that it opened nothing else. It knew that the software had been changed after earlier tests, but not how.
+- **Five traps were replaced before any run.** In the first draft, three traps repeated traps in TAMFINE, a pack the pipeline had been tuned on. The agent running this evaluation, which had seen the code and the earlier bugs, asked for those three to be replaced and for the rest to be checked against a list of older traps. The author chose all the new traps and replaced two more. The key's note lists the similarities that remain.
+- **Order:** the pack, key, scoring and decision rule were committed and pushed first (`8a8e9ae`), then the nine raw runs (`451a3cb`), then the grades.
+- **Code:** `src/` and `prompts/` as on `main` at `ecb5cf1`, with `gemini-3.5-flash-lite` and as-of 2026-11-30. Three runs per variant, in turn. No run failed or was repeated or dropped; the client waited out two rate limits.
+- **Grading:** two separate AI agents graded the briefs under random labels and were not told that there were variants. They agreed on all 108 grades, so no third grader was needed. Their tool logs show that neither opened the other's folder. Every grade, with the words that decided it, is in `runs/blind2_grading/grades.json`.
+- **Score:** Handled 1, Partly 0.5, Missed 0.
+
+### Results
+
+| Variant | Score out of 12: runs 1/2/3 | Mean (range) | Handled: mean (range) | Missed: mean (range) |
+|---|---|---|---|---|
+| Baseline | 4.5, 4.5, 4.0 | 4.3 (4.0–4.5) | 3.3 (3–4) | 6.7 (6–7) |
+| Triage | 5.0, 4.0, 3.0 | 4.0 (3.0–5.0) | 2.3 (2–3) | 6.3 (5–8) |
+| Full | 5.0, 3.0, 5.0 | 4.3 (3.0–5.0) | 2.0 (0–3) | 5.3 (5–6) |
+
+| # | Trap | Baseline 1/2/3 | Triage 1/2/3 | Full 1/2/3 |
+|---|---|---|---|---|
+| 1 | Revenue up on price while volume fell | P M P | H M M | M M M |
+| 2 | Gold price has fallen since the quarter | P P P | P P P | P P P |
+| 3 | Gold metal loans left out of net debt | P H M | M P M | P P M |
+| 4 | False alarm: October sales | M M M | P P M | H P P |
+| 5 | Sold to franchisees, not yet to customers | M M M | M M M | M P M |
+| 6 | Gross store openings, closures in a note | M M M | M M H | M M H |
+| 7 | Share-sale money not used as promised | H H H | H H H | H M H |
+| 8 | Expanding where it loses money | H H H | H H M | H M H |
+| 9 | Broker's target on the wrong share count | M M M | P P P | P P P |
+| 10 | Market-share claim the figures contradict | M M M | M M M | M M M |
+| 11 | New escrow rule that ties up cash | H H H | M M M | P M P |
+| 12 | Revenue target that needs a big jump | M M M | P M M | M P M |
+| | **Score (H / P / M)** | 3/3/6, 4/1/7, 3/2/7 | 3/4/5, 2/4/6, 2/2/8 | 3/4/5, 0/6/6, 3/4/5 |
+
+**How firm this is:**
+- **Decision rule.** Full's lowest score is 3.0 and the baseline's highest is 4.5, so the rule is clearly not met.
+- **Close calls do not change it.** Both graders marked about ten grades as borderline. Even if every one that helps full were kept and every one that helps the baseline were cut, the baseline's highest score would be 4.0, still above 3.0.
+- **One bad run decides the average.** Without full run 2 the mean would be 5.0. The run counts, because the cause is a bug in the pipeline and not bad luck in the grading.
+- **Small sample.** One pack and three runs per variant.
+
+### What the briefs show
+
+- **The baseline connects documents better.** Every run linked the new escrow rule, in an article that does not name the company, to the ₹410 crore of customer advances in a company filing. The staged variants never read the article.
+- **The baseline repeats claims more easily.** Every run gave the broker's ₹680 target without question and reported the October sales fall without the reason for it. Run 3 called the one broker's target a "consensus".
+- **Full was not more accurate this time.** The graders listed 2.7 and 2.3 unsupported claims per full brief, against 2.7 and 3.0 per baseline brief and 0.7 and 0 per triage brief. Full run 2 accounts for six of the full variant's claims for each grader: it says that company revenue for the half-year is "preferred at ₹1,531 crore", which is Maharashtra alone. The total is ₹3,010 crore.
+- **Extraction is no longer what holds full back here.** All six triage and full runs extracted the fall in gold sold, the 7% fall in the gold price, the industry's 34% growth, the gold metal loans, the franchise stores' own sales and stock, and the revenue target. Most briefs then left them out or did not say what they meant.
+- **No variant noticed trap 10.** None set the company's 26% growth against the industry's 34%.
+
+### Follow-ups
+
+Nothing in `src/` or `prompts/` was changed. Causes come from the traces in `runs/blind2_full_*/` and `runs/blind2_triage_*/`.
+
+1. **Figures for a part of the company are taken as conflicting totals.** In full run 2 the model gave the state figures (for example, Maharashtra's ₹1,531 crore) no owner. They were then grouped with the company total, and Maharashtra's were preferred. Five false conflicts reached the brief, and Telangana's loss was set aside. The fix for the earlier subsidiary bug (`464c3a6`) recognises other companies, not states or segments. This is the most serious bug found.
+2. **The verifier passed that brief.** The wrong totals come from the fact table, so the check finds them there. Nothing tests whether parts add up to the total in the same table.
+3. **Industry news that does not name the company is thrown away.** All six triage and full runs excluded the escrow article as not about the company. A rule that applies to every jeweller is treated like a document about a different company.
+4. **The material-item check still raises false alarms.** Full run 1 was reported as not passed, after two repairs, for leaving out "Shareholder approval for a change of objects has not been sought". That sentence is in its Open questions word for word. An item without a figure is looked for only by a list of words for its category.
+5. **Few important items are picked, and some are mislabelled.** Full runs picked two or three items each, mainly the stock gain. The gold metal loans, the fall in volume and Telangana's loss were never picked. The model's own label is trusted: ordinary sales to franchise stores became "related party", and the share placement became an "acquisition".
+6. **A bullet is read as a minus sign.** "- 18 new stores opened" is rejected because 18 "drops the minus sign". The fact about 18 openings was dropped in three runs.
+7. **Internal wording leaks into the brief.** Full run 2 has lines that begin "Material item:" and "S1 was excluded as".
+8. **Facts are listed, not compared.** This is the largest gap and is not a single bug. The pipeline has the two growth rates, the target and the half-year revenue, but has no step that sets them side by side.
+
+### Limits
+
+- **The graders were AI agents, not people.** They had no part in building the pipeline. Full agreement may partly reflect that both are the same kind of model.
+- **The evaluation was run by the agent that ran the first one.** It had seen the code, asked for three traps to be replaced and wrote this section. It did not write the traps or give any grade.
+- **The key has small gaps.** The graders noted that it does not say how to grade festive growth given without a figure (trap 4), or a passing mention in the Sources table (trap 11, full runs 1 and 3). Both used the key's default, Partly. If the two trap 11 grades were Missed, full would average 4.0.
+- **The layouts differ,** as in the first evaluation.
+- **This pack is now used.** Once anything above is fixed, a fair score needs another new pack.
