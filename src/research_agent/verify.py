@@ -32,6 +32,7 @@ from .materiality import (
     REGULATOR,
     MaterialCategory,
     MaterialItem,
+    ending_months,
 )
 from .metrics import fact_quantity, is_denial, metric_key
 from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
@@ -267,6 +268,7 @@ _CATEGORY_TERMS = {
     ),
     MaterialCategory.DEBT_COVENANT: r"covenant|\bdefault|lender",
     MaterialCategory.ACQUISITION: r"acqui|\bbought\b|merger|\bdeal\b",
+    MaterialCategory.OUTSIDE_SHARE: r"non-?controlling|minority",
 }
 
 
@@ -343,7 +345,9 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     for item in items:
         f = item.fact
         wanted = fact_quantity(f)
-        if item.category == MaterialCategory.ACQUISITION and re.search(
+        if item.category == MaterialCategory.ENDING:
+            found = any(states_date(text, [f.source_id], m) for m in ending_months(f))
+        elif item.category == MaterialCategory.ACQUISITION and re.search(
             PENDING_DEAL, f.statement.lower()
         ):
             found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))

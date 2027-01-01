@@ -11,7 +11,7 @@ repo, pack, runs, out = sys.argv[1:5]
 sys.path.insert(0, repo + "/src")
 from dotenv import load_dotenv  # noqa: E402
 
-load_dotenv("D:/ai-innovator-research-agent/.env")
+load_dotenv()
 from research_agent import extract  # noqa: E402
 from research_agent.ingest import load_research_pack  # noqa: E402
 from research_agent.models import TriageResult  # noqa: E402

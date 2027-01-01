@@ -89,7 +89,8 @@ Give each its own entry, even if the sentence beside it is already a fact.
   was ₹40 crore". Without the name it would be read as the whole company's figure.
 - Do the same for a figure that covers only one state, region, segment, product line or type of
   outlet: `entity` is "Coastal region" in "Revenue in the Coastal region was ₹90 crore".
-
+- Sales to one customer have the customer as `entity`, even if it is only described ("largest
+  customer"). Otherwise they would be read as the whole company's revenue.
 - An event, such as the sale of an asset, is not an `entity`. A gain that is part of the
   company's own profit has an empty `entity`.
 - A figure for the whole industry or market, or a rule that applies to every company in it, has
