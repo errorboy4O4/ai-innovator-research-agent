@@ -68,6 +68,18 @@ def _same_value(a: ExtractedFact, b: ExtractedFact) -> bool:
     return qa.same_as(qb, magnitude_only)
 
 
+def _shares_of_one_whole(a: ExtractedFact, b: ExtractedFact) -> bool:
+    """Whether one sentence gives both percentages and they make 100: two owners' shares."""
+    qa, qb = _quantity(a), _quantity(b)
+    return (
+        a.source_id == b.source_id
+        and a.quote == b.quote
+        and qa.kind == qb.kind == "pct"
+        and None not in (qa.value, qb.value)
+        and abs(qa.value + qb.value - 100) <= qa.tolerance + qb.tolerance
+    )
+
+
 def detect_conflicts(
     groups: dict[GroupKey, list[ExtractedFact]],
 ) -> list[tuple[str, str, list[ExtractedFact]]]:
@@ -75,7 +87,11 @@ def detect_conflicts(
     return [
         (metric, period, facts)
         for (metric, period, _kind), facts in groups.items()
-        if any(not _same_value(a, b) for i, a in enumerate(facts) for b in facts[i + 1 :])
+        if any(
+            not _same_value(a, b) and not _shares_of_one_whole(a, b)
+            for i, a in enumerate(facts)
+            for b in facts[i + 1 :]
+        )
     ]
 
 

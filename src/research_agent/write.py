@@ -9,7 +9,7 @@ from .config import PROMPTS_DIR, TEMPERATURE
 from .figures import display, parse_numeric
 from .llm import call_llm
 from .materiality import MaterialItem
-from .metrics import fact_quantity, metric_key, signed_quantity
+from .metrics import fact_quantity, is_denial, metric_key, signed_quantity
 from .models import (
     ConflictRecord,
     ExtractedFact,
@@ -82,8 +82,9 @@ def _owner(fact: ExtractedFact) -> str:
 def _format_fact(vf: VerifiedFact) -> str:
     f = vf.fact
     period = f" ({_cell(f.period)})" if f.period else ""
-    # A value such as "changed" or "not decided" means little without its sentence.
-    meaning = f" -- {_cell(f.statement)}" if fact_quantity(f).value is None else ""
+    # A value such as "not decided", or the 2% in "does not hold 2%", needs its sentence.
+    needs_it = fact_quantity(f).value is None or is_denial(f)
+    meaning = f" -- {_cell(f.statement)}" if needs_it else ""
     return (
         f"- [{f.source_id}] {_cell(f.metric)}{_owner(f)}: {_figure(f)}{period}{meaning} "
         f"[{f.fact_type.value}]"
@@ -272,6 +273,36 @@ def clean_brief(text: str) -> str:
     return text[title.start() :] if title and "## " not in before else text
 
 
+_SECTION_NAMES = {1: "Snapshot", 2: "Bull case", 3: "Bear case", 4: "Open questions"}
+
+
+def _used_for_notes(table: str) -> dict[str, str]:
+    """The "Used for" note of each source, wherever the model put that column."""
+    notes: dict[str, str] = {}
+    column = None
+    for line in table.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        ids = [m.group(1) for c in cells if (m := re.fullmatch(r"[\[*]*(S\d+)[\]*]*", c))]
+        if not ids:
+            header = [c.strip("* ").lower() for c in cells]
+            column = header.index("used for") if "used for" in header else column
+        elif column is not None and column < len(cells):
+            notes[ids[0]] = cells[column]
+    return notes
+
+
+def _sections_citing(body: str) -> dict[str, str]:
+    """Names of the sections that cite each source."""
+    found: dict[str, list[str]] = {}
+    for number, name in _SECTION_NAMES.items():
+        text = re.search(rf"^## {number}\..*?(?=^## |\Z)", body, re.MULTILINE | re.DOTALL)
+        for tag in re.findall(r"\[[^\[\]]*\bS\d+\b[^\[\]]*\]", text.group() if text else ""):
+            for sid in re.findall(r"\bS\d+\b", tag):
+                if name not in found.setdefault(sid, []):
+                    found[sid].append(name)
+    return {sid: ", ".join(names) for sid, names in found.items()}
+
+
 def rebuild_sources_table(
     brief: str, docs: list[SanitisedDocument], triage_results: list[TriageResult]
 ) -> str:
@@ -282,11 +313,8 @@ def rebuild_sources_table(
     """
     heading = re.search(r"^## 5\. Sources.*$", brief, re.MULTILINE)
     body = brief[: heading.start()] if heading else brief
-    notes = {}
-    for line in brief[heading.end() :].splitlines() if heading else []:
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) == 6 and (sid := re.fullmatch(r"[\[*]*(S\d+)[\]*]*", cells[0])):
-            notes[sid.group(1)] = cells[4]
+    notes = _used_for_notes(brief[heading.end() :]) if heading else {}
+    cited = _sections_citing(body)
 
     triage = {t.doc_id: t for t in triage_results}
     rows = [
@@ -296,7 +324,10 @@ def rebuild_sources_table(
     for doc in docs:
         t = triage[doc.id]
         publisher = _cell(re.sub(r"\s*\(.*?\)", "", doc.source)) or _cell(doc.filename)
-        note = _cell(notes.get(doc.id, "")) or "Not cited"
+        note = _cell(notes.get(doc.id, ""))
+        if doc.id in cited and note.lower() in ("", "not cited"):
+            note = cited[doc.id]
+        note = note or "Not cited"
         if t.usable == Usability.EXCLUDED:
             note = f"Not used: {_cell(t.reason)}"
         reliability = t.reliability.value + (", old" if t.is_stale else "")
