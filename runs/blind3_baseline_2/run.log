@@ -1,0 +1,15 @@
+19:31:42 INFO  research_agent.ingest: Loaded S1: ir_annualreport_2026-07-24.md (official company filing, age 45 days)
+19:31:42 INFO  research_agent.ingest: Loaded S2: ir_concall_2026-08-13.md (official company transcript, age 25 days)
+19:31:42 INFO  research_agent.ingest: Loaded S3: ir_results_2026-08-11.md (official company filing, age 27 days)
+19:31:42 INFO  research_agent.ingest: Loaded S4: nirdhar_2026-08-27.md (credit rating report, age 11 days)
+19:31:42 INFO  research_agent.ingest: Loaded S5: niveshchaupal_2026-09-02.md (forum post, age 5 days)
+19:31:42 INFO  research_agent.ingest: Loaded S6: nse_shareholding_2026-07-17.md (official exchange filing, age 52 days)
+19:31:42 INFO  research_agent.ingest: Loaded S7: nse_suspension_2026-08-24.md (official exchange filing, age 14 days)
+19:31:42 INFO  research_agent.ingest: Loaded S8: pahadivyapar_2026-09-01.md (news article, age 6 days)
+19:31:42 INFO  research_agent.ingest: Loaded S9: pratibimb_2026-08-18.md (brokerage report, age 20 days)
+19:31:42 INFO  research_agent.pipeline: === Sanitise ===
+19:31:42 INFO  research_agent.pipeline: === Write ===
+19:31:43 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+19:31:48 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+19:31:48 INFO  research_agent.pipeline: Saved <local folder>\tmp_out\b3_baseline_2\traces\SHIKHARVAH_baseline_20270101_193142_385918.json
+19:31:48 INFO  research_agent.pipeline: Saved <local folder>\tmp_out\b3_baseline_2\briefs\SHIKHARVAH_baseline_20270101_193142_385918.md

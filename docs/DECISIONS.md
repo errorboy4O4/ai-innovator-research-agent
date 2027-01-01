@@ -101,4 +101,5 @@ choosing and writing was too much for a small model, so finding the links is now
 step. Code does all arithmetic, because the model gets it wrong. The model only chooses
 facts and says what they mean, and a point is dropped if its figures are not in those
 facts. The link itself is the model's judgement and is not checked. The step costs one
-more model call, and the run goes on without it if it fails.
+more model call, and the run goes on without it if it fails. The third blind evaluation
+tested it together with the other fixes of that time, and did not show that they helped.
