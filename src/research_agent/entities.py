@@ -17,6 +17,8 @@ from .models import ExtractedFact, FactStatus, SanitisedDocument
 from .periods import canonical_period
 
 INDUSTRY = "the industry"
+# A name such as "Old mill land sale" is an event, not an owner.
+_EVENT_RE = re.compile(r"\b(?:sale|disposal|gain|loss|receipt|item|write-?off)\b", re.IGNORECASE)
 _INDUSTRY_RE = re.compile(r"^(?:the\s+)?(?:overall\s+)?(?:industry|sector|market)$", re.IGNORECASE)
 
 _LEGAL_SUFFIX_RE = re.compile(
@@ -132,6 +134,8 @@ def assign_entities(
         if _INDUSTRY_RE.match(given):
             fact.entity = INDUSTRY
             continue
+        if _EVENT_RE.search(given):
+            given = ""
         text = f"{fact.metric.replace('_', ' ')} {fact.statement} {fact.quote}"
         if given and not _SELF_RE.match(given) and not _is_company(given, company_name):
             if set(_words(given)[:1]) <= set(_words(text)):

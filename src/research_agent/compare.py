@@ -139,6 +139,20 @@ def _direction(text: str) -> int:
     return bool(_GAIN_RE.search(text)) - bool(_CHARGE_RE.search(text))
 
 
+_NET_AMOUNT_RE = re.compile(r"₹\s?[\d,.]+ (?:crore|lakh),? (?=net of tax|after[- ]tax|post[- ]tax)")
+
+
+def _amount(fact: ExtractedFact, text: str, basis: str) -> float | None:
+    """The item in crore. Where a text gives it before and after tax, "₹20 crore (₹16 crore
+    net of tax)", the second belongs to profit after tax."""
+    amounts = [f for f in figures_in(text) if f.quantity.kind == "inr" and f.quantity.value]
+    if basis == "profit_after_tax" and len(amounts) > 1:
+        net = _NET_AMOUNT_RE.search(text)
+        amounts = figures_in(net.group()) if net else []
+        return abs(amounts[0].quantity.value) if amounts else None
+    return abs(fact_quantity(fact).value)
+
+
 def _one_off_effect(fact: ExtractedFact) -> tuple[str, float] | None:
     """(the result an item is part of, its effect in crore), if the words say both."""
     if fact.entity or categorise(fact) != MaterialCategory.ONE_OFF_ITEM:
@@ -149,8 +163,8 @@ def _one_off_effect(fact: ExtractedFact) -> tuple[str, float] | None:
     for text in (fact.statement.lower(), fact.quote.lower()):
         basis = next((name for name, pattern in _BASES if pattern.search(text)), None)
         if basis:
-            sign = _direction(text)
-            return (basis, sign * abs(quantity.value)) if sign else None
+            amount, sign = _amount(fact, text, basis), _direction(text)
+            return (basis, sign * amount) if sign and amount else None
     return None
 
 
@@ -256,7 +270,12 @@ def _check(entry: object, by_id: dict[str, ExtractedFact]) -> Point | str:
             return f"{figure.text} is not in the facts it names"
         facts.append(best)
     sources = dict.fromkeys(s for f in facts for s in f.source_id.split(","))
-    return Point(text=text, fact_ids=[f.fact_id for f in facts], source_ids=list(sources))
+    return Point(
+        text=text,
+        fact_ids=[f.fact_id for f in facts],
+        source_ids=list(sources),
+        is_risk=str(entry.get("side") or "").strip().lower() == "risk",
+    )
 
 
 def find_points(facts: list[VerifiedFact], calcs: list[ExtractedFact]) -> list[Point]:

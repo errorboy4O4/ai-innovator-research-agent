@@ -49,7 +49,8 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
 
 18. "Facts to read together" are the heart of the brief. Give the first three or four, each in one
     bullet of the Bull case, Bear case or Open questions: both figures, what they mean together,
-    and the tags of every source. Do not state the same facts again in another bullet, not even for a material
+    and the tags of every source. One marked "not for the Bull case" goes in the Bear case or
+    Open questions. Do not state the same facts again in another bullet, not even for a material
     item that the point already covers. Do not put a
     figure in the Bull case if one of these points shows that it misleads, unless you say so there.
 

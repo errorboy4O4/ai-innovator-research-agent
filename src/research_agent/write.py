@@ -201,7 +201,11 @@ def build_writer_payload(
     if points:
         parts.append(
             "## Facts to read together (most important first; what each bullet should explain)\n"
-            + "\n".join(f"- {_cell(p.text)} [{', '.join(p.source_ids)}]" for p in points)
+            + "\n".join(
+                f"- {_cell(p.text)} [{', '.join(p.source_ids)}]"
+                + (" (not for the Bull case)" if p.is_risk else "")
+                for p in points
+            )
         )
     parts.append(f"## Source triage table\n{_format_triage_table(triage_results, docs)}")
     title = (

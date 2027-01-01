@@ -105,6 +105,23 @@ def test_profit_without_a_one_off_gain():
     assert "₹54 crore" in calc.statement and "₹60 crore" in calc.statement
 
 
+@pytest.mark.parametrize("value", ["20", "16"])
+def test_the_amount_after_tax_is_used_when_two_are_given(value):
+    both = "Profit includes a gain of ₹20 crore (₹16 crore net of tax) on the sale of land"
+    calc = _calcs(
+        _money("profit_after_tax", "70"),
+        _money("profit_after_tax", "60", "Q2 FY24"),
+        _one_off(value, both),
+    )["profit_after_tax_without_one_offs"]
+    assert calc.value == "-10.0%"  # 54 against 60, not 50
+
+
+def test_nothing_is_worked_out_if_the_amount_after_tax_is_unclear():
+    text = "A gain of ₹20 crore was made net of tax and ₹16 crore was spent"
+    facts = [_money("profit_after_tax", "70"), _money("profit_after_tax", "60", "Q2 FY24")]
+    assert "profit_after_tax_without_one_offs" not in _calcs(*facts, _one_off("20", text))
+
+
 def test_last_years_item_is_taken_out_too():
     text = "Cost of materials is after stock gains of ₹{} crore"
     calc = _calcs(
@@ -182,11 +199,17 @@ def _points(monkeypatch, *points, reply=None):
 
 def test_a_point_keeps_its_facts_and_sources(monkeypatch):
     (point,), payload = _points(monkeypatch, GOOD)
+    assert not point.is_risk
     assert point.text == GOOD["point"]
     assert point.fact_ids == ["a", "b"] and point.source_ids == ["S1", "S2"]
     assert "Industry sales grew 20%" in payload and "the industry" in payload
     assert "50%" not in payload  # promotional
     assert "ebitda" not in payload  # replaced by another figure
+
+
+def test_a_risk_is_marked(monkeypatch):
+    (point,), _ = _points(monkeypatch, {**GOOD, "side": "Risk"})
+    assert point.is_risk
 
 
 def test_a_calculation_can_be_used(monkeypatch):
@@ -259,6 +282,17 @@ def test_the_writer_is_not_given_the_category_as_a_description():
 def test_the_facts_of_a_point_must_stand_together(line, found):
     brief = f"## 2. Bull case\n- a [S1]\n## 3. Bear case\n- {line}\n## 4. Open questions\n- x\n"
     assert (check_points(brief, [POINT]) == []) is found
+
+
+def test_a_risk_does_not_belong_in_the_bull_case():
+    risk = POINT.model_copy(update={"is_risk": True})
+    line = "Revenue grew 12% [S1], less than the 20% of the industry [S2]."
+    assert check_points(_brief(bear=line), [risk]) == []
+    (issue,) = check_points(_brief(bull=line), [risk])
+    assert "not in the Bull case" in issue
+    assert check_points(_brief(bull=line), [POINT]) == []
+    payload = build_writer_payload("X", "1 Dec 2024", [triage("S1")], [], [], [], [], points=[risk])
+    assert "(not for the Bull case)" in payload
 
 
 def test_a_point_without_figures_is_found_by_its_sources():

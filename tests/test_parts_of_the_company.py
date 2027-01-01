@@ -116,3 +116,14 @@ def test_the_writer_sees_what_each_figure_of_one_source_is_about():
     _, conflicts, _ = reconcile(facts, [triage("S1")])
     shown = _format_conflicts(conflicts)
     assert "₹31 crore was used for new plants" in shown and "used for debt" in shown
+
+
+@pytest.mark.parametrize(
+    "given, expected",
+    [("Old mill land sale", ""), ("Gain on vans", ""), ("Export sales", "Export sales")],
+)
+def test_a_sale_or_gain_is_not_an_owner(given, expected):
+    gain = fact("S1", "gain", "9", statement=f"Profit includes ₹9 crore from {given}", entity=given)
+    doc = clean_document(f"Profit includes ₹9 crore from {given}.")
+    assign_entities([gain], [doc], "Zenora Paints Ltd")
+    assert gain.entity == expected

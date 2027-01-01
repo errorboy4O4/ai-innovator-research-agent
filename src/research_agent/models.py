@@ -144,6 +144,8 @@ class Point(BaseModel):
     text: str
     fact_ids: list[str]
     source_ids: list[str]
+    # It makes the company look worse, so it does not belong in the Bull case.
+    is_risk: bool = False
 
 
 class PipelineTrace(BaseModel):

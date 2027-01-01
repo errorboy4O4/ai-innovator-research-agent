@@ -338,12 +338,13 @@ def is_plain_count(figure: Figure) -> bool:
 
 
 def check_points(brief: str, points: list[Point]) -> list[str]:
-    """The facts of each point must stand in one bullet of sections 2 to 4: two of its
-    figures, or all its sources if it has fewer."""
+    """The facts of each point must stand in one bullet of sections 2 to 4, or 3 and 4 for a
+    risk: two of its figures, or all its sources if it has fewer."""
     sections = split_sections(brief)
-    lines = [line for n in (2, 3, 4) for line in sections.get(n, "").splitlines() if line.strip()]
     issues = []
     for point in points:
+        numbers = (3, 4) if point.is_risk else (2, 3, 4)
+        lines = [line for n in numbers for line in sections.get(n, "").splitlines()]
         wanted = [f.quantity for f in figures_in(point.text) if not is_plain_count(f)]
 
         def covers(line: str) -> bool:
@@ -353,9 +354,12 @@ def check_points(brief: str, points: list[Point]) -> list[str]:
             return sum(any(states(f, q) for f in shown) for q in wanted) >= 2
 
         if not any(map(covers, lines)):
+            where = ""
+            if point.is_risk:
+                where = " of the Bear case or Open questions, not in the Bull case"
             issues.append(
                 "Facts that belong together are missing or in separate bullets; say this in one "
-                f"bullet: {point.text} [{', '.join(point.source_ids)}]"
+                f"bullet{where}: {point.text} [{', '.join(point.source_ids)}]"
             )
     return issues
 
