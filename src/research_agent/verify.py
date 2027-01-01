@@ -15,7 +15,15 @@ from .config import (
     WORD_TARGET,
 )
 from .entities import INDUSTRY
-from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
+from .figures import (
+    Figure,
+    Quantity,
+    figures_in,
+    is_rate,
+    quantity,
+    units_agree,
+    words_to_digits,
+)
 from .llm import LLMError, call_llm_json
 from .materiality import (
     COMMON_WORDS,
@@ -262,10 +270,10 @@ _CATEGORY_TERMS = {
 }
 
 
-def _per_share(q: Quantity) -> Quantity:
+def _in_rupees(q: Quantity) -> Quantity:
     if q.kind != "inr" or q.value is None:
         return q
-    return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
+    return Quantity("inr", q.value * 1e7, q.tolerance * 1e7)
 
 
 def states(figure: Figure, wanted: Quantity) -> bool:
@@ -274,14 +282,16 @@ def states(figure: Figure, wanted: Quantity) -> bool:
     A figure may be shown with fewer decimals than its source, but not more precisely.
     """
     q = figure.quantity
-    # "₹12.4" and "₹12.4 per share" are the same price or earnings figure.
-    if {q.kind, wanted.kind} == {"inr", "inr per share"}:
-        q, wanted = _per_share(q), _per_share(wanted)
+    # "₹12.4" and "₹12.4 per share" are the same figure, but rates are in plain rupees.
+    if is_rate(q) or is_rate(wanted):
+        q, wanted = _in_rupees(q), _in_rupees(wanted)
     if q.value is None or wanted.value is None:
         return False
-    if q.kind != wanted.kind and figure.has_unit and wanted.kind not in ("", "none"):
+    if figure.has_unit and wanted.kind not in ("", "none") and not units_agree(q, wanted):
         return False
-    slack = max(q.tolerance, 1e-9) if q.tolerance >= wanted.tolerance else 1e-9
+    rounding = 1e-9 * max(1.0, abs(wanted.value))
+    as_exact = q.tolerance >= wanted.tolerance * (1 - 1e-9)
+    slack = max(q.tolerance, rounding) if as_exact else rounding
     return abs(abs(q.value) - abs(wanted.value)) <= slack * 1.0001
 
 
