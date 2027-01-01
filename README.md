@@ -137,7 +137,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 - **What full does better:** it makes fewer unsupported claims (3.0 per brief against about 5) and did not repeat a misleading valuation that every baseline brief gave as a reason to buy.
 - **Grading:** two AI agents graded the briefs without knowing which group wrote which, and agreed on all 144 grades. No person has graded them.
 
-Per-trap grades, limits and the problems found, which are not fixed yet, are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#third-blind-evaluation-1-jan-2027).
+Per-trap grades, limits and the problems found are in [`docs/TEST_LOG.md`](docs/TEST_LOG.md#third-blind-evaluation-1-jan-2027). Changes made since, such as extracting end dates and conditions, [have no blind score yet](docs/TEST_LOG.md#fixing-the-nine-follow-ups-1-jan-2027).
 
 ### Second blind evaluation (1 Jan 2027, before eight fixes)
 
@@ -295,6 +295,7 @@ ai-innovator-research-agent/
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
 │   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass (1-5) and bug fixes (6, 7), not scored
 │   ├── compare_check/        <- Briefs before and after the comparison step, on a made-up company
+│   ├── terms_check/          <- Facts and briefs before and after extracting terms, on two made-up companies
 │   ├── blind_<variant>_<n>/  <- 3 runs per variant on the blind pack (26 Dec 2026)
 │   ├── blind_grading/        <- Grader instructions and every grade with its quote
 │   ├── blind2_<variant>_<n>/ <- 3 runs per variant on the second blind pack (1 Jan 2027)
@@ -341,13 +342,13 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (892 tests):
+# Run the full unit test suite (945 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
-# ============================= 892 passed =============================
+# ============================= 945 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/
