@@ -43,6 +43,10 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
 16. Facts "of the industry" are not about the company. Say "the industry" or "a new rule for all
     ... companies", and do not claim that the source mentions the company.
 
+17. Write for the reader, who cannot see your input. Do not use its section names or labels, such
+    as "material item" or "preferred". Name the publisher when you mention a source in a
+    sentence, and keep IDs such as S1 for the tags.
+
 ## Input
 You receive:
 - Ticker and as-of date

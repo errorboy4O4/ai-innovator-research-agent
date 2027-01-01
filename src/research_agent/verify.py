@@ -17,6 +17,7 @@ from .config import (
 from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
 from .llm import LLMError, call_llm_json
 from .materiality import (
+    COMMON_WORDS,
     INVESTIGATION,
     PENDING_DEAL,
     REGULATOR,
@@ -166,6 +167,20 @@ def check_forbidden_phrases(brief: str) -> list[str]:
     return issues
 
 
+# Labels from the writer's input that mean nothing to a reader.
+_INTERNAL_RE = re.compile(
+    r"(?<!raw )\bmaterial items?\b|\(preferred\b|\bverified facts?\b|\bfact table\b"
+    r"|\b(?:payload|source_data|triage table)\b",
+    re.IGNORECASE,
+)
+
+
+def check_internal_wording(brief: str) -> list[str]:
+    """No labels from the data given to the writer."""
+    found = dict.fromkeys(m.group().strip("(") for m in _INTERNAL_RE.finditer(body_text(brief)))
+    return [f"Internal label in the brief; say it in plain words: '{label}'" for label in found]
+
+
 _DATED_RE = re.compile(r"\b(?:19|20)\d\d\b|\bfy\s*'?\d\d|historical|at that time", re.IGNORECASE)
 
 
@@ -268,10 +283,28 @@ def _states(figure: Figure, wanted: Quantity) -> bool:
     return abs(abs(q.value) - abs(wanted.value)) <= slack * 1.0001
 
 
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|nil|without)\b")
+
+
+def _states_in_words(fact: ExtractedFact, text: str) -> bool:
+    """Whether one sentence, tagged with the fact's source, says what the fact says."""
+
+    def words(s: str) -> set[str]:
+        return set(re.findall(r"[a-z]{3,}", s.lower())) - COMMON_WORDS - {"not"}
+
+    wanted, negative = words(fact.statement), bool(_NEGATION_RE.search(fact.statement.lower()))
+    return bool(wanted) and any(
+        fact.source_id in cited_ids(sentence)
+        and len(wanted & words(sentence)) >= 0.6 * len(wanted)
+        and bool(_NEGATION_RE.search(sentence.lower())) == negative
+        for sentence in _sentences(text)
+    )
+
+
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     """Each material item must appear in the Bear case or Open questions: by its figure
-    if it has one, otherwise by a term for its category. For a deal that is not final, the
-    brief must say so; a figure alone would make it look done."""
+    if it has one, otherwise by a term for its category or by its own words. For a deal that
+    is not final, the brief must say so; a figure alone would make it look done."""
     sections = split_sections(brief)
     text = f"{sections.get(3, '')}\n{sections.get(4, '')}"
     figures = figures_in(text)
@@ -287,6 +320,7 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
             found = any(_states(figure, wanted) for figure in figures)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
+            found = found or _states_in_words(f, text)
         if not found:
             issues.append(
                 f"Material item missing from the Bear case and Open questions "
@@ -380,6 +414,7 @@ def code_verify(
     issues += check_citations(brief, all_source_ids)
     issues += check_tags(brief)
     issues += check_forbidden_phrases(brief)
+    issues += check_internal_wording(brief)
     issues += check_source_use(brief, triage_results)
     issues += check_word_count(brief)
     issues += check_all_sources_in_table(brief, all_source_ids)

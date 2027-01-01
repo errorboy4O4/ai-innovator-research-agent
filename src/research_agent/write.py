@@ -247,9 +247,13 @@ As-of date: {as_of}
 Write the research brief now, following the output skeleton exactly."""
 
 
+_LABEL_RE = re.compile(r"^(\s*[-*] )\**Material items?\b:?\**:?\s*", re.MULTILINE | re.IGNORECASE)
+
+
 def clean_brief(text: str) -> str:
-    """The brief alone: without a code fence or chat before the title or after the fence."""
-    text = text.strip()
+    """The brief alone: without a code fence, chat before the title or after the fence, or
+    a "Material item:" label copied from the input."""
+    text = _LABEL_RE.sub(r"\1", text.strip())
     fence = re.search(r"^(```|~~~)\w*[ \t]*\n(.*?)^\1[ \t]*$", text, re.DOTALL | re.MULTILINE)
     if fence and "## 1." in fence.group(2):
         text = fence.group(2).strip()

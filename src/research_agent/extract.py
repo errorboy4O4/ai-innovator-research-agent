@@ -171,6 +171,10 @@ def _sign_problem(fact: ExtractedFact, value: str, places: list[tuple[str, str]]
         return None
 
     def negative(before: str, after: str) -> bool:
+        # A dash that opens a line of text is a bullet: "- 14 new plants opened".
+        if re.search(r"(?:^|\n)\s*-\s+$", before):
+            if re.search(r"[a-z]{3}", _SCALE_AFTER_RE.sub(" ", after, count=1)):
+                return False
         if re.search(r"(?<![\w.)])-\s?\u20b9?\s?$", before):
             return True
         # In a sentence "(21%)" is an aside; in a table row it is a negative.
