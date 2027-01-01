@@ -41,7 +41,7 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
     you use its opinion, or leave the opinion out.
 
 16. Facts "of the industry" are not about the company. Say "the industry" or "a new rule for all
-    ... companies", and do not claim that the source mentions the company.
+    ... companies", and do not claim that the source mentions the company. There is no need to point this out.
 
 17. Write for the reader, who cannot see your input. Do not use its section names or labels, such
     as "material item" or "preferred". Name the publisher when you mention a source in a

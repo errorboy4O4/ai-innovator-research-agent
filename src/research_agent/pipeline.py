@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 from datetime import date, datetime
+from functools import partial
 from pathlib import Path
 
 from .compare import find_points, run_comparisons
@@ -110,7 +111,8 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
     trace.facts = verified
 
     stage("write")
-    payload = build_writer_payload(
+    write_payload = partial(
+        build_writer_payload,
         trace.ticker,
         trace.as_of,
         triage_results,
@@ -120,8 +122,8 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         docs,
         items,
         reconciled=full,
-        points=trace.points,
     )
+    payload = write_payload(points=trace.points)
     brief = rebuild_sources_table(write_brief(payload), docs, triage_results)
     if not full:
         return brief
@@ -137,7 +139,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         material_items=items,
         facts=verified,
         own_calcs=trace.own_calculations,
-        evidence=payload,
+        evidence=write_payload(),  # without the points, which code checks
         points=trace.points[:REQUIRED_POINTS],
     )
     trace.verification_passed = not issues

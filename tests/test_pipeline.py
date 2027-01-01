@@ -173,6 +173,9 @@ def test_facts_to_read_together_reach_the_writer_and_the_check(pack, tmp_path, m
     assert text in model["payloads"]["write"][0]
     assert [p.text for p in trace.points] == [text]
     assert any("belong together" in i for i in trace.verification_issues)
+    # Code checks the points. The critic took the notes on them as more rules to enforce.
+    critic = model["payloads"]["critic"][0]
+    assert "Revenue was ₹500 crore" in critic and "Facts to read together" not in critic
 
 
 def test_the_triage_variant_does_not_compare(pack, tmp_path, model):
