@@ -98,6 +98,17 @@ def test_an_item_that_is_not_there_is_still_missing(line):
     assert len(_missing(_item(APPROVAL), open_=line)) == 1
 
 
+@pytest.mark.parametrize(
+    "line, missing",
+    [("A gain of ₹20 crore [S1].", 0), ("A gain of ₹16 crore [S1].", 0), ("₹36 crore [S1].", 1)],
+)
+def test_a_gain_before_and_after_tax_is_one_item(line, missing):
+    quote = "Profit includes a gain of ₹20 crore (₹16 crore net of tax) on land"
+    gain = fact("S1", "gain", "16", statement="Gain of ₹16 crore net of tax", quote=quote)
+    item = MaterialItem(fact=gain, category=MaterialCategory.ONE_OFF_ITEM)
+    assert len(_missing(item, bear=line)) == missing
+
+
 # --- a label is overruled when the words describe ordinary business -------------------
 
 

@@ -21,7 +21,7 @@ from .models import ExtractedFact, FactType, Point, VerifiedFact
 from .periods import canonical_period, year_earlier
 from .reconcile import own_calculation
 from .sanitize import one_line
-from .verify import is_plain_count, known_quantities, states
+from .verify import NET_AMOUNT_RE, is_plain_count, known_quantities, states
 
 logger = logging.getLogger(__name__)
 
@@ -139,15 +139,12 @@ def _direction(text: str) -> int:
     return bool(_GAIN_RE.search(text)) - bool(_CHARGE_RE.search(text))
 
 
-_NET_AMOUNT_RE = re.compile(r"₹\s?[\d,.]+ (?:crore|lakh),? (?=net of tax|after[- ]tax|post[- ]tax)")
-
-
 def _amount(fact: ExtractedFact, text: str, basis: str) -> float | None:
     """The item in crore. Where a text gives it before and after tax, "₹20 crore (₹16 crore
     net of tax)", the second belongs to profit after tax."""
     amounts = [f for f in figures_in(text) if f.quantity.kind == "inr" and f.quantity.value]
     if basis == "profit_after_tax" and len(amounts) > 1:
-        net = _NET_AMOUNT_RE.search(text)
+        net = NET_AMOUNT_RE.search(text)
         amounts = figures_in(net.group()) if net else []
         return abs(amounts[0].quantity.value) if amounts else None
     return abs(fact_quantity(fact).value)

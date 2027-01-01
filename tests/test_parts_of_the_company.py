@@ -119,11 +119,16 @@ def test_the_writer_sees_what_each_figure_of_one_source_is_about():
 
 
 @pytest.mark.parametrize(
-    "given, expected",
-    [("Old mill land sale", ""), ("Gain on vans", ""), ("Export sales", "Export sales")],
+    "statement, given, expected",
+    [
+        ("Gain on Old mill land sale was ₹9 crore", "Old mill land sale", ""),
+        ("Gain on vans was ₹9 crore", "Gain on vans", ""),
+        ("Profit for Q2 FY25 includes ₹9 crore from surplus plots", "surplus plots", ""),
+        ("Profit of Kerala includes ₹9 crore from surplus plots", "Kerala", "Kerala"),
+        ("Revenue includes ₹9 crore of Export sales", "Export sales", "Export sales"),
+    ],
 )
-def test_a_sale_or_gain_is_not_an_owner(given, expected):
-    gain = fact("S1", "gain", "9", statement=f"Profit includes ₹9 crore from {given}", entity=given)
-    doc = clean_document(f"Profit includes ₹9 crore from {given}.")
-    assign_entities([gain], [doc], "Zenora Paints Ltd")
+def test_a_sale_or_what_was_sold_is_not_an_owner(statement, given, expected):
+    gain = fact("S1", "amount", "9", statement=statement, entity=given)
+    assign_entities([gain], [clean_document(statement)], "Zenora Paints Ltd")
     assert gain.entity == expected

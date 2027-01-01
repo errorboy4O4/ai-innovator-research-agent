@@ -301,6 +301,10 @@ def _states_in_words(fact: ExtractedFact, text: str) -> bool:
     )
 
 
+# "₹20 crore (₹16 crore net of tax)"
+NET_AMOUNT_RE = re.compile(r"₹\s?[\d,.]+ (?:crore|lakh),? (?=net of tax|after[- ]tax|post[- ]tax)")
+
+
 def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     """Each material item must appear in the Bear case or Open questions: by its figure
     if it has one, otherwise by a term for its category or by its own words. For a deal that
@@ -317,7 +321,10 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
         ):
             found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
         elif wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
-            found = any(states(figure, wanted) for figure in figures)
+            same = [wanted]
+            if NET_AMOUNT_RE.search(f.quote.lower()):  # before and after tax: either will do
+                same += [g.quantity for g in figures_in(f.quote) if g.quantity.kind == "inr"]
+            found = any(states(figure, q) for figure in figures for q in same)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
             found = found or _states_in_words(f, text)
