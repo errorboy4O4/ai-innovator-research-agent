@@ -880,8 +880,29 @@ Done on 1 Jan 2027 with the code at `f966234`. The briefs are in `runs/qa_live_8
 
 ### Still open
 
-- **Half of a fact can mislead.** The TAMFINE brief says that a plant "faced" a closure order, and not that the order was lifted in August 2025, although that was extracted and was on the list of items to mention. Two older briefs did the same. Code does not check that a brief says an order was lifted.
+- **Half of a fact can mislead.** The TAMFINE brief says that a plant "faced" a closure order, and not that the order was lifted in August 2025, although that was extracted and was on the list of items to mention. Two older briefs did the same. Fixed since, see [Orders and cases that have ended](#orders-and-cases-that-have-ended-1-jan-2027).
 - **Left out of both SHIKHARVAH briefs:** the lock-in that ends within two weeks, and the revenue of two years ago. The 41-day closure is mentioned, but not as a reason for the 40% growth.
 - **Length.** One SHIKHARVAH brief had 551 words and did not pass for that reason. More facts must fit in the same space.
 - **A false discrepancy.** KAVERIPURA's EBITDA of ₹91 crore and the plants' total of ₹99 crore are reported as one, although the report says that ₹8 crore of head-office costs is not in the table. Older code does the same.
 - **No score.** Whether the full pipeline now beats the baseline needs a fourth new pack.
+
+---
+
+## Orders and cases that have ended (1 Jan 2027)
+
+**Bug.** A TAMFINE brief said that a plant "faced a pollution control board closure order". The order had been revoked in August 2025. The fact was extracted and was on the list of items that the brief must mention, but for an item without a figure the verifier accepted any mention of a closure.
+
+**Fix.** `matters.py` finds facts which say that an order, ban, penalty, suspension, tax demand or case has ended. If a bullet is about the same matter and does not say so, the verifier reports it and the writer repairs it. Bullets and facts are matched by the kind of matter and a shared name, amount or date. The writer's prompt now has the same rule. "Not yet lifted", a dismissed appeal, another regulator and a later order are not taken as an ended matter.
+
+### Checks
+
+- **Tests.** 42 new tests on made-up data; the suite is now 1,012 tests. Trying more wordings found errors in the first version, for example that a penalty was over because "the court upheld the penalty and dismissed the company's appeal". Those wordings are now tests.
+- **Saved briefs.** Of the 41 saved briefs that have facts, the check reports one, the brief above. Only two of the 41 have an ended matter in their facts, so this says little about false alarms.
+- **The faulty brief, repaired live.** The saved brief and its facts were put through the repair step. The check raised one issue, and after one repair the bullet says that the order "was revoked in August 2025". Nothing else was reported.
+- **Two complete live runs on TAMFINE,** in `runs/qa_live_9_tamfine_1/` and `_2/`. Both briefs say that the order was revoked, and both passed. The writer got it right in the first draft, so the check was not needed. They ran before the last wording fixes to the check, which give the same result on both briefs. These are not scores.
+
+### Limits
+
+- The check needs the fact. In many older runs the end of the order was not extracted, and a brief based on those facts would not be reported.
+- Endings are recognised by words such as "revoked", "lifted", "quashed" and "set aside". Other wordings are missed.
+- Only full runs are checked. The triage variant has no verifier.

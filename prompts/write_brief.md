@@ -47,7 +47,10 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
     as "material item" or "preferred". Name the publisher when you mention a source in a
     sentence, and keep IDs such as S1 for the tags.
 
-18. "Facts to read together" are the heart of the brief. Give the first three or four, each in one
+18. If an order, ban, penalty, demand or case has since been lifted, dropped or set aside, say so
+    in the same bullet. Never give it as if it still stands.
+
+19. "Facts to read together" are the heart of the brief. Give the first three or four, each in one
     bullet of the Bull case, Bear case or Open questions: both figures, what they mean together,
     and the tags of every source. One marked "not for the Bull case" goes in the Bear case or
     Open questions. Do not state the same facts again in another bullet, not even for a material
