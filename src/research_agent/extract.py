@@ -10,7 +10,7 @@ import re
 
 from .config import PROMPTS_DIR, TEMPERATURE
 from .entities import assign_entities
-from .figures import NUMBER, normalise_text, strip_dates_and_tags, words_to_digits
+from .figures import MONTHS, NUMBER, normalise_text, strip_dates_and_tags, words_to_digits
 from .llm import call_llm_json
 from .metrics import metric_key
 from .models import (
@@ -45,6 +45,13 @@ _SHARE_CHANGE_RE = re.compile(
     r"|consolidation of (?:\w+ )?shares",
     re.IGNORECASE,
 )
+# "The toll went up from ₹40 to ₹45 from 1 July" is a new price. The old one was not wrong.
+_NEW_PRICE_RE = re.compile(
+    r"\bfrom\b[^.;]{0,20}\d[^;]{0,20}?\bto\b[^.;]{0,20}\d.*"
+    rf"\b(?:with effect from|effective|from (?:\d{{1,2}} )?(?:{MONTHS}))\b",
+    re.IGNORECASE | re.DOTALL,
+)
+_ERROR_RE = re.compile(r"corrig|errat|\berror|restat|\bcorrect|misstat|wrongly|inadvertent", re.I)
 _LOSS_WORDS = re.compile(r"\bloss|negative|outflow|deficit")
 _FALL_WORDS = re.compile(
     r"loss|negative|declin|decreas|down|fell|fall|contract|outflow|drop|deficit|lower|reduc"
@@ -105,6 +112,12 @@ _SCALES = {
 }  # fmt: skip
 
 
+# A value that is only a date: "31 May 2029", "May 2029".
+_DATE_VALUE_RE = re.compile(
+    rf"(?:\d{{1,2}}(?:st|nd|rd|th)? )?(?:{MONTHS})\.?,? (?:\d{{1,2}},? )?(\d{{4}})"
+)
+
+
 def _plain(text: str) -> str:
     """Lower-case text with one spelling for rupees and no thousands separators."""
     text = _RUPEE_RE.sub("\u20b9", normalise_text(text).lower())
@@ -133,6 +146,11 @@ def _value_problem(fact: ExtractedFact) -> str | None:
     is_amount = bool(fact.unit) and re.fullmatch(rf"[-+(\u20b9\s]*{NUMBER}\)?", value)
     if missing := _numbers(value if is_amount else strip_dates_and_tags(value)) - in_quote:
         return f"value {fact.value!r} is not in the quote ({sorted(missing)[0]:g})"
+
+    # Dates are not figures, so the check above skips them. A wrong year still matters.
+    date, years = _DATE_VALUE_RE.fullmatch(value), re.findall(r"\b(?:19|20)\d{2}\b", quote)
+    if date and years and date.group(1) not in years:
+        return f"date {fact.value!r} is not in the quote"
 
     number = re.search(NUMBER, value)
     if not number:
@@ -199,6 +217,11 @@ def _is_correction(fact: ExtractedFact, body: str) -> bool:
     return bool(_CORRECTION_RE.search(_NOT_CORRECTED_RE.sub(" ", body)))
 
 
+def _is_old_price(fact: ExtractedFact) -> bool:
+    """Whether the quote gives the figure as the one in force before a dated change."""
+    return bool(_NEW_PRICE_RE.search(fact.quote)) and not _ERROR_RE.search(fact.quote)
+
+
 def _build_payload(doc: SanitisedDocument, triage: TriageResult) -> str:
     usability_note = ""
     if triage.usable == Usability.LIMITED:
@@ -232,11 +255,13 @@ def _fact_type(value: object) -> FactType:
 
 
 def _entries(data: object) -> list:
-    """The list of facts in a reply: a bare list, {"facts": [...]}, or that in a list."""
+    """The facts in a reply: a bare list, {"facts": [...], "terms": [...]}, or that in a list."""
     if isinstance(data, list) and len(data) == 1 and isinstance(data[0], dict):
         data = data[0] if "facts" in data[0] else data
     if isinstance(data, dict):
-        data = data.get("facts")
+        lists = [data.get(key) for key in ("facts", "terms")]
+        data = [entry for part in lists if isinstance(part, list) for entry in part]
+        data = [entry for i, entry in enumerate(data) if entry not in data[:i]]
     return data if isinstance(data, list) else []
 
 
@@ -287,6 +312,10 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
             continue
         if triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
             fact.fact_type = FactType.PROMOTIONAL_CLAIM
+        if fact.status == FactStatus.SUPERSEDED and _is_old_price(fact):
+            fact.status = FactStatus.CURRENT
+            if not fact.period.lower().startswith(("before", "prior", "until")):
+                fact.period = f"before the change, {fact.period}".rstrip(", ")
         if fact.status == FactStatus.SUPERSEDED and not _is_correction(fact, doc.body):
             logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
             fact.status = FactStatus.CURRENT

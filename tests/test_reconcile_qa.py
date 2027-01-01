@@ -25,6 +25,33 @@ def _preferred(verified):
     return {v.fact.fact_id for v in verified if v.preferred}
 
 
+# --- facts without figures -------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "one, other",
+    [("no renewal clause", "open bids"), ("31 May 2029", "30 June 2031"), ("not covered", "40")],
+)
+def test_one_document_saying_two_things_is_not_a_conflict(one, other):
+    """Bug: two terms of one permit, both called permit_terms, were given as a conflict."""
+    facts = [fact("A", "permit_terms", v, unit="", fact_id=v) for v in (one, other)]
+    assert _conflicts(facts) == []
+
+
+def test_two_documents_with_different_words_still_conflict():
+    facts = [fact("A", "credit_rating", "AA-", unit=""), fact("B", "credit_rating", "A+", unit="")]
+    assert len(_conflicts(facts)) == 1
+
+
+def test_one_document_with_two_figures_or_a_correction_still_conflicts():
+    figures = [fact("A", "revenue", "500"), fact("A", "revenue", "900")]
+    corrected = [
+        fact("A", "credit_rating", "AA-", unit="", status=FactStatus.SUPERSEDED),
+        fact("A", "credit_rating", "A+", unit=""),
+    ]
+    assert len(_conflicts(figures)) == len(_conflicts(corrected)) == 1
+
+
 # --- authority -------------------------------------------------------------------------
 
 

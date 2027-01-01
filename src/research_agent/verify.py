@@ -32,10 +32,11 @@ from .materiality import (
     REGULATOR,
     MaterialCategory,
     MaterialItem,
+    ending_months,
 )
-from .metrics import fact_quantity, metric_key
+from .metrics import fact_quantity, is_denial, metric_key
 from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
-from .periods import canonical_period
+from .periods import canonical_period, months_in
 from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
@@ -267,6 +268,7 @@ _CATEGORY_TERMS = {
     ),
     MaterialCategory.DEBT_COVENANT: r"covenant|\bdefault|lender",
     MaterialCategory.ACQUISITION: r"acqui|\bbought\b|merger|\bdeal\b",
+    MaterialCategory.OUTSIDE_SHARE: r"non-?controlling|minority",
 }
 
 
@@ -296,6 +298,7 @@ def states(figure: Figure, wanted: Quantity) -> bool:
 
 
 _NEGATION_RE = re.compile(r"\b(?:not|no|never|nil|without)\b")
+_CLAUSE_END_RE = re.compile(r"[,;]|\b(?:but|and|while|although|though)\b")
 
 
 def _states_in_words(fact: ExtractedFact, text: str) -> bool:
@@ -305,10 +308,24 @@ def _states_in_words(fact: ExtractedFact, text: str) -> bool:
         return set(re.findall(r"[a-z]{3,}", s.lower())) - COMMON_WORDS - {"not"}
 
     wanted, negative = words(fact.statement), bool(_NEGATION_RE.search(fact.statement.lower()))
+
+    def agrees(sentence: str) -> bool:
+        # "The notes fall due in March, but no loan is agreed" does not deny that they do.
+        clause = max(_CLAUSE_END_RE.split(sentence), key=lambda c: len(wanted & words(c)))
+        return negative in {bool(_NEGATION_RE.search(s.lower())) for s in (sentence, clause)}
+
     return bool(wanted) and any(
         fact.source_id in cited_ids(sentence)
         and len(wanted & words(sentence)) >= 0.6 * len(wanted)
-        and bool(_NEGATION_RE.search(sentence.lower())) == negative
+        and agrees(sentence)
+        for sentence in _sentences(text)
+    )
+
+
+def states_date(text: str, source_ids: Iterable[str], month: tuple[int, int]) -> bool:
+    """Whether a sentence with one of the sources names the month, as in "March 2025"."""
+    return any(
+        month in months_in(sentence) and cited_ids(sentence) & set(source_ids)
         for sentence in _sentences(text)
     )
 
@@ -328,7 +345,9 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     for item in items:
         f = item.fact
         wanted = fact_quantity(f)
-        if item.category == MaterialCategory.ACQUISITION and re.search(
+        if item.category == MaterialCategory.ENDING:
+            found = any(states_date(text, [f.source_id], m) for m in ending_months(f))
+        elif item.category == MaterialCategory.ACQUISITION and re.search(
             PENDING_DEAL, f.statement.lower()
         ):
             found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
@@ -340,6 +359,7 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
             found = found or _states_in_words(f, text)
+            found = found or any(states_date(text, [f.source_id], m) for m in months_in(f.value))
         if not found:
             issues.append(
                 f"Material item missing from the Bear case and Open questions "
@@ -503,6 +523,38 @@ def check_figures(
     return issues
 
 
+_DENIES_RE = re.compile(
+    r"\b(?:not|no|nor|never|neither|none|without|den(?:y|ies|ied)|less than|below|under)\b"
+)
+
+
+def check_denials(brief: str, facts: list[VerifiedFact]) -> list[str]:
+    """A figure from "We do not hold 2% or more" must not become "holds 2%"."""
+    denied = [vf.fact for vf in facts if is_denial(vf.fact)]
+    others = [vf.fact for vf in facts if not is_denial(vf.fact)]
+    if not denied:
+        return []
+    issues = []
+    for line in "\n".join(split_sections(brief).get(n, "") for n in (1, 2, 3, 4)).splitlines():
+        for sentence in _sentences(line):
+            cited = cited_ids(sentence)
+            if _DENIES_RE.search(sentence.lower()):
+                continue
+            for figure in figures_in(sentence):
+
+                def given(f: ExtractedFact, figure: Figure = figure) -> bool:
+                    return f.source_id in cited and states(figure, fact_quantity(f))
+
+                source = next((f for f in denied if given(f)), None)
+                if source and not any(given(f) for f in others):
+                    issues.append(
+                        f"The source of {figure.text} only says what is NOT so "
+                        f"('{one_line(source.statement)[:200]}'); say it that way or leave it "
+                        f"out: '{sentence[:80]}'"
+                    )
+    return issues
+
+
 # Words in the name of a part that do not tell it from another part.
 _PART_WORDS = set("and for the of state region zone segment division business company".split())
 
@@ -591,6 +643,7 @@ def code_verify(
     if facts is not None:
         issues += check_figures(brief, facts, own_calcs or [])
         issues += check_part_figures(brief, facts, triage_results)
+        issues += check_denials(brief, facts)
     return issues
 
 

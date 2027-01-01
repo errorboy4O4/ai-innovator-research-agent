@@ -3,8 +3,8 @@
 A fact table can hold 100+ facts, and the writer only has room for a few bullets.
 Items that change how a reader should judge the company (related-party transactions,
 one-off gains, contingent liabilities, loan covenants, acquisitions, regulatory action,
-auditor events) are selected
-here in code, passed to the writer in their own section, and checked in the brief.
+auditor events, rights and debts that end soon, another owner's share of the profit) are
+selected here in code, passed to the writer in their own section, and checked in the brief.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from .models import (
     TriageResult,
     Usability,
 )
-from .periods import canonical_period, recency
+from .periods import canonical_period, months_in, recency
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +42,8 @@ class MaterialCategory(str, Enum):
     REGULATORY_ACTION = "regulatory_action"
     DEBT_COVENANT = "debt_covenant"
     ACQUISITION = "acquisition"
+    ENDING = "ending"
+    OUTSIDE_SHARE = "outside_share"
 
 
 @dataclass
@@ -150,11 +152,76 @@ _ROUTINE_RE = re.compile(
     r"|\b(?:no|nil|without|excluding|before) (?:any )?(?:exceptional|one[- ]?off|one[- ]time"
     r"|non[- ]recurring|penalt|contingent|related|default)"
 )
-_CATEGORY_ORDER = [c for c, _ in _PATTERNS]
+_CATEGORY_ORDER = list(MaterialCategory)
 _PROMOTIONAL_CLASSES = {SourceClass.BLOG, SourceClass.PROMOTIONAL}
 _COMPANY_CLASSES = {SourceClass.OFFICIAL_FILING, SourceClass.OFFICIAL_TRANSCRIPT}
 _RESULT_RE = re.compile(r"(?:^|_)(?:revenue|ebitda|profit_after_tax)(?:_contribution)?$")
 MAX_ITEMS = 8
+MAX_ENDINGS = 4
+ENDING_HORIZON_MONTHS = 36  # from the date of the document
+MIN_OUTSIDE_SHARE = 0.05  # of the group's profit
+
+# A right, benefit or limit that ends, or a debt that falls due.
+_ENDING_RE = re.compile(
+    r"\b(?:licen[cs]es?|leases?|concessions?|contracts?|agreements?|patents?|permits?|franchises?"
+    r"|mandates?|exemptions?|benefits?|holiday|subsidy|refund|grants?|relief|lock(?:ed)?[- ]?in"
+    r"|guarantees?|warranty|non-?compete)\b[^.;]*"
+    r"\b(?:ends?|ending|expir\w+|laps\w+|up to|until|till|runs? (?:to|out)|falls? away)\b"
+    r"|\b(?:debentures?|bonds?|notes?|loans?|borrowings?)\b[^.;]*"
+    r"\b(?:due|matur\w+|repayable|repaid|repayment)\b"
+    r"|\b(?:may|can)(?:not| not) (?:be sold|sell)\b"
+)
+_SHARE_SALE_RE = re.compile(
+    r"lock(?:ed)?[- ]?in|(?:be sold|sell)\b[^.]*\bshares|shares\b[^.]*\bsold"
+)
+_PERIOD_ENDING_RE = re.compile(r"\b(?:years?|quarters?|months|periods?) end(?:ing|ed|s)?\b")
+_OUTSIDE_SHARE_RE = re.compile(
+    r"(?:non-?controlling|minority)\b.*\b(?:profit|pat|earnings)\b"
+    r"|\b(?:profit|pat|earnings)\b.*\b(?:non-?controlling|minority)\b"
+)
+
+
+def ending_months(fact: ExtractedFact) -> set[tuple[int, int]]:
+    """The (month, year) at which the right or debt that the fact is about ends."""
+    return months_in(fact.value) or months_in(fact.statement)
+
+
+def _months_left(fact: ExtractedFact, published: date | None) -> int | None:
+    """Months until the right or debt ends, if the fact is about one that ends soon."""
+    text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
+    dates = ending_months(fact)
+    if not published or not dates or not _ENDING_RE.search(_PERIOD_ENDING_RE.sub(" ", text)):
+        return None
+    left = min((y - published.year) * 12 + m - published.month for m, y in dates)
+    return left if 0 <= left <= ENDING_HORIZON_MONTHS else None
+
+
+def _ending_rank(fact: ExtractedFact, published: date | None) -> tuple[bool, int]:
+    """What the business depends on first, then limits on selling shares; soonest first."""
+    text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
+    return bool(_SHARE_SALE_RE.search(text)), _months_left(fact, published) or 0
+
+
+def _is_outside_share(
+    fact: ExtractedFact, facts: list[ExtractedFact], published: dict[str, date | None]
+) -> bool:
+    """Whether the fact is a part of the group's profit that belongs to other owners, unless it
+    is small."""
+
+    def period(f: ExtractedFact) -> str:
+        return canonical_period(f.period, published.get(f.source_id))
+
+    amount = fact_quantity(fact)
+    text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
+    if amount.kind != "inr" or not amount.value or not _OUTSIDE_SHARE_RE.search(text):
+        return False
+    group = [
+        abs(q.value)
+        for f in facts
+        if metric_key(f) == "profit_after_tax" and not f.entity and period(f) == period(fact)
+        if (q := fact_quantity(f)).kind == "inr" and q.value
+    ]
+    return not group or abs(amount.value) >= MIN_OUTSIDE_SHARE * max(group)
 
 
 def _is_contribution(fact: ExtractedFact, acquired: Set[str]) -> bool:
@@ -201,6 +268,25 @@ def _deal_rank(fact: ExtractedFact, acquired: Set[str]) -> int:
     return 1 if re.search(PENDING_DEAL, fact.statement.lower()) else 2
 
 
+def _one_per_deal(items: list[MaterialItem]) -> list[MaterialItem]:
+    """One entry for each deal, and one more for each further amount. When an agreement was
+    signed or work begins needs no entry of its own."""
+
+    def same(a: ExtractedFact, b: ExtractedFact) -> bool:
+        return bool(_names(a, True) & _names(b) or _names(a) & _names(b, True))
+
+    kept: list[MaterialItem] = []
+    for item in items:
+        f, amount = item.fact, fact_quantity(item.fact)
+        same_deal = [k.fact for k in kept if same(k.fact, f)]
+        new_amount = amount.kind == "inr" and not any(
+            fact_quantity(k).kind == "inr" and amount.same_as(fact_quantity(k)) for k in same_deal
+        )
+        if not same_deal or new_amount or re.search(PENDING_DEAL, f.statement.lower()):
+            kept.append(item)
+    return kept
+
+
 def _eligible(fact: ExtractedFact, triage: TriageResult | None) -> bool:
     return (
         triage is not None
@@ -225,10 +311,24 @@ def _words(fact: ExtractedFact) -> set[str]:
     return set(re.findall(r"[a-z]{3,}", text)) - COMMON_WORDS
 
 
+_NAME_RE = re.compile(r"\b[A-Z][a-z]{3,}")
+
+
+def _names(fact: ExtractedFact, first_word: bool = False) -> set[str]:
+    """Names in the fact. The first word has a capital whether or not it is one."""
+    statement = fact.statement if first_word else fact.statement.partition(" ")[2]
+    found = {n.lower() for n in _NAME_RE.findall(f"{fact.entity} {statement}")}
+    return found - COMMON_WORDS - set(MONTHS.split("|"))
+
+
 def _same_item(a: MaterialItem, b: MaterialItem) -> bool:
     """Same category, same amount, and descriptions that share most of their words."""
     if a.category != b.category:
         return False
+    if a.category == MaterialCategory.ENDING:
+        na, nb = _names(a.fact), _names(b.fact)
+        if ending_months(a.fact) != ending_months(b.fact) or (na - nb and nb - na):
+            return False  # two leases may end on one day
     qa, qb = (quantity(i.fact.value, i.fact.unit) for i in (a, b))
     if (qa.value is None) != (qb.value is None):
         return False
@@ -270,6 +370,7 @@ def find_material_items(
     eligible.sort(key=lambda f: SOURCE_PRIORITY[triage_by_id[f.source_id].source_class.value])
 
     acquired = _acquired_businesses(eligible)
+    published = {t.doc_id: t.published for t in triage_results}
 
     by_category: dict[MaterialCategory, list[MaterialItem]] = {c: [] for c in _CATEGORY_ORDER}
     for fact in eligible:
@@ -278,6 +379,10 @@ def find_material_items(
         if category == MaterialCategory.RELATED_PARTY and source_class == SourceClass.THIRD_PARTY:
             # A broker's own stake or fees get this flag too, so the words must agree with it.
             category = categorise(fact.model_copy(update={"flag": ""}), acquired)
+        if category is None and _months_left(fact, published[fact.source_id]) is not None:
+            category = MaterialCategory.ENDING
+        if category is None and _is_outside_share(fact, eligible, published):
+            category = MaterialCategory.OUTSIDE_SHARE
         if category is None or fact_quantity(fact).value == 0:
             continue
         if category == MaterialCategory.ACQUISITION and source_class not in _COMPANY_CLASSES:
@@ -295,7 +400,18 @@ def find_material_items(
                 for other in group
             )
         ]
-    by_category[MaterialCategory.ACQUISITION].sort(key=lambda i: _deal_rank(i.fact, acquired))
+    deals = by_category[MaterialCategory.ACQUISITION]
+    deals.sort(key=lambda i: _deal_rank(i.fact, acquired))
+    by_category[MaterialCategory.ACQUISITION] = _one_per_deal(deals)
+    endings = by_category[MaterialCategory.ENDING]
+    endings.sort(key=lambda i: _ending_rank(i.fact, published[i.fact.source_id]))
+    del endings[MAX_ENDINGS:]
+    shares = by_category[MaterialCategory.OUTSIDE_SHARE]
+    shares.sort(
+        key=lambda i: recency(canonical_period(i.fact.period, published[i.fact.source_id])),
+        reverse=True,
+    )
+    del shares[1:]
 
     # Take the first item of each category, then the second of each, and so on.
     in_turn = [

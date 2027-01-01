@@ -32,6 +32,11 @@ rejected. A fact that fails is dropped and logged. The check is simple and
 deterministic, but it cannot tell whether a genuine quote was given the wrong label or
 period.
 
+Facts without a figure, such as the date a lease ends or what a policy does not cover, are
+asked for in a list of their own, before the figures. In one list the model favoured the
+figures and skipped them. The alternatives were to let the writer read the documents, which
+would give up the checks on every fact, or a second model call for each document.
+
 ## 4. Source priority encoded as data, not prose
 
 **Alternatives considered:** Describing priority rules only in the prompt.

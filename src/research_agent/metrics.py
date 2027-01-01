@@ -173,6 +173,17 @@ def _direction_text(fact: ExtractedFact) -> str:
     return text
 
 
+_DENIAL_RE = re.compile(
+    r"\b(?:do(?:es)?|did|has|have|had) not (?:\w+ ){0,3}?"
+    r"(?:hold|held|own|owned|have|received?|earn|earned|pay|paid)\b[^.;,]{0,40}\d"
+)
+
+
+def is_denial(fact: ExtractedFact) -> bool:
+    """Whether the figure stands in a denial: "We do not hold 2% or more of the shares"."""
+    return any(_DENIAL_RE.search(text.lower()) for text in (fact.statement, fact.quote))
+
+
 def fact_quantity(fact: ExtractedFact) -> Quantity:
     """The fact's quantity. Earnings per share in plain rupees is per share, not money."""
     q = quantity(fact.value, fact.unit)
