@@ -169,6 +169,46 @@ def quantity(value: str, unit: str = "") -> Quantity:
     return Quantity(kind, None if number is None else number * scale, tolerance)
 
 
+_PER_RE = re.compile(r"\s*(?:\bper\b|/)\s*", re.IGNORECASE)
+_MEASURED_BY = {
+    word: name
+    for name, words in {
+        "gram": "gram grams gm gms g",
+        "kg": "kg kgs kilogram kilograms kilo",
+        "tonne": "tonne tonnes ton tons mt metric",
+        "litre": "litre litres liter liters l",
+        "barrel": "barrel barrels bbl",
+        "day": "day days",
+        "month": "month months",
+        "quarter": "quarter quarters",
+        "year": "year years annum",
+        "share": "share shares equity",
+    }.items()
+    for word in words.split()
+}
+
+
+def _measured_by(text: str) -> str:
+    """What a rate is given for, in one spelling: "10 grams" and "10 gm" are "10 gram".
+    Empty if it is not a known measure."""
+    match = re.match(r"(\d+)?\s*([a-z]+)", text.lower())
+    name = _MEASURED_BY.get(match.group(2), "") if match else ""
+    return f"{match.group(1) or ''} {name}".strip() if match and name else ""
+
+
+def split_rate(q: Quantity) -> tuple[Quantity, str] | None:
+    """The amount of a rate and what it is for: "₹ per gram" is rupees, for a "gram".
+    None if the quantity is not a rate."""
+    amount, *per = _PER_RE.split(q.kind)
+    found = _classify(amount) if per else None
+    if not found or q.value is None:
+        return None
+    kind, scale = found
+    # For "₹ per bed per day", neither measure can be relied on alone.
+    measure = _measured_by(per[0]) if len(per) == 1 else ""
+    return Quantity(kind, q.value * scale, q.tolerance * scale), measure
+
+
 def display(value: str, unit: str) -> str:
     """A value with its unit, without repeating a unit the value already names."""
     value, unit = value.strip(), unit.strip()
@@ -193,6 +233,8 @@ class Figure:
     text: str
     quantity: Quantity
     has_unit: bool
+    # The measure written after it, as in "₹12 per gram" or "₹12 a gram".
+    per: str = ""
 
 
 _FIGURE_RE = re.compile(
@@ -208,6 +250,9 @@ _FIGURE_RE = re.compile(
 _RANGE_END_RE = re.compile(
     rf"\s?(?:[{_DASH_CLASS}]|to|and)\s?(?=(?:\u20b9|rs\.?|\$)?\s?\d)", re.IGNORECASE
 )
+
+
+_RATE_AFTER_RE = re.compile(r"\s*(?:\b(?:per|an?)\b|/)\s*((?:\d+\s*)?[a-z]+)", re.IGNORECASE)
 
 
 _ONES = "one two three four five six seven eight nine".split()
@@ -269,11 +314,13 @@ def figures_in(text: str) -> list[Figure]:
         if _FOREIGN_BEFORE_RE.search(currency):
             unit_text = f"{currency} {unit}"
         number = match.group("num").rstrip(",")
+        rate = _RATE_AFTER_RE.match(text, match.end())
         out.append(
             Figure(
                 text=" ".join(match.group().split()).rstrip(","),
                 quantity=quantity(number, unit_text),
                 has_unit=bool(unit_text),
+                per=_measured_by(rate.group(1)) if rate else "",
             )
         )
     return out

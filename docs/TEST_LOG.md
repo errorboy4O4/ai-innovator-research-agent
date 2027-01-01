@@ -667,5 +667,15 @@ Fix 1 keeps a state's figure out of the company's total in the fact table. The w
 
 - **Saved briefs.** The check was run on the 26 saved triage and full briefs for which the facts are known, from all four packs. It reports 4 of them: the HIRANVEDA brief that exposed the bug (full run 2), two MANDOVIRA briefs that set a subsidiary's figures against the group's, and one HIRANVEDA triage brief. The last is a matter of taste: it gives the ₹265 crore spent on gold without saying that it was spent on gold. The other 22 have no reports.
 - **Fifteen more live briefs** were checked in a review by another agent. 14 had no reports. The other, `runs/compare_check/after_3.md`, had two false alarms about a business that was named, which led to the rule for two owners.
-- **One live run on HIRANVEDA,** to see whether the check raises false alarms in use. It raised none. This is not a score, because that pack has been used for fixes. The brief did not pass for two other reasons, and one is a false alarm: ₹12,900 per gram was called "not in the facts".
+- **One live run on HIRANVEDA,** to see whether the check raises false alarms in use. It raised none. This is not a score, because that pack has been used for fixes. The brief did not pass for two other reasons, and one is a false alarm: ₹12,900 per gram was called "not in the facts". That has since been fixed; see [below](#prices-per-gram-and-other-rates-1-jan-2027).
 - **Limits.** Industry figures are not checked. Nor are counts up to 31 without a unit, such as 24 stores, or a figure that the cited source also gives for the company under any other measure or period. In the HIRANVEDA brief, one of the four wrong money figures (₹112 crore) is missed for this reason.
+
+### Prices per gram and other rates (1 Jan 2027)
+
+The verifier called a correct price, ₹12,900 per gram, "not in the facts". The fact's unit, "₹ per gram", was compared as it stood with the brief's figure, which had been read as plain rupees. Only "per share" was handled. It showed only when the fact was quoted from a table, because other quotes repeat the price with its rupee sign.
+
+Rates are now split into the amount and what it is for, so "₹12,900 per gram", "₹12,900/gram" and "₹12,900" all match. The same goes for units such as "₹ crore per MW" and "tonnes per day". A price for a different known measure, such as "₹12,900 per kg" or "per 10 grams", is still reported. There are 31 new tests on made-up data, and the suite is now 847 tests.
+
+- **The brief that showed the bug:** the saved draft no longer has the false alarm, and the figure check has no other reports on it. The live model was not run again, and no score is claimed.
+- **Saved briefs:** on the 26 used above, the figure checks give the same reports before and after the change.
+- **Limit, not new:** a fact's bare number is also compared without its unit. So "₹12,900 crore" or "12,900 tonnes" would still pass if the cited source has the number 12,900 in any unit.

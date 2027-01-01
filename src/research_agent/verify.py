@@ -15,7 +15,7 @@ from .config import (
     WORD_TARGET,
 )
 from .entities import INDUSTRY
-from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
+from .figures import Figure, Quantity, figures_in, quantity, split_rate, words_to_digits
 from .llm import LLMError, call_llm_json
 from .materiality import (
     COMMON_WORDS,
@@ -262,7 +262,7 @@ _CATEGORY_TERMS = {
 }
 
 
-def _per_share(q: Quantity) -> Quantity:
+def _in_rupees(q: Quantity) -> Quantity:
     if q.kind != "inr" or q.value is None:
         return q
     return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
@@ -276,7 +276,13 @@ def states(figure: Figure, wanted: Quantity) -> bool:
     q = figure.quantity
     # "₹12.4" and "₹12.4 per share" are the same price or earnings figure.
     if {q.kind, wanted.kind} == {"inr", "inr per share"}:
-        q, wanted = _per_share(q), _per_share(wanted)
+        q, wanted = _in_rupees(q), _in_rupees(wanted)
+    elif figure.has_unit and q.kind != wanted.kind and (rate := split_rate(wanted)):
+        # "₹12,900 per gram", or just "₹12,900", but not "₹12,900 per kg".
+        amount, measure = rate
+        if q.kind != amount.kind or (figure.per and measure and figure.per != measure):
+            return False
+        q, wanted = _in_rupees(q), _in_rupees(amount)
     if q.value is None or wanted.value is None:
         return False
     if q.kind != wanted.kind and figure.has_unit and wanted.kind not in ("", "none"):
