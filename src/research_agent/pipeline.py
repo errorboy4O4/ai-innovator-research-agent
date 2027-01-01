@@ -7,12 +7,20 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from .config import TEMPERATURE, WORD_TARGET
+from .compare import find_points, run_comparisons
+from .config import SOURCE_PRIORITY, TEMPERATURE, WORD_TARGET
 from .extract import extract_all
 from .ingest import check_not_future_dated, load_research_pack
 from .llm import call_llm, get_model_name
 from .materiality import MaterialItem, find_material_items
-from .models import PipelineTrace, SanitisedDocument, VerifiedFact
+from .models import (
+    ExtractedFact,
+    PipelineTrace,
+    Point,
+    SanitisedDocument,
+    TriageResult,
+    VerifiedFact,
+)
 from .reconcile import reconcile
 from .sanitize import sanitise_all
 from .triage import triage_all
@@ -28,6 +36,8 @@ from .write import (
 
 logger = logging.getLogger(__name__)
 
+# The most important points must be in the brief; the writer may leave out the others.
+REQUIRED_POINTS = 3
 VARIANTS = ("baseline", "triage", "full")
 _TICKER_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9&_.-]{0,29}")
 
@@ -48,6 +58,24 @@ def _repair(payload: str, draft: str, issues: list[str]) -> str:
 
 def _describe(item: MaterialItem) -> str:
     return f"[{item.fact.source_id}] {item.category.value}: {item.fact.statement}"
+
+
+def _compare(
+    verified: list[VerifiedFact], trace: PipelineTrace, triage_results: list[TriageResult]
+) -> tuple[list[ExtractedFact], list[Point]]:
+    """Own calculations for the writer, and the facts to read together.
+
+    Code can work out many year-on-year changes. Only those that a point uses are passed on.
+    """
+    rank = {t.doc_id: SOURCE_PRIORITY[t.source_class.value] for t in triage_results}
+    facts = [vf.fact for vf in verified if vf.preferred]
+    facts.sort(key=lambda f: rank[f.source_id])
+    published = {t.doc_id: t.published for t in triage_results if t.published}
+    sums = run_comparisons(facts, published)
+    points = find_points(verified, trace.own_calculations + sums)
+    used = {i for p in points for i in p.fact_ids}
+    kept = [c for c in sums if c.fact_id in used or not c.fact_id.startswith("CALC_change_")]
+    return trace.own_calculations + kept, points
 
 
 def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage) -> str:
@@ -74,6 +102,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         items, left_out = find_material_items(
             [vf.fact for vf in verified if vf.preferred], triage_results
         )
+        trace.own_calculations, trace.points = _compare(verified, trace, triage_results)
         trace.material_items = [_describe(i) for i in items]
         trace.material_items_left_out = [_describe(i) for i in left_out]
     else:
@@ -91,6 +120,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         docs,
         items,
         reconciled=full,
+        points=trace.points,
     )
     brief = rebuild_sources_table(write_brief(payload), docs, triage_results)
     if not full:
@@ -108,6 +138,7 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
         facts=verified,
         own_calcs=trace.own_calculations,
         evidence=payload,
+        points=trace.points[:REQUIRED_POINTS],
     )
     trace.verification_passed = not issues
     trace.verification_issues = issues

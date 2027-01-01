@@ -73,6 +73,7 @@ WORD_LIMITS = (300, 520)
 TEMPERATURE = {
     "triage": 0.1,
     "extract": 0.1,
+    "compare": 0.2,
     "write": 0.3,
     "critic": 0.2,
 }

@@ -14,6 +14,7 @@ from .models import (
     ConflictRecord,
     ExtractedFact,
     FactType,
+    Point,
     SanitisedDocument,
     TriageResult,
     Usability,
@@ -126,9 +127,8 @@ def _format_material_items(items: list[MaterialItem]) -> str:
     for item in items:
         f = item.fact
         period = f" ({_cell(f.period)})" if f.period else ""
-        lines.append(
-            f"- [{f.source_id}] {item.category.value}: {_cell(f.statement)} -- {_figure(f)}{period}"
-        )
+        # Without the category: writers have repeated a wrong one as if it were a fact.
+        lines.append(f"- [{f.source_id}] {_cell(f.statement)} -- {_figure(f)}{period}")
     return "\n".join(lines)
 
 
@@ -162,6 +162,7 @@ def build_writer_payload(
     docs: list[SanitisedDocument],
     material_items: list[MaterialItem] | None = None,
     reconciled: bool = True,
+    points: list[Point] | None = None,
 ) -> str:
     """Assemble the payload for the writer LLM. Never includes raw documents.
 
@@ -196,6 +197,11 @@ def build_writer_payload(
         parts.append(
             "## Material items (each must appear in the Bear case or Open questions, "
             "with its figure and source tag)\n" + _format_material_items(material_items)
+        )
+    if points:
+        parts.append(
+            "## Facts to read together (most important first; what each bullet should explain)\n"
+            + "\n".join(f"- {_cell(p.text)} [{', '.join(p.source_ids)}]" for p in points)
         )
     parts.append(f"## Source triage table\n{_format_triage_table(triage_results, docs)}")
     title = (

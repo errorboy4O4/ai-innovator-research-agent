@@ -25,7 +25,7 @@ from .materiality import (
     MaterialItem,
 )
 from .metrics import fact_quantity
-from .models import ExtractedFact, SourceClass, TriageResult, Usability, VerifiedFact
+from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
 from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
@@ -266,7 +266,7 @@ def _per_share(q: Quantity) -> Quantity:
     return Quantity("inr per share", q.value * 1e7, q.tolerance * 1e7)
 
 
-def _states(figure: Figure, wanted: Quantity) -> bool:
+def states(figure: Figure, wanted: Quantity) -> bool:
     """Whether a figure in the brief is the wanted one, however it is written.
 
     A figure may be shown with fewer decimals than its source, but not more precisely.
@@ -317,7 +317,7 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
         ):
             found = bool(re.search(rf"{PENDING_DEAL}|not (?:yet )?final", text.lower()))
         elif wanted.value is not None and figures_in(f"{f.value} {f.unit}"):
-            found = any(_states(figure, wanted) for figure in figures)
+            found = any(states(figure, wanted) for figure in figures)
         else:
             found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
             found = found or _states_in_words(f, text)
@@ -329,7 +329,38 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
     return issues
 
 
-def _known_quantities(fact: ExtractedFact) -> list[Quantity]:
+def is_plain_count(figure: Figure) -> bool:
+    """A small whole number without a unit: "3 plants", or 100 in an explanation."""
+    value = figure.quantity.value
+    return value is None or (
+        not figure.has_unit and value == int(value) and (value <= 31 or value == 100)
+    )
+
+
+def check_points(brief: str, points: list[Point]) -> list[str]:
+    """The facts of each point must stand in one bullet of sections 2 to 4: two of its
+    figures, or all its sources if it has fewer."""
+    sections = split_sections(brief)
+    lines = [line for n in (2, 3, 4) for line in sections.get(n, "").splitlines() if line.strip()]
+    issues = []
+    for point in points:
+        wanted = [f.quantity for f in figures_in(point.text) if not is_plain_count(f)]
+
+        def covers(line: str) -> bool:
+            if len(wanted) < 2:
+                return set(point.source_ids) <= cited_ids(line)
+            shown = figures_in(line)
+            return sum(any(states(f, q) for f in shown) for q in wanted) >= 2
+
+        if not any(map(covers, lines)):
+            issues.append(
+                "Facts that belong together are missing or in separate bullets; say this in one "
+                f"bullet: {point.text} [{', '.join(point.source_ids)}]"
+            )
+    return issues
+
+
+def known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
     found = [fact_quantity(fact)]
     found += [f.quantity for f in figures_in(words_to_digits(fact.value))]
@@ -351,7 +382,7 @@ def check_figures(
     usable: dict[str, list[Quantity]] = {}
     by_source: dict[str, list[Quantity]] = {}
     for vf in facts:
-        known = _known_quantities(vf.fact)
+        known = known_quantities(vf.fact)
         by_source.setdefault(vf.fact.source_id, []).extend(known)
         if vf.preferred or vf.is_historical:
             usable.setdefault(vf.fact.source_id, []).extend(known)
@@ -375,24 +406,21 @@ def check_figures(
                 cited = everything
             labelled = "our calculation" in sentence.lower()
             for figure in figures_in(text):
-                value = figure.quantity.value
-                if value is None or (
-                    not figure.has_unit and value == int(value) and (value <= 31 or value == 100)
-                ):
-                    continue  # "3 plants", or "divided by 100" in an explanation
+                if is_plain_count(figure):
+                    continue
                 where = f"in section {number}: '{sentence[:80]}'"
-                if any(_states(figure, q) for q in cited):
+                if any(states(figure, q) for q in cited):
                     continue
                 allowed = calculated if number < 4 else calculated + in_calculations
-                if any(_states(figure, q) for q in allowed):
+                if any(states(figure, q) for q in allowed):
                     if labelled or number == 4:
                         continue
                     issues.append(
                         f"Figure {figure.text} must be labelled (our calculation) {where}"
                     )
-                elif any(_states(figure, q) for q in (all_usable if number < 4 else everything)):
+                elif any(states(figure, q) for q in (all_usable if number < 4 else everything)):
                     issues.append(f"Figure {figure.text} is not from the source cited {where}")
-                elif any(_states(figure, q) for q in everything):
+                elif any(states(figure, q) for q in everything):
                     issues.append(
                         f"Figure {figure.text} was replaced or rejected, but used {where}"
                     )
@@ -408,6 +436,7 @@ def code_verify(
     material_items: list[MaterialItem] | None = None,
     facts: list[VerifiedFact] | None = None,
     own_calcs: list[ExtractedFact] | None = None,
+    points: list[Point] | None = None,
 ) -> list[str]:
     """Run all code-based verification checks. Figures are checked when facts are given."""
     issues = check_headings(brief)
@@ -419,6 +448,7 @@ def code_verify(
     issues += check_word_count(brief)
     issues += check_all_sources_in_table(brief, all_source_ids)
     issues += check_material_items(brief, material_items or [])
+    issues += check_points(brief, points or [])
     if facts is not None:
         issues += check_figures(brief, facts, own_calcs or [])
     return issues
@@ -458,6 +488,7 @@ def verify_and_repair(
     facts: list[VerifiedFact] | None = None,
     own_calcs: list[ExtractedFact] | None = None,
     evidence: str = "",
+    points: list[Point] | None = None,
 ) -> tuple[str, list[str], int]:
     """Check the brief and ask for repairs. Returns (best draft, its open issues, repairs).
 
@@ -468,7 +499,7 @@ def verify_and_repair(
     repairs = 0
     while True:
         code_issues = code_verify(
-            brief, triage_results, all_source_ids, material_items, facts, own_calcs
+            brief, triage_results, all_source_ids, material_items, facts, own_calcs, points
         )
         unchecked: list[str] = []
         critic_issues: list[str] = []

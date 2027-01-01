@@ -138,6 +138,14 @@ class VerifiedFact(BaseModel):
     is_unlabelled_adjusted: bool = False
 
 
+class Point(BaseModel):
+    """What two or more facts mean when they are read together."""
+
+    text: str
+    fact_ids: list[str]
+    source_ids: list[str]
+
+
 class PipelineTrace(BaseModel):
     """Full trace of a pipeline run, enough to audit the brief it produced."""
 
@@ -158,6 +166,7 @@ class PipelineTrace(BaseModel):
     facts: list[VerifiedFact] = Field(default_factory=list)
     conflicts: list[ConflictRecord] = Field(default_factory=list)
     own_calculations: list[ExtractedFact] = Field(default_factory=list)
+    points: list[Point] = Field(default_factory=list)
     material_items: list[str] = Field(default_factory=list)
     material_items_left_out: list[str] = Field(default_factory=list)
     # None when the variant has no verification stage.

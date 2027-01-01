@@ -47,9 +47,16 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
     as "material item" or "preferred". Name the publisher when you mention a source in a
     sentence, and keep IDs such as S1 for the tags.
 
+18. "Facts to read together" are the heart of the brief. Give the first three or four, each in one
+    bullet of the Bull case, Bear case or Open questions: both figures, what they mean together,
+    and the tags of every source. Do not state the same facts again in another bullet, not even for a material
+    item that the point already covers. Do not put a
+    figure in the Bull case if one of these points shows that it misleads, unless you say so there.
+
 ## Input
 You receive:
 - Ticker and as-of date
+- Facts to read together, if any (the points to explain)
 - Material items, if any (must appear in the brief)
 - Source triage table (all documents with their classification)
 - Verified fact table (preferred facts only, with source IDs)

@@ -296,7 +296,7 @@ def resolve_conflict(
 # --- arithmetic checks -----------------------------------------------------------------
 
 
-def _own_calculation(
+def own_calculation(
     fact_id: str, metric: str, value: str, period: str, statement: str, inputs: list[ExtractedFact]
 ) -> ExtractedFact:
     return ExtractedFact(
@@ -359,7 +359,7 @@ def _check_margins(
                 verb = "matches" if fits else "does not match"
                 note = f", which {verb} the reported {_show(reported)}"
             label = " (the figure not preferred)" if rev.fact_id in rejected else ""
-            calc = _own_calculation(
+            calc = own_calculation(
                 f"CALC_margin_{ebitda.fact_id}_{rev.fact_id}",
                 "ebitda_margin_check",
                 f"{margin:.1f}%",
@@ -385,7 +385,7 @@ def _check_order_book(find, periods: list[str]) -> list[ExtractedFact]:
     _, new, old = max(pairs, key=lambda p: (recency(p[0])[1:], p[0]))
     growth = (_quantity(new).value / _quantity(old).value - 1) * 100
     return [
-        _own_calculation(
+        own_calculation(
             "CALC_ob_growth",
             "order_book_growth_yoy",
             f"{growth:.1f}%",
@@ -426,7 +426,7 @@ def _check_demands(facts: list[ExtractedFact], find, periods: list[str]) -> list
         ratio = _quantity(demand).value / profit_value * 100
         name = demand.metric.replace("_", " ")
         out.append(
-            _own_calculation(
+            own_calculation(
                 f"CALC_demand_pat_ratio_{demand.fact_id}",
                 f"{demand.metric}_to_pat_ratio",
                 f"{ratio:.1f}%",
