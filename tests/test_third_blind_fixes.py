@@ -8,6 +8,7 @@ import pytest
 from factories import clean_document, fact, triage
 
 from research_agent import extract
+from research_agent.entities import assign_entities
 from research_agent.materiality import MaterialCategory, MaterialItem
 from research_agent.models import FactStatus, VerifiedFact
 from research_agent.periods import canonical_period
@@ -228,3 +229,43 @@ def test_term_given_in_both_lists_is_kept_once(monkeypatch):
     )
     kept, dropped = extract.extract_facts(clean_document(term["quote"]), triage("S1"))
     assert (len(kept), dropped) == (1, 0)
+
+
+# --- sales to one customer are not the company's revenue ---
+
+
+def _customer_facts(statement, quote="Sales were ₹147 crore."):
+    facts = [
+        fact("S1", "revenue", "612", period="FY24", statement="Revenue was ₹612 crore in FY24"),
+        fact("S2", "sales", "147", period="FY24", statement=statement, quote=quote),
+    ]
+    assign_entities(facts, [clean_document("x", doc_id=i) for i in ("S1", "S2")], "Zenith Ltd")
+    return facts
+
+
+@pytest.mark.parametrize(
+    "statement, quote",
+    [
+        ("Sales to this customer were ₹147 crore in FY24", "x"),
+        ("Revenue from the largest customer was ₹147 crore in FY24", "x"),
+        ("Sales were ₹147 crore in FY24", "Sales to one client were ₹147 crore in FY24."),
+    ],
+)
+def test_sales_to_one_customer_are_not_rival_revenue(statement, quote):
+    facts = _customer_facts(statement, quote)
+    assert [f.entity for f in facts] == ["", "one customer"]
+    assert _conflicts(facts) == []
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "Sales to customers were ₹147 crore in FY24",
+        "Sales were ₹147 crore in FY24, helped by sales to one customer",
+        "Revenue was ₹147 crore after a large customer left",
+    ],
+)
+def test_company_revenue_that_mentions_customers_is_still_compared(statement):
+    facts = _customer_facts(statement)
+    assert facts[1].entity == ""
+    assert len(_conflicts(facts)) == 1

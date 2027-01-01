@@ -45,7 +45,7 @@ _SHARE_CHANGE_RE = re.compile(
     r"|consolidation of (?:\w+ )?shares",
     re.IGNORECASE,
 )
-# "The fare went up from ₹40 to ₹45 from 1 July" is a new price. The old one was not wrong.
+# "The toll went up from ₹40 to ₹45 from 1 July" is a new price. The old one was not wrong.
 _NEW_PRICE_RE = re.compile(
     r"\bfrom\b[^.;]{0,20}\d[^;]{0,20}?\bto\b[^.;]{0,20}\d.*"
     rf"\b(?:with effect from|effective|from (?:\d{{1,2}} )?(?:{MONTHS}))\b",

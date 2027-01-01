@@ -44,6 +44,12 @@ _COMMON_FIRST_WORDS = set(
     "indian international national new north northern of south southern state united west "
     "western".split()
 )
+# "Sales to this customer were". One customer, not "sales to customers".
+_ONE_CUSTOMER_RE = re.compile(
+    r"(?:the )?(?:sales|revenues?|supplies|billings?) (?:to|from) (?:[\w'’-]+ ){0,4}"
+    r"(?:customer|client|buyer)\b(?! \w*(?:segment|group|type))",
+    re.IGNORECASE,
+)
 _DEAL_METRIC_RE = re.compile(r"acqui|purchase_|consideration|stake|merger|divest")
 _PURCHASE = r"(?:acquisition|consolidation|addition|inclusion|merger|purchase|sale|demerger)"
 
@@ -153,6 +159,11 @@ def assign_entities(
             if _is_subject(fact, names):
                 fact.entity = name
                 break
+        if not fact.entity and any(
+            _ONE_CUSTOMER_RE.match(_clause_with_value(fact, normalise_text(said)))
+            for said in (fact.statement, fact.quote)
+        ):
+            fact.entity = "one customer"
         if not fact.entity and fact.source_id in industry_sources:
             fact.entity = INDUSTRY
 
