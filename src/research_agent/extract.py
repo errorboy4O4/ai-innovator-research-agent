@@ -244,11 +244,13 @@ def _fact_type(value: object) -> FactType:
 
 
 def _entries(data: object) -> list:
-    """The list of facts in a reply: a bare list, {"facts": [...]}, or that in a list."""
+    """The facts in a reply: a bare list, {"facts": [...], "terms": [...]}, or that in a list."""
     if isinstance(data, list) and len(data) == 1 and isinstance(data[0], dict):
         data = data[0] if "facts" in data[0] else data
     if isinstance(data, dict):
-        data = data.get("facts")
+        lists = [data.get(key) for key in ("facts", "terms")]
+        data = [entry for part in lists if isinstance(part, list) for entry in part]
+        data = [entry for i, entry in enumerate(data) if entry not in data[:i]]
     return data if isinstance(data, list) else []
 
 

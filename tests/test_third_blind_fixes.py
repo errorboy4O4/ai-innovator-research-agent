@@ -203,3 +203,28 @@ def test_cited_source_without_a_note_is_not_called_uncited(table):
     first, second = _sources(table)
     assert "| Bull case |" in first
     assert "| Not cited |" in second
+
+
+# --- facts about terms come in a list of their own ---
+
+
+def test_terms_are_read_as_facts(monkeypatch):
+    body = "Revenue was ₹310 crore. The warranty does not cover tyres."
+    revenue = _entry("revenue", "310", "₹ crore", "FY24", "Revenue was ₹310 crore", body[:23])
+    term = _entry("warranty", "excludes tyres", "", "", "No cover for tyres", body[24:])
+    monkeypatch.setattr(
+        extract, "call_llm_json", lambda *a, **k: {"terms": [term], "facts": [revenue]}
+    )
+    kept, dropped = extract.extract_facts(clean_document(body), triage("S1"))
+    assert [f.metric for f in kept] == ["revenue", "warranty"]
+    assert [f.fact_id for f in kept] == ["S1_F1", "S1_F2"]
+    assert dropped == 0
+
+
+def test_term_given_in_both_lists_is_kept_once(monkeypatch):
+    term = _entry("warranty", "excludes tyres", "", "", "No cover", "The warranty excludes tyres.")
+    monkeypatch.setattr(
+        extract, "call_llm_json", lambda *a, **k: {"terms": [term], "facts": [dict(term)]}
+    )
+    kept, dropped = extract.extract_facts(clean_document(term["quote"]), triage("S1"))
+    assert (len(kept), dropped) == (1, 0)
