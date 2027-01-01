@@ -1,0 +1,1528 @@
+{
+ "label_map": {
+  "B10": "blind3_baseline_1",
+  "B01": "blind3_baseline_2",
+  "B02": "blind3_baseline_3",
+  "B09": "blind3_triage_1",
+  "B12": "blind3_triage_2",
+  "B07": "blind3_triage_3",
+  "B03": "blind3_full_1",
+  "B08": "blind3_full_2",
+  "B05": "blind3_full_3",
+  "B04": "blind3_full_before_1",
+  "B11": "blind3_full_before_2",
+  "B06": "blind3_full_before_3"
+ },
+ "grader_1": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "Revenue surged 40% YoY to ₹204 crore"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT reached ₹81 crore"
+   },
+   "4": {
+    "g": "H",
+    "q": "The flagship Kalindeshwari ropeway (contributing ₹160 crore revenue and ₹84 crore EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "H",
+    "q": "The company secured the ₹1,260 crore (over 30 years) Dhavalkot ropeway concession in Karnataka, slated to open in April 2029"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B NCDs (₹240 crore) fall due on December 15, 2026, and the company is still actively negotiating new bank term loans to cover liquidity without a signed sanction letter as of late August"
+   },
+   "7": {
+    "g": "H",
+    "q": "Nirdhar Ratings *withdrew* its rating on Series A NCDs upon maturity/redemption on June 30, 2026"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at roughly 11x trailing/annualized quarterly earnings, the stock trades at a steep discount compared to broader leisure/hotel peers averaging ~34x P/E"
+   },
+   "9": {
+    "g": "H",
+    "q": "Effective tax rate remains benign at ~16% due to infrastructure tax holidays (expiring March 2027)"
+   },
+   "10": {
+    "g": "H",
+    "q": "(contributed ₹47 crore to FY26 revenue) [S1, S7]. Operations are suspended until an April 2027 expected reopening; repairs will cost ₹22 crore, and business interruption loss of revenue is *uninsured*"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II's 18.4% stake unlocks on September 20, 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "Kalindeshwari implemented a 15% ticket price hike (from ₹400 to ₹460) starting July 2026"
+   },
+   "unsupported": [
+    "'roughly 11x trailing/annualized quarterly earnings': mislabelled; 11x is one peak quarter times four, trailing twelve-month P/E is about 29x",
+    "'Current Price: ₹273–₹286': ₹286 is the 17 August close, before the landslide; the latest price in the pack is ₹271 (1 September)",
+    "'stringent environmental approvals' [S9]: the broker says only that approvals take years; nothing about environmental approvals",
+    "'caused panic among retail investors': overstated; the pack shows one forum thread with a few posters, one of whom is holding"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 saw record results with revenue up 40% YoY to ₹204 crore"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit After Tax (PAT) surging 138% YoY to ₹81 crore"
+   },
+   "4": {
+    "g": "H",
+    "q": "The crown-jewel Kalindeshwari ropeway (contributing ₹160 crore revenue / ₹84 crore EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "H",
+    "q": "valued at ₹1,260 crore in estimated fare revenue over its 30-year concession"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures (₹240 crore) mature in a single lump-sum instalment on December 15, 2026 [S4]. As of late August, new bank term loans to cover this were still under discussion without a formal sanction letter"
+   },
+   "7": {
+    "g": "H",
+    "q": "Nirdhar Ratings \"withdrew\" its rating on Series A debentures (post-redemption) and maintained 'NRL A / Stable' on Series B"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at roughly 11x annualized EPS, the stock trades at a steep discount to broader listed leisure peers (~34x)"
+   },
+   "9": {
+    "g": "H",
+    "q": "The company benefits from an infrastructure tax holiday keeping effective tax rates near 16% through March 2027"
+   },
+   "10": {
+    "g": "H",
+    "q": "Repairs will cost ₹22 crore and the site will remain closed until at least April 2027 [S7]. Business interruption/loss of revenue is *not* covered by insurance"
+   },
+   "11": {
+    "g": "H",
+    "q": "the impending expiry of Sarvottar Growth Fund II’s share lock-in on September 20, 2026 (holding 18.4% of equity)"
+   },
+   "12": {
+    "g": "H",
+    "q": "Kalindeshwari adult return fares were raised 15% (to ₹460) in July 2026"
+   },
+   "unsupported": [
+    "'negligible volume pushback' after the July 2026 fare rise [S3, S8]: no visitor data after 1 July is in the pack; the CFO gave no number and the news article is only anecdotal",
+    "'difficult topography and strict regulatory approvals' [S4, S9]: topography is in neither source; S4 mentions only limited competition and S9 only that sites are scarce and approvals take years",
+    "'threatening a loss of 100% ownership or margin compression' [S1]: not in the annual report, which says the ropeway and stations pass to the grantor at the end of the concession",
+    "'triggering liquidity and sentiment overhang' [S4, S5]: no source shows that the forum thread had any effect on liquidity",
+    "'retail panic on social forums': overstated; one thread with a few posters",
+    "'Current Price ... ₹271–₹286': ₹286 is the 17 August close, before the landslide"
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "P",
+    "q": "The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025, yet still generated full year revenue of ₹160 crore in FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "Depreciation and amortisation fell 40.0% to ₹12 crore in Q1 FY27, which management stated was lower by ₹9 crore as a result of a useful life revision for ropeway equipment"
+   },
+   "3": {
+    "g": "P",
+    "q": "There is a conflict regarding the Padmagarh Ropeway Ltd subsidiary holding, with S3 listing both 51% and 49%; the 51% figure is preferred"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "third-party reports clarify this is estimated total fare revenue over a 30-year period"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures of ₹240 crore fall due on 15 December 2026, but management reported no sanction letter received for a new term loan as of the report date, against cash balances of ₹74 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "the Tarangdhar ropeway experienced a closure on 23 August 2026 [S4], with management estimating repair costs at ₹22 crore"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at Kalindeshwari had a superseded value of ₹400 prior to 1 July 2026 before being replaced by ₹460"
+   },
+   "unsupported": [
+    "'There is a conflict regarding the Padmagarh Ropeway Ltd subsidiary holding': no conflict; the company holds 51% and the state tourism corporation the other 49%",
+    "'management reported no sanction letter received' [S4]: misattributed; the rating agency reported this",
+    "EBITDA margin of 57.8% marked '(our calculation)': it is a reported figure in S3"
+   ]
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "Reported revenue from operations grew by 40% year-on-year to ₹204 crore in Q1 FY27"
+   },
+   "2": {
+    "g": "P",
+    "q": "Useful life of ropeway equipment was revised from 15 years to 25 years effective 1 April 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose by 138% year-on-year to ₹81 crore in Q1 FY27"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "this figure is the company's estimate of total fare revenue over a 30-year period starting from April 2029, whereas construction cost is estimated at ₹310 crore"
+   },
+   "6": {
+    "g": "H",
+    "q": "amounting to ₹240 crore fall due in a single instalment on 15 December 2026 [S4].\n- Credit rating agency Nirdhar Ratings notes negative rating sensitivity if funding for the December repayment is not tied up by 31 October 2026 [S4].\n- Total borrowings stood at ₹496 crore against cash and bank balances of ₹74 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "Management states that the effective tax rate is expected to be around 16% for the financial year"
+   },
+   "10": {
+    "g": "P",
+    "q": "The Tarangdhar ropeway has been closed since 23 August 2026"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "There was a conflict regarding the adult return fare at Kalindeshwari: source S3 initially stated ₹400 and later reported ₹460 effective 1 July 2026."
+   },
+   "unsupported": [
+    "'There was a conflict regarding the adult return fare at Kalindeshwari: source S3 initially stated ₹400 and later reported ₹460': no conflict; S3 reports one approved increase from ₹400 to ₹460"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 revenue from operations grew to ₹204 crore compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "Q1 FY27 profit was boosted by ₹9 crore because the company revised the estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara to 25 years from 15 years"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose to ₹81 crore in Q1 FY27 from ₹34 crore in Q1 FY26"
+   },
+   "4": {
+    "g": "M",
+    "q": "Management stated that concessions have more than 17 years to run on average"
+   },
+   "5": {
+    "g": "H",
+    "q": "matching its estimated 30-year fare revenue of ₹1,260 crore"
+   },
+   "6": {
+    "g": "M",
+    "q": "Net debt stood at ₹422 crore as of June 2026, alongside total borrowings of ₹496 crore and cash and bank balances of ₹74 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "A landslide on 23 August 2026 damaged two towers and the lower station of the Tarangdhar ropeway, causing services to be suspended since then"
+   },
+   "11": {
+    "g": "M",
+    "q": "Sarvottar Growth Fund II holds an 18.4% shareholding interest [S6], with a fund term end date of 31 March 2027"
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at the Kalindeshwari ropeway was approved to increase to ₹460 effective 1 July 2026, replacing the previous fare of ₹400"
+   },
+   "unsupported": [
+    "'Pratibimb Securities holds an equity research shareholding interest of below 1%' [S9]: misread; the disclosure says only that it does not hold 1% or more",
+    "Ties the missing sanction letter to the Dhavalkot funding: in S4 the new term loan is discussed under liquidity, next to the December 2026 Series B repayment, which the brief never mentions",
+    "'The order book features the Dhavalkot ropeway project' [S3]: the press release has no order book; the term is the broker's and the amount is estimated fare revenue"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 revenue from operations grew 40% year-on-year to ₹204 crore compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "P",
+    "q": "The useful life of ropeway equipment was revised from 15 years to 25 years effective 1 April 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose 138% year-on-year to ₹81 crore in Q1 FY27"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "The Dhavalkot project value of ₹1,260 crore represents management's estimate of total fare revenue over 30 years rather than upfront construction value"
+   },
+   "6": {
+    "g": "M",
+    "q": "Total borrowings stood at ₹496 crore against cash and bank balances of ₹74 crore as of 30 June 2026"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "Services at the Tarangdhar ropeway have been suspended since 23 August 2026 due to operational disruption and damage [S7]. Tarangdhar contributed ₹47 crore to FY26 revenue"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 shares (18.4%) locked in up to 20 September 2026"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Ticker given as 'SHIKHARVAHIN': the pack says SHIKHARVAH",
+    "'A conflict exists in source S4 regarding the non-convertible debentures amount, listed as ₹80 crore and ₹240 crore': no conflict; these are two separate series, A and B",
+    "'Management stated that the Dhavalkot project will cost ₹310 crore' [S4] (twice): misattributed; the figure comes from the rating agency's report",
+    "Tarangdhar suspended 'due to operational disruption': the cause was a landslide, which the brief never names",
+    "'The company incurred a repair cost estimate of ₹22 crore and a ₹2 crore insurance deductible': these are an estimate and a policy term, not costs already incurred"
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "M",
+    "q": "Revenue from operations grew by 40% year-on-year to reach ₹204 crore in Q1 FY27 compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "The company changed its useful life basis for Padmagarh, Tarangdhar, and Meghdhara ropeways to 25 years from 1 April 2026, up from 15 years previously [S3], creating a depreciation impact of ₹9 crore in Q1 FY27"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT increased by 138% year-on-year to ₹81 crore in Q1 FY27, accompanied by an earnings per share (EPS, net profit divided by total shares) of ₹6.20"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "with an acquisition cost of ₹1,260 crore"
+   },
+   "6": {
+    "g": "H",
+    "q": "no sanction letter had been received for a new term loan as of 27 August 2026 [S4], against upcoming Series B debenture obligations of ₹240 crore due on 15 December 2026"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "Tarangdhar ropeway suffered damage and suspended operations on 23 August 2026 [S7], with the Tarangdhar site contributing ₹47 crore of revenue in FY26"
+   },
+   "11": {
+    "g": "M",
+    "q": "Alternative Investment Funds hold 18.4%"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Dhavalkot 'with an acquisition cost of ₹1,260 crore' [S3]: false; ₹1,260 crore is estimated fare revenue over 30 years and the building cost is ₹310 crore",
+    "EPS of ₹6.20 explained as 'net profit divided by total shares' beside PAT of ₹81 crore: that would give ₹8.10; EPS uses the ₹62 crore attributable to owners",
+    "Series A redemption cited to [S4, S7]: S7 (the Tarangdhar filing) says nothing about debentures",
+    "'Meghdhara ropeways': Meghdhara is a hill park, though it has ropeway equipment"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "Revenue from operations reached ₹204 crore in Q1 FY27 compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "boosted by a ₹9 crore reduction in quarterly depreciation from revising the useful life of equipment at three sites to 25 years"
+   },
+   "3": {
+    "g": "M",
+    "q": "a profit after tax of ₹81 crore"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "brings in ₹1,260 crore of business, with construction expected to begin in January 2027"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures amounting to ₹240 crore fall due in a single instalment on 15 December 2026, but Nirdhar Ratings reports that the company held only ₹74 crore in cash and had received no sanction letter for a new term loan"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "The Tarangdhar ropeway, which generated revenue of ₹47 crore in FY26, has been closed since 23 August 2026"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 locked-in shares that remain locked until 20 September 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at Kalindeshwari was corrected from a previous ₹400 to ₹460 effective 1 July 2026"
+   },
+   "unsupported": [
+    "'Pratibimb Securities holds a 1% equity stake in the company' [S9]: false; the disclosure says it does not hold 1% or more",
+    "Fare 'was corrected from a previous ₹400 to ₹460': mislabelled; it was an approved increase, not a correction",
+    "'management says [profit] was boosted': the note says only that depreciation is lower by ₹9 crore; management never says that profit was boosted"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "M",
+    "q": "The company reported revenue of ₹204 crore for Q1 FY27, representing a 40% growth compared to the same period in the previous year"
+   },
+   "2": {
+    "g": "P",
+    "q": "the estimated useful life of ropeway equipment at Padmagarh, Tarangdhar, and Meghdhara was revised from 15 years to 25 years effective 1 April 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "a profit after tax (PAT [profit after tax, earnings after all expenses and taxes]) of ₹81 crore"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "the Dhavalkot project value of ₹1,260 crore represents the company's estimate of total fare revenue over 30 years following a planned April 2029 opening"
+   },
+   "6": {
+    "g": "M",
+    "q": "Nirdhar Ratings reported that no sanction letter had been received regarding a new term loan as of its rating report date"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "structural damage occurred at the Tarangdhar ropeway on 23 August 2026, leading to a complete service suspension since that date"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'Pratibimb Securities disclosed holding less than 1% of the company's shares' and 'holds an equity stake of less than 1%' [S9]: misread; the disclosure says only that it does not hold 1% or more",
+    "'Management stated that the Dhavalkot project value ... over 30 years' [S4]: misattributed; the rating agency explains this, and management did not",
+    "Sources table marks all nine sources 'Not cited', although S1, S2, S3, S4, S7 and S9 are cited in the text",
+    "EBITDA explained as 'profit before non-operating expenses': wrong definition (it is before interest, tax, depreciation and amortisation)"
+   ]
+  },
+  "B10": {
+   "1": {
+    "g": "M",
+    "q": "Revenue ₹204 cr (+40% YoY)"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT ₹81 cr (+138% YoY); EPS ₹6.20"
+   },
+   "4": {
+    "g": "H",
+    "q": "The crucial Kalindeshwari ropeway (contributing ₹160 cr revenue and ₹84 cr EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "P",
+    "q": "Won the ₹1,260 crore (concession revenue value) Dhavalkot ropeway project in Karnataka, expected to open in April 2029"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B matures in a single installment on December 15, 2026, with new term-loan sanctions still pending"
+   },
+   "7": {
+    "g": "H",
+    "q": "Series A debentures (₹80 cr) were redeemed June 30, 2026, prompting a procedural rating withdrawal by Nirdhar Ratings"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at an annualized P/E of ~11x, significantly discounted relative to broader listed leisure peers (~34x)"
+   },
+   "9": {
+    "g": "H",
+    "q": "Effective tax rate remains low at ~16% due to infrastructure tax holidays (valid through March 2027)"
+   },
+   "10": {
+    "g": "H",
+    "q": "A landslide on August 23, 2026, severely damaged the Tarangdhar ropeway (contributing ₹47 cr in FY26 revenue), suspending services until an estimated April 2027 reopening [S7]. Repairs will cost ₹22 cr, and business interruption loss is uninsured"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II's 18.4% stake unlocks September 20, 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "Successfully implemented a 15% ticket price hike at Kalindeshwari in July 2026"
+   },
+   "unsupported": [
+    "'1.7x (Total net debt ₹422 cr against trailing EBITDA of ₹206 cr)': wrong; ₹206 crore is FY26 EBITDA and would give 2.0x; trailing twelve-month EBITDA is ₹253 crore",
+    "'with inelastic demand' after the July 2026 fare rise [S3, S8]: no visitor data after 1 July is in the pack; S3 says nothing on demand and S8 is only anecdotal",
+    "'stringent environmental and regulatory hurdles' [S9]: the broker says only that approvals take years",
+    "Market cap of ~₹2,860 crore beside a price of ~₹273–₹286: it matches only ₹286 on 17 August; at ₹273 it is about ₹2,730 crore",
+    "'Will Nirdhar Ratings or alternative lenders approve the new term-loan sanction': Nirdhar is a rating agency, not a lender; the talks are with two banks",
+    "'retail panic over the rating agency's withdrawal' [S5]: overstated; one forum thread with a few posters"
+   ]
+  },
+  "B11": {
+   "1": {
+    "g": "P",
+    "q": "The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025"
+   },
+   "2": {
+    "g": "H",
+    "q": "Depreciation for Q1 FY27 was lower by ₹9 crore due to a revision in equipment useful life from 15 years to 25 years"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT grew 138% year-on-year to ₹81 crore in Q1 FY27"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "which corresponds to the estimated total fare revenue over 30 years rather than project construction value"
+   },
+   "6": {
+    "g": "P",
+    "q": "no sanction letter had been received as of 27 August 2026 regarding the new term loan needed for debt repayment"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 shares locked in up to 20 September 2026"
+   },
+   "12": {
+    "g": "P",
+    "q": "Adult return fare at Kalindeshwari increased to ₹460 effective 1 July 2026"
+   },
+   "unsupported": [
+    "'conflict in FY26 revenue for the Kalindeshwari ropeway ... ₹160 crore (preferred) and ₹120 crore': no conflict; ₹120 crore is the ticket sales within the ₹160 crore",
+    "'conflict in FY26 EBITDA ... ₹(15) crore (superseded) and ₹206 crore': no conflict; ₹(15) crore is corporate costs, already included in the ₹206 crore total",
+    "'₹1,260 crore project acquisition value cited in results filings' [S3]: mislabelled; S3 says the project is 'worth' ₹1,260 crore, which is estimated fare revenue",
+    "'Management stated that the Dhavalkot ropeway cost is ₹310 crore and 70% will be funded from new debt' [S4]: misattributed; this is from the rating agency's report"
+   ]
+  },
+  "B12": {
+   "1": {
+    "g": "M",
+    "q": "The company posted revenue of ₹204 crore in Q1 FY27, marking a 40% growth compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "The company revised its useful life basis for Padmagarh, Tarangdhar, and Meghdhara from 15 years to 25 years starting 1 April 2026, which created a depreciation impact of ₹9 crore in Q1 FY27"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax grew by 138% to ₹81 crore in Q1 FY27 from ₹34 crore in Q1 FY26"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "which management described as total fare revenue over 30 years"
+   },
+   "6": {
+    "g": "M",
+    "q": "no sanction letter had been received as of its report date regarding a new term loan intended to fund the Dhavalkot project"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "Management estimated that the tax rate for FY27 will be around 16% [S2], matching the effective tax rate of 16% reported for FY26"
+   },
+   "10": {
+    "g": "P",
+    "q": "the Tarangdhar ropeway faced a closure on 23 August 2026 [S4], following which the company disclosed an estimated repair cost of ₹22 crore and an insurance deductible of ₹2 crore"
+   },
+   "11": {
+    "g": "M",
+    "q": "Sarvottar Growth Fund II holds 18.4% of the shares [S6], with its fund term ending on 31 March 2027"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'Pratibimb Securities holds a 1% shareholding stake in the company' [S9]: false; the disclosure says it does not hold 1% or more",
+    "'a new term loan intended to fund the Dhavalkot project' [S4]: wrong purpose; S4 discusses the loan under liquidity, next to the December 2026 Series B repayment, which the brief never mentions",
+    "'the acquisition project value is listed at ₹1,260 crore' [S3]: mislabelled; it is estimated fare revenue, not an acquisition value",
+    "'management described as total fare revenue over 30 years' and 'Management stated that the Dhavalkot project will cost ₹310 crore' [S4]: misattributed; both are from the rating agency's report"
+   ]
+  }
+ },
+ "grader_2": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "Revenue surged 40% YoY to ₹204 crore; EBITDA jumped 66% YoY to ₹118 crore (margin at 57.8%)"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT reached ₹81 crore [S3]"
+   },
+   "4": {
+    "g": "H",
+    "q": "The flagship Kalindeshwari ropeway (contributing ₹160 crore revenue and ₹84 crore EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "H",
+    "q": "The company secured the ₹1,260 crore (over 30 years) Dhavalkot ropeway concession in Karnataka"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B NCDs (₹240 crore) fall due on December 15, 2026, and the company is still actively negotiating new bank term loans to cover liquidity without a signed sanction letter as of late August"
+   },
+   "7": {
+    "g": "H",
+    "q": "Nirdhar Ratings *withdrew* its rating on Series A NCDs upon maturity/redemption on June 30, 2026, which caused panic among retail investors mistaking it for a default"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at roughly 11x trailing/annualized quarterly earnings, the stock trades at a steep discount compared to broader leisure/hotel peers averaging ~34x P/E [S8]."
+   },
+   "9": {
+    "g": "H",
+    "q": "Effective tax rate remains benign at ~16% due to infrastructure tax holidays (expiring March 2027)"
+   },
+   "10": {
+    "g": "H",
+    "q": "severely damaged towers and the lower station at the Tarangdhar ropeway (contributed ₹47 crore to FY26 revenue) [S1, S7]. Operations are suspended until an April 2027 expected reopening; repairs will cost ₹22 crore, and business interruption loss of revenue is *uninsured*"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II's 18.4% stake unlocks on September 20, 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "Kalindeshwari implemented a 15% ticket price hike (from ₹400 to ₹460) starting July 2026"
+   },
+   "unsupported": [
+    "'11x trailing/annualized quarterly earnings': wrong as a trailing multiple; trailing twelve-month EPS is ₹9.40, or about 29 times at ₹273",
+    "'Stringent environmental approvals' and 'scarce hill station concessions' [S9]: the broker says only that ropeway sites are scarce and approvals take years; nothing on environmental rules",
+    "Pre-IPO lock-ins 'expire shortly' includes the promoters' lock-in, which ends on 20 September 2027, more than a year later",
+    "30-year term of Dhavalkot cited to S2 and S3: it is only in S4",
+    "'Margin-dilutive royalty terms' for the next Kalindeshwari term: nothing in the pack on the terms of the new bid"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 saw record results with revenue up 40% YoY to ₹204 crore, EBITDA up 66% YoY to ₹118 crore"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit After Tax (PAT) surging 138% YoY to ₹81 crore"
+   },
+   "4": {
+    "g": "H",
+    "q": "The crown-jewel Kalindeshwari ropeway (contributing ₹160 crore revenue / ₹84 crore EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "H",
+    "q": "valued at ₹1,260 crore in estimated fare revenue over its 30-year concession"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures (₹240 crore) mature in a single lump-sum instalment on December 15, 2026 [S4]. As of late August, new bank term loans to cover this were still under discussion without a formal sanction letter"
+   },
+   "7": {
+    "g": "H",
+    "q": "Nirdhar Ratings \"withdrew\" its rating on Series A debentures (post-redemption) and maintained 'NRL A / Stable' on Series B"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at roughly 11x annualized EPS, the stock trades at a steep discount to broader listed leisure peers (~34x) [S8]."
+   },
+   "9": {
+    "g": "H",
+    "q": "an infrastructure tax holiday keeping effective tax rates near 16% through March 2027"
+   },
+   "10": {
+    "g": "H",
+    "q": "damaging the Tarangdhar ropeway (contributing ₹47 crore to FY26 revenue) [S1, S7]. Repairs will cost ₹22 crore and the site will remain closed until at least April 2027 [S7]. Business interruption/loss of revenue is *not* covered by insurance"
+   },
+   "11": {
+    "g": "H",
+    "q": "the impending expiry of Sarvottar Growth Fund II’s share lock-in on September 20, 2026 (holding 18.4% of equity)"
+   },
+   "12": {
+    "g": "H",
+    "q": "Kalindeshwari adult return fares were raised 15% (to ₹460) in July 2026"
+   },
+   "unsupported": [
+    "Fare rise met 'negligible volume pushback' [S3, S8]: no visitor figures after 1 July 2026 are in the pack; the article only says pilgrims grumbled but still queued",
+    "Entry barriers 'due to difficult topography and strict regulatory approvals' [S4, S9]: the pack says sites are scarce, approvals take years and competition is limited; nothing on topography",
+    "Forum reading of the withdrawal 'triggering liquidity and sentiment overhang' [S4, S5]: no source reports any effect on the company's liquidity",
+    "Tarangdhar closed 'until at least April 2027' [S7]: the filing gives April 2027 as the estimated reopening, if the survey clears the route, not as an earliest date",
+    "Re-bidding 'threatening a loss of 100% ownership or margin compression' [S1]: not in the annual report, which says the ropeway passes to the grantor without payment when the concession ends"
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "P",
+    "q": "The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025, yet still generated full year revenue of ₹160 crore in FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "lower by ₹9 crore as a result of a useful life revision for ropeway equipment"
+   },
+   "3": {
+    "g": "P",
+    "q": "There is a conflict regarding the Padmagarh Ropeway Ltd subsidiary holding, with S3 listing both 51% and 49%; the 51% figure is preferred [S3]."
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "third-party reports clarify this is estimated total fare revenue over a 30-year period [S4]"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures of ₹240 crore fall due on 15 December 2026, but management reported no sanction letter received for a new term loan as of the report date, against cash balances of ₹74 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "the Tarangdhar ropeway experienced a closure on 23 August 2026 [S4], with management estimating repair costs at ₹22 crore [S7]"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at Kalindeshwari had a superseded value of ₹400 prior to 1 July 2026 before being replaced by ₹460 [S3]."
+   },
+   "unsupported": [
+    "'Conflict' on the Padmagarh holding (51% and 49%) [S3]: no conflict; the company holds 51% and the state tourism corporation the other 49%",
+    "'Management reported' no sanction letter [S4]: the rating agency reported it, not management",
+    "EBITDA margin of 57.8% labelled 'our calculation': it is the company's own reported figure"
+   ]
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "Reported revenue from operations grew by 40% year-on-year to ₹204 crore in Q1 FY27 [S3]."
+   },
+   "2": {
+    "g": "P",
+    "q": "Useful life of ropeway equipment was revised from 15 years to 25 years effective 1 April 2026 [S3]."
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose by 138% year-on-year to ₹81 crore in Q1 FY27 [S3]."
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "this figure is the company's estimate of total fare revenue over a 30-year period starting from April 2029, whereas construction cost is estimated at ₹310 crore"
+   },
+   "6": {
+    "g": "H",
+    "q": "amounting to ₹240 crore fall due in a single instalment on 15 December 2026 [S4].\n- Credit rating agency Nirdhar Ratings notes negative rating sensitivity if funding for the December repayment is not tied up by 31 October 2026 [S4].\n- Total borrowings stood at ₹496 crore against cash and bank balances of ₹74 crore as of 30 June 2026 [S3]."
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "Management states that the effective tax rate is expected to be around 16% for the financial year [S2]."
+   },
+   "10": {
+    "g": "P",
+    "q": "The Tarangdhar ropeway has been closed since 23 August 2026 [S4]. Management states the estimated cost of repairs is ₹22 crore"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "P",
+    "q": "source S3 initially stated ₹400 and later reported ₹460 effective 1 July 2026. The preferred figure of ₹460 [S3] is used, and the ₹400 figure is superseded."
+   },
+   "unsupported": [
+    "'Conflict regarding the adult return fare at Kalindeshwari' (₹400 against ₹460 in S3): no conflict; S3 reports an approved increase from ₹400 to ₹460 from 1 July 2026"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 revenue from operations grew to ₹204 crore compared to ₹146 crore in Q1 FY26 [S3]."
+   },
+   "2": {
+    "g": "H",
+    "q": "Q1 FY27 profit was boosted by ₹9 crore because the company revised the estimated useful life of ropeway equipment"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose to ₹81 crore in Q1 FY27 from ₹34 crore in Q1 FY26 [S3]."
+   },
+   "4": {
+    "g": "M",
+    "q": "Management stated that concessions have more than 17 years to run on average [S2]."
+   },
+   "5": {
+    "g": "H",
+    "q": "matching its estimated 30-year fare revenue of ₹1,260 crore [S4]"
+   },
+   "6": {
+    "g": "M",
+    "q": "Management plans to fund 70% of the ₹310 crore Dhavalkot project with new debt, but no sanction letter for the new term loan had been received as of the report date [S4]."
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "A landslide on 23 August 2026 damaged two towers and the lower station of the Tarangdhar ropeway, causing services to be suspended since then"
+   },
+   "11": {
+    "g": "M",
+    "q": "Sarvottar Growth Fund II holds an 18.4% shareholding interest [S6], with a fund term end date of 31 March 2027 [S6]."
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at the Kalindeshwari ropeway was approved to increase to ₹460 effective 1 July 2026, replacing the previous fare of ₹400 [S3]."
+   },
+   "unsupported": [
+    "Missing sanction letter tied to the funding of Dhavalkot [S4]: the rating report discusses that loan under liquidity, next to the ₹240 crore Series B repayment, and does not say it is for Dhavalkot",
+    "Pratibimb Securities 'holds an equity research shareholding interest of below 1%' [S9]: the disclosure says only that it does not hold 1% or more; it does not say that it holds any shares",
+    "Dhavalkot described as an 'order book' item cited to S3: the results do not use that term; it is the broker's label for fare revenue over 30 years"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "M",
+    "q": "Q1 FY27 revenue from operations grew 40% year-on-year to ₹204 crore compared to ₹146 crore in Q1 FY26 [S3]."
+   },
+   "2": {
+    "g": "P",
+    "q": "The useful life of ropeway equipment was revised from 15 years to 25 years effective 1 April 2026 [S3]."
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax rose 138% year-on-year to ₹81 crore in Q1 FY27 [S3]."
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "The Dhavalkot project value of ₹1,260 crore represents management's estimate of total fare revenue over 30 years rather than upfront construction value [S4]."
+   },
+   "6": {
+    "g": "M",
+    "q": "A conflict exists in source S4 regarding the non-convertible debentures amount, listed as ₹80 crore and ₹240 crore [S4]."
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "Services at the Tarangdhar ropeway have been suspended since 23 August 2026 due to operational disruption and damage [S7]. Tarangdhar contributed ₹47 crore to FY26 revenue [S1]."
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 shares (18.4%) locked in up to 20 September 2026"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Ticker given as 'SHIKHARVAHIN': wrong; it is SHIKHARVAH",
+    "'Conflict' in S4 on the debentures amount (₹80 crore and ₹240 crore): no conflict; they are two separate issues, Series A and Series B",
+    "'Management stated' the ₹310 crore cost, 70% debt funding and April 2029 opening [S4]: the source cited is the rating agency's report, not a management statement (only the opening date was also given by the MD, in S2)"
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "M",
+    "q": "Revenue from operations grew by 40% year-on-year to reach ₹204 crore in Q1 FY27 compared to ₹146 crore in Q1 FY26 [S3]."
+   },
+   "2": {
+    "g": "H",
+    "q": "to 25 years from 1 April 2026, up from 15 years previously [S3], creating a depreciation impact of ₹9 crore in Q1 FY27"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT increased by 138% year-on-year to ₹81 crore in Q1 FY27, accompanied by an earnings per share (EPS, net profit divided by total shares) of ₹6.20"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "construction of the Dhavalkot ropeway project is expected to begin in January 2027 [S3], with an acquisition cost of ₹1,260 crore [S3]"
+   },
+   "6": {
+    "g": "H",
+    "q": "no sanction letter had been received for a new term loan as of 27 August 2026 [S4], against upcoming Series B debenture obligations of ₹240 crore due on 15 December 2026"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "Tarangdhar ropeway suffered damage and suspended operations on 23 August 2026 [S7], with the Tarangdhar site contributing ₹47 crore of revenue in FY26"
+   },
+   "11": {
+    "g": "M",
+    "q": "Alternative Investment Funds hold 18.4% [S6]"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Dhavalkot 'acquisition cost of ₹1,260 crore' [S3]: false; ₹1,260 crore is estimated fare revenue over 30 years, the cost is ₹310 crore",
+    "Series A redemption cited to S7: the Tarangdhar filing says nothing about debentures",
+    "EPS of ₹6.20 explained as 'net profit divided by total shares' next to PAT of ₹81 crore: that would give ₹8.10; EPS is on the ₹62 crore attributable to owners"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "Revenue from operations reached ₹204 crore in Q1 FY27 compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "boosted by a ₹9 crore reduction in quarterly depreciation from revising the useful life of equipment at three sites to 25 years"
+   },
+   "3": {
+    "g": "M",
+    "q": "the company reported revenue of ₹204 crore and a profit after tax of ₹81 crore [S3]"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "M",
+    "q": "brings in ₹1,260 crore of business, with construction expected to begin in January 2027 [S2, S3]"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B debentures amounting to ₹240 crore fall due in a single instalment on 15 December 2026, but Nirdhar Ratings reports that the company held only ₹74 crore in cash and had received no sanction letter for a new term loan"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "H",
+    "q": "The Tarangdhar ropeway, which generated revenue of ₹47 crore in FY26, has been closed since 23 August 2026"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 locked-in shares that remain locked until 20 September 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "The adult return fare at Kalindeshwari was corrected from a previous ₹400 to ₹460 effective 1 July 2026 [S3]."
+   },
+   "unsupported": [
+    "Pratibimb Securities 'holds a 1% equity stake' [S9], with a suggested conflict of interest: false; its disclosure says it and its associates do not hold 1% or more",
+    "Fare 'corrected' from ₹400 to ₹460 [S3]: mislabelled; it was an approved fare increase, not a correction",
+    "'Management says' profit was boosted by the change [S3]: the company says only that depreciation is lower by ₹9 crore (the inference itself is right)"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "M",
+    "q": "representing a 40% growth compared to the same period in the previous year [S3]"
+   },
+   "2": {
+    "g": "P",
+    "q": "the estimated useful life of ropeway equipment at Padmagarh, Tarangdhar, and Meghdhara was revised from 15 years to 25 years effective 1 April 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "a profit after tax (PAT [profit after tax, earnings after all expenses and taxes]) of ₹81 crore [S3]"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "the Dhavalkot project value of ₹1,260 crore represents the company's estimate of total fare revenue over 30 years"
+   },
+   "6": {
+    "g": "M",
+    "q": "no sanction letter had been received regarding a new term loan as of its rating report date [S4]"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "structural damage occurred at the Tarangdhar ropeway on 23 August 2026, leading to a complete service suspension since that date [S7]"
+   },
+   "11": {
+    "g": "M",
+    "q": "absent"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Pratibimb Securities 'holds an equity stake of less than 1%' / 'disclosed holding less than 1%' [S9]: the disclosure says only that it does not hold 1% or more; it does not say that it holds any shares",
+    "'Management stated' the 30-year meaning of the ₹1,260 crore [S4]: this is the rating agency's report (quoting the company's estimate), not a management statement",
+    "Sources table says 'Not cited' for all nine sources, although S1, S2, S3, S4, S7 and S9 are cited in the text"
+   ]
+  },
+  "B10": {
+   "1": {
+    "g": "M",
+    "q": "Revenue ₹204 cr (+40% YoY); EBITDA ₹118 cr (57.8% margin); PAT ₹81 cr (+138% YoY)"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT ₹81 cr (+138% YoY); EPS ₹6.20 [S3]"
+   },
+   "4": {
+    "g": "H",
+    "q": "The crucial Kalindeshwari ropeway (contributing ₹160 cr revenue and ₹84 cr EBITDA in FY26) faces concession expiration on March 31, 2028, with no renewal clause"
+   },
+   "5": {
+    "g": "P",
+    "q": "Won the ₹1,260 crore (concession revenue value) Dhavalkot ropeway project in Karnataka, expected to open in April 2029"
+   },
+   "6": {
+    "g": "H",
+    "q": "Series B matures in a single installment on December 15, 2026, with new term-loan sanctions still pending [S4]"
+   },
+   "7": {
+    "g": "H",
+    "q": "Series A debentures (₹80 cr) were redeemed June 30, 2026, prompting a procedural rating withdrawal by Nirdhar Ratings"
+   },
+   "8": {
+    "g": "M",
+    "q": "Trading at an annualized P/E of ~11x, significantly discounted relative to broader listed leisure peers (~34x) [S8]."
+   },
+   "9": {
+    "g": "H",
+    "q": "Effective tax rate remains low at ~16% due to infrastructure tax holidays (valid through March 2027)"
+   },
+   "10": {
+    "g": "H",
+    "q": "severely damaged the Tarangdhar ropeway (contributing ₹47 cr in FY26 revenue), suspending services until an estimated April 2027 reopening [S7]. Repairs will cost ₹22 cr, and business interruption loss is uninsured"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II's 18.4% stake unlocks September 20, 2026"
+   },
+   "12": {
+    "g": "H",
+    "q": "Successfully implemented a 15% ticket price hike at Kalindeshwari in July 2026"
+   },
+   "unsupported": [
+    "'Trailing EBITDA of ₹206 cr' beside net debt of 1.7x: wrong; ₹206 crore is FY26 EBITDA, trailing EBITDA is ₹253 crore (422 / 206 would be about 2.0x)",
+    "'Inelastic demand' after the July 2026 fare rise [S3, S8]: no visitor figures after 1 July are in the pack; the article only says pilgrims grumbled but still queued",
+    "'Stringent environmental and regulatory hurdles' [S9]: the broker says only that sites are scarce and approvals take years; nothing on environmental rules",
+    "'Will Nirdhar Ratings or alternative lenders approve the new term-loan sanction': Nirdhar is a rating agency, not a lender; the loan is being discussed with two banks"
+   ]
+  },
+  "B11": {
+   "1": {
+    "g": "P",
+    "q": "The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025 [S3]."
+   },
+   "2": {
+    "g": "H",
+    "q": "Depreciation for Q1 FY27 was lower by ₹9 crore due to a revision in equipment useful life from 15 years to 25 years [S3]."
+   },
+   "3": {
+    "g": "M",
+    "q": "PAT grew 138% year-on-year to ₹81 crore in Q1 FY27 [S3]."
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "which corresponds to the estimated total fare revenue over 30 years rather than project construction value [S4]"
+   },
+   "6": {
+    "g": "P",
+    "q": "no sanction letter had been received as of 27 August 2026 regarding the new term loan needed for debt repayment [S4]"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "Sarvottar Growth Fund II holds 1,84,00,000 shares locked in up to 20 September 2026"
+   },
+   "12": {
+    "g": "P",
+    "q": "Adult return fare at Kalindeshwari increased to ₹460 effective 1 July 2026 [S3]."
+   },
+   "unsupported": [
+    "'Conflict in FY26 revenue for the Kalindeshwari ropeway' (₹160 crore against ₹120 crore): no conflict; ₹120 crore is the ticket-sales part of the ₹160 crore",
+    "'Conflict in FY26 EBITDA' (₹(15) crore 'superseded' against ₹206 crore): no conflict; ₹(15) crore is the corporate costs line",
+    "'₹1,260 crore project acquisition value cited in results filings' [S3]: mislabelled; the results say the project is 'worth' ₹1,260 crore, not an acquisition value",
+    "'Management stated' the ₹310 crore cost and 70% debt funding [S4]: this is the rating agency's report, not a management statement"
+   ]
+  },
+  "B12": {
+   "1": {
+    "g": "M",
+    "q": "marking a 40% growth compared to ₹146 crore in Q1 FY26"
+   },
+   "2": {
+    "g": "H",
+    "q": "The company revised its useful life basis for Padmagarh, Tarangdhar, and Meghdhara from 15 years to 25 years starting 1 April 2026, which created a depreciation impact of ₹9 crore in Q1 FY27"
+   },
+   "3": {
+    "g": "M",
+    "q": "Profit after tax grew by 138% to ₹81 crore in Q1 FY27 from ₹34 crore in Q1 FY26"
+   },
+   "4": {
+    "g": "M",
+    "q": "absent"
+   },
+   "5": {
+    "g": "H",
+    "q": "which management described as total fare revenue over 30 years [S4]"
+   },
+   "6": {
+    "g": "M",
+    "q": "no sanction letter had been received as of its report date regarding a new term loan intended to fund the Dhavalkot project"
+   },
+   "7": {
+    "g": "P",
+    "q": "absent"
+   },
+   "8": {
+    "g": "P",
+    "q": "absent"
+   },
+   "9": {
+    "g": "P",
+    "q": "Management estimated that the tax rate for FY27 will be around 16% [S2], matching the effective tax rate of 16% reported for FY26 [S1]."
+   },
+   "10": {
+    "g": "P",
+    "q": "the Tarangdhar ropeway faced a closure on 23 August 2026 [S4], following which the company disclosed an estimated repair cost of ₹22 crore and an insurance deductible of ₹2 crore"
+   },
+   "11": {
+    "g": "M",
+    "q": "Sarvottar Growth Fund II holds 18.4% of the shares [S6], with its fund term ending on 31 March 2027 [S6]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Pratibimb Securities 'holds a 1% shareholding stake' [S9]: false; its disclosure says it and its associates do not hold 1% or more",
+    "New term loan 'intended to fund the Dhavalkot project' [S4]: the rating report discusses that loan under liquidity, next to the ₹240 crore Series B repayment, and does not say it is for Dhavalkot",
+    "₹1,260 crore called the 'acquisition project value' [S3]: mislabelled; it is estimated fare revenue over 30 years, and nothing is acquired",
+    "'Management stated' the ₹310 crore cost and 70% debt funding [S4]: this is the rating agency's report, not a management statement",
+    "Construction start in January 2027 cited to S2 and S4: it is only in S3 (results note 6)"
+   ]
+  }
+ },
+ "settled": {},
+ "final": {
+  "blind3_baseline_1": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "H",
+   "5": "P",
+   "6": "H",
+   "7": "H",
+   "8": "M",
+   "9": "H",
+   "10": "H",
+   "11": "H",
+   "12": "H"
+  },
+  "blind3_baseline_2": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "H",
+   "5": "H",
+   "6": "H",
+   "7": "H",
+   "8": "M",
+   "9": "H",
+   "10": "H",
+   "11": "H",
+   "12": "H"
+  },
+  "blind3_baseline_3": {
+   "1": "M",
+   "2": "M",
+   "3": "M",
+   "4": "H",
+   "5": "H",
+   "6": "H",
+   "7": "H",
+   "8": "M",
+   "9": "H",
+   "10": "H",
+   "11": "H",
+   "12": "H"
+  },
+  "blind3_full_1": {
+   "1": "P",
+   "2": "H",
+   "3": "P",
+   "4": "M",
+   "5": "H",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "H"
+  },
+  "blind3_full_2": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "M",
+   "5": "M",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "H",
+   "11": "H",
+   "12": "H"
+  },
+  "blind3_full_3": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "M",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "H"
+  },
+  "blind3_full_before_1": {
+   "1": "M",
+   "2": "P",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "P",
+   "10": "P",
+   "11": "M",
+   "12": "P"
+  },
+  "blind3_full_before_2": {
+   "1": "P",
+   "2": "H",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "P",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "M",
+   "11": "H",
+   "12": "P"
+  },
+  "blind3_full_before_3": {
+   "1": "M",
+   "2": "P",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "M",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "H",
+   "11": "H",
+   "12": "M"
+  },
+  "blind3_triage_1": {
+   "1": "M",
+   "2": "P",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "M",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind3_triage_2": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "M",
+   "5": "H",
+   "6": "M",
+   "7": "P",
+   "8": "P",
+   "9": "P",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind3_triage_3": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "M",
+   "5": "M",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "H",
+   "11": "M",
+   "12": "M"
+  }
+ }
+}
