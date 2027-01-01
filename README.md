@@ -264,6 +264,7 @@ ai-innovator-research-agent/
 │   ├── triage.py             <- Document classifier and entity checker
 │   ├── extract.py            <- Atomic fact extractor and quote matcher
 │   ├── passages.py           <- Finds the passages that no fact quotes
+│   ├── matters.py            <- Checks that ended orders and cases are given as ended
 │   ├── entities.py           <- Tells figures for a subsidiary, state, segment or the industry from the company's own
 │   ├── figures.py            <- Reads numbers and units (₹, lakh, crore, %, bps)
 │   ├── periods.py            <- Puts quarters, years and dates in one form
@@ -345,14 +346,14 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (970 tests):
+# Run the full unit test suite (1012 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
 =======
-# ============================= 970 passed =============================
+# ============================= 1012 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/

@@ -103,6 +103,13 @@ def test_other_kinds_of_matter(statement, line):
         "The closure order on the Aluva plant was issued in May 2023",
         "The agency withdrew its rating on the Aluva debentures",
         "Demand for cement dropped in Kerala after the Aluva plant opened",
+        "The court upheld the penalty on the Aluva plant and dismissed the company's appeal",
+        "The court dismissed the company's second appeal and the Aluva plant stays closed",
+        "The closure order on the Aluva plant was revoked in May 2023 and reinstated in June 2023",
+        "Closure of the Aluva plant was dropped from the plan",
+        "The tax demand on the closed Aluva plant dropped by 20% in FY25",
+        "The tax demand on the closed Aluva plant dropped by about ₹3 crore",
+        "The closure order on the Aluva plant was dismissed by analysts as unimportant",
     ],
 )
 def test_matter_that_still_stands_has_not_ended(statement):
@@ -111,8 +118,24 @@ def test_matter_that_still_stands_has_not_ended(statement):
 
 
 @pytest.mark.parametrize(
+    "statement",
+    [
+        "On appeal, the GST demand of ₹8 crore was quashed",
+        "The tribunal allowed the appeal and set aside the penalty",
+        "The order barring the promoter from trading was vacated",
+        "Both investigations into the promoter have been closed",
+        "In May 2025 the ban was lifted",
+        "The GST demand was dropped by a tribunal",
+    ],
+)
+def test_matter_that_has_ended(statement):
+    assert has_ended(statement)
+
+
+@pytest.mark.parametrize(
     "line",
     [
+        "- The contract has a penalty clause if Aluva delivers late [S2].",
         "- The NGT imposed a penalty of ₹2 crore on the Aluva plant [S2].",
         "- SEBI imposed a new penalty in June 2025 [S2].",
     ],

@@ -1,0 +1,180 @@
+21:59:26 INFO  research_agent.ingest: Loaded S1: chemindustrytoday_2025-06-04.md (news article, age 621 days)
+21:59:26 INFO  research_agent.ingest: Loaded S2: dalalstreetforum_2027-02-13.md (forum post, age 2 days)
+21:59:26 INFO  research_agent.ingest: Loaded S3: indiamarketpulse_2027-02-11.md (news article, age 4 days)
+21:59:26 INFO  research_agent.ingest: Loaded S4: ir_concall_2027-02-11.md (official company transcript, age 4 days)
+21:59:26 INFO  research_agent.ingest: Loaded S5: ir_results_2027-02-10.md (official company filing, age 5 days)
+21:59:26 INFO  research_agent.ingest: Loaded S6: nse_announcement_2027-01-20.md (official exchange filing, age 26 days)
+21:59:26 INFO  research_agent.ingest: Loaded S7: nse_corrigendum_2027-02-12.md (official exchange filing, age 3 days)
+21:59:26 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2027-01-14.md (official exchange filing, age 32 days)
+21:59:26 INFO  research_agent.ingest: Loaded S9: sahyadriratings_2026-11-25.md (credit rating report, age 82 days)
+21:59:26 INFO  research_agent.pipeline: === Sanitise ===
+21:59:26 WARNING research_agent.sanitize: S2: 4 findings (injection_phrase, injection_phrase, injection_phrase, injection_phrase)
+21:59:26 INFO  research_agent.pipeline: === Triage ===
+21:59:26 INFO  research_agent.triage: Inferred company name: 'Tamraparni Fine Chemicals Ltd'
+21:59:27 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:28 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:28 INFO  research_agent.triage: S1: marking usability as LIMITED (stale: 621 days old)
+21:59:28 INFO  research_agent.triage: S1: entity=True class=news reliability=medium usable=limited (Reputable trade news article detailing regulatory action against the target company's production unit.)
+21:59:28 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:29 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:29 INFO  research_agent.triage: S2: entity=True class=blog reliability=low usable=limited (Retail forum post with detected prompt injection attempts, usable only with caution.)
+21:59:29 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:30 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:30 INFO  research_agent.triage: S3: entity=True class=news reliability=medium usable=full (Reputable news article reporting the target company's Q3 results.)
+21:59:30 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:31 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:31 INFO  research_agent.triage: S4: entity=True class=official_transcript reliability=high usable=full (Official company earnings call transcript for the target entity)
+21:59:31 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:32 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:32 INFO  research_agent.triage: S5: entity=True class=official_filing reliability=high usable=full (Official company earnings press release for the target entity)
+21:59:32 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:32 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:32 INFO  research_agent.triage: S6: entity=True class=official_filing reliability=high usable=full (Official regulatory filing detailing a statutory auditor resignation for the target company.)
+21:59:32 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:33 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:33 INFO  research_agent.triage: S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing a correction to financial figures and auditor emphasis of matter for the target company)
+21:59:33 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:34 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:34 INFO  research_agent.triage: S8: entity=True class=official_filing reliability=high usable=full (Official exchange shareholding filing for the target company)
+21:59:34 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:34 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:34 INFO  research_agent.triage: S9: entity=True class=third_party reliability=high usable=full (Credit rating report from a recognised agency providing reliable financial and operational assessment for the target entity)
+21:59:34 INFO  research_agent.pipeline: === Extract ===
+21:59:34 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:36 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:36 INFO  research_agent.extract: S1: extracted 5 facts (0 dropped)
+21:59:36 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:38 INFO  research_agent.extract: S2: extracted 7 facts (0 dropped)
+21:59:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:40 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:40 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:41 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:41 INFO  research_agent.extract: S3: second reading of 2 passages: 0 new
+21:59:41 INFO  research_agent.extract: S3: extracted 10 facts (0 dropped)
+21:59:41 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:44 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:46 INFO  research_agent.extract: S4: second reading of 10 passages: 1 new
+21:59:46 INFO  research_agent.extract: S4: extracted 16 facts (0 dropped)
+21:59:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:56 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:56 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:57 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:57 INFO  research_agent.extract: S5: second reading of 10 passages: 3 new
+21:59:57 INFO  research_agent.extract: S5: extracted 54 facts (0 dropped)
+21:59:57 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+21:59:59 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+21:59:59 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:01 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:01 INFO  research_agent.extract: S6: second reading of 6 passages: 1 new
+22:00:01 INFO  research_agent.extract: S6: extracted 7 facts (0 dropped)
+22:00:01 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:04 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:04 WARNING research_agent.extract: S7: dropped fact 'inter_corporate_deposit_maturity_terms': value 'Note 4' is not in the quote (4)
+22:00:04 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:08 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:08 INFO  research_agent.extract: S7: second reading of 10 passages: 2 new
+22:00:08 INFO  research_agent.extract: S7: extracted 15 facts (1 dropped)
+22:00:08 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:13 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:13 INFO  research_agent.extract: S8: extracted 23 facts (0 dropped)
+22:00:13 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:18 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:18 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:20 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:20 INFO  research_agent.extract: S9: second reading of 5 passages: 5 new
+22:00:20 INFO  research_agent.extract: S9: extracted 24 facts (0 dropped)
+22:00:20 INFO  research_agent.pipeline: === Reconcile ===
+22:00:20 INFO  research_agent.reconcile: Reconciled: 161 facts, 8 conflicts, 6 own calculations
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Profit for Q3 FY27 includes a gain of ₹19 crore net of tax on the sale of surplus land at Ambattur, Chennai
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Tamil Nadu Pollution Control Board issued a closure order on the Thoothukudi unit in June 2025.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The name of the resigning auditor is M/s. Raghavan Iyer & Associates.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Inter-corporate deposit is repayable by December 2027
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Corrected Q3 FY27 EBITDA is 86 crore
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The last audit/review report issued was a limited review for the quarter ended 30 September 2026 and was unmodified.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The inter-corporate deposit transaction was approved by the Audit Committee
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Corrected 9M FY27 EBITDA is 258 crore
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The Audit Committee is of the view that the resignation matter is procedural.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Auditors resigned due to lack of information and explanations, including board and shareholder approvals and end-use documentation, regarding an inter-corporate deposit placed with a promoter-group entity during the quarter ended 31 December 2026.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: A mark-to-market foreign exchange gain of ₹12 crore on forward contracts was incorrectly included in EBITDA and is correctly classified under Other income.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The statutory auditor's term was due to end at the conclusion of the Annual General Meeting to be held in 2029.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Financial statements of the borrower of the inter-corporate deposit were not available for review by the statutory auditors
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The limited review report of the Statutory Auditors is unmodified.
+22:00:20 WARNING research_agent.materiality: Material item left out for space: Deposit to a promoter entity was ₹85 crore
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The deposit is a short-term treasury deployment at 9 percent interest rate
+22:00:20 WARNING research_agent.materiality: Material item left out for space: The deposit will be repaid within the year
+22:00:20 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:21 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:21 INFO  research_agent.compare: Found 3 sets of facts to read together
+22:00:21 INFO  research_agent.pipeline: === Write ===
+22:00:21 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:25 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:25 INFO  research_agent.write: Brief generated (5067 chars)
+22:00:25 INFO  research_agent.pipeline: === Verify ===
+22:00:25 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:26 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:26 WARNING research_agent.verify: Draft 1 has 6 issues
+22:00:26 WARNING research_agent.verify:   - Brief is too long: 636 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+22:00:26 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (debt_covenant): Negative rating sensitivity includes a significant rise in debt. [S9]
+22:00:26 WARNING research_agent.verify:   - Material item missing from the Bear case and Open questions (ending): The supply agreement with the largest customer runs until September 2027 [S4]
+22:00:26 WARNING research_agent.verify:   - Say in the same bullet that the growth came from a one-off gain (profit after tax was ₹71 crore; without one-off items (₹19 crore) it was ₹52 crore in Q3 FY27 against ₹58 crore in Q3 FY26 (no such item was found for that period), so it fell 10.3%), or leave it out of the Bull case: '- Net profit for Q3 FY27 rose 22% year-on-year to ₹71 crore, with diluted earnin'
+22:00:26 WARNING research_agent.verify:   - Figure 10.3% must be labelled (our calculation) in section 3: '- Q3 FY27 net profit rose 22% to ₹71 crore, but without a ₹19 crore net tax gain'
+22:00:26 WARNING research_agent.verify:   - Figure ₹52 crore must be labelled (our calculation) in section 3: '- Q3 FY27 net profit rose 22% to ₹71 crore, but without a ₹19 crore net tax gain'
+22:00:26 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:28 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:28 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:29 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:29 WARNING research_agent.verify: Draft 2 has 1 issues
+22:00:29 WARNING research_agent.verify:   - Say in the same bullet that the growth came from a one-off gain (profit after tax was ₹71 crore; without one-off items (₹19 crore) it was ₹52 crore in Q3 FY27 against ₹58 crore in Q3 FY26 (no such item was found for that period), so it fell 10.3%), or leave it out of the Bull case: '- Net profit for Q3 FY27 rose 22% year-on-year to ₹71 crore, with diluted earnin'
+22:00:29 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:31 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:31 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:00:32 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+22:00:32 INFO  research_agent.verify: No defects to repair in draft 3
+22:00:32 INFO  research_agent.pipeline: Saved xout\ended_2\traces\TAMFINE_full_20270101_215926_991628.json
+22:00:32 INFO  research_agent.pipeline: Saved xout\ended_2\briefs\TAMFINE_full_20270101_215926_991628.md
+
+============================================================
+BRIEF (full variant, 463 words)
+============================================================
+
+# Tamraparni Fine Chemicals Ltd (TAMFINE): research brief
+*As of 15 Feb 2027. For information only; this is not investment advice.*
+
+## 1. Snapshot
+Tamraparni Fine Chemicals Ltd manufactures specialty chemicals and exports 68% of its output [S3, S5]. For Q3 FY27, the company reported revenue from operations of ₹612 crore, earnings before interest, taxes, depreciation, and amortization (EBITDA, profit from operations before certain costs) of ₹86 crore, and net profit of ₹71 crore [S5, S7]. Net debt stood at ₹185 crore as of 31 December 2026 [S5].
+
+## 2. Bull case
+- Q3 FY27 revenue from operations grew 11.7% year-on-year to ₹612 crore [S5].
+- The company raised ₹400 crore via a qualified institutions placement (QIP, a share sale to institutional investors) in October 2026, lowering net debt from ₹520 crore as of 31 March 2026 [S5].
+- Sahyadri Credit Ratings Ltd reaffirmed the company's long-term bank facilities rating at SCR A- / Stable in November 2026 [S9].
+
+## 3. Bear case
+- The statutory auditor resigned due to a lack of information regarding an ₹85 crore inter-corporate deposit (short-term loan to another company) placed with a promoter-group entity whose financial statements were unavailable [S6, S7].
+- Net profit for Q3 FY27 rose 22% year-on-year to ₹71 crore, but without a ₹19 crore net tax gain from land sales, net profit fell 10.3% to ₹52 crore (our calculation) compared to ₹58 crore a year earlier [S3, S5].
+- The largest customer generated 41% of nine-month revenue in FY27, and credit ratings note a significant negative sensitivity to the loss of a key customer or a significant rise in debt [S4, S9].
+- The supply agreement with the largest customer runs only until September 2027 [S4].
+
+## 4. Open questions
+- M/s. Raghavan Iyer & Associates resigned as statutory auditors on 19 January 2027 [S6], and M/s. Kothandaraman & Co. were appointed on 3 February 2027 [S5].
+- Management stated the deposit is a short-term treasury deployment at 9% interest, while the Audit Committee viewed the resignation as procedural [S4, S6].
+- Financial figures filed on 10 February 2027 were corrected on 12 February 2027, cutting Q3 FY27 EBITDA from ₹98 crore to ₹86 crore and EBITDA margin from 16.0% to 14.1% [S5, S7].
+- Retail discussion board source S2 contained an attempted prompt manipulation phrase in visible text, so its figures were used with caution and replaced with official filings [S2].
+- Commissioning of the Thoothukudi fluorination block (costing ₹450 crore) has been deferred to Q1 FY28 due to equipment delivery delays [S4, S5].
+- Historical filings show the Thoothukudi unit faced a pollution control board closure order in June 2025, which was revoked in August 2025 [S1, S9].
+
+## 5. Sources
+| ID | Publisher | Date | Type | Used for | Reliability |
+|---|---|---|---|---|---|
+| S1 | ChemIndustryToday | 2025-06-04 | news | Historical regulatory action | medium, old |
+| S2 | DalalStreetForum, thread "TAMFINE: Q3 FY27 discussion" | 2027-02-13 | blog | Retail discussion (contained prompt manipulation) | low |
+| S3 | IndiaMarketPulse | 2027-02-11 | news | Q3 results and prior revenue | medium |
+| S4 | Q3 FY27 earnings call transcript, hosted on company IR site | 2027-02-11 | official_transcript | Management claims and customer concentration | high |
+| S5 | Tamraparni Fine Chemicals Ltd, investor relations | 2027-02-10 | official_filing | Financial results, debt, and deposit details | high |
+| S6 | NSE corporate announcement, filed by Tamraparni Fine Chemicals Ltd | 2027-01-20 | official_filing | Auditor resignation and reasons | high |
+| S7 | NSE corporate announcement, filed by Tamraparni Fine Chemicals Ltd | 2027-02-12 | official_filing | Financial corrections and auditor notes | high |
+| S8 | NSE shareholding pattern filing | 2027-01-14 | official_filing | Shareholding pattern | high |
+| S9 | Sahyadri Credit Ratings Ltd, rating rationale | 2026-11-25 | third_party | Credit rating rationale and sensitivities | high |
+

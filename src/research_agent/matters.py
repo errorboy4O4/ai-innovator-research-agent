@@ -14,8 +14,8 @@ _KINDS = {
     "closure": (
         r"\bclosures?\b|\bclosed\b(?! (?:its|the|an?) (?:investig|probe|case|inquiry))|\bshut\b"
     ),
-    "ban": r"\b(?:bans?|banned|embargo|moratorium|debarred|barred)\b",
-    "penalty": r"\bpenalt\w+|\bfine[ds]?\b",
+    "ban": r"\b(?:bans?|banned|embargo|moratorium|debarred|barr(?:ed|ing))\b",
+    "penalty": r"\bpenalt\w+(?! clauses?)|\bfine[ds]?\b",
     "suspension": r"\bsuspen(?:sion|ded)\b",
     "demand": r"\b(?:tax|gst|duty|excise|customs)\b[^.;]{0,20}\bdemand\b|\bdemand (?:order|notice)",
     "case": (
@@ -25,9 +25,14 @@ _KINDS = {
 }
 _ENDED = (
     r"\b(?:revoked|revocation|lifted|quashed|set aside|overturned|rescinded|vacated|annulled"
-    r"|struck down|withdrawn|withdrew|dropped|dismissed|waived|settled|stayed"
-    r"|closed (?:its|the|an?) (?:investigation|probe|case|inquiry))\b"
+    r"|struck down|withdrawn|withdrew|waived|settled|stayed"
+    r"|dropped(?! (?:from|to)\b| by (?:\w+ )?[\d₹])|dismissed(?! (?:by|as)\b)"
+    r"|closed (?:its|the|an?) (?:investigation|probe|case|inquiry)"
+    r"|(?:investigation|probe|case|inquiry|inquirie)s?\b(?: [\w'’-]+){0,5}"
+    r" (?:has|have|had|was|were)(?: been)? closed)\b"
 )
+# "The penalty was upheld and the appeal dismissed": the order stands, or stands again.
+_STANDS_RE = re.compile(r"\b(?:upheld|upholds|reinstated|restored|reimposed|re-imposed)\b", re.I)
 # Other ways in which a bullet can say that the matter is over.
 _OVER = rf"{_ENDED}|\b(?:resum\w+|reopened|normal(?:ly)?|no longer|cleared)\b"
 # "Not yet lifted", "asked for it to be quashed". "may" in lower case, because May is a month.
@@ -42,7 +47,7 @@ _ONLY_IF_RE = re.compile(r"\W*(?:only )?(?:if|once|when|unless|subject to)\b", r
 _CHALLENGE = r"(?<!on )\b(?:appeals?|petitions?|pleas?|writ|challenge|objections?|stay)\b"
 _CHALLENGE_BEFORE_RE = re.compile(rf"{_CHALLENGE}(?:(?!\band\b)[^.;,])*$", re.IGNORECASE)
 _CHALLENGE_AFTER_RE = re.compile(
-    rf"\s+(?:the|its|an?|their|this|[\w']+'s)\s+(?:\w+\s+)?{_CHALLENGE}", re.IGNORECASE
+    rf"\s+(?!and\b|on\b|after\b)(?:[\w'’-]+\s+){{0,4}}?{_CHALLENGE}", re.IGNORECASE
 )
 _REGULATOR_RE = re.compile(
     r"\b(?:sebi|rbi|cci|irdai|trai|cerc|dgca|cdsco|fssai|nppa|ngt|nclt|nclat|sfio)\b"
@@ -76,7 +81,7 @@ def _kinds(text: str) -> set[str]:
 
 def has_ended(statement: str) -> bool:
     """Whether the statement says that an order, penalty, demand or case has ended."""
-    return bool(_kinds(statement)) and _ends(statement, _ENDED)
+    return bool(_kinds(statement)) and not _STANDS_RE.search(statement) and _ends(statement, _ENDED)
 
 
 def _same_matter(statement: str, line: str) -> bool:
