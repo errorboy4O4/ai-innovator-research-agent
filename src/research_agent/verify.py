@@ -14,6 +14,7 @@ from .config import (
     WORD_LIMITS,
     WORD_TARGET,
 )
+from .entities import INDUSTRY
 from .figures import Figure, Quantity, figures_in, quantity, words_to_digits
 from .llm import LLMError, call_llm_json
 from .materiality import (
@@ -24,8 +25,9 @@ from .materiality import (
     MaterialCategory,
     MaterialItem,
 )
-from .metrics import fact_quantity
+from .metrics import fact_quantity, metric_key
 from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
+from .periods import canonical_period
 from .sanitize import one_line
 
 logger = logging.getLogger(__name__)
@@ -470,6 +472,69 @@ def check_figures(
     return issues
 
 
+# Words in the name of a part that do not tell it from another part.
+_PART_WORDS = set("and for the of state region zone segment division business company".split())
+
+
+def _names_part(line: str, entity: str) -> bool:
+    """Whether the line has a telling word of the name: "Kerala" of "Kerala state segment"."""
+    words = re.findall(r"\w{2,}", entity.lower())
+    telling = [w for w in words if w not in _PART_WORDS] or words
+    return any(re.search(rf"\b{re.escape(w)}", line.lower()) for w in telling)
+
+
+def _parts_with_a_total(
+    facts: list[VerifiedFact], triage_results: list[TriageResult]
+) -> list[ExtractedFact]:
+    """Facts about a part, or another company, for which the company has a figure too: the
+    same measure, period and kind of unit. Only these can be taken for the company's."""
+    published = {t.doc_id: t.published for t in triage_results}
+
+    def key(f: ExtractedFact) -> tuple:
+        owner = re.sub(r"\W+", "_", f.entity.lower()).strip("_")
+        metric = metric_key(f).removeprefix(f"{owner}_") if owner else metric_key(f)
+        metric = metric.removeprefix("total_").removesuffix("_total")
+        return metric, canonical_period(f.period, published.get(f.source_id)), fact_quantity(f).kind
+
+    current = [vf.fact for vf in facts if fact_quantity(vf.fact).value is not None]
+    totals = {key(f) for f in current if not f.entity}
+    return [f for f in current if f.entity and f.entity != INDUSTRY and key(f) in totals]
+
+
+def check_part_figures(
+    brief: str, facts: list[VerifiedFact], triage_results: list[TriageResult]
+) -> list[str]:
+    """A figure for one state, segment or subsidiary must be given with its name.
+
+    The figure is in the facts and its source is right, so `check_figures` accepts it even
+    where the brief gives it as the whole company's.
+    """
+    parts = _parts_with_a_total(facts, triage_results)
+    own = [vf.fact for vf in facts if not vf.fact.entity]
+    sections = split_sections(brief)
+    issues = []
+    for line in "\n".join(sections.get(n, "") for n in (1, 2, 3, 4)).splitlines():
+        for sentence in _sentences(line):
+            cited = cited_ids(sentence)
+            for figure in figures_in(_UNIT_EXPLANATION_RE.sub(" ", sentence)):
+
+                def given(f: ExtractedFact, figure: Figure = figure) -> bool:
+                    return f.source_id in cited and states(figure, fact_quantity(f))
+
+                owners = list(dict.fromkeys(f.entity for f in parts if given(f)))
+                if (
+                    owners
+                    and not is_plain_count(figure)
+                    and not any(given(f) for f in own)
+                    and not any(_names_part(line, owner) for owner in owners)
+                ):
+                    issues.append(
+                        f"Figure {figure.text} is for {one_line(' or '.join(owners))} only, not "
+                        f"the whole company; name it, or use the total: '{sentence[:80]}'"
+                    )
+    return issues
+
+
 def code_verify(
     brief: str,
     triage_results: list[TriageResult],
@@ -493,6 +558,7 @@ def code_verify(
     issues += check_one_offs(brief, own_calcs or [])
     if facts is not None:
         issues += check_figures(brief, facts, own_calcs or [])
+        issues += check_part_figures(brief, facts, triage_results)
     return issues
 
 
