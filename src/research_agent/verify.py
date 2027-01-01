@@ -34,6 +34,7 @@ from .materiality import (
     MaterialItem,
     ending_months,
 )
+from .matters import check_ended_matters
 from .metrics import fact_quantity, is_denial, metric_key
 from .models import ExtractedFact, Point, SourceClass, TriageResult, Usability, VerifiedFact
 from .periods import canonical_period, months_in
@@ -644,6 +645,7 @@ def code_verify(
         issues += check_figures(brief, facts, own_calcs or [])
         issues += check_part_figures(brief, facts, triage_results)
         issues += check_denials(brief, facts)
+        issues += check_ended_matters(brief, facts)
     return issues
 
 
