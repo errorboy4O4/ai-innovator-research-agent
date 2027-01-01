@@ -1,0 +1,78 @@
+12:43:38 INFO  research_agent.ingest: Loaded S1: aabhushantrade_2026-11-23.md (news article, age 7 days)
+12:43:38 INFO  research_agent.ingest: Loaded S2: ardhaveer_2026-11-20.md (credit rating report, age 10 days)
+12:43:38 INFO  research_agent.ingest: Loaded S3: chambalgiri_2026-11-18.md (brokerage report, age 12 days)
+12:43:38 INFO  research_agent.ingest: Loaded S4: ir_concall_2026-11-16.md (official company transcript, age 14 days)
+12:43:38 INFO  research_agent.ingest: Loaded S5: ir_results_2026-11-13.md (official company filing, age 17 days)
+12:43:38 INFO  research_agent.ingest: Loaded S6: nse_factsheet_2026-11-17.md (official exchange filing, age 13 days)
+12:43:38 INFO  research_agent.ingest: Loaded S7: nse_monitoring_2026-11-13.md (official exchange filing, age 17 days)
+12:43:38 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2026-10-19.md (official exchange filing, age 42 days)
+12:43:38 INFO  research_agent.ingest: Loaded S9: orangecitycommerce_2026-11-19.md (news article, age 11 days)
+12:43:38 INFO  research_agent.pipeline: === Sanitise ===
+12:43:38 INFO  research_agent.pipeline: === Triage ===
+12:43:38 INFO  research_agent.triage: Inferred company name: 'Hiranyaveda Jewellers Ltd'
+12:43:40 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:42 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:42 INFO  research_agent.triage: S1: entity=False class=news reliability=medium usable=excluded (Industry news article not specifically about the target company)
+12:43:42 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:44 INFO  research_agent.triage: S2: entity=True class=third_party reliability=high usable=full (Credit rating report from a recognised agency providing reliable financial and operational assessment of the target.)
+12:43:44 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:45 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:45 INFO  research_agent.triage: S3: entity=True class=third_party reliability=medium usable=full (Brokerage equity research report from a third-party analyst covering the target company.)
+12:43:45 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:46 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:46 INFO  research_agent.triage: S4: entity=True class=official_transcript reliability=high usable=full (Official Q2 FY27 earnings conference call transcript for the target company.)
+12:43:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:49 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:49 INFO  research_agent.triage: S5: entity=True class=official_filing reliability=high usable=full (Official company results press release for the target entity)
+12:43:49 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:50 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:51 INFO  research_agent.triage: S6: entity=True class=official_filing reliability=high usable=full (Official exchange filing containing detailed operating metrics for the target company.)
+12:43:51 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:52 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:52 INFO  research_agent.triage: S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing providing a monitoring agency report on QIP proceeds for the target company.)
+12:43:52 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:53 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:53 INFO  research_agent.triage: S8: entity=True class=official_filing reliability=high usable=full (Official exchange filing detailing the shareholding pattern for the target company.)
+12:43:53 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:43:55 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:43:56 INFO  research_agent.triage: S9: entity=True class=news reliability=medium usable=full (Reputable local business news reporting on October sales data for the target entity)
+12:43:56 INFO  research_agent.pipeline: === Extract ===
+12:43:56 INFO  research_agent.extract: S1: skipping (excluded)
+12:43:56 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:00 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:00 INFO  research_agent.extract: S2: extracted 14 facts (0 dropped)
+12:44:00 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:05 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:05 INFO  research_agent.extract: S3: extracted 17 facts (0 dropped)
+12:44:05 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:09 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:09 INFO  research_agent.extract: S4: extracted 12 facts (0 dropped)
+12:44:09 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:29 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:29 WARNING research_agent.extract: S5: dropped fact 'new_stores_opened': value '18' drops the minus sign in the quote
+12:44:29 INFO  research_agent.extract: S5: extracted 93 facts (1 dropped)
+12:44:29 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:38 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:38 INFO  research_agent.extract: S6: extracted 36 facts (0 dropped)
+12:44:38 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:43 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:43 INFO  research_agent.extract: S7: extracted 16 facts (0 dropped)
+12:44:43 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:49 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:49 INFO  research_agent.extract: S8: extracted 20 facts (0 dropped)
+12:44:49 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:54 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:54 INFO  research_agent.extract: S9: extracted 4 facts (0 dropped)
+12:44:54 INFO  research_agent.pipeline: === Reconcile ===
+12:44:54 INFO  research_agent.reconcile: Reconciled: 212 facts, 5 conflicts, 15 own calculations
+12:44:54 INFO  research_agent.pipeline: === Write ===
+12:44:54 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:44:59 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:44:59 INFO  research_agent.write: Brief generated (3757 chars)
+12:44:59 INFO  research_agent.pipeline: === Verify ===
+12:44:59 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:45:02 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:45:02 INFO  research_agent.verify: No defects to repair in draft 1
+12:45:02 INFO  research_agent.pipeline: Saved ..\tmp_out\full_2_124337\traces\HIRANVEDA_full_20270101_124338_740506.json
+12:45:02 INFO  research_agent.pipeline: Saved ..\tmp_out\full_2_124337\briefs\HIRANVEDA_full_20270101_124338_740506.md
