@@ -176,6 +176,12 @@ def _resolve(s: str, ref: date | None, years_back: int) -> str | None:
     return _key("", fy) if fy else None
 
 
+def months_in(text: str) -> set[tuple[int, int]]:
+    """(month, year) of every date in a text that gives its year."""
+    found = _find_dates(" ".join(normalise_text(text or "").lower().split()))
+    return {(month, year) for month, year in found if year}
+
+
 def canonical_period(text: str, ref: date | None = None) -> str:
     """Normalise a period string to a comparable key (see the module docstring).
 
@@ -184,6 +190,9 @@ def canonical_period(text: str, ref: date | None = None) -> str:
     Anything that cannot be read safely is returned lower-cased and unchanged.
     """
     s = " ".join(normalise_text(text or "").lower().split())
+    # A price "before 1 July" and one "from 1 July" are for different times.
+    if before := re.match(r"(?:before|prior to|until|till|up to) (?=.*\d)", s):
+        return f"before {canonical_period(s[before.end() :], ref)}"
     years_back = 0
     body = s
     if _PREVIOUS_YEAR_RE.search(s):

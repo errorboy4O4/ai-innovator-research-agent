@@ -32,6 +32,11 @@ rejected. A fact that fails is dropped and logged. The check is simple and
 deterministic, but it cannot tell whether a genuine quote was given the wrong label or
 period.
 
+Facts without a figure, such as the date a lease ends or what a policy does not cover, are
+asked for in a list of their own, before the figures. In one list the model favoured the
+figures and skipped them. The alternatives were to let the writer read the documents, which
+would give up the checks on every fact, or a second model call for each document.
+
 ## 4. Source priority encoded as data, not prose
 
 **Alternatives considered:** Describing priority rules only in the prompt.
@@ -110,10 +115,11 @@ tested it together with the other fixes of that time, and did not show that they
 
 **Alternatives considered:** Only a better prompt; giving the writer the raw documents.
 
-**Reason:** In the third blind evaluation, extraction returned the figures of a table row but
-not the date beside them, and no facts from sentences without figures. A better prompt alone
-helped but was uneven from run to run. Code can see exactly which sentences and table rows no
-fact quotes, and which dates no fact states, so the model is asked about those once more. New facts pass the same
-checks as the others. The writer still never sees the documents (section 2). The step costs up
-to one more model call per document, and the run goes on without it if it fails. Blogs and
-promotional posts are not read again.
+**Reason:** In the third blind evaluation, extraction returned the figures of a table row
+but not the date beside them, and no facts from sentences without figures. The prompt now
+asks for end dates and conditions in a list of their own, which finds most of them in the
+first call, but not in every run. Code can see exactly which sentences and table rows no
+fact quotes, and which dates no fact states, so the model is asked about those once more.
+New facts pass the same checks as the others. The writer still never sees the documents
+(section 2). The step costs up to one more model call per document, and the run goes on
+without it if it fails. Blogs and promotional posts are not read again.

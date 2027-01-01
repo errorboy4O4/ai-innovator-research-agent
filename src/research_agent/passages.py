@@ -6,7 +6,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
-from .figures import normalise_text
+from .figures import MONTHS, normalise_text
 
 # Words that must be left unquoted for a passage to be worth a second reading. In a table
 # row "Own land" or "31 March 2030" can be a whole fact.
@@ -17,10 +17,9 @@ _TABLE_RULE_RE = re.compile(r"\s*\|?[\s:|-]*-{3}[\s:|-]*")
 _SENTENCE_END_RE = re.compile(
     r"(?<=[.!?])(?<!\bMr\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bRs\.)\s+(?=[*_\"(]*[A-Z])"
 )
-_DATE_RE = re.compile(
-    r"(?:\b\d{1,2} )?\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (?:19|20)\d{2}\b",
-    re.IGNORECASE,
-)
+_DATE_RE = re.compile(rf"(?:\b\d{{1,2}} )?\b(?:{MONTHS}) (?:19|20)\d{{2}}\b", re.IGNORECASE)
+# "**Notes to the accounts**" on a line of its own. A bold sentence ends with a full stop.
+_BOLD_HEADING_RE = re.compile(r"(\*\*|__)[^*_]*[^*_.!?](?:\1|:\1|\1:)")
 _BLOCK_START_RE = re.compile(r"\s*(?:[-*+]|\d+\.)\s")
 
 
@@ -58,8 +57,9 @@ def _split(body: str) -> list[tuple[Passage, int]]:
 
     def close() -> None:
         if paragraph:
-            sentences = _SENTENCE_END_RE.split("\n".join(paragraph))
-            parts.extend((Passage(s), MIN_WORDS_IN_TEXT) for s in sentences)
+            text = "\n".join(paragraph)
+            needed = 0 if _BOLD_HEADING_RE.fullmatch(text) else MIN_WORDS_IN_TEXT
+            parts.extend((Passage(s), needed) for s in _SENTENCE_END_RE.split(text))
             paragraph.clear()
 
     for i, line in enumerate(lines):

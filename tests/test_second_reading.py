@@ -80,6 +80,15 @@ def test_headings_figures_and_short_remains_are_not_passages():
     assert unquoted_passages(body, ["Revenue | 12"]) == []
 
 
+def test_bold_line_of_its_own_is_a_heading():
+    body = (
+        "**Hospital laboratories that we operate**\n\n**Cover.** It does not pay for lost orders."
+    )
+    assert [p.text for p in unquoted_passages(body, [])] == [
+        "**Cover.** It does not pay for lost orders."
+    ]
+
+
 def _item(value, quote, **changes):
     return {"metric": "m", "value": value, "quote": quote, "statement": quote, **changes}
 
@@ -115,6 +124,14 @@ def test_second_reading_is_told_which_date_is_unused(monkeypatch):
     facts, _, calls = _run(monkeypatch, first, [_item("31 May 2029", ROW)])
     assert "not used yet: 31 May 2029" in calls[1][1]
     assert [f.value for f in facts] == ["212", "31 May 2029"]
+
+
+def test_second_reading_skips_what_the_terms_list_has(monkeypatch):
+    first = {"terms": [_item("not extendable", "permit cannot be extended")], "facts": FIRST}
+    facts, _, calls = _run(monkeypatch, first, {"terms": [_item("31 May 2029", ROW)], "facts": []})
+    assert "cannot be" not in calls[1][1].split("<passages>")[1]
+    assert sorted(f.value for f in facts) == ["212", "31 May 2029", "352", "not extendable"]
+    assert len({f.fact_id for f in facts}) == 4
 
 
 def test_second_reading_cannot_repeat_the_first(monkeypatch):

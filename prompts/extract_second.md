@@ -12,4 +12,5 @@ except that your task now is to extract only from those passages.
 - "Not used yet" marks a date that no fact states. Say what happens on that date, if it matters.
 - Make each `statement` complete without the document: say who or what it is about.
 - Each `quote` must come from one of the listed passages.
-- If nothing in the passages matters to an investor, return an empty list.
+- Use the same two lists, `terms` and `facts`.
+- If nothing in the passages matters to an investor, return both lists empty.

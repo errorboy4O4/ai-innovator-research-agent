@@ -6,7 +6,7 @@ This document records the evaluation of the AI Research Agent against 13 traps i
 > - **Self-graded, except the three blind evaluations.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026), the nine in [Second blind evaluation](#second-blind-evaluation-1-jan-2027) and the twelve in [Third blind evaluation](#third-blind-evaluation-1-jan-2027). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in any of them.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **The newest score is the [third blind evaluation](#third-blind-evaluation-1-jan-2027), of the code at `04a3f7e`. The full pipeline did not beat the baseline, which was clearly better, and the [fixes made before it](#fixing-the-eight-follow-ups-1-jan-2027) are not shown to have helped.** A [later fix to extraction](#reading-again-what-extraction-left-out-1-jan-2027) has no score. The [second](#second-blind-evaluation-1-jan-2027) describes `ecb5cf1`, before those fixes; there too, full did not beat the baseline. The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
+> - **The newest score is the [third blind evaluation](#third-blind-evaluation-1-jan-2027), of the code at `04a3f7e`. The full pipeline did not beat the baseline, which was clearly better. The [changes made after it](#fixing-the-nine-follow-ups-1-jan-2027) have no score. The [fixes made before it](#fixing-the-eight-follow-ups-1-jan-2027) are not shown to have helped.** The [second](#second-blind-evaluation-1-jan-2027) describes `ecb5cf1`, before those fixes; there too, full did not beat the baseline. The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -747,7 +747,7 @@ These scores cannot be compared with those of the earlier packs, because the tra
 
 ### Follow-ups
 
-Nothing in `src/` or `prompts/` was changed during this evaluation, and none of these was fixed in it. The first has been fixed since, see [Reading again what extraction left out](#reading-again-what-extraction-left-out-1-jan-2027). Causes come from the saved traces.
+Nothing in `src/` or `prompts/` was changed during this evaluation. What was done afterwards is in [Fixing the nine follow-ups](#fixing-the-nine-follow-ups-1-jan-2027). Causes come from the saved traces.
 
 1. **Extraction skips facts that are not figures. This is the largest gap.** The end of the Kalindeshwari concession, in a table column, was extracted in 1 of 9 staged runs, and that run did not use it. Three facts were extracted in none: that the concession has no renewal clause and goes to open bids, that the tax holiday ends in March 2027, and that lost revenue is not insured. Figures from the same table row or paragraph, such as the revenue, the tax rates and the deductible, were extracted.
 2. **Extracted facts are left out of the brief.** All nine staged runs extracted the minority's ₹19 crore share of profit, the lock-in date and the revenue of two years ago. No brief used the first or the last, and three used the lock-in date.
@@ -770,15 +770,70 @@ Nothing in `src/` or `prompts/` was changed during this evaluation, and none of 
 
 ---
 
+## Fixing the nine follow-ups (1 Jan 2027)
+
+**No score is claimed for these fixes.** They were designed from failures on the SHIKHARVAH pack, so that pack can no longer score them fairly, and the live model was not run on any blind pack for them. Whether the full pipeline now beats the baseline is not known. That needs a fourth new pack.
+
+Code fixes have regression tests that failed first, all on made-up data. The suite grew from 892 tests to 952. Changes to wording in `prompts/` cannot be tested that way; what was measured is below.
+
+| # | Problem | What changed |
+|---|---|---|
+| 1 | Extraction skipped facts that are not figures | The model now fills in a separate list, "terms", before the figures: end dates, renewal, conditions, what is not covered. It is the same call, so it costs no extra one. Quotes are checked as before. The writer still never receives source documents. |
+| 2 | Extracted facts left out of the brief | Rights, benefits and debts that end within three years, and another owner's share of the profit (if 5% or more), are now items that the brief must mention. The comparison step is also asked about endings, other owners, and levels two years ago. |
+| 3 | One project filled the list of items | A deal gets one entry, and one more for each further amount. What the business depends on comes before limits on selling shares. |
+| 4 | A price rise treated as a correction | A dated change "from ₹310 to ₹355" keeps both prices as valid, each for its own time. A figure described as an error or restated is still replaced. |
+| 5 | Two owners' shares treated as a conflict | Two percentages in one sentence that make 100 do not conflict. |
+| 6 | Wrong links between facts | **Wording only.** The comparison step and the critic are told to link facts only if they concern the same thing and period. Code still does not check a link. |
+| 7 | False alarm about a repayment | An item with a date is found by its date, and a denial in one clause no longer applies to the whole bullet. |
+| 8 | "Does not hold 1% or more" given as "holds 1%" | The writer now sees the sentence, and the verifier reports the figure if it is given as a holding. |
+| 9 | A blank Sources table | The "Used for" column is found by its heading. A cited source without a note shows the sections that cite it. The original cause is still not known, because that table was not saved. |
+
+One more bug came up in the live runs below, in old and new code alike: sales to one customer (₹147 crore) were taken as a rival figure for the company's revenue (₹612 crore), **and preferred**. They now belong to the customer.
+
+Two more gaps were found in separate work on follow-up 1 (pull request 13) and fixed here with its tests: a date with a year that is not in its quote was accepted, and two worded facts from one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict. That work also reads each document a second time for what the first reading left out. It was added afterwards; see [Reading again what extraction left out](#reading-again-what-extraction-left-out-1-jan-2027).
+
+### Checks
+
+- **Facts extracted from two made-up companies, old code against new.** Each has 13 facts about terms. The companies and patterns in `runs/terms_check/` were written before any run. The prompt was tuned on the first company only.
+
+| Extraction | First company, of 13: runs 1/2/3 | Second company, of 13: runs 1/2/3 |
+|---|---|---|
+| Before (`fbbf436`) | 4, 6, 7 | 7, 6, 9 |
+| Clearer instructions, no separate list | 11, 9, 9 | not run |
+| With the separate list | 13, 12, 13 | 13, 13, 13 |
+| Final wording (customer rule added) | 12, 13, 11 | 13, 13, 13 |
+
+- **Whole briefs on the same companies.** `count_briefs.py` counts 7 points for each. Its list was also written first.
+
+| Code | First company, of 7 | Second company, of 7 |
+|---|---|---|
+| Before | 5, 4 | 3 |
+| After | 7 | 7 |
+
+  **Three runs each were planned. The daily limit of the free API tier ended them early,** so the new code has one brief per company and the old code two and one. The new brief on the first company still had the customer's sales as the preferred revenue; the fix came afterwards.
+- This is weaker evidence than a blind score. The author of the fixes wrote both companies, and they test the kind of fact that the fix looks for.
+- **Saved facts, old code against new.** In 25 of the 26 runs replayed from the other four packs, conflicts, sums and items did not change. In the other, a false conflict ("440" against "Nil", two lines of one table) is gone. The date check rejects none of the saved facts. In the SHIKHARVAH runs the false conflicts are gone, and the lock-in, the debentures and the minority's profit are now items. The stricter checks report briefs from that pack for facts that the graders also found missing.
+
+### Still open
+
+- **Not checked live:** the customer fix, and whether anything broke on SRVCABLE and TAMFINE. Both runs were stopped by the daily limit.
+- **Links between facts** are still the model's judgement.
+- **More must be said in the same space.** With up to eight items and three points, the first new brief had 510 words, near the limit of 520, and needed two repairs.
+- **Endings are recognised by words** such as lease, licence, contract and "ends" or "until". Others will be missed by the list of items, though the writer still sees the fact.
+
+---
+
 ## Reading again what extraction left out (1 Jan 2027)
 
-Follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) is fixed in extraction. **No score is claimed, and the fix has not been tested in a complete run yet:** the daily limit of the API was used up first.
+Two fixes for follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) were made separately and are now combined: the separate list of terms described in the section above, and the second reading described here. **No score is claimed, and the combined code has not been run with the live model yet:** the daily limit of the API was used up first.
 
 **Cause.** The model returned the figures of a table row or paragraph and passed over what had no figure. A better prompt alone helped, but not evenly: 16 and 12 of the 18 facts below.
 
-**Fix.** Code finds the sentences and table rows that no fact quotes, and those with a date that no fact states. The model reads that list once more, with `prompts/extract_second.md`, and the new facts pass the same checks as the others. Blogs and promotional posts are not read again. If the second reading fails, the run goes on without it. The first prompt also names two more kinds of fact: rights that end, and conditions.
+**Fix.** Code finds the sentences and table rows that no fact quotes, and those with a date that no fact states. The model reads that list once more, with `prompts/extract_second.md`, and the new facts pass the same checks as the others. Blogs and promotional posts are not read again. If the second reading fails, the run goes on without it. This version also named two more kinds of fact in the first prompt; the list of terms has replaced them.
 
-### Checks
+**Why both.** The list finds most of these facts in the first call. The second reading is for what it still misses, and is not needed when nothing is left.
+
+### Checks of the second reading without the list of terms
 
 - **One made-up company, old code against new,** in `runs/extract_check/`. Its four documents hold 18 facts of the kind that was skipped. `count.py` counts them; its list and patterns were fixed before any run.
 
@@ -793,10 +848,16 @@ Follow-up 1 of the [third blind evaluation](#third-blind-evaluation-1-jan-2027) 
 - **Two faults found on the way,** each fixed with a test. A date with the wrong year was accepted although its quote gave another. And two things said by one document under one name, such as "no renewal clause" and "open bids", were reported as a conflict.
 - **Saved runs.** The facts of 71 earlier runs were put through the old and the new conflict check. One run differs: "Nil" spent on gold no longer conflicts with an amount for another purpose.
 
-There are 22 new tests on made-up data, and the suite is now 914 tests.
+### Checks of the combined code
+
+These use saved replies, not the live model.
+
+- **Would the second reading catch what the list missed?** The list's final wording missed three facts in six runs on the two companies of `runs/terms_check/`. All three sentences are on the list for the second reading. Whether the model then returns them is not tested.
+- **Extra calls.** On those runs, three of four documents of the first company would be read again, and none of the three of the second. A bold heading on a line of its own no longer causes a second reading.
+- **Tests.** All tests of both fixes pass together, with two new ones for the combination. The suite is now 969 tests.
 
 ### Still open
 
 - **Complete runs.** It is not known whether the writer uses the new facts, or whether the longer list of facts makes it leave out others. Follow-ups 2 and 3 suggest that it may: some facts were left out of the brief although they had been extracted.
 - **More calls.** There is up to one more model call per document, so the free daily limit (500 calls) allows fewer runs.
-- **Follow-ups 2 to 9** of the third blind evaluation are not fixed.
+- **Live runs of the combined code,** including one on each of the two original packs.
