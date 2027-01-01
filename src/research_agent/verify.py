@@ -360,6 +360,29 @@ def check_points(brief: str, points: list[Point]) -> list[str]:
     return issues
 
 
+_RESULT_RE = re.compile(r"\b(?:profits?|pat|pbt|ebitda|earnings)\b")
+_ROSE_RE = re.compile(
+    r"\b(?:rose|risen|grew|grown|growth|up|increas\w+|improv\w+|higher|jump\w*)\b"
+)
+_ONE_OFF_RE = re.compile(r"\b(?:one-?\s?(?:off|time)|exceptional|without|excluding|includ\w+)\b")
+
+
+def check_one_offs(brief: str, own_calcs: list[ExtractedFact]) -> list[str]:
+    """Growth in profit that came from a one-off gain is not a strength, unless the same
+    bullet says so."""
+    fell = [c for c in own_calcs if c.fact_id.startswith("CALC_without_") and "fell" in c.statement]
+    if not fell:
+        return []
+    return [
+        f"Say in the same bullet that the growth came from a one-off gain ({fell[0].statement}), "
+        f"or leave it out of the Bull case: '{line.strip()[:80]}'"
+        for line in split_sections(brief).get(2, "").splitlines()
+        if _RESULT_RE.search(line.lower())
+        and _ROSE_RE.search(line.lower())
+        and not _ONE_OFF_RE.search(line.lower())
+    ]
+
+
 def known_quantities(fact: ExtractedFact) -> list[Quantity]:
     """Every figure a fact supports: its value, and any other in its verified quote."""
     found = [fact_quantity(fact)]
@@ -390,6 +413,13 @@ def check_figures(
     # the inputs: those need a tag and a preferred fact like any other figure.
     calculated = [
         quantity(c.value, c.unit) for c in own_calcs if "not preferred" not in c.statement
+    ]
+    # These are worked out from preferred figures only, and the amount is a result too.
+    calculated += [
+        f.quantity
+        for c in own_calcs
+        if c.fact_id.startswith(("CALC_without_", "CALC_needs_"))
+        for f in figures_in(c.statement)
     ]
     in_calculations = [f.quantity for c in own_calcs for f in figures_in(c.statement)]
     all_usable = [q for known in usable.values() for q in known]
@@ -449,6 +479,7 @@ def code_verify(
     issues += check_all_sources_in_table(brief, all_source_ids)
     issues += check_material_items(brief, material_items or [])
     issues += check_points(brief, points or [])
+    issues += check_one_offs(brief, own_calcs or [])
     if facts is not None:
         issues += check_figures(brief, facts, own_calcs or [])
     return issues

@@ -77,7 +77,7 @@ _BOUGHT_RE = re.compile(r"\bacqui(?:red|sition)\b|\bbought\b")
 _NOT_THE_FLAG = {
     MaterialCategory.RELATED_PARTY: re.compile(
         r"(?:sales?|sold|supplie[ds]|dispatch\w*) to (?:its |the |our )?(?:\w+ )?"
-        r"(?:dealers?|distributors?|franchis\w+|retailers?|customers?|stores?|outlets?)\b"
+        r"(?:dealers?|distributors?|retailers?|customers?|stores?|outlets?)\b"
     ),
     MaterialCategory.ACQUISITION: re.compile(
         r"shares? (?:were |was )?(?:allotted|issued)|rights issue|\bipo\b|bonus issue"

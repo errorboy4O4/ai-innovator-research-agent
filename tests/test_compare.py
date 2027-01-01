@@ -8,7 +8,7 @@ from research_agent.compare import find_points, run_comparisons
 from research_agent.llm import LLMError
 from research_agent.materiality import MaterialCategory, MaterialItem
 from research_agent.models import Point, VerifiedFact
-from research_agent.verify import check_points
+from research_agent.verify import check_figures, check_one_offs, check_points
 from research_agent.write import build_writer_payload
 
 
@@ -267,3 +267,49 @@ def test_a_point_without_figures_is_found_by_its_sources():
     brief = "## 3. Bear case\n- The plan was changed after the vote [S1, S2].\n"
     assert check_points(brief, [point]) == []
     assert len(check_points(brief.replace(", S2", ""), [point])) == 1
+
+
+# --- the brief must use the sums correctly ---------------------------------------------
+
+PROFIT = [
+    _money("profit_before_tax", "74"),
+    _money("profit_before_tax", "56", "Q2 FY24"),
+    _money("profit_after_tax", "55"),
+    _one_off("21", "Profit before tax includes a one-time insurance receipt of ₹21 crore"),
+]
+ADJUSTED = "Without the one-off receipt, profit before tax fell 5.4% to ₹53 crore"
+
+
+def _brief(bull="a [S1]", bear="b [S1]"):
+    return f"## 2. Bull case\n- {bull}\n## 3. Bear case\n- {bear}\n## 4. Open questions\n- x\n"
+
+
+def _figures(bear):
+    checked = [VerifiedFact(fact=f, preferred=True) for f in PROFIT]
+    return check_figures(_brief(bear=bear), checked, run_comparisons(PROFIT, {}))
+
+
+def test_the_amount_that_a_sum_gives_may_be_used_with_the_label():
+    assert _figures(f"{ADJUSTED} (our calculation) [S1].") == []
+    assert any("must be labelled" in i for i in _figures(f"{ADJUSTED} [S1]."))
+
+
+@pytest.mark.parametrize(
+    "bull, wrong",
+    [
+        ("Profit before tax rose 32% to ₹74 crore [S1].", True),
+        ("Profit after tax grew 31% to ₹55 crore [S1].", True),
+        ("PAT increased to ₹55 crore [S1].", True),
+        ("Profit before tax rose 32%, helped by a one-time receipt of ₹21 crore [S1].", False),
+        ("Profit rose 32%, but fell 5.4% without the one-off item (our calculation) [S1].", False),
+        ("Revenue grew 18% [S1].", False),
+    ],
+)
+def test_growth_from_a_one_off_gain_is_not_given_as_a_strength(bull, wrong):
+    issues = check_one_offs(_brief(bull), run_comparisons(PROFIT, {}))
+    assert bool(issues) is wrong
+
+
+def test_growth_that_remains_without_the_gain_may_be_a_strength():
+    calcs = run_comparisons([_money("profit_before_tax", "90"), *PROFIT[1:]], {})
+    assert check_one_offs(_brief("Profit before tax rose 61% [S1]."), calcs) == []
