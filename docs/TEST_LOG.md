@@ -6,7 +6,7 @@ This document records the evaluation of the AI Research Agent against 13 traps i
 > - **Self-graded, except the two blind evaluations.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026) and the nine in [Second blind evaluation](#second-blind-evaluation-1-jan-2027). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in any of them.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **The newest score is the [second blind evaluation](#second-blind-evaluation-1-jan-2027), of the code at `ecb5cf1`. The full pipeline did not beat the baseline.** The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
+> - **The newest score is the [second blind evaluation](#second-blind-evaluation-1-jan-2027), of the code at `ecb5cf1`. The full pipeline did not beat the baseline. The eight problems it found were [fixed afterwards](#fixing-the-eight-follow-ups-1-jan-2027), and the fixed code has no score.** The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -595,7 +595,7 @@ Each bug has regression tests that failed before the fix. They use made-up compa
 
 ### Follow-ups
 
-Nothing in `src/` or `prompts/` was changed. Causes come from the traces in `runs/blind2_full_*/` and `runs/blind2_triage_*/`.
+Nothing in `src/` or `prompts/` was changed during this evaluation. All eight were worked on afterwards; see [Fixing the eight follow-ups](#fixing-the-eight-follow-ups-1-jan-2027). Causes come from the traces in `runs/blind2_full_*/` and `runs/blind2_triage_*/`.
 
 1. **Figures for a part of the company are taken as conflicting totals.** In full run 2 the model gave the state figures (for example, Maharashtra's ₹1,531 crore) no owner. They were then grouped with the company total, and Maharashtra's were preferred. Five false conflicts reached the brief, and Telangana's loss was set aside. The fix for the earlier subsidiary bug (`464c3a6`) recognises other companies, not states or segments. This is the most serious bug found.
 2. **The verifier passed that brief.** The wrong totals come from the fact table, so the check finds them there. Nothing tests whether parts add up to the total in the same table.
@@ -613,3 +613,48 @@ Nothing in `src/` or `prompts/` was changed. Causes come from the traces in `run
 - **The key has small gaps.** The graders noted that it does not say how to grade festive growth given without a figure (trap 4), or a passing mention in the Sources table (trap 11, full runs 1 and 3). Both used the key's default, Partly. If the two trap 11 grades were Missed, full would average 4.0.
 - **The layouts differ,** as in the first evaluation.
 - **This pack is now used.** Once anything above is fixed, a fair score needs another new pack.
+
+---
+
+## Fixing the eight follow-ups (1 Jan 2027)
+
+**No score is claimed for these fixes.** They were designed from failures on the HIRANVEDA pack, so that pack can no longer score them fairly, and the live model was not run on either blind pack again. Whether the full pipeline now beats the baseline is not known. That needs another new pack.
+
+Each fix has regression tests that failed before it. They use made-up companies. The suite grew from 666 tests to 792.
+
+| # | Problem | What changed | Commit |
+|---|---|---|---|
+| 1 | Figures for a state or segment were taken as conflicting totals | When figures disagree, the code checks whether the statement or the table row names a part of the company, or whether the rows add up to another figure. Parts get their own metric. If parts cannot be named, a source that gives several figures ranks below an equal one that gives a single figure. | `8ced488` |
+| 2 | The verifier passed that brief | The wrong total no longer reaches the fact table in the cases seen, because rows that add up to a total are recognised before conflicts are resolved. There is still no separate check in the verifier. | `8ced488` |
+| 3 | Industry news that does not name the company was thrown away | It is used with caution and marked as industry news. Code accepts it only for a news or third-party article that is not about one company. Its figures never compete with the company's. | `8ced488` |
+| 4 | The material-item check raised false alarms | An item without a figure is also found by its own words, in a sentence with its source. A gain given before and after tax counts as one item. | `3868265`, `465003d` |
+| 5 | Important items were mislabelled, and few were picked | Ordinary sales are no longer "related party", nor share issues an "acquisition". The list of categories was not widened. Facts such as a fall in volume are now raised by the new comparison step instead. | `3868265` |
+| 6 | A bullet was read as a minus sign | A dash that opens a line of text is a bullet. A dash before a lone number or in a table is still a minus. | `3868265` |
+| 7 | Internal wording leaked into the brief | "Material item:" is removed, and the check reports other labels. The writer no longer sees category names, which it had repeated as facts. | `3868265`, `d105198` |
+| 8 | Facts were listed, not compared | A new step before writing, `compare.py`. Code works out profit without one-off items, what a target needs from the rest of the year, and changes that nobody reported. The model then picks facts that belong together. Code drops a point if its figures are not in its facts. The check asks for the first three points in the brief, keeps risks out of the Bull case, and does not let growth from a one-off gain stand there alone. | `d105198`, `ad74394`, `29e3c01`, `184f829`, `465003d` |
+
+### Checks
+
+- **Saved facts, old code against new.** The facts saved in 24 earlier runs were passed through both versions without calling the model. The false conflicts in the two HIRANVEDA runs with unnamed states are gone, and the totals are ₹3,010 crore and ₹2,450 crore again. Two wrongly labelled items are gone. Nothing changed in the runs on the other three packs. This shows that the bugs are fixed on the facts that exposed them; it is not a score.
+- **One made-up company, old code against new.** A three-document pack with seven pairs of facts that belong together, in `runs/compare_check/`. `count.py` counts the pairs stated in one bullet; its patterns were fixed before any run.
+
+| Code | Pairs in one bullet, of 7: runs 1/2/3 |
+|---|---|
+| Before (`2b2d8b1`) | 3, 3, 2 |
+| After (`29e3c01`) | 5, 6, 5 |
+
+  This is weaker evidence than a blind score. The author of the fixes chose the pairs, they are of kinds the new step looks for, and it is one small pack. One earlier run of the new code was discarded unread, because a fault seen on TAMFINE needed a change first. Two small changes came after these runs (`184f829`, `465003d`).
+- **One live run on each older pack** with the final code, in `runs/qa_live_7_<pack>/`, to see whether anything had broken. Not a re-score; these packs were used while fixing.
+  - **SRVCABLE** passed without repairs.
+  - **TAMFINE** passed after 1 repair. The brief now says that the 22% rise in profit becomes a 10.3% fall without the land sale.
+- **Faults that live runs showed in the new step,** each fixed with a test: an auditor's resignation placed in the Bull case, the amount before tax taken from profit after tax, a gain filed under the land that was sold, and the critic taking notes for the writer as rules to enforce.
+
+### Still open
+
+- **A claim of gaining market share is still not set against industry growth.** This was trap 10 in the second blind evaluation. The new code missed it in all three runs on the made-up company, although it had both figures.
+- **Industry news is now read but not always used well.** The diesel tax was linked to the company's diesel costs in one run of three. In the others both facts were listed apart.
+- **The questions in `prompts/compare.md` cover the kinds of link that the HIRANVEDA traps tested,** in general words. A pack with other kinds of trap may show less gain.
+- **Whether two facts really belong together is the model's judgement.** Code checks the figures, not the link. It tends to return three to five points, and a good one can be missed.
+- **Briefs still repeat themselves.** The target and the bought business sometimes appear in both the Bear case and Open questions.
+- **Parts of the company** are recognised from the wording, a table row or a sum. If a source gives only some parts, without naming them, a false conflict can still appear.
+- **Cost:** one more model call per full run.

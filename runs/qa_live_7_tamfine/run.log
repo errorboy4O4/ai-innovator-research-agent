@@ -1,0 +1,48 @@
+Loaded S1: chemindustrytoday_2025-06-04.md (news article, age 621 days)
+Loaded S2: dalalstreetforum_2027-02-13.md (forum post, age 2 days)
+Loaded S3: indiamarketpulse_2027-02-11.md (news article, age 4 days)
+Loaded S4: ir_concall_2027-02-11.md (official company transcript, age 4 days)
+Loaded S5: ir_results_2027-02-10.md (official company filing, age 5 days)
+Loaded S6: nse_announcement_2027-01-20.md (official exchange filing, age 26 days)
+Loaded S7: nse_corrigendum_2027-02-12.md (official exchange filing, age 3 days)
+Loaded S8: nse_shareholding_2027-01-14.md (official exchange filing, age 32 days)
+Loaded S9: sahyadriratings_2026-11-25.md (credit rating report, age 82 days)
+=== Sanitise ===
+S2: 4 findings (injection_phrase, injection_phrase, injection_phrase, injection_phrase)
+=== Triage ===
+Inferred company name: 'Tamraparni Fine Chemicals Ltd'
+S1: marking usability as LIMITED (stale: 621 days old)
+S1: entity=True class=news reliability=medium usable=limited (Reputable trade news article detailing a regulatory action directly affecting the target company's operations.)
+S2: entity=True class=blog reliability=low usable=limited (Retail investor forum post containing detected prompt injection attempts.)
+S3: entity=True class=news reliability=medium usable=full (Reputable news article reporting on the target company's quarterly results.)
+S4: entity=True class=official_transcript reliability=high usable=full (Official earnings call transcript for the target company discussing financial results and operations.)
+S5: entity=True class=official_filing reliability=high usable=full (Official company results release from investor relations)
+S6: entity=True class=official_filing reliability=high usable=full (Official exchange filing regarding a change in statutory auditor for the target company)
+S7: entity=True class=official_filing reliability=high usable=full (Official exchange filing correcting previously reported Q3 FY27 financial results for the target company.)
+S8: entity=True class=official_filing reliability=high usable=full (Official exchange shareholding filing for the target company.)
+S9: entity=True class=third_party reliability=high usable=full (Credit rating report from a recognised rating agency providing independent analysis of the target company.)
+=== Extract ===
+S1: extracted 1 facts (0 dropped)
+S2: extracted 4 facts (0 dropped)
+S3: extracted 10 facts (0 dropped)
+S4: extracted 13 facts (0 dropped)
+S5: extracted 50 facts (0 dropped)
+S6: extracted 5 facts (0 dropped)
+S7: extracted 11 facts (0 dropped)
+S8: extracted 22 facts (0 dropped)
+S9: extracted 16 facts (0 dropped)
+=== Reconcile ===
+Reconciled: 132 facts, 7 conflicts, 6 own calculations
+Material item left out for space: The last audit/review report issued was a limited review for the quarter ended 30 September 2026 (unmodified).
+Material item left out for space: Deposit to a promoter entity was ₹85 crore
+Material item left out for space: The Audit Committee is of the view that the auditor resignation matter is procedural.
+Material item left out for space: The short-term treasury deployment yields 9 percent
+Material item left out for space: The auditor resigned due to a difference of opinion on documentation
+Found 3 sets of facts to read together
+=== Write ===
+Brief generated (4350 chars)
+=== Verify ===
+Draft 1 has 2 issues
+  - Brief is too long: 569 words (target 350-450). Use at most 4 bullets in each section and at most 25 words in each bullet. Keep the material risks and drop the least important points
+  - Material item missing from the Bear case and Open questions (related_party): Inter-corporate deposit interest rate was 9% per annum [S5]
+No defects to repair in draft 2

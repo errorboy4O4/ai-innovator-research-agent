@@ -6,7 +6,7 @@
 
 **Reason:** A plain Python pipeline is easier to explain, debug, and trust. Each stage
 is a simple function call. Anyone can read the code top-to-bottom without
-needing to understand a framework's abstractions. The pipeline has only 7 stages with
+needing to understand a framework's abstractions. The pipeline has only 8 stages with
 deterministic flow — no routing, branching, or agent loops that would justify a framework.
 
 ## 2. Writer never sees raw documents
@@ -85,3 +85,20 @@ figures while still allowing historical context.
 not about "Sarvottam Cables Ltd" (a cable manufacturer). Including wrong-entity
 data, even with a caveat, risks contaminating the brief. We exclude it entirely
 and state the reason in the Sources table.
+
+Since 1 Jan 2027 there is one exception. News about the whole industry, such as a new rule,
+is used with caution even if it does not name the company. Code accepts it only if the
+article is not about one company, and its figures are kept apart from the company's.
+
+## 10. A separate step to compare facts
+
+**Alternatives considered:** Asking the writer to compare facts itself; fixed rules in
+code for each comparison.
+
+**Reason:** The second blind evaluation showed that the writer listed facts without
+saying what they meant together, although it had them all. One prompt for finding,
+choosing and writing was too much for a small model, so finding the links is now its own
+step. Code does all arithmetic, because the model gets it wrong. The model only chooses
+facts and says what they mean, and a point is dropped if its figures are not in those
+facts. The link itself is the model's judgement and is not checked. The step costs one
+more model call, and the run goes on without it if it fails.
