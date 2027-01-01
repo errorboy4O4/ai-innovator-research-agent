@@ -1,6 +1,8 @@
 """Extract atomic facts from usable documents, checking each against its source.
 
-A fact is kept only if its quote is in the document and its figures are in the quote.
+A fact is kept only if its quote is in the document and its figures are in the quote. Code then
+finds the passages that no fact quotes or uses, and the model reads those once more: on a first
+reading it returns the figures and passes over much that has none.
 """
 
 from __future__ import annotations
@@ -11,7 +13,7 @@ import re
 from .config import PROMPTS_DIR, TEMPERATURE
 from .entities import assign_entities
 from .figures import NUMBER, normalise_text, strip_dates_and_tags, words_to_digits
-from .llm import call_llm_json
+from .llm import LLMError, call_llm_json
 from .metrics import metric_key
 from .models import (
     ExtractedFact,
@@ -22,6 +24,7 @@ from .models import (
     TriageResult,
     Usability,
 )
+from .passages import Passage, plain_layout, unquoted_passages
 from .triage import infer_company_name
 
 logger = logging.getLogger(__name__)
@@ -51,31 +54,16 @@ _FALL_WORDS = re.compile(
 )
 
 
-def _load_prompt() -> str:
-    return (PROMPTS_DIR / "extract.md").read_text(encoding="utf-8")
-
-
-def _normalise(text: str) -> str:
-    """Text with formatting removed, so a quote can be compared with its source.
-
-    Only layout changes: markdown marks, table bars, spacing, dash and quote styles,
-    thousands separators, and case. Words, digits, signs and brackets are kept.
-    """
-    text = normalise_text(text)
-    text = re.sub(r"^[ \t]*>+", " ", text, flags=re.MULTILINE)
-    text = re.sub(r"[*_`]", "", text)
-    text = re.sub(r"(?<=\d),(?=\d)", "", text)
-    text = re.sub(r"[|#:;,]", " ", text)
-    text = re.sub(r"\u20b9\s+", "\u20b9", text)
-    return re.sub(r"\s+", " ", text).strip().lower()
+def _load_prompt(*names: str) -> str:
+    return "\n".join((PROMPTS_DIR / f"{n}.md").read_text(encoding="utf-8") for n in names)
 
 
 def _quote_matches(quote: str, body: str) -> bool:
     """Whether the quote is a run of whole words and numbers in the document."""
-    q = _normalise(quote).rstrip(". ")
+    q = plain_layout(quote).rstrip(". ")
     if len(q) < 4 or not re.search(r"[^\W\d_]", q):
         return False
-    text = _normalise(body)
+    text = plain_layout(body)
     start = text.find(q)
     while start != -1:
         before, after = text[:start], text[start + len(q) :]
@@ -103,6 +91,13 @@ _SCALES = {
     # "Fell by 2%" is often meant as 2 percentage points, so these two are not told apart.
     "percentage point": "%", "%": "%", "per cent": "%", "percent": "%",
 }  # fmt: skip
+
+
+# A value that is only a date: "31 May 2029", "May 2029".
+_DATE_VALUE_RE = re.compile(
+    r"(?:\d{1,2}(?:st|nd|rd|th)? )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+    r"\.?,? (?:\d{1,2},? )?(\d{4})"
+)
 
 
 def _plain(text: str) -> str:
@@ -133,6 +128,11 @@ def _value_problem(fact: ExtractedFact) -> str | None:
     is_amount = bool(fact.unit) and re.fullmatch(rf"[-+(\u20b9\s]*{NUMBER}\)?", value)
     if missing := _numbers(value if is_amount else strip_dates_and_tags(value)) - in_quote:
         return f"value {fact.value!r} is not in the quote ({sorted(missing)[0]:g})"
+
+    # Dates are not figures, so the check above skips them. A wrong year still matters.
+    date, years = _DATE_VALUE_RE.fullmatch(value), re.findall(r"\b(?:19|20)\d{2}\b", quote)
+    if date and years and date.group(1) not in years:
+        return f"date {fact.value!r} is not in the quote"
 
     number = re.search(NUMBER, value)
     if not number:
@@ -240,10 +240,10 @@ def _entries(data: object) -> list:
     return data if isinstance(data, list) else []
 
 
-def _parse_facts(doc_id: str, data: object) -> list[ExtractedFact]:
+def _parse_facts(doc_id: str, data: object, first: int = 1) -> list[ExtractedFact]:
     """Parse the LLM reply into facts. A missing optional field does not lose a fact."""
     facts = []
-    for i, item in enumerate(_entries(data), start=1):
+    for i, item in enumerate(_entries(data), start=first):
         if not isinstance(item, dict):
             logger.warning("%s: entry %d is not a fact: %r", doc_id, i, item)
             continue
@@ -267,16 +267,10 @@ def _parse_facts(doc_id: str, data: object) -> list[ExtractedFact]:
     return facts
 
 
-def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[ExtractedFact], int]:
-    """Extract facts from one document and check them against it.
-
-    Returns the facts kept, and how many entries were dropped: unreadable, quoting text
-    that is not in the document, or stating a value that is not in the quote.
-    """
-    data = call_llm_json(
-        _load_prompt(), _build_payload(doc, triage), temperature=TEMPERATURE["extract"]
-    )
-    facts = _parse_facts(doc.id, data)
+def _check_facts(
+    facts: list[ExtractedFact], doc: SanitisedDocument, triage: TriageResult
+) -> list[ExtractedFact]:
+    """The facts that the document supports, with their type and status put right."""
     kept: list[ExtractedFact] = []
     for fact in facts:
         problem = _value_problem(fact)
@@ -291,8 +285,70 @@ def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[Ex
             logger.info("%s: '%s' is an older figure, not a corrected one", doc.id, fact.metric)
             fact.status = FactStatus.CURRENT
         kept.append(fact)
+    return kept
 
-    dropped = len(_entries(data)) - len(kept)
+
+def _is_new(fact: ExtractedFact, kept: list[ExtractedFact], passages: list[Passage]) -> bool:
+    """Whether a fact of the second reading is from its passages and not known already."""
+    quote, value = plain_layout(fact.quote).rstrip(". "), plain_layout(fact.value)
+    texts = [plain_layout(p.text) for p in passages]
+    if not any(quote in text or text.rstrip(". ") in quote for text in texts):
+        return False
+    for other in kept:
+        known = plain_layout(other.quote).rstrip(". ")
+        if value == plain_layout(other.value) and (known in quote or quote in known):
+            return False
+    return True
+
+
+def _read_again(
+    doc: SanitisedDocument, triage: TriageResult, kept: list[ExtractedFact], first: int
+) -> tuple[list[ExtractedFact], int]:
+    """Facts from the passages that the kept facts leave out, and how many entries were dropped.
+
+    A failure here only means fewer facts, so it does not stop the run.
+    """
+    said = [f"{f.value} {f.statement} {f.period}" for f in kept]
+    passages = unquoted_passages(doc.body, [f.quote for f in kept], said)
+    if not passages or triage.source_class in (SourceClass.BLOG, SourceClass.PROMOTIONAL):
+        return [], 0
+    listed = "\n".join(
+        f"- {' '.join(p.text.split())}"
+        + (f"  (columns: {p.columns})" if p.columns else "")
+        + (f"  (not used yet: {', '.join(p.dates)})" if p.dates else "")
+        for p in passages
+    )
+    payload = f"{_build_payload(doc, triage)}\n\n<passages>\n{listed}\n</passages>"
+    prompt = _load_prompt("extract", "extract_second")
+    try:
+        data = call_llm_json(prompt, payload, temperature=TEMPERATURE["extract"])
+    except LLMError as e:
+        logger.warning("%s: the second reading did not run: %s", doc.id, e)
+        return [], 0
+    facts = _check_facts(_parse_facts(doc.id, data, first), doc, triage)
+    dropped = len(_entries(data)) - len(facts)
+    new: list[ExtractedFact] = []
+    for fact in facts:
+        if _is_new(fact, kept + new, passages):
+            new.append(fact)
+    logger.info("%s: second reading of %d passages: %d new", doc.id, len(passages), len(new))
+    return new, dropped
+
+
+def extract_facts(doc: SanitisedDocument, triage: TriageResult) -> tuple[list[ExtractedFact], int]:
+    """Extract facts from one document and check them against it.
+
+    Returns the facts kept, and how many entries were dropped: unreadable, quoting text
+    that is not in the document, or stating a value that is not in the quote.
+    """
+    data = call_llm_json(
+        _load_prompt("extract"), _build_payload(doc, triage), temperature=TEMPERATURE["extract"]
+    )
+    entries = len(_entries(data))
+    kept = _check_facts(_parse_facts(doc.id, data), doc, triage)
+    dropped = entries - len(kept)
+    new, dropped_again = _read_again(doc, triage, kept, first=entries + 1)
+    kept, dropped = kept + new, dropped + dropped_again
     logger.info("%s: extracted %d facts (%d dropped)", doc.id, len(kept), dropped)
     return kept, dropped
 

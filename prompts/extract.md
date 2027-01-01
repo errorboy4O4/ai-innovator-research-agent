@@ -47,6 +47,10 @@ often there. Extract each of these as a separate fact, with a few words as its `
 - any interest the author of the document has in the company, with a separate fact for each
   kind: shares held, fees earned, other business with it
 - something the company says it has not done or will not explain, such as making no provision
+- a right, agreement, permit, benefit or offer that ends, can be ended or cannot be extended,
+  with its date. In a table, a column of dates or terms counts as much as the figures.
+- a condition or limit: what a contract, policy or lender does not cover or does not allow, and
+  what happens if a condition is not met
 
 ## Fact type rules
 - `reported_figure`: a number from a filing, table, or audited statement

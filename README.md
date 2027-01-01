@@ -91,7 +91,8 @@ research_pack/*.md
 [3 Triage]   (LLM)    per document: entity match, source class, reliability, staleness, usability
       |
       v
-[4 Extract]  (LLM)    atomic facts; code checks each quote is in the source and holds the value
+[4 Extract]  (LLM)    atomic facts, then a second reading of the passages that gave none;
+                      code checks each quote is in the source and holds the value
       |
       v
 [5 Reconcile] (code)  group by metric, period and unit; source priority; arithmetic checks
@@ -248,6 +249,7 @@ ai-innovator-research-agent/
 │   ├── system_prompt.md      <- Core system prompt
 │   ├── triage.md             <- Document triage prompt
 │   ├── extract.md            <- Fact extraction prompt
+│   ├── extract_second.md     <- Added to it for the second reading
 │   ├── compare.md            <- Prompt for facts that belong together
 │   ├── write_brief.md        <- Research brief writing prompt
 │   └── critic.md             <- Verification critic prompt
@@ -261,6 +263,7 @@ ai-innovator-research-agent/
 │   ├── llm.py                <- Gemini API client with retries
 │   ├── triage.py             <- Document classifier and entity checker
 │   ├── extract.py            <- Atomic fact extractor and quote matcher
+│   ├── passages.py           <- Finds the passages that no fact quotes
 │   ├── entities.py           <- Tells figures for a subsidiary, state, segment or the industry from the company's own
 │   ├── figures.py            <- Reads numbers and units (₹, lakh, crore, %, bps)
 │   ├── periods.py            <- Puts quarters, years and dates in one form
@@ -279,7 +282,7 @@ ai-innovator-research-agent/
 │   └── blind_pack_3/         <- 9 documents for SHIKHARVAH (fictional; used once, 1 Jan 2027)
 ├── tests/
 │   ├── factories.py, conftest.py <- Shared helpers; no test calls the API
-│   ├── test_ingest.py, test_sanitize*.py, test_triage.py, test_extract.py
+│   ├── test_ingest.py, test_sanitize*.py, test_triage.py, test_extract.py, test_second_reading.py
 │   ├── test_reconcile*.py, test_materiality.py
 │   ├── test_entities.py, test_measures.py, test_material_deals.py, ... <- Bugs from the first blind evaluation
 │   ├── test_parts_of_the_company.py, test_industry_news.py, test_compare.py,
