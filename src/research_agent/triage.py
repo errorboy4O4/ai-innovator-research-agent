@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 EXCERPT_CHARS = 600
 _OFFICIAL = {SourceClass.OFFICIAL_FILING, SourceClass.OFFICIAL_TRANSCRIPT}
+_INDUSTRY_CLASSES = {SourceClass.NEWS, SourceClass.THIRD_PARTY}
 
 
 def _load_prompt() -> str:
@@ -86,6 +87,7 @@ def _parse_triage_response(doc_id: str, data: object) -> TriageResult:
         reliability=_choice(Reliability, data.get("reliability"), Reliability.LOW),
         usable=_choice(Usability, data.get("usable"), Usability.LIMITED),
         reason=reason,
+        is_industry=str(data.get("scope") or "").strip().lower() == "industry",
     )
 
 
@@ -158,7 +160,9 @@ def _apply_overrides(result: TriageResult, doc: SanitisedDocument) -> TriageResu
             logger.info("%s: overriding usability to LIMITED (injection detected)", doc.id)
             result.usable = Usability.LIMITED
 
-    if not result.entity_match:
+    if result.is_industry:
+        result.usable = Usability.LIMITED
+    elif not result.entity_match:
         result.usable = Usability.EXCLUDED
         if not result.reason:
             result.reason = "Document is about a different entity"
@@ -264,6 +268,24 @@ def _check_entity(
         result.reason = f"Does not give the full name {company_name}, so used with caution"
 
 
+def _check_industry(
+    result: TriageResult, doc: SanitisedDocument, ticker: str, company_name: str
+) -> None:
+    """Accept "industry news" only for an article that is not about one company: neither
+    the target, nor one with a similar name, nor one that it keeps naming."""
+    if not result.is_industry:
+        return
+    counts = Counter(_core_name(name).lower() for name in _company_names(doc.body))
+    result.is_industry = (
+        _declared_class(doc.doc_type) in _INDUSTRY_CLASSES
+        and not _names_target(doc, ticker, company_name)
+        and not (company_name and _names_similar_company(doc, company_name))
+        and max(counts.values(), default=0) < 2
+    )
+    if result.is_industry:
+        result.entity_match = False
+
+
 def _filing_excerpt(docs: list[SanitisedDocument], company_name: str) -> str:
     """The start of an official filing that names the target, to show what it does."""
     for doc in docs:
@@ -326,7 +348,9 @@ def triage_document(
     payload = _build_payload(doc, ticker, company_name, target_filing)
     data = call_llm_json(system_prompt, payload, temperature=TEMPERATURE["triage"])
     result = _parse_triage_response(doc.id, data)
-    _check_entity(result, doc, ticker, company_name)
+    _check_industry(result, doc, ticker, company_name)
+    if not result.is_industry:
+        _check_entity(result, doc, ticker, company_name)
     result = _apply_overrides(result, doc)
     logger.info(
         "%s: entity=%s class=%s reliability=%s usable=%s (%s)",

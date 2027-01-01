@@ -197,6 +197,17 @@ def _unlabelled_adjusted(
     return out
 
 
+def _unclear_sources(facts: list[ExtractedFact]) -> set[str]:
+    """Sources that give two different values for one measure and period. A document
+    seldom contradicts itself, so its figures are probably for different things."""
+    return {
+        a.source_id
+        for i, a in enumerate(facts)
+        for b in facts[i + 1 :]
+        if a.source_id == b.source_id and not _same_value(a, b)
+    }
+
+
 def _reason(best: TriageResult, runner_up: TriageResult) -> str:
     def name(t: TriageResult) -> str:
         return f"{t.doc_id}, {t.source_class.value.replace('_', ' ')}"
@@ -223,10 +234,14 @@ def resolve_conflict(
     """
     adjusted = adjusted or {}
     superseded = _superseded_facts(facts, triage_by_id)
-    ranked = sorted(
-        (f for f in facts if f.fact_id not in superseded and f.fact_id not in adjusted),
-        key=lambda f: _preference_key(f, triage_by_id),
-    )
+    current = [f for f in facts if f.fact_id not in superseded and f.fact_id not in adjusted]
+    unclear = _unclear_sources(current)
+
+    def preference(f: ExtractedFact) -> tuple:
+        stale_first, authority, *rest = _preference_key(f, triage_by_id)
+        return (stale_first, authority, f.source_id in unclear, *rest)
+
+    ranked = sorted(current, key=preference)
     old = ", ".join(
         sorted({f"{_show(f)} ({f.source_id})" for f in facts if f.fact_id in superseded})
     )
@@ -255,8 +270,19 @@ def resolve_conflict(
         )
     if superseded:
         reasons.append(f"Corrected/restated figure; superseded values: {old}.")
-    if loser:
-        reasons.append(_reason(pref_triage, triage_by_id[loser.source_id]))
+    if loser and preferred.source_id in unclear:
+        reasons.append(
+            f"{preferred.source_id} gives more than one figure, perhaps for parts of the "
+            "company, so none of them is confirmed as the total."
+        )
+    elif loser:
+        other = triage_by_id[loser.source_id]
+        if loser.source_id in unclear and _authority(other) == _authority(pref_triage):
+            reasons.append(
+                f"{loser.source_id} gives more than one figure, perhaps for parts of the company."
+            )
+        else:
+            reasons.append(_reason(pref_triage, other))
     return ConflictRecord(
         metric=metric,
         period=period,

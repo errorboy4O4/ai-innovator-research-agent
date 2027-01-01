@@ -99,6 +99,13 @@ def _base_metric(m: str) -> str:
     return m
 
 
+def is_measure_name(text: str) -> bool:
+    """Whether a label such as "Net sales" or "PAT" only names a measure."""
+    name = re.sub(r"\W+", "_", text.strip().lower()).strip("_")
+    left = [w for w in name.split("_") if not _NEUTRAL_RE.fullmatch(w)]
+    return not left or _base_metric(name) in {measure for measure, _ in _MEASURES}
+
+
 def _is_standalone(fact: ExtractedFact) -> bool:
     text = f"{fact.metric} {fact.period} {fact.statement} {fact.quote}".lower()
     return "standalone" in text and "consolidated" not in text

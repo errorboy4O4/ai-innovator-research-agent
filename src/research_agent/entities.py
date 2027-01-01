@@ -1,16 +1,23 @@
-"""Work out whether a figure is about the company or about another one.
+"""Work out whether a figure is about the whole company, a part of it, or another company.
 
-A results release also gives figures for a subsidiary or an acquired business. They have
-the same metric and period as the company's own, so without the name they look like a
-second, conflicting value.
+A results release also gives figures for a subsidiary, an acquired business, a state or a
+product line. They have the same metric and period as the company's own, so without the
+name they look like a second, conflicting value.
 """
 
 from __future__ import annotations
 
 import re
+from collections import defaultdict
+from collections.abc import Set
 
-from .figures import normalise_text
-from .models import ExtractedFact, SanitisedDocument
+from .figures import normalise_text, strip_dates_and_tags
+from .metrics import fact_quantity, is_measure_name, metric_key
+from .models import ExtractedFact, FactStatus, SanitisedDocument
+from .periods import canonical_period
+
+INDUSTRY = "the industry"
+_INDUSTRY_RE = re.compile(r"^(?:the\s+)?(?:overall\s+)?(?:industry|sector|market)$", re.IGNORECASE)
 
 _LEGAL_SUFFIX_RE = re.compile(
     r"[\s,]+(?:\(?(?:pvt|private|india)\)?\.?\s+)?(?:ltd|limited|llp|inc|plc)\b\.?$", re.IGNORECASE
@@ -106,18 +113,25 @@ _ENDS_IN_PURCHASE = r"(?:tion|sion|rger|hase|sale) "
 
 
 def assign_entities(
-    facts: list[ExtractedFact], docs: list[SanitisedDocument], company_name: str
+    facts: list[ExtractedFact],
+    docs: list[SanitisedDocument],
+    company_name: str,
+    industry_sources: Set[str] = frozenset(),
 ) -> None:
-    """Set each fact's `entity` to the other company it is about, or to nothing.
+    """Set each fact's `entity` to the part or other company it is about, or to nothing.
 
-    The model's answer is used only if the fact names that company; otherwise the
-    statement is checked for the other companies in the pack.
+    The model's answer is used only if the fact has that name; otherwise the statement is
+    checked for the other companies in the pack, and then for a part of this one. Facts
+    from `industry_sources` are about the industry unless they name a company.
     """
     known = other_companies(docs, company_name)
     short = {name: _short_form(name, company_name) for name in known}
 
     for fact in facts:
         given, fact.entity = _core(fact.entity), ""
+        if _INDUSTRY_RE.match(given):
+            fact.entity = INDUSTRY
+            continue
         text = f"{fact.metric.replace('_', ' ')} {fact.statement} {fact.quote}"
         if given and not _SELF_RE.match(given) and not _is_company(given, company_name):
             if set(_words(given)[:1]) <= set(_words(text)):
@@ -130,3 +144,104 @@ def assign_entities(
             if _is_subject(fact, names):
                 fact.entity = name
                 break
+        if not fact.entity and fact.source_id in industry_sources:
+            fact.entity = INDUSTRY
+
+    _assign_parts(facts, docs, company_name)
+
+
+# --- parts of the company ---------------------------------------------------------------
+
+_SUBJECT_END_RE = re.compile(
+    r"\b(?:was|were|is|are|stood|came|rose|fell|grew|reached|increased|declined|decreased|totall?ed)\b"
+)
+_PLACE_RE = re.compile(
+    r"\b(?:in|from|at|of|for) (?:the )?((?:[A-Z][\w&-]*)(?: (?:[A-Z][\w&-]*|and|&))*)"
+    r"(?: (?:state|region|zone|segment|division|business|market))?\s*$"
+)
+# Words for a version of the total, or for a place too wide to be a part of it.
+_NOT_A_PART_RE = re.compile(
+    r"\b(?:total|consolidated|standalone|reported|restated|revised|corrected|adjusted|earlier"
+    r"|previous\w*|original\w*|old|new|current|india|all[- ]india)\b",
+    re.IGNORECASE,
+)
+
+
+def _can_be_part(name: str, fact: ExtractedFact, company_name: str) -> bool:
+    plain = re.sub(r"\b(?:quarter|half|year|months?)\b", " ", strip_dates_and_tags(name))
+    words = _words(plain)
+    return (
+        len(re.sub(r"[^A-Za-z]", "", plain)) > 2
+        and not _NOT_A_PART_RE.search(name)
+        and not _SELF_RE.match(name)
+        and not _is_company(name, company_name)
+        and not is_measure_name(plain)
+        and not set(words) & set(_words(fact.metric.replace("_", " ")))
+    )
+
+
+def _row_label(fact: ExtractedFact) -> str:
+    """The first cell of a quoted table row."""
+    cells = [c.strip(" *") for c in normalise_text(fact.quote).split("|")]
+    cells = [c for c in cells if c]
+    return cells[0] if len(cells) > 1 else ""
+
+
+def _named_part(fact: ExtractedFact, company_name: str) -> str:
+    """The part named as the subject of the statement: "Revenue in Kerala was ..."."""
+    text = normalise_text(fact.statement)
+    verb = _SUBJECT_END_RE.search(text)
+    subject = text[: verb.start()] if verb else ""
+    label = _row_label(fact)
+    if label and re.search(rf"(?<!\w){re.escape(label)}(?!\w)", subject, re.IGNORECASE):
+        name = label
+    else:
+        place = _PLACE_RE.search(subject)
+        name = place.group(1) if place else ""
+    return name if name and _can_be_part(name, fact, company_name) else ""
+
+
+def _adds_up(parts: list[ExtractedFact], group: list[ExtractedFact]) -> bool:
+    """Whether the parts sum to another figure in the group."""
+    quantities = [fact_quantity(f) for f in parts]
+    total, slack = sum(q.value for q in quantities), sum(q.tolerance for q in quantities)
+    ids = {f.fact_id for f in parts}
+    others = [fact_quantity(f) for f in group if f.fact_id not in ids]
+    return any(abs(q.value - total) <= slack + q.tolerance for q in others)
+
+
+def _assign_parts(
+    facts: list[ExtractedFact], docs: list[SanitisedDocument], company_name: str
+) -> None:
+    """Name the state, region or product line of figures that would otherwise conflict.
+
+    Only figures that disagree are looked at. One is a part if its statement names the
+    part, or if it is one of several table rows that add up to another figure.
+    """
+    published = {d.id: d.published for d in docs}
+    groups: dict[tuple, list[ExtractedFact]] = defaultdict(list)
+    for fact in facts:
+        quantity = fact_quantity(fact)
+        if fact.entity or quantity.value is None or fact.status == FactStatus.SUPERSEDED:
+            continue
+        period = canonical_period(fact.period, published.get(fact.source_id))
+        groups[metric_key(fact), period, quantity.kind].append(fact)
+
+    for group in groups.values():
+        first = fact_quantity(group[0])
+        if all(fact_quantity(f).same_as(first) for f in group):
+            continue
+        for fact in group:
+            fact.entity = _named_part(fact, company_name)
+        unnamed = [f for f in group if not f.entity]
+        for source in dict.fromkeys(f.source_id for f in unnamed):
+            rows = {
+                label: f
+                for f in unnamed
+                if f.source_id == source
+                and (label := _row_label(f))
+                and _can_be_part(label, f, company_name)
+            }
+            if len(rows) > 1 and _adds_up(list(rows.values()), unnamed):
+                for label, fact in rows.items():
+                    fact.entity = label

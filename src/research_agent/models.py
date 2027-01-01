@@ -79,6 +79,8 @@ class TriageResult(BaseModel):
     usable: Usability
     reason: str
     published: date | None = None
+    # News about the whole industry that does not name the company.
+    is_industry: bool = False
 
 
 class FactType(str, Enum):
@@ -110,7 +112,8 @@ class ExtractedFact(BaseModel):
     status: FactStatus = FactStatus.CURRENT
     # Optional materiality hint from extraction (see materiality.MaterialCategory).
     flag: str = ""
-    # The other company the figure is about, such as a subsidiary; empty for the company.
+    # What the figure is about if not the whole company: another company, a state or product
+    # line, or the industry.
     entity: str = ""
 
 

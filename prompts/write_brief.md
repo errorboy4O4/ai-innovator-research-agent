@@ -40,6 +40,9 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
 15. If a source has an interest in the company (shares, fees, other business), say so where
     you use its opinion, or leave the opinion out.
 
+16. Facts "of the industry" are not about the company. Say "the industry" or "a new rule for all
+    ... companies", and do not claim that the source mentions the company.
+
 ## Input
 You receive:
 - Ticker and as-of date

@@ -312,5 +312,6 @@ def extract_all(
         all_facts.extend(facts)
         total_dropped += dropped
 
-    assign_entities(all_facts, docs, infer_company_name(docs, ticker))
+    industry = {t.doc_id for t in triage_results if t.is_industry}
+    assign_entities(all_facts, docs, infer_company_name(docs, ticker), industry)
     return all_facts, total_dropped

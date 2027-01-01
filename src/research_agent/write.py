@@ -62,10 +62,13 @@ def _format_triage_table(triage_results: list[TriageResult], docs: list[Sanitise
         doc = doc_map.get(t.doc_id)
         source = _cell(doc.source) if doc else "Unknown"
         date = str(doc.published) if doc else "Unknown"
+        reason = _cell(t.reason)
+        if t.is_industry:
+            reason = f"industry news; does not name the company. {reason}"
         lines.append(
             f"| {t.doc_id} | {source} | {date} | {t.source_class.value} | "
             f"{t.reliability.value} | {t.usable.value} | {'yes' if t.is_stale else 'no'} | "
-            f"{_cell(t.reason)} |"
+            f"{reason} |"
         )
     return "\n".join(lines)
 
@@ -108,9 +111,12 @@ def _format_conflicts(conflicts: list[ConflictRecord], title: str = "Conflict") 
     lines = []
     for c in conflicts:
         lines.append(f"\n{title}: {_cell(c.metric)} ({_cell(c.period)})")
+        sources = [f.source_id for f in c.facts]
         for f in c.facts:
             preferred = " <- PREFERRED" if f.fact_id == c.preferred_fact_id else ""
-            lines.append(f"  - [{f.source_id}] {_figure(f)}{preferred}")
+            # Two figures from one source are often for different things.
+            meaning = f" -- {_cell(f.statement)}" if sources.count(f.source_id) > 1 else ""
+            lines.append(f"  - [{f.source_id}] {_figure(f)}{meaning}{preferred}")
         lines.append(f"  Resolution: {' '.join(c.resolution.split())}")
     return "\n".join(lines)
 

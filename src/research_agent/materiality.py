@@ -17,6 +17,7 @@ from datetime import date
 from enum import Enum
 
 from .config import SOURCE_PRIORITY
+from .entities import INDUSTRY
 from .figures import MONTHS, quantity
 from .metrics import fact_quantity, metric_key
 from .models import (
@@ -193,6 +194,7 @@ def _eligible(fact: ExtractedFact, triage: TriageResult | None) -> bool:
         and not triage.is_stale
         and fact.fact_type not in {FactType.PROMOTIONAL_CLAIM, FactType.OWN_CALCULATION}
         and fact.status != FactStatus.SUPERSEDED
+        and fact.entity != INDUSTRY
     )
 
 
