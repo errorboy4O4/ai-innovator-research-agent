@@ -1,0 +1,15 @@
+12:38:55 INFO  research_agent.ingest: Loaded S1: aabhushantrade_2026-11-23.md (news article, age 7 days)
+12:38:55 INFO  research_agent.ingest: Loaded S2: ardhaveer_2026-11-20.md (credit rating report, age 10 days)
+12:38:55 INFO  research_agent.ingest: Loaded S3: chambalgiri_2026-11-18.md (brokerage report, age 12 days)
+12:38:55 INFO  research_agent.ingest: Loaded S4: ir_concall_2026-11-16.md (official company transcript, age 14 days)
+12:38:55 INFO  research_agent.ingest: Loaded S5: ir_results_2026-11-13.md (official company filing, age 17 days)
+12:38:55 INFO  research_agent.ingest: Loaded S6: nse_factsheet_2026-11-17.md (official exchange filing, age 13 days)
+12:38:55 INFO  research_agent.ingest: Loaded S7: nse_monitoring_2026-11-13.md (official exchange filing, age 17 days)
+12:38:55 INFO  research_agent.ingest: Loaded S8: nse_shareholding_2026-10-19.md (official exchange filing, age 42 days)
+12:38:55 INFO  research_agent.ingest: Loaded S9: orangecitycommerce_2026-11-19.md (news article, age 11 days)
+12:38:55 INFO  research_agent.pipeline: === Sanitise ===
+12:38:55 INFO  research_agent.pipeline: === Write ===
+12:38:56 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+12:39:01 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+12:39:01 INFO  research_agent.pipeline: Saved ..\tmp_out\baseline_1_123854\traces\HIRANVEDA_baseline_20270101_123855_252133.json
+12:39:01 INFO  research_agent.pipeline: Saved ..\tmp_out\baseline_1_123854\briefs\HIRANVEDA_baseline_20270101_123855_252133.md
