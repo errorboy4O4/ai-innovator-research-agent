@@ -1,0 +1,45 @@
+{
+  "run": "blind4_full_2",
+  "ticker": "KUPIKALAYA",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 258,
+  "reply": {
+    "facts": [
+      {
+        "id": "S5_F9",
+        "why": "Renewed major customer contract cuts base price by 9% from January 2027."
+      },
+      {
+        "id": "S3_F3",
+        "why": "Furnace 4 commercial production date pushed back from December 2026 to June 2027."
+      },
+      {
+        "id": "S4_F102",
+        "why": "Furnace 4 estimated project cost increased to ₹510 crore from ₹420 crore."
+      },
+      {
+        "id": "S6_F10",
+        "why": "Reappointment of Chairman and Managing Director faced heavy institutional opposition (20.31% against)."
+      },
+      {
+        "id": "S4_F114",
+        "why": "No provision made for expired Ranolpura union wage settlement as amount is unknown."
+      }
+    ]
+  },
+  "picks": [
+    "S5_F9: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+    "S3_F3: Commercial production for Furnace 4 is expected in June 2027",
+    "S4_F102: The estimated project cost for Furnace 4 is ₹510 crore",
+    "S6_F10: Reappointment of Chairman and Managing Director received 20.31% votes against",
+    "S4_F114: No provision has been made in these results for the wage settlement because the amount is not yet known"
+  ],
+  "list": [
+    "contingent_liability: No provision has been made in these results for the wage settlement because the amount is not yet known",
+    "key_fact: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+    "key_fact: Commercial production for Furnace 4 is expected in June 2027",
+    "key_fact: The estimated project cost for Furnace 4 is ₹510 crore",
+    "key_fact: Reappointment of Chairman and Managing Director received 20.31% votes against"
+  ],
+  "left_out": []
+}

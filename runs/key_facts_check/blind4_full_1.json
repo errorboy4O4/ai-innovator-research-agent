@@ -1,0 +1,22 @@
+{
+  "run": "blind4_full_1",
+  "ticker": "KUPIKALAYA",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 269,
+  "reply": {
+    "facts": [
+      {
+        "id": "S5_F7",
+        "why": "New Somaraja contract cuts base price by 9 percent, squeezing customer revenue margins."
+      }
+    ]
+  },
+  "picks": [
+    "S5_F7: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026"
+  ],
+  "list": [
+    "contingent_liability: No provision has been made in these results for the wage settlement because the amount is not yet known",
+    "key_fact: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026"
+  ],
+  "left_out": []
+}

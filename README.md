@@ -136,7 +136,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 | Full pipeline before the latest fixes | 4.8 (4.0–5.5) | 2.7 | 5.0 |
 
 - **The latest fixes are not shown to have helped.** The old and new code ran on the same pack, and their ranges overlap.
-- **What holds full back now:** it finds nearly all the key facts, but then picks the wrong ones. Its list of must-mention items fills up with trivia, such as a 99.97% vote on the cost auditor's pay, while an ageing main furnace and growth inflated by billed freight are left out. The way the list is chosen has [since been changed](docs/TEST_LOG.md#how-the-must-mention-list-is-chosen-2-jan-2027), but no run has been made or scored with the change yet.
+- **What holds full back now:** it finds nearly all the key facts, but then picks the wrong ones. Its list of must-mention items fills up with trivia, such as a 99.97% vote on the cost auditor's pay, while an ageing main furnace and growth inflated by billed freight are left out. The way the list is chosen has [since been changed](docs/TEST_LOG.md#how-the-must-mention-list-is-chosen-2-jan-2027), but no brief has been written or scored with the change yet. In a check of the new step alone, the model picked no trivia, but still missed the furnace and the freight.
 - **What full does better:** it makes fewer unsupported claims (1 to 2 per brief against about 6) and did not repeat the false claims that the baseline gave as reasons to buy.
 - **Grading:** two AI agents graded the briefs without knowing which group wrote which, and agreed on 141 of 144 grades. A third settled the rest. No person has graded them.
 
@@ -323,6 +323,7 @@ ai-innovator-research-agent/
 │   ├── v2_<pack>_<variant>_<n>/ <- 3 runs per variant after the bug fixes (18 Dec 2026)
 │   ├── qa_live_<n>_<pack>/   <- Live checks during the 26 Dec 2026 test pass (1-5) and bug fixes (6, 7), not scored
 │   ├── compare_check/        <- Briefs before and after the comparison step, on a made-up company
+│   ├── key_facts_check/      <- What the model picks as key risks, on the facts of six saved runs
 │   ├── terms_check/          <- Facts and briefs before and after extracting terms, on two made-up companies
 │   ├── blind_<variant>_<n>/  <- 3 runs per variant on the blind pack (26 Dec 2026)
 │   ├── blind_grading/        <- Grader instructions and every grade with its quote

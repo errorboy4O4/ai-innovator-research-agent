@@ -1,0 +1,46 @@
+{
+  "run": "blind4_full_3",
+  "ticker": "KUPIKALAYA",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 264,
+  "reply": {
+    "facts": [
+      {
+        "id": "S5_F6",
+        "why": "Key customer Somaraja Breweries renewed at a 9% lower base price."
+      },
+      {
+        "id": "S6_F11",
+        "why": "Over 20% of institutional and public shareholders voted against the Managing Director's reappointment."
+      },
+      {
+        "id": "S4_F114",
+        "why": "No provision made for the expired union wage settlement as talks continue."
+      },
+      {
+        "id": "S3_F3",
+        "why": "Furnace 4 commercial production postponed further from December 2026 to June 2027."
+      },
+      {
+        "id": "S4_F98",
+        "why": "Furnace 4 estimated project cost increased to ₹510 crore from ₹420 crore."
+      }
+    ]
+  },
+  "picks": [
+    "S5_F6: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+    "S6_F11: Votes against resolution 4 (Reappointment of Devarshi Kothavala as Chairman and Managing Director) were 20.31%",
+    "S4_F114: No provision has been made in these results for the wage settlement because the amount is not yet known",
+    "S3_F3: We expect commercial production in June 2027 for Furnace 4",
+    "S4_F98: Estimated project cost for Furnace 4 is ₹510 crore"
+  ],
+  "list": [
+    "related_party: The Managing Director was paid ₹8.2 crore in FY26",
+    "contingent_liability: No provision has been made in these results for the wage settlement because the amount is not yet known",
+    "key_fact: The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+    "key_fact: Votes against resolution 4 (Reappointment of Devarshi Kothavala as Chairman and Managing Director) were 20.31%",
+    "key_fact: We expect commercial production in June 2027 for Furnace 4",
+    "key_fact: Estimated project cost for Furnace 4 is ₹510 crore"
+  ],
+  "left_out": []
+}

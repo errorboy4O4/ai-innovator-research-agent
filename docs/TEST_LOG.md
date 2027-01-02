@@ -1004,9 +1004,27 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. Causes come 
 - **Tests.** 54 new tests on made-up data; the suite is now 1,066 tests. 15 of them showed the bug on the old code. Trying harder cases on the first version found five kinds of real event that it dropped, for example a penalty that was paid for late delivery and a claim over building work that is in arbitration. Those cases are now tests.
 - **Saved facts, old code against new.** The facts of all 40 saved full runs were passed through part 1, without calling the model. It took 41 items off the lists: 40 in the six KUPIKALAYA runs, and "bad weather" in one SHIKHARVAH run. The other 33 lists are the same. All the changes were read by hand, and no item that matters was lost. The three full KUPIKALAYA runs now have 1, 1 and 2 items instead of 8 each, which leaves room for the picks.
 
+### The picks of the real model
+
+Only the new step was run, on the facts saved in six earlier runs: one request each, no retries. Script and replies are in `runs/key_facts_check/`.
+
+| Saved run | Picks | What they are about |
+|---|---|---|
+| KUPIKALAYA full 1 | 1 | the price cut |
+| KUPIKALAYA full 2 and 3 | 5 each | the price cut, the later and dearer furnace project, the vote against the chairman, the wage settlement without a provision |
+| SHIKHARVAH full 1 | 5 | the changed useful life, the closed ropeway and its repair cost, the debentures due and the missing bank sanction |
+| TAMFINE | 4 | the auditor's reasons for leaving, the promoter deposit, the delayed plant, the largest customer's share |
+| MALWADX | 6 | the hospital agreement, its revenue and the new tender, the customs duty, the licence condition, the founder leaving |
+
+- **None of the 26 picks is a routine statement.** This is the judgement of the agent that wrote the fix, not of a blind grader.
+- **The price cut was picked in all three KUPIKALAYA runs.** The old list never had it.
+- **The age of the main furnace, the freight in revenue and the interest added to the project were not picked in any of the three,** although the facts were there, except the furnace's age in full 2. These need two facts read together, which a list of single facts may not suit.
+- **The number of picks varies.** KUPIKALAYA full 1 got one, and the other two runs on the same pack got five.
+- **Picks can push out items that matter,** because the list stops at eight. Lost in this way were the end of the lock-in and the ₹9 crore lower depreciation (SHIKHARVAH), and the share pledge that has not been created and the end date of the licence (MALWADX).
+
 ### Limits
 
-- **Part 2 has not been run with the real model.** The tests use scripted replies. Whether the model picks the right facts, and whether briefs get better, is not known.
+- **No brief has been written with the new list.** Whether briefs get better is not known.
 - **There is no new score.** The newest one is still the fourth blind evaluation, of the code before this change.
 - **The KUPIKALAYA pack cannot judge this fix.** Its failures are the reason for it. The questions in `prompts/select.md` are general, but some of them cover kinds of fact that this pack tested, such as an asset's age. A fair score needs another new pack.
 - The list still has room for eight items only. On TAMFINE and SHIKHARVAH, several still go to one matter, such as the change of auditor.
