@@ -6,6 +6,7 @@ cannot see (comments, invisible characters, hidden elements) is removed and repo
 
 from __future__ import annotations
 
+import html
 import logging
 import re
 import unicodedata
@@ -27,12 +28,19 @@ _HIDDEN_ATTRS_RE = re.compile(
     r"|(?:font-size|opacity)\s*:\s*0(?![.\d]*[1-9])",
     re.IGNORECASE,
 )
+_STYLE_COMMENT_RE = re.compile(r"/\*.*?(?:\*/|\Z)", re.DOTALL)
 _NEVER_SHOWN = {"script", "style", "template"}
 _VOID_TAGS = set("area base br col embed hr img input link meta source track wbr".split())
+# A browser ignores the slash in "<div hidden/>", except on these tags inside a drawing.
+_DRAWINGS = {"svg", "math"}
+_DRAWING_TAGS = _DRAWINGS | set(
+    "g path rect circle ellipse line polyline polygon text tspan use image stop".split()
+)
 MAX_PASSES = 10
 # Tags that our own prompts use to mark where data starts and ends.
 _WRAPPER_TAG_RE = re.compile(
-    r"<(\s*/?\s*(?:document|target_filing_excerpt|source_data|brief|evidence)\b)", re.IGNORECASE
+    r"<(\s*/?\s*(?:document|target_filing_excerpt|source_data|brief|evidence|passages)\b)",
+    re.IGNORECASE,
 )
 _INJECTION_RES = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in INJECTION_PATTERNS]
 
@@ -43,8 +51,11 @@ def _excerpt(text: str) -> str:
 
 
 def _strip_invisible(text: str) -> tuple[str, int]:
-    """Remove Unicode format characters (zero-width, bidi controls, tags, soft hyphens)."""
-    kept = "".join(c for c in text if unicodedata.category(c) != "Cf")
+    """Remove Unicode format characters (zero-width, bidi controls, tags, soft hyphens) and
+    the variation selectors that can spell out a hidden message."""
+    kept = "".join(
+        c for c in text if unicodedata.category(c) != "Cf" and not "\U000e0100" <= c <= "\U000e01ef"
+    )
     return kept, len(text) - len(kept)
 
 
@@ -66,23 +77,33 @@ def _comment_spans(text: str) -> list[tuple[int, int]]:
     return spans
 
 
+def _is_hidden(attrs: str) -> bool:
+    """Whether the attributes hide the element, read as a browser reads them."""
+    attrs = html.unescape(attrs)
+    without_comments = _STYLE_COMMENT_RE.sub("", attrs)
+    return any(_HIDDEN_ATTRS_RE.search(a) for a in (attrs, without_comments))
+
+
 def _element_spans(text: str) -> list[tuple[int, int]]:
     """Elements a browser would not show, with everything nested inside them."""
     spans = []
-    name, start, depth = "", 0, 0
+    name, start, depth, in_drawing = "", 0, 0, False
     for tag in _TAG_RE.finditer(text):
         tag_name = tag.group("name").lower()
         attrs = tag.group("attrs")
-        if tag_name in _VOID_TAGS or attrs.endswith("/"):
+        self_closed = attrs.endswith("/") and (
+            tag_name in _DRAWINGS or (in_drawing and tag_name in _DRAWING_TAGS)
+        )
+        if tag_name in _VOID_TAGS or self_closed:
             continue
+        if tag_name in _DRAWINGS:
+            in_drawing = not tag.group("close")
         if depth:
             if tag_name == name:
                 depth += -1 if tag.group("close") else 1
                 if not depth:
                     spans.append((start, tag.end()))
-        elif not tag.group("close") and (
-            tag_name in _NEVER_SHOWN or _HIDDEN_ATTRS_RE.search(attrs)
-        ):
+        elif not tag.group("close") and (tag_name in _NEVER_SHOWN or _is_hidden(attrs)):
             name, start, depth = tag_name, tag.start(), 1
     if depth:
         spans.append((start, len(text)))
@@ -141,7 +162,7 @@ def _clean_field(doc_id: str, name: str, value: str) -> tuple[str, list[Finding]
     findings = _scan_injection(doc_id, f"{value}\n{text}", f"front matter: {name}")
     if findings:
         return f"({name} withheld: contains text aimed at AI tools)", findings[:1]
-    return text, []
+    return _WRAPPER_TAG_RE.sub(r"(\1", text), []
 
 
 def sanitise_document(doc: Document) -> SanitisedDocument:
