@@ -374,14 +374,14 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (1087 tests):
+# Run the full unit test suite (1098 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
 =======
-# ============================= 1087 passed =============================
+# ============================= 1098 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/
