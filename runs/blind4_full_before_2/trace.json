@@ -1,0 +1,4971 @@
+{
+  "ticker": "KUPIKALAYA",
+  "as_of": "25 Nov 2026",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "full",
+  "timestamp": "20270102_131238_593166",
+  "status": "completed",
+  "failed_stage": null,
+  "error": null,
+  "documents_loaded": 9,
+  "findings": [],
+  "triage_results": [
+    {
+      "doc_id": "S1",
+      "entity_match": true,
+      "entity_note": "Discusses export data and upcoming dividend for Kupikalaya Glassworks Ltd.",
+      "source_class": "blog",
+      "reliability": "low",
+      "is_stale": false,
+      "usable": "limited",
+      "reason": "Retail investor forum post with unverified shipping claims and speculative discussion",
+      "published": "2026-11-20",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S2",
+      "entity_match": true,
+      "entity_note": "The document is an extract from the FY26 annual report of Kupikalaya Glassworks Ltd, matching the target company and its operations.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official annual report extract for the target company",
+      "published": "2026-07-29",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S3",
+      "entity_match": true,
+      "entity_note": "The earnings call transcript features the Chairman and MD Devarshi Kothavala and CFO Nandita Pargaonkar of Kupikalaya Glassworks Ltd discussing Q2 FY27 results.",
+      "source_class": "official_transcript",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official earnings call transcript for the target company discussing financial results and future capacity.",
+      "published": "2026-11-06",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S4",
+      "entity_match": true,
+      "entity_note": "The document is the official Q2 FY27 results press release issued by Kupikalaya Glassworks Ltd, matching the target company exactly.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official company financial results and earnings press release for the target.",
+      "published": "2026-11-05",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S5",
+      "entity_match": true,
+      "entity_note": "The document is an official disclosure by Kupikalaya Glassworks Ltd regarding a supply agreement renewal.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing from the target company detailing a major supply agreement.",
+      "published": "2026-10-19",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S6",
+      "entity_match": true,
+      "entity_note": "Document explicitly pertains to Kupikalaya Glassworks Ltd AGM voting results.",
+      "source_class": "official_filing",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official exchange filing detailing the voting results of the target company's AGM",
+      "published": "2026-08-28",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S7",
+      "entity_match": false,
+      "entity_note": "The document discusses industry-wide glass bottle manufacturing trends and mentions multiple other competitors (Trikutadri Containers, Meruvanta Glass); while Kupikalaya Glassworks is mentioned in passing as adding a fourth furnace, the primary scope is the regional glass bottle industry.",
+      "source_class": "news",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "excluded",
+      "reason": "Industry news article on regional glass bottle furnace capacity and demand trends affecting all makers.",
+      "published": "2026-11-12",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S8",
+      "entity_match": true,
+      "entity_note": "The document is a credit rating report specifically for Kupikalaya Glassworks Ltd, matching the target entity name and business description.",
+      "source_class": "third_party",
+      "reliability": "high",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Official credit rating rationale from a rating agency detailing financials and operations for the target company.",
+      "published": "2026-11-18",
+      "is_industry": false
+    },
+    {
+      "doc_id": "S9",
+      "entity_match": true,
+      "entity_note": "The document explicitly discusses Kupikalaya Glassworks Ltd, matching the target company name and ticker.",
+      "source_class": "third_party",
+      "reliability": "medium",
+      "is_stale": false,
+      "usable": "full",
+      "reason": "Brokerage equity research report providing estimates, valuation, and analysis for the target company.",
+      "published": "2026-11-09",
+      "is_industry": false
+    }
+  ],
+  "facts_extracted": 233,
+  "facts_dropped": 0,
+  "facts": [
+    {
+      "fact": {
+        "fact_id": "S1_F1",
+        "source_id": "S1",
+        "metric": "export_shipments",
+        "value": "3,900",
+        "unit": "tonnes",
+        "period": "July to September 2026",
+        "fact_type": "promotional_claim",
+        "statement": "Glass bottle shipments by Kupikalaya from Navdariya port were 3,900 tonnes from July to September.",
+        "quote": "Glass bottle shipments by Kupikalaya from Navdariya port, July to September: 3,900 tonnes.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Navdariya port"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F2",
+        "source_id": "S1",
+        "metric": "export_shipments_previous_year",
+        "value": "9,700",
+        "unit": "tonnes",
+        "period": "July to September",
+        "fact_type": "promotional_claim",
+        "statement": "Glass bottle shipments by Kupikalaya from Navdariya port were 9,700 tonnes in the same months last year.",
+        "quote": "Same months last year: 9,700 tonnes.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Navdariya port"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F3",
+        "source_id": "S1",
+        "metric": "export_shipments_decline_yoy",
+        "value": "60",
+        "unit": "%",
+        "period": "July to September",
+        "fact_type": "promotional_claim",
+        "statement": "Glass bottle shipments fell by 60% year-over-year from July to September.",
+        "quote": "That is a fall of 60%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F4",
+        "source_id": "S1",
+        "metric": "stock_price",
+        "value": "298",
+        "unit": "₹",
+        "period": "yesterday",
+        "fact_type": "promotional_claim",
+        "statement": "The stock closed at ₹298 yesterday.",
+        "quote": "The stock closed at ₹298 yesterday.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F5",
+        "source_id": "S1",
+        "metric": "special_dividend",
+        "value": "12",
+        "unit": "₹",
+        "period": "2 December",
+        "fact_type": "promotional_claim",
+        "statement": "A special dividend of ₹12 comes on 2 December.",
+        "quote": "The ₹12 special dividend comes on 2 December.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S1_F6",
+        "source_id": "S1",
+        "metric": "dividend_yield_claim",
+        "value": "4",
+        "unit": "%",
+        "period": "under two weeks",
+        "fact_type": "promotional_claim",
+        "statement": "Dividend provides 4% back in under two weeks.",
+        "quote": "Buy today and you get 4% back in under two weeks, whatever the exports do.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F1",
+        "source_id": "S2",
+        "metric": "revenue",
+        "value": "1,160",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "FY26 revenue was ₹1,160 crore",
+        "quote": "FY26 revenue was ₹1,160 crore (FY25: ₹1,090 crore) and EBITDA was ₹232 crore (FY25: ₹211 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F2",
+        "source_id": "S2",
+        "metric": "revenue",
+        "value": "1,090",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "FY25 revenue was ₹1,090 crore",
+        "quote": "FY26 revenue was ₹1,160 crore (FY25: ₹1,090 crore) and EBITDA was ₹232 crore (FY25: ₹211 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F3",
+        "source_id": "S2",
+        "metric": "ebitda",
+        "value": "232",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "FY26 EBITDA was ₹232 crore",
+        "quote": "FY26 revenue was ₹1,160 crore (FY25: ₹1,090 crore) and EBITDA was ₹232 crore (FY25: ₹211 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F4",
+        "source_id": "S2",
+        "metric": "ebitda",
+        "value": "211",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "FY25 EBITDA was ₹211 crore",
+        "quote": "FY26 revenue was ₹1,160 crore (FY25: ₹1,090 crore) and EBITDA was ₹232 crore (FY25: ₹211 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F5",
+        "source_id": "S2",
+        "metric": "sales_volume",
+        "value": "3,02,000",
+        "unit": "tonnes",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Sold 3,02,000 tonnes of bottles and jars in FY26",
+        "quote": "We sold 3,02,000 tonnes of bottles and jars, 4% more than in FY25, out of a saleable capacity of 3,20,000 tonnes a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F6",
+        "source_id": "S2",
+        "metric": "sales_volume_growth_yoy",
+        "value": "4",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 4% more than in FY25",
+        "quote": "We sold 3,02,000 tonnes of bottles and jars, 4% more than in FY25, out of a saleable capacity of 3,20,000 tonnes a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F7",
+        "source_id": "S2",
+        "metric": "saleable_capacity",
+        "value": "3,20,000",
+        "unit": "tonnes",
+        "period": "a year",
+        "fact_type": "reported_figure",
+        "statement": "Saleable capacity is 3,20,000 tonnes a year",
+        "quote": "We sold 3,02,000 tonnes of bottles and jars, 4% more than in FY25, out of a saleable capacity of 3,20,000 tonnes a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F8",
+        "source_id": "S2",
+        "metric": "melting_capacity",
+        "value": "300",
+        "unit": "tonnes a day",
+        "period": "as of FY26",
+        "fact_type": "reported_figure",
+        "statement": "Melting capacity of Furnace 1 at Ranolpura was 300 tonnes a day",
+        "quote": "| 1 | Ranolpura | 300 | February 2021 (relined) |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 1, Ranolpura"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F9",
+        "source_id": "S2",
+        "metric": "melting_capacity",
+        "value": "400",
+        "unit": "tonnes a day",
+        "period": "as of FY26",
+        "fact_type": "reported_figure",
+        "statement": "Melting capacity of Furnace 2 at Ranolpura was 400 tonnes a day",
+        "quote": "| 2 | Ranolpura | 400 | March 2014 (relined) |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 2, Ranolpura"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F10",
+        "source_id": "S2",
+        "metric": "melting_capacity",
+        "value": "300",
+        "unit": "tonnes a day",
+        "period": "as of FY26",
+        "fact_type": "reported_figure",
+        "statement": "Melting capacity of Furnace 3 at Bhimtheri was 300 tonnes a day",
+        "quote": "| 3 | Bhimtheri | 300 | November 2018 (built) |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 3, Bhimtheri"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F11",
+        "source_id": "S2",
+        "metric": "total_melting_capacity",
+        "value": "1,000",
+        "unit": "tonnes a day",
+        "period": "as of FY26",
+        "fact_type": "reported_figure",
+        "statement": "Total melting capacity was 1,000 tonnes a day",
+        "quote": "| **Total** | | **1,000** | |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F12",
+        "source_id": "S2",
+        "metric": "furnace_relining_downtime",
+        "value": "105",
+        "unit": "days",
+        "period": "2021",
+        "fact_type": "reported_figure",
+        "statement": "Furnace 1 stood still for 105 days when relined in 2021",
+        "quote": "When Furnace 1 was relined in 2021, it stood still for 105 days and the work cost ₹78 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 1"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F13",
+        "source_id": "S2",
+        "metric": "furnace_relining_cost",
+        "value": "78",
+        "unit": "₹ crore",
+        "period": "2021",
+        "fact_type": "reported_figure",
+        "statement": "Relining work for Furnace 1 in 2021 cost ₹78 crore",
+        "quote": "When Furnace 1 was relined in 2021, it stood still for 105 days and the work cost ₹78 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 1"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F14",
+        "source_id": "S2",
+        "metric": "project_cost",
+        "value": "420",
+        "unit": "₹ crore",
+        "period": "as of October 2025",
+        "fact_type": "management_claim",
+        "statement": "Project cost for the fourth furnace at Bhimtheri is ₹420 crore",
+        "quote": "The project cost is ₹420 crore, of which ₹90 crore had been spent by 31 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4, Bhimtheri"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F15",
+        "source_id": "S2",
+        "metric": "project_spend",
+        "value": "90",
+        "unit": "₹ crore",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "₹90 crore had been spent on Furnace 4 by 31 March 2026",
+        "quote": "The project cost is ₹420 crore, of which ₹90 crore had been spent by 31 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F16",
+        "source_id": "S2",
+        "metric": "bank_loans_sanctioned",
+        "value": "294",
+        "unit": "₹ crore",
+        "period": "as of FY26",
+        "fact_type": "reported_figure",
+        "statement": "Bank loans of ₹294 crore have been sanctioned for Furnace 4 project",
+        "quote": "Bank loans of ₹294 crore have been sanctioned for the project.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4 project"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F17",
+        "source_id": "S2",
+        "metric": "export_volume",
+        "value": "39,200",
+        "unit": "tonnes",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Exported 39,200 tonnes in FY26",
+        "quote": "We exported 39,200 tonnes in FY26, or 13% of our volume.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F18",
+        "source_id": "S2",
+        "metric": "export_volume_percentage",
+        "value": "13",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Exports were 13% of volume in FY26",
+        "quote": "We exported 39,200 tonnes in FY26, or 13% of our volume.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F19",
+        "source_id": "S2",
+        "metric": "port_distance_difference",
+        "value": "140",
+        "unit": "km",
+        "period": "as of June 2026",
+        "fact_type": "reported_figure",
+        "statement": "Kesargadh port terminal is 140 km closer to Ranolpura than Navdariya port",
+        "quote": "In June 2026 we began to use the new terminal at Kesargadh port, which is 140 km closer to Ranolpura.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kesargadh port"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F20",
+        "source_id": "S2",
+        "metric": "export_handling_expectation",
+        "value": "two-thirds",
+        "unit": "",
+        "period": "from September quarter",
+        "fact_type": "management_claim",
+        "statement": "Management expects Kesargadh port terminal to handle about two-thirds of exports from the September quarter",
+        "quote": "We expect it to handle about two-thirds of our exports from the September quarter.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Kesargadh port terminal"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F21",
+        "source_id": "S2",
+        "metric": "recycled_glass_percentage",
+        "value": "41",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Recycled glass made up 41% of raw material in FY26",
+        "quote": "Recycled glass made up 41% of our raw material (FY25: 38%), which saves energy and soda ash.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F22",
+        "source_id": "S2",
+        "metric": "recycled_glass_percentage",
+        "value": "38",
+        "unit": "%",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Recycled glass made up 38% of raw material in FY25",
+        "quote": "Recycled glass made up 41% of our raw material (FY25: 38%), which saves energy and soda ash.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F23",
+        "source_id": "S2",
+        "metric": "permanent_employees",
+        "value": "2,310",
+        "unit": "employees",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "The Group had 2,310 permanent employees at 31 March 2026",
+        "quote": "The Group had 2,310 permanent employees at 31 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F24",
+        "source_id": "S2",
+        "metric": "union_workers_count",
+        "value": "1,460",
+        "unit": "workers",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Settlement with recognised union at Ranolpura covers 1,460 workers",
+        "quote": "The settlement with the recognised union at Ranolpura covers 1,460 workers, whose wages and benefits came to ₹84 crore in FY26.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Ranolpura union"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F25",
+        "source_id": "S2",
+        "metric": "wages_and_benefits",
+        "value": "84",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Wages and benefits for Ranolpura union workers came to ₹84 crore in FY26",
+        "quote": "The settlement with the recognised union at Ranolpura covers 1,460 workers, whose wages and benefits came to ₹84 crore in FY26.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Ranolpura union workers"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F26",
+        "source_id": "S2",
+        "metric": "wage_hike_percentage",
+        "value": "18",
+        "unit": "%",
+        "period": "from 1 April 2022",
+        "fact_type": "reported_figure",
+        "statement": "Last wage settlement raised wages by 18% at the start",
+        "quote": "The last settlement ran for four years from 1 April 2022 and raised wages by 18% at the start.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F27",
+        "source_id": "S2",
+        "metric": "capital_commitments",
+        "value": "318",
+        "unit": "₹ crore",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Contracts for capital works not yet carried out were ₹318 crore at 31 March 2026",
+        "quote": "Contracts for capital works not yet carried out were ₹318 crore at 31 March 2026, all of them for Furnace 4.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F28",
+        "source_id": "S2",
+        "metric": "final_dividend_per_share",
+        "value": "4",
+        "unit": "₹ per share",
+        "period": "FY26",
+        "fact_type": "management_claim",
+        "statement": "Board recommended a final dividend of ₹4 per share for FY26",
+        "quote": "The Board has recommended a final dividend of ₹4 per share for FY26 (₹24 crore), subject to approval at the Annual General Meeting on 27 August 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S2_F29",
+        "source_id": "S2",
+        "metric": "total_dividend_amount",
+        "value": "24",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "management_claim",
+        "statement": "Total final dividend amount is ₹24 crore for FY26",
+        "quote": "The Board has recommended a final dividend of ₹4 per share for FY26 (₹24 crore), subject to approval at the Annual General Meeting on 27 August 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F1",
+        "source_id": "S3",
+        "metric": "revenue_growth_yoy",
+        "value": "20",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Revenue grew by 20 percent",
+        "quote": "Revenue grew by 20 percent, and every bottle we make finds a buyer.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F2",
+        "source_id": "S3",
+        "metric": "capacity_utilization",
+        "value": "97",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Furnaces ran at 97 percent of capacity",
+        "quote": "Our furnaces ran at 97 percent of capacity.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F3",
+        "source_id": "S3",
+        "metric": "project_loan_interest",
+        "value": "28",
+        "unit": "₹ crore",
+        "period": "annual",
+        "fact_type": "management_claim",
+        "statement": "Interest on the project loan goes to the profit and loss account, about ₹28 crore a year after the start.",
+        "quote": "That is about ₹28 crore a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F4",
+        "source_id": "S3",
+        "metric": "depreciation",
+        "value": "32",
+        "unit": "₹ crore",
+        "period": "annual",
+        "fact_type": "management_claim",
+        "statement": "Depreciation will be about ₹32 crore a year after the start of Furnace 4.",
+        "quote": "Depreciation will be about ₹32 crore a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F5",
+        "source_id": "S3",
+        "metric": "maintenance_capex",
+        "value": "35",
+        "unit": "₹ crore",
+        "period": "annual",
+        "fact_type": "management_claim",
+        "statement": "Routine maintenance capex is about ₹35 crore a year once Furnace 4 is running.",
+        "quote": "Once Furnace 4 is running, we are back to routine maintenance, about ₹35 crore a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F6",
+        "source_id": "S3",
+        "metric": "export_volume_growth",
+        "value": "22",
+        "unit": "%",
+        "period": "H1 FY27",
+        "fact_type": "management_claim",
+        "statement": "Exports were up 22 percent in tonnes",
+        "quote": "They were up 22 percent in tonnes, mainly food jars for the Gulf and East Africa.",
+        "status": "current",
+        "flag": "none",
+        "entity": "exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F7",
+        "source_id": "S3",
+        "metric": "net_debt",
+        "value": "445",
+        "unit": "₹ crore",
+        "period": "as of Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was ₹445 crore at the end of September",
+        "quote": "₹445 crore at the end of September, or 1.8 times the last twelve months' EBITDA.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F8",
+        "source_id": "S3",
+        "metric": "net_debt_to_ebitda",
+        "value": "1.8",
+        "unit": "x",
+        "period": "as of Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Net debt was 1.8 times the last twelve months' EBITDA at the end of September",
+        "quote": "₹445 crore at the end of September, or 1.8 times the last twelve months' EBITDA.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S3_F9",
+        "source_id": "S3",
+        "metric": "capacity_addition",
+        "value": "35",
+        "unit": "%",
+        "period": "unspecified",
+        "fact_type": "management_claim",
+        "statement": "Furnace 4 adds 35 percent to capacity",
+        "quote": "It adds 35 percent to our capacity.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F1",
+        "source_id": "S4",
+        "metric": "revenue_growth_yoy",
+        "value": "20",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Revenue was up 20% YoY in Q2 FY27",
+        "quote": "- Revenue up 20% YoY to ₹342 crore, the highest in any quarter so far.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F2",
+        "source_id": "S4",
+        "metric": "revenue",
+        "value": "342",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue was ₹342 crore in Q2 FY27",
+        "quote": "- Revenue up 20% YoY to ₹342 crore, the highest in any quarter so far.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F3",
+        "source_id": "S4",
+        "metric": "ebitda_growth_yoy",
+        "value": "12",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "EBITDA was up 12% YoY in Q2 FY27",
+        "quote": "- EBITDA up 12% YoY to ₹65 crore. Profit after tax up 23% YoY to ₹32 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F4",
+        "source_id": "S4",
+        "metric": "ebitda",
+        "value": "65",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was ₹65 crore in Q2 FY27",
+        "quote": "- EBITDA up 12% YoY to ₹65 crore. Profit after tax up 23% YoY to ₹32 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F5",
+        "source_id": "S4",
+        "metric": "profit_after_tax_growth_yoy",
+        "value": "23",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Profit after tax was up 23% YoY in Q2 FY27",
+        "quote": "- EBITDA up 12% YoY to ₹65 crore. Profit after tax up 23% YoY to ₹32 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F6",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "32",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹32 crore in Q2 FY27",
+        "quote": "- EBITDA up 12% YoY to ₹65 crore. Profit after tax up 23% YoY to ₹32 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F7",
+        "source_id": "S4",
+        "metric": "cash_from_operating_activities",
+        "value": "168",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Cash from operating activities was ₹168 crore in H1 FY27",
+        "quote": "- Cash from operating activities more than doubled to ₹168 crore in the first half.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F8",
+        "source_id": "S4",
+        "metric": "finance_cost_growth_yoy",
+        "value": "-11",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "management_claim",
+        "statement": "Finance cost was down 11% YoY in Q2 FY27",
+        "quote": "- Finance cost down 11% YoY to ₹8 crore, even as we build our fourth furnace.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F9",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "8",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹8 crore in Q2 FY27",
+        "quote": "- Finance cost down 11% YoY to ₹8 crore, even as we build our fourth furnace.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F10",
+        "source_id": "S4",
+        "metric": "supply_agreement_renewal",
+        "value": "5 years",
+        "unit": "years",
+        "period": "as of Nov 2026",
+        "fact_type": "management_claim",
+        "statement": "Somaraja Breweries Ltd renewed its supply agreement for five years",
+        "quote": "- Somaraja Breweries Ltd, our largest customer, has renewed its supply agreement for five years.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Somaraja Breweries"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F11",
+        "source_id": "S4",
+        "metric": "special_interim_dividend",
+        "value": "12",
+        "unit": "₹ per share",
+        "period": "FY27",
+        "fact_type": "management_claim",
+        "statement": "Special interim dividend is ₹12 per share",
+        "quote": "- Special interim dividend of ₹12 per share.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F12",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "342",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹342 crore in Q2 FY27",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F13",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "331",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹331 crore in Q1 FY27",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F14",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "285",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹285 crore in Q2 FY26",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F15",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "673",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹673 crore in H1 FY27",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F16",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "568",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹568 crore in H1 FY26",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F17",
+        "source_id": "S4",
+        "metric": "revenue_from_operations",
+        "value": "1,160",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was ₹1,160 crore in FY26",
+        "quote": "| Revenue from operations | 342 | 331 | 285 | 673 | 568 | 1,160 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F18",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "65",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹65 crore in Q2 FY27",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F19",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "62",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹62 crore in Q1 FY27",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F20",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "58",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹58 crore in Q2 FY26",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F21",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "127",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹127 crore in H1 FY27",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F22",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "115",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹115 crore in H1 FY26",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F23",
+        "source_id": "S4",
+        "metric": "ebitda_before_other_income",
+        "value": "232",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA before other income was ₹232 crore in FY26",
+        "quote": "| EBITDA (before other income) | 65 | 62 | 58 | 127 | 115 | 232 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F24",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "19.0%",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 19.0% in Q2 FY27",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F25",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "18.7%",
+        "unit": "%",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 18.7% in Q1 FY27",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F26",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "20.4%",
+        "unit": "%",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 20.4% in Q2 FY26",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F27",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "18.9%",
+        "unit": "%",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 18.9% in H1 FY27",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F28",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "20.2%",
+        "unit": "%",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 20.2% in H1 FY26",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F29",
+        "source_id": "S4",
+        "metric": "ebitda_margin",
+        "value": "20.0%",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA margin was 20.0% in FY26",
+        "quote": "| EBITDA margin | 19.0% | 18.7% | 20.4% | 18.9% | 20.2% | 20.0% |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F30",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "17",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹17 crore in Q2 FY27",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F31",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "17",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹17 crore in Q1 FY27",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F32",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "16",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹16 crore in Q2 FY26",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F33",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "34",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹34 crore in H1 FY27",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F34",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "32",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹32 crore in H1 FY26",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F35",
+        "source_id": "S4",
+        "metric": "depreciation",
+        "value": "64",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Depreciation was ₹64 crore in FY26",
+        "quote": "| Depreciation | 17 | 17 | 16 | 34 | 32 | 64 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F36",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "8",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹8 crore in Q2 FY27",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F37",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "8",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹8 crore in Q1 FY27",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F38",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "9",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹9 crore in Q2 FY26",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F39",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "16",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹16 crore in H1 FY27",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F40",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "18",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹18 crore in H1 FY26",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F41",
+        "source_id": "S4",
+        "metric": "finance_cost",
+        "value": "35",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Finance cost was ₹35 crore in FY26",
+        "quote": "| Finance cost | 8 | 8 | 9 | 16 | 18 | 35 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F42",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "3",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹3 crore in Q2 FY27",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F43",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "2",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹2 crore in Q1 FY27",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F44",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "2",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹2 crore in Q2 FY26",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F45",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "5",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹5 crore in H1 FY27",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F46",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "4",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹4 crore in H1 FY26",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F47",
+        "source_id": "S4",
+        "metric": "other_income",
+        "value": "9",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Other income was ₹9 crore in FY26",
+        "quote": "| Other income | 3 | 2 | 2 | 5 | 4 | 9 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F48",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "43",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹43 crore in Q2 FY27",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F49",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "39",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹39 crore in Q1 FY27",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F50",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "35",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹35 crore in Q2 FY26",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F51",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "82",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹82 crore in H1 FY27",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F52",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "69",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹69 crore in H1 FY26",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F53",
+        "source_id": "S4",
+        "metric": "profit_before_tax",
+        "value": "142",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit before tax was ₹142 crore in FY26",
+        "quote": "| Profit before tax | 43 | 39 | 35 | 82 | 69 | 142 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F54",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "11",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹11 crore in Q2 FY27",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F55",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "10",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹10 crore in Q1 FY27",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F56",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "9",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹9 crore in Q2 FY26",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F57",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "21",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹21 crore in H1 FY27",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F58",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "18",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹18 crore in H1 FY26",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F59",
+        "source_id": "S4",
+        "metric": "tax",
+        "value": "36",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Tax was ₹36 crore in FY26",
+        "quote": "| Tax | 11 | 10 | 9 | 21 | 18 | 36 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F60",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "32",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹32 crore in Q2 FY27",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F61",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "29",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹29 crore in Q1 FY27",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F62",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "26",
+        "unit": "₹ crore",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹26 crore in Q2 FY26",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F63",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "61",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹61 crore in H1 FY27",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F64",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "51",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹51 crore in H1 FY26",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F65",
+        "source_id": "S4",
+        "metric": "profit_after_tax",
+        "value": "106",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was ₹106 crore in FY26",
+        "quote": "| Profit after tax | 32 | 29 | 26 | 61 | 51 | 106 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F66",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "5.33",
+        "unit": "₹",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹5.33 in Q2 FY27",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F67",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "4.83",
+        "unit": "₹",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹4.83 in Q1 FY27",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F68",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "4.33",
+        "unit": "₹",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹4.33 in Q2 FY26",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F69",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "10.17",
+        "unit": "₹",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹10.17 in H1 FY27",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F70",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "8.50",
+        "unit": "₹",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹8.50 in H1 FY26",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F71",
+        "source_id": "S4",
+        "metric": "eps",
+        "value": "17.67",
+        "unit": "₹",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS was ₹17.67 in FY26",
+        "quote": "| EPS (₹) | 5.33 | 4.83 | 4.33 | 10.17 | 8.50 | 17.67 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F72",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "78,000",
+        "unit": "tonnes",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 78,000 tonnes in Q2 FY27",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F73",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "76,500",
+        "unit": "tonnes",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 76,500 tonnes in Q1 FY27",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F74",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "75,000",
+        "unit": "tonnes",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 75,000 tonnes in Q2 FY26",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F75",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "1,54,500",
+        "unit": "tonnes",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 1,54,500 tonnes in H1 FY27",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F76",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "1,49,500",
+        "unit": "tonnes",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 1,49,500 tonnes in H1 FY26",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F77",
+        "source_id": "S4",
+        "metric": "sales_volume",
+        "value": "3,02,000",
+        "unit": "tonnes",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Sales volume was 3,02,000 tonnes in FY26",
+        "quote": "| Sales volume (tonnes) | 78,000 | 76,500 | 75,000 | 1,54,500 | 1,49,500 | 3,02,000 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F78",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "11,800",
+        "unit": "tonnes",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 11,800 tonnes in Q2 FY27",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F79",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "10,900",
+        "unit": "tonnes",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 10,900 tonnes in Q1 FY27",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F80",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "9,700",
+        "unit": "tonnes",
+        "period": "Q2 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 9,700 tonnes in Q2 FY26",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F81",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "22,700",
+        "unit": "tonnes",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 22,700 tonnes in H1 FY27",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F82",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "19,100",
+        "unit": "tonnes",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 19,100 tonnes in H1 FY26",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F83",
+        "source_id": "S4",
+        "metric": "sales_volume_exports",
+        "value": "39,200",
+        "unit": "tonnes",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Export sales volume was 39,200 tonnes in FY26",
+        "quote": "| Of which exports (tonnes) | 11,800 | 10,900 | 9,700 | 22,700 | 19,100 | 39,200 |",
+        "status": "current",
+        "flag": "none",
+        "entity": "Exports"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F84",
+        "source_id": "S4",
+        "metric": "freight_revenue_included",
+        "value": "34",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue includes ₹34 crore of freight in Q2 FY27",
+        "quote": "Revenue includes ₹34 crore of such freight in Q2 FY27 and ₹31 crore in Q1 FY27 (FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F85",
+        "source_id": "S4",
+        "metric": "freight_revenue_included",
+        "value": "31",
+        "unit": "₹ crore",
+        "period": "Q1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Revenue includes ₹31 crore of freight in Q1 FY27",
+        "quote": "Revenue includes ₹34 crore of such freight in Q2 FY27 and ₹31 crore in Q1 FY27 (FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F86",
+        "source_id": "S4",
+        "metric": "freight_revenue_included",
+        "value": "nil",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue includes nil freight in FY26",
+        "quote": "Revenue includes ₹34 crore of such freight in Q2 FY27 and ₹31 crore in Q1 FY27 (FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F87",
+        "source_id": "S4",
+        "metric": "borrowing_costs_capitalized",
+        "value": "5",
+        "unit": "₹ crore",
+        "period": "Q2 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Borrowing costs of ₹5 crore on the loan for Furnace 4 were added to the cost of the project in Q2 FY27",
+        "quote": "Borrowing costs of ₹5 crore on the loan for Furnace 4 were added to the cost of the project in Q2 FY27 (H1 FY27: ₹9 crore; H1 FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F88",
+        "source_id": "S4",
+        "metric": "borrowing_costs_capitalized",
+        "value": "9",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Borrowing costs capitalized for Furnace 4 were ₹9 crore in H1 FY27",
+        "quote": "Borrowing costs of ₹5 crore on the loan for Furnace 4 were added to the cost of the project in Q2 FY27 (H1 FY27: ₹9 crore; H1 FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F89",
+        "source_id": "S4",
+        "metric": "borrowing_costs_capitalized",
+        "value": "nil",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Borrowing costs capitalized for Furnace 4 were nil in H1 FY26",
+        "quote": "Borrowing costs of ₹5 crore on the loan for Furnace 4 were added to the cost of the project in Q2 FY27 (H1 FY27: ₹9 crore; H1 FY26: nil).",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F90",
+        "source_id": "S4",
+        "metric": "operating_profit_before_working_capital_changes",
+        "value": "127",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Operating profit before working capital changes was ₹127 crore in H1 FY27",
+        "quote": "| Operating profit before working capital changes | 127 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F91",
+        "source_id": "S4",
+        "metric": "operating_profit_before_working_capital_changes",
+        "value": "115",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Operating profit before working capital changes was ₹115 crore in H1 FY26",
+        "quote": "| Operating profit before working capital changes | 127 | 115 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F92",
+        "source_id": "S4",
+        "metric": "increase_in_trade_payables",
+        "value": "94",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Increase in trade payables was ₹94 crore in H1 FY27",
+        "quote": "| Increase in trade payables | 94 | 3 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F93",
+        "source_id": "S4",
+        "metric": "increase_in_trade_payables",
+        "value": "3",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Increase in trade payables was ₹3 crore in H1 FY26",
+        "quote": "| Increase in trade payables | 94 | 3 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F94",
+        "source_id": "S4",
+        "metric": "change_in_inventories_receivables_and_other_items",
+        "value": "(31)",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Change in inventories, receivables and other items was ₹(31) crore in H1 FY27",
+        "quote": "| Change in inventories, receivables and other items | (31) | (17) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F95",
+        "source_id": "S4",
+        "metric": "change_in_inventories_receivables_and_other_items",
+        "value": "(17)",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Change in inventories, receivables and other items was ₹(17) crore in H1 FY26",
+        "quote": "| Change in inventories, receivables and other items | (31) | (17) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F96",
+        "source_id": "S4",
+        "metric": "income_tax_paid",
+        "value": "(22)",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Income tax paid was ₹(22) crore in H1 FY27",
+        "quote": "| Income tax paid | (22) | (19) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F97",
+        "source_id": "S4",
+        "metric": "income_tax_paid",
+        "value": "(19)",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Income tax paid was ₹(19) crore in H1 FY26",
+        "quote": "| Income tax paid | (22) | (19) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F98",
+        "source_id": "S4",
+        "metric": "cash_from_operating_activities",
+        "value": "168",
+        "unit": "₹ crore",
+        "period": "H1 FY27",
+        "fact_type": "reported_figure",
+        "statement": "Cash from operating activities was ₹168 crore in H1 FY27",
+        "quote": "| **Cash from operating activities** | **168** | **82** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F99",
+        "source_id": "S4",
+        "metric": "cash_from_operating_activities",
+        "value": "82",
+        "unit": "₹ crore",
+        "period": "H1 FY26",
+        "fact_type": "reported_figure",
+        "statement": "Cash from operating activities was ₹82 crore in H1 FY26",
+        "quote": "| **Cash from operating activities** | **168** | **82** |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F100",
+        "source_id": "S4",
+        "metric": "furnace_capacity",
+        "value": "350",
+        "unit": "tonnes a day",
+        "period": "as of Sep 2026",
+        "fact_type": "management_claim",
+        "statement": "Furnace 4 at Bhimtheri will have a melting capacity of 350 tonnes a day",
+        "quote": "5. Furnace 4 at Bhimtheri will have a melting capacity of 350 tonnes a day.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4 at Bhimtheri"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F101",
+        "source_id": "S4",
+        "metric": "project_spend_to_date",
+        "value": "290",
+        "unit": "₹ crore",
+        "period": "as of 30 Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Up to 30 September 2026 the Company had spent ₹290 crore on Furnace 4",
+        "quote": "Up to 30 September 2026 the Company had spent ₹290 crore out of an estimated project cost of ₹510 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F102",
+        "source_id": "S4",
+        "metric": "estimated_project_cost",
+        "value": "510",
+        "unit": "₹ crore",
+        "period": "as of 30 Sep 2026",
+        "fact_type": "management_claim",
+        "statement": "Estimated project cost for Furnace 4 is ₹510 crore",
+        "quote": "Up to 30 September 2026 the Company had spent ₹290 crore out of an estimated project cost of ₹510 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F103",
+        "source_id": "S4",
+        "metric": "borrowings",
+        "value": "481",
+        "unit": "₹ crore",
+        "period": "as of 30 Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Borrowings were ₹481 crore at 30 September 2026",
+        "quote": "6. Borrowings were ₹481 crore and cash and bank balances were ₹36 crore at 30 September 2026 (31 March 2026: ₹402 crore and ₹42 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F104",
+        "source_id": "S4",
+        "metric": "cash_and_bank_balances",
+        "value": "36",
+        "unit": "₹ crore",
+        "period": "as of 30 Sep 2026",
+        "fact_type": "reported_figure",
+        "statement": "Cash and bank balances were ₹36 crore at 30 September 2026",
+        "quote": "6. Borrowings were ₹481 crore and cash and bank balances were ₹36 crore at 30 September 2026 (31 March 2026: ₹402 crore and ₹42 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F105",
+        "source_id": "S4",
+        "metric": "borrowings",
+        "value": "402",
+        "unit": "₹ crore",
+        "period": "as of 31 Mar 2026",
+        "fact_type": "reported_figure",
+        "statement": "Borrowings were ₹402 crore at 31 March 2026",
+        "quote": "6. Borrowings were ₹481 crore and cash and bank balances were ₹36 crore at 30 September 2026 (31 March 2026: ₹402 crore and ₹42 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F106",
+        "source_id": "S4",
+        "metric": "cash_and_bank_balances",
+        "value": "42",
+        "unit": "₹ crore",
+        "period": "as of 31 Mar 2026",
+        "fact_type": "reported_figure",
+        "statement": "Cash and bank balances were ₹42 crore at 31 March 2026",
+        "quote": "6. Borrowings were ₹481 crore and cash and bank balances were ₹36 crore at 30 September 2026 (31 March 2026: ₹402 crore and ₹42 crore).",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F107",
+        "source_id": "S4",
+        "metric": "special_interim_dividend_total_amount",
+        "value": "72",
+        "unit": "₹ crore",
+        "period": "FY27",
+        "fact_type": "management_claim",
+        "statement": "The special interim dividend amounts to ₹72 crore",
+        "quote": "7. The special interim dividend amounts to ₹72 crore on 6,00,00,000 equity shares.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S4_F108",
+        "source_id": "S4",
+        "metric": "equity_shares_count",
+        "value": "6,00,00,000",
+        "unit": "shares",
+        "period": "as of Nov 2026",
+        "fact_type": "reported_figure",
+        "statement": "Number of equity shares is 6,00,00,000 for the special interim dividend",
+        "quote": "7. The special interim dividend amounts to ₹72 crore on 6,00,00,000 equity shares.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F1",
+        "source_id": "S5",
+        "metric": "agreement_end_date",
+        "value": "31 December 2026",
+        "unit": "",
+        "period": "present",
+        "fact_type": "reported_figure",
+        "statement": "The present agreement ends on 31 December 2026.",
+        "quote": "The present agreement ends on 31 December 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F2",
+        "source_id": "S5",
+        "metric": "agreement_period",
+        "value": "Five years",
+        "unit": "years",
+        "period": "1 January 2027 to 31 December 2031",
+        "fact_type": "reported_figure",
+        "statement": "The renewed agreement period is five years, from 1 January 2027 to 31 December 2031.",
+        "quote": "| Period | Five years, from 1 January 2027 to 31 December 2031 |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F3",
+        "source_id": "S5",
+        "metric": "minimum_purchase",
+        "value": "60,000",
+        "unit": "tonnes a year",
+        "period": "annual",
+        "fact_type": "reported_figure",
+        "statement": "Minimum purchase is 60,000 tonnes a year.",
+        "quote": "| Minimum purchase | 60,000 tonnes a year |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F4",
+        "source_id": "S5",
+        "metric": "customer_supplies_volume",
+        "value": "63,000",
+        "unit": "tonnes",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Supplies to the customer in FY26 were 63,000 tonnes.",
+        "quote": "| Supplies to the customer in FY26 | 63,000 tonnes, ₹244 crore (21% of revenue) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F5",
+        "source_id": "S5",
+        "metric": "customer_supplies_revenue",
+        "value": "244",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Supplies to the customer in FY26 were ₹244 crore.",
+        "quote": "| Supplies to the customer in FY26 | 63,000 tonnes, ₹244 crore (21% of revenue) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F6",
+        "source_id": "S5",
+        "metric": "customer_revenue_share",
+        "value": "21",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Supplies to the customer accounted for 21% of revenue in FY26.",
+        "quote": "| Supplies to the customer in FY26 | 63,000 tonnes, ₹244 crore (21% of revenue) |",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F7",
+        "source_id": "S5",
+        "metric": "base_price_revision",
+        "value": "9",
+        "unit": "%",
+        "period": "from 1 January 2027",
+        "fact_type": "reported_figure",
+        "statement": "The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+        "quote": "The base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S5_F8",
+        "source_id": "S5",
+        "metric": "late_delivery_penalty_limit",
+        "value": "2",
+        "unit": "%",
+        "period": "",
+        "fact_type": "reported_figure",
+        "statement": "Penalties for late delivery are limited to 2% of the value of the delayed batch.",
+        "quote": "Penalties for late delivery are limited to 2% of the value of the delayed batch.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F1",
+        "source_id": "S6",
+        "metric": "agm_number",
+        "value": "38th",
+        "unit": "",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "The 38th Annual General Meeting was held on 27 August 2026",
+        "quote": "The 38th Annual General Meeting was held by video conference on 27 August 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F2",
+        "source_id": "S6",
+        "metric": "agm_date",
+        "value": "27 August 2026",
+        "unit": "",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "The Annual General Meeting was held on 27 August 2026",
+        "quote": "The 38th Annual General Meeting was held by video conference on 27 August 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F3",
+        "source_id": "S6",
+        "metric": "resolution_1_votes_for",
+        "value": "99.98",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes for resolution 1 (Adoption of the FY26 accounts) were 99.98%",
+        "quote": "1 | Adoption of the FY26 accounts | Ordinary | 99.98% | 0.02%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F4",
+        "source_id": "S6",
+        "metric": "resolution_1_votes_against",
+        "value": "0.02",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes against resolution 1 (Adoption of the FY26 accounts) were 0.02%",
+        "quote": "1 | Adoption of the FY26 accounts | Ordinary | 99.98% | 0.02%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F5",
+        "source_id": "S6",
+        "metric": "resolution_2_votes_for",
+        "value": "100.00",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes for resolution 2 (Final dividend of ₹4 per share) were 100.00%",
+        "quote": "2 | Final dividend of ₹4 per share | Ordinary | 100.00% | 0.00%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F6",
+        "source_id": "S6",
+        "metric": "resolution_2_votes_against",
+        "value": "0.00",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes against resolution 2 (Final dividend of ₹4 per share) were 0.00%",
+        "quote": "2 | Final dividend of ₹4 per share | Ordinary | 100.00% | 0.00%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F7",
+        "source_id": "S6",
+        "metric": "resolution_3_votes_for",
+        "value": "99.97",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes for resolution 3 (Payment to the cost auditor) were 99.97%",
+        "quote": "3 | Payment to the cost auditor | Ordinary | 99.97% | 0.03%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F8",
+        "source_id": "S6",
+        "metric": "resolution_3_votes_against",
+        "value": "0.03",
+        "unit": "%",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Votes against resolution 3 (Payment to the cost auditor) were 0.03%",
+        "quote": "3 | Payment to the cost auditor | Ordinary | 99.97% | 0.03%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F9",
+        "source_id": "S6",
+        "metric": "resolution_4_votes_for",
+        "value": "79.69",
+        "unit": "%",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Votes for resolution 4 (Reappointment of Devarshi Kothavala as Chairman and Managing Director) were 79.69%",
+        "quote": "4 | Reappointment of Devarshi Kothavala as Chairman and Managing Director for five years from 1 October 2026, and his remuneration | Special | 79.69% | 20.31%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F10",
+        "source_id": "S6",
+        "metric": "resolution_4_votes_against",
+        "value": "20.31",
+        "unit": "%",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Votes against resolution 4 (Reappointment of Devarshi Kothavala as Chairman and Managing Director) were 20.31%",
+        "quote": "4 | Reappointment of Devarshi Kothavala as Chairman and Managing Director for five years from 1 October 2026, and his remuneration | Special | 79.69% | 20.31%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F11",
+        "source_id": "S6",
+        "metric": "promoters_shares_held",
+        "value": "3,66,00,000",
+        "unit": "shares",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group held 3,66,00,000 shares",
+        "quote": "Promoters & promoter group | 3,66,00,000 | 3,66,00,000 | 3,66,00,000 | 0",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F12",
+        "source_id": "S6",
+        "metric": "promoters_votes_cast",
+        "value": "3,66,00,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group cast 3,66,00,000 votes",
+        "quote": "Promoters & promoter group | 3,66,00,000 | 3,66,00,000 | 3,66,00,000 | 0",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F13",
+        "source_id": "S6",
+        "metric": "promoters_votes_for",
+        "value": "3,66,00,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group voted 3,66,00,000 for resolution 4",
+        "quote": "Promoters & promoter group | 3,66,00,000 | 3,66,00,000 | 3,66,00,000 | 0",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F14",
+        "source_id": "S6",
+        "metric": "promoters_votes_against",
+        "value": "0",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Promoters & promoter group voted 0 against resolution 4",
+        "quote": "Promoters & promoter group | 3,66,00,000 | 3,66,00,000 | 3,66,00,000 | 0",
+        "status": "current",
+        "flag": "none",
+        "entity": "Promoters & promoter group"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F15",
+        "source_id": "S6",
+        "metric": "public_institutions_shares_held",
+        "value": "1,44,00,000",
+        "unit": "shares",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, institutions held 1,44,00,000 shares",
+        "quote": "Public, institutions | 1,44,00,000 | 1,32,00,000 | 29,04,000 | 1,02,96,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, institutions"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F16",
+        "source_id": "S6",
+        "metric": "public_institutions_votes_cast",
+        "value": "1,32,00,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, institutions cast 1,32,00,000 votes",
+        "quote": "Public, institutions | 1,44,00,000 | 1,32,00,000 | 29,04,000 | 1,02,96,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, institutions"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F17",
+        "source_id": "S6",
+        "metric": "public_institutions_votes_for",
+        "value": "29,04,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, institutions voted 29,04,000 for resolution 4",
+        "quote": "Public, institutions | 1,44,00,000 | 1,32,00,000 | 29,04,000 | 1,02,96,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, institutions"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F18",
+        "source_id": "S6",
+        "metric": "public_institutions_votes_against",
+        "value": "1,02,96,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, institutions voted 1,02,96,000 against resolution 4",
+        "quote": "Public, institutions | 1,44,00,000 | 1,32,00,000 | 29,04,000 | 1,02,96,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, institutions"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F19",
+        "source_id": "S6",
+        "metric": "public_others_shares_held",
+        "value": "90,00,000",
+        "unit": "shares",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, others held 90,00,000 shares",
+        "quote": "Public, others | 90,00,000 | 12,00,000 | 11,40,000 | 60,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F20",
+        "source_id": "S6",
+        "metric": "public_others_votes_cast",
+        "value": "12,00,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, others cast 12,00,000 votes",
+        "quote": "Public, others | 90,00,000 | 12,00,000 | 11,40,000 | 60,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F21",
+        "source_id": "S6",
+        "metric": "public_others_votes_for",
+        "value": "11,40,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, others voted 11,40,000 for resolution 4",
+        "quote": "Public, others | 90,00,000 | 12,00,000 | 11,40,000 | 60,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F22",
+        "source_id": "S6",
+        "metric": "public_others_votes_against",
+        "value": "60,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Public, others voted 60,000 against resolution 4",
+        "quote": "Public, others | 90,00,000 | 12,00,000 | 11,40,000 | 60,000",
+        "status": "current",
+        "flag": "none",
+        "entity": "Public, others"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F23",
+        "source_id": "S6",
+        "metric": "total_shares_held",
+        "value": "6,00,00,000",
+        "unit": "shares",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Total shares held were 6,00,00,000",
+        "quote": "**Total** | **6,00,00,000** | **5,10,00,000** | **4,06,44,000** | **1,03,56,000**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F24",
+        "source_id": "S6",
+        "metric": "total_votes_cast",
+        "value": "5,10,00,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Total votes cast were 5,10,00,000",
+        "quote": "**Total** | **6,00,00,000** | **5,10,00,000** | **4,06,44,000** | **1,03,56,000**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F25",
+        "source_id": "S6",
+        "metric": "total_votes_for",
+        "value": "4,06,44,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Total votes for resolution 4 were 4,06,44,000",
+        "quote": "**Total** | **6,00,00,000** | **5,10,00,000** | **4,06,44,000** | **1,03,56,000**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F26",
+        "source_id": "S6",
+        "metric": "total_votes_against",
+        "value": "1,03,56,000",
+        "unit": "votes",
+        "period": "2026",
+        "fact_type": "reported_figure",
+        "statement": "Total votes against resolution 4 were 1,03,56,000",
+        "quote": "**Total** | **6,00,00,000** | **5,10,00,000** | **4,06,44,000** | **1,03,56,000**",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F27",
+        "source_id": "S6",
+        "metric": "managing_director_remuneration_limit_guidance",
+        "value": "14.5",
+        "unit": "₹ crore",
+        "period": "annual",
+        "fact_type": "management_claim",
+        "statement": "Under resolution 4, the remuneration may be up to ₹14.5 crore a year",
+        "quote": "Under resolution 4, the remuneration may be up to ₹14.5 crore a year.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S6_F28",
+        "source_id": "S6",
+        "metric": "managing_director_remuneration_paid",
+        "value": "8.2",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "The Managing Director was paid ₹8.2 crore in FY26",
+        "quote": "The Managing Director was paid ₹8.2 crore in FY26.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F1",
+        "source_id": "S8",
+        "metric": "term_loan_amount",
+        "value": "294",
+        "unit": "₹ crore",
+        "period": "as of Nov 2026",
+        "fact_type": "reported_figure",
+        "statement": "Term loan for Furnace 4 amount is ₹294 crore",
+        "quote": "Term loan, Furnace 4 | 294 | TRL A / Stable | Reaffirmed",
+        "status": "current",
+        "flag": "none",
+        "entity": "Term loan, Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F2",
+        "source_id": "S8",
+        "metric": "other_term_loans_amount",
+        "value": "126",
+        "unit": "₹ crore",
+        "period": "as of Nov 2026",
+        "fact_type": "reported_figure",
+        "statement": "Other term loans amount is ₹126 crore",
+        "quote": "Other term loans | 126 | TRL A / Stable | Reaffirmed",
+        "status": "current",
+        "flag": "none",
+        "entity": "Other term loans"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F3",
+        "source_id": "S8",
+        "metric": "working_capital_limits_amount",
+        "value": "200",
+        "unit": "₹ crore",
+        "period": "as of Nov 2026",
+        "fact_type": "reported_figure",
+        "statement": "Working capital limits amount is ₹200 crore",
+        "quote": "Working capital limits | 200 | TRL A / Stable | Reaffirmed",
+        "status": "current",
+        "flag": "none",
+        "entity": "Working capital limits"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F4",
+        "source_id": "S8",
+        "metric": "project_commercial_production_date",
+        "value": "June 2027",
+        "unit": "",
+        "period": "June 2027",
+        "fact_type": "management_claim",
+        "statement": "Furnace 4 is assumed to start commercial production in June 2027",
+        "quote": "Our rating case assumes that Furnace 4 starts commercial production in June 2027 at a total cost of ₹510 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F5",
+        "source_id": "S8",
+        "metric": "project_total_cost",
+        "value": "510",
+        "unit": "₹ crore",
+        "period": "as of Nov 2026",
+        "fact_type": "management_claim",
+        "statement": "Total cost of Furnace 4 project is ₹510 crore",
+        "quote": "Our rating case assumes that Furnace 4 starts commercial production in June 2027 at a total cost of ₹510 crore.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Furnace 4"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F6",
+        "source_id": "S8",
+        "metric": "project_loan_drawn",
+        "value": "215",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Project loan drawn was ₹215 crore at 30 September 2026",
+        "quote": "At 30 September 2026, ₹215 crore of the project loan had been drawn.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F7",
+        "source_id": "S8",
+        "metric": "trade_payables",
+        "value": "236",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Trade payables were ₹236 crore at 30 September 2026",
+        "quote": "Trade payables were ₹236 crore at 30 September 2026, against ₹142 crore at 31 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F8",
+        "source_id": "S8",
+        "metric": "trade_payables",
+        "value": "142",
+        "unit": "₹ crore",
+        "period": "as of 31 March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Trade payables were ₹142 crore at 31 March 2026",
+        "quote": "Trade payables were ₹236 crore at 30 September 2026, against ₹142 crore at 31 March 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F9",
+        "source_id": "S8",
+        "metric": "supplier_payment_period",
+        "value": "84",
+        "unit": "days",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Supplier payment period was about 84 days measured on operating costs at 30 September 2026",
+        "quote": "Measured on operating costs, the company took about 84 days to pay its suppliers, against 56 days in March.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F10",
+        "source_id": "S8",
+        "metric": "supplier_payment_period",
+        "value": "56",
+        "unit": "days",
+        "period": "as of March 2026",
+        "fact_type": "reported_figure",
+        "statement": "Supplier payment period was 56 days in March",
+        "quote": "Measured on operating costs, the company took about 84 days to pay its suppliers, against 56 days in March.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F11",
+        "source_id": "S8",
+        "metric": "msme_dues_over_45_days",
+        "value": "19",
+        "unit": "₹ crore",
+        "period": "as of Nov 2026",
+        "fact_type": "reported_figure",
+        "statement": "Dues to micro and small enterprises older than 45 days were ₹19 crore",
+        "quote": "Dues of ₹19 crore to micro and small enterprises were older than 45 days.",
+        "status": "current",
+        "flag": "none",
+        "entity": "micro and small enterprises"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F12",
+        "source_id": "S8",
+        "metric": "cash_and_bank_balance",
+        "value": "36",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Cash was ₹36 crore at 30 September 2026",
+        "quote": "The company had cash of ₹36 crore and unused working capital limits of ₹60 crore at 30 September 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F13",
+        "source_id": "S8",
+        "metric": "unused_working_capital_limits",
+        "value": "60",
+        "unit": "₹ crore",
+        "period": "as of 30 September 2026",
+        "fact_type": "reported_figure",
+        "statement": "Unused working capital limits were ₹60 crore at 30 September 2026",
+        "quote": "The company had cash of ₹36 crore and unused working capital limits of ₹60 crore at 30 September 2026.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F14",
+        "source_id": "S8",
+        "metric": "term_loan_repayments",
+        "value": "22",
+        "unit": "₹ crore",
+        "period": "second half of FY27",
+        "fact_type": "reported_figure",
+        "statement": "Repayments of other term loans are ₹22 crore in the second half of FY27",
+        "quote": "Repayments of other term loans are ₹22 crore in the second half of FY27.",
+        "status": "current",
+        "flag": "none",
+        "entity": "other term loans"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F15",
+        "source_id": "S8",
+        "metric": "revenue_from_operations",
+        "value": "1,090",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was 1,090 ₹ crore in FY25",
+        "quote": "Revenue from operations | 1,090 | 1,160",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F16",
+        "source_id": "S8",
+        "metric": "revenue_from_operations",
+        "value": "1,160",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue from operations was 1,160 ₹ crore in FY26",
+        "quote": "Revenue from operations | 1,090 | 1,160",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F17",
+        "source_id": "S8",
+        "metric": "ebitda",
+        "value": "211",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was 211 ₹ crore in FY25",
+        "quote": "EBITDA | 211 | 232",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F18",
+        "source_id": "S8",
+        "metric": "ebitda",
+        "value": "232",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA was 232 ₹ crore in FY26",
+        "quote": "EBITDA | 211 | 232",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F19",
+        "source_id": "S8",
+        "metric": "profit_after_tax",
+        "value": "92",
+        "unit": "₹ crore",
+        "period": "FY25",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was 92 ₹ crore in FY25",
+        "quote": "Profit after tax | 92 | 106",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S8_F20",
+        "source_id": "S8",
+        "metric": "profit_after_tax",
+        "value": "106",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax was 106 ₹ crore in FY26",
+        "quote": "Profit after tax | 92 | 106",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F1",
+        "source_id": "S9",
+        "metric": "target_price",
+        "value": "420",
+        "unit": "₹",
+        "period": "12-month",
+        "fact_type": "promotional_claim",
+        "statement": "12-month target price is ₹420",
+        "quote": "12-month target price | ₹420",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F2",
+        "source_id": "S9",
+        "metric": "closing_price",
+        "value": "306",
+        "unit": "₹",
+        "period": "as of 6 November 2026",
+        "fact_type": "third_party_report",
+        "statement": "Closing price on 6 November 2026 was ₹306",
+        "quote": "Closing price (6 November 2026) | ₹306",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F3",
+        "source_id": "S9",
+        "metric": "upside",
+        "value": "37",
+        "unit": "%",
+        "period": "unspecified",
+        "fact_type": "promotional_claim",
+        "statement": "Upside is 37%",
+        "quote": "Upside | 37%",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F4",
+        "source_id": "S9",
+        "metric": "market_capitalisation",
+        "value": "1,836",
+        "unit": "₹ crore",
+        "period": "unspecified",
+        "fact_type": "third_party_report",
+        "statement": "Market capitalisation was ₹1,836 crore",
+        "quote": "Market capitalisation | ₹1,836 crore",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F5",
+        "source_id": "S9",
+        "metric": "revenue_growth_yoy",
+        "value": "20",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "third_party_report",
+        "statement": "Revenue rose 20% in Q2 FY27",
+        "quote": "Revenue rose 20%, ahead of our estimate of 14%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F6",
+        "source_id": "S9",
+        "metric": "revenue_growth_estimate",
+        "value": "14",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "third_party_report",
+        "statement": "Estimated revenue growth was 14% for Q2 FY27",
+        "quote": "Revenue rose 20%, ahead of our estimate of 14%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F7",
+        "source_id": "S9",
+        "metric": "ebitda_margin",
+        "value": "19.0",
+        "unit": "%",
+        "period": "Q2 FY27",
+        "fact_type": "third_party_report",
+        "statement": "EBITDA margin fell to 19.0%",
+        "quote": "EBITDA margin fell to 19.0% from 20.4%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F8",
+        "source_id": "S9",
+        "metric": "ebitda_margin_previous",
+        "value": "20.4",
+        "unit": "%",
+        "period": "previous period",
+        "fact_type": "third_party_report",
+        "statement": "Previous EBITDA margin was 20.4%",
+        "quote": "EBITDA margin fell to 19.0% from 20.4%.",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F9",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "1,160",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Revenue for FY26 was ₹1,160 crore",
+        "quote": "Revenue | 1,160 | 1,365 | 1,640",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F10",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "1,365",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated revenue for FY27E was ₹1,365 crore",
+        "quote": "Revenue | 1,160 | 1,365 | 1,640",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F11",
+        "source_id": "S9",
+        "metric": "revenue",
+        "value": "1,640",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated revenue for FY28E was ₹1,640 crore",
+        "quote": "Revenue | 1,160 | 1,365 | 1,640",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F12",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "232",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EBITDA for FY26 was ₹232 crore",
+        "quote": "EBITDA | 232 | 262 | 315",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F13",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "262",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EBITDA for FY27E was ₹262 crore",
+        "quote": "EBITDA | 232 | 262 | 315",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F14",
+        "source_id": "S9",
+        "metric": "ebitda",
+        "value": "315",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EBITDA for FY28E was ₹315 crore",
+        "quote": "EBITDA | 232 | 262 | 315",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F15",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "106",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Profit after tax for FY26 was ₹106 crore",
+        "quote": "Profit after tax | 106 | 128 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F16",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "128",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit after tax for FY27E was ₹128 crore",
+        "quote": "Profit after tax | 106 | 128 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F17",
+        "source_id": "S9",
+        "metric": "profit_after_tax",
+        "value": "132",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated profit after tax for FY28E was ₹132 crore",
+        "quote": "Profit after tax | 106 | 128 | 132",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F18",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "17.7",
+        "unit": "₹",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "EPS for FY26 was ₹17.7",
+        "quote": "EPS (₹) | 17.7 | 21.3 | 22.0",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F19",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "21.3",
+        "unit": "₹",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EPS for FY27E was ₹21.3",
+        "quote": "EPS (₹) | 17.7 | 21.3 | 22.0",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F20",
+        "source_id": "S9",
+        "metric": "eps",
+        "value": "22.0",
+        "unit": "₹",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated EPS for FY28E was ₹22.0",
+        "quote": "EPS (₹) | 17.7 | 21.3 | 22.0",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F21",
+        "source_id": "S9",
+        "metric": "net_debt",
+        "value": "360",
+        "unit": "₹ crore",
+        "period": "FY26",
+        "fact_type": "reported_figure",
+        "statement": "Net debt at year-end for FY26 was ₹360 crore",
+        "quote": "Net debt at year end | 360 | 610 | 540",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F22",
+        "source_id": "S9",
+        "metric": "net_debt",
+        "value": "610",
+        "unit": "₹ crore",
+        "period": "FY27E",
+        "fact_type": "management_claim",
+        "statement": "Estimated net debt at year-end for FY27E was ₹610 crore",
+        "quote": "Net debt at year end | 360 | 610 | 540",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F23",
+        "source_id": "S9",
+        "metric": "net_debt",
+        "value": "540",
+        "unit": "₹ crore",
+        "period": "FY28E",
+        "fact_type": "management_claim",
+        "statement": "Estimated net debt at year-end for FY28E was ₹540 crore",
+        "quote": "Net debt at year end | 360 | 610 | 540",
+        "status": "current",
+        "flag": "none",
+        "entity": ""
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F24",
+        "source_id": "S9",
+        "metric": "share_holding_interest",
+        "value": "do not hold 1% or more",
+        "unit": "",
+        "period": "as of Nov 2026",
+        "fact_type": "third_party_report",
+        "statement": "Vaikharika Securities and its associates do not hold 1% or more of the company's shares",
+        "quote": "Vaikharika Securities and its associates do not hold 1% or more of the company's shares and have received no fees from it in the past 12 months.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Vaikharika Securities and its associates"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    },
+    {
+      "fact": {
+        "fact_id": "S9_F25",
+        "source_id": "S9",
+        "metric": "fees_earned",
+        "value": "have received no fees",
+        "unit": "",
+        "period": "past 12 months",
+        "fact_type": "third_party_report",
+        "statement": "Vaikharika Securities and its associates have received no fees from the company in the past 12 months",
+        "quote": "Vaikharika Securities and its associates do not hold 1% or more of the company's shares and have received no fees from it in the past 12 months.",
+        "status": "current",
+        "flag": "none",
+        "entity": "Vaikharika Securities and its associates"
+      },
+      "preferred": true,
+      "superseded_by": null,
+      "is_historical": false,
+      "is_unlabelled_adjusted": false
+    }
+  ],
+  "conflicts": [],
+  "own_calculations": [
+    {
+      "fact_id": "CALC_margin_S4_F4_S4_F2",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "19.0%",
+      "unit": "%",
+      "period": "Q2 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹65 crore / revenue ₹342 crore = 19.0%, which matches the reported 19.0%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F21_S4_F15",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "18.9%",
+      "unit": "%",
+      "period": "H1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹127 crore / revenue ₹673 crore = 18.9%, which matches the reported 18.9%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S9_F13_S9_F10",
+      "source_id": "S9",
+      "metric": "ebitda_margin_check",
+      "value": "19.2%",
+      "unit": "%",
+      "period": "FY27E",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹262 crore / revenue ₹1,365 crore = 19.2%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F19_S4_F13",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "18.7%",
+      "unit": "%",
+      "period": "Q1 FY27",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹62 crore / revenue ₹331 crore = 18.7%, which matches the reported 18.7%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F20_S4_F14",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "20.4%",
+      "unit": "%",
+      "period": "Q2 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹58 crore / revenue ₹285 crore = 20.4%, which matches the reported 20.4%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F22_S4_F16",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "20.2%",
+      "unit": "%",
+      "period": "H1 FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹115 crore / revenue ₹568 crore = 20.2%, which matches the reported 20.2%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S4_F23_S4_F17",
+      "source_id": "S4",
+      "metric": "ebitda_margin_check",
+      "value": "20.0%",
+      "unit": "%",
+      "period": "FY26",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹232 crore / revenue ₹1,160 crore = 20.0%, which matches the reported 20.0%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S2_F4_S2_F2",
+      "source_id": "S2",
+      "metric": "ebitda_margin_check",
+      "value": "19.4%",
+      "unit": "%",
+      "period": "FY25",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹211 crore / revenue ₹1,090 crore = 19.4%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    },
+    {
+      "fact_id": "CALC_margin_S9_F14_S9_F11",
+      "source_id": "S9",
+      "metric": "ebitda_margin_check",
+      "value": "19.2%",
+      "unit": "%",
+      "period": "FY28E",
+      "fact_type": "own_calculation",
+      "statement": "EBITDA ₹315 crore / revenue ₹1,640 crore = 19.2%",
+      "quote": "",
+      "status": "current",
+      "flag": "",
+      "entity": ""
+    }
+  ],
+  "points": [
+    {
+      "text": "Operating cash flow of ₹168 crore in H1 FY27 was helped by a ₹94 crore increase in trade payables.",
+      "fact_ids": [
+        "S4_F7",
+        "S4_F92"
+      ],
+      "source_ids": [
+        "S4"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "Management expects Kesargadh port terminal to handle about two-thirds of exports from the September quarter as it is 140 km closer to Ranolpura than Navdariya port.",
+      "fact_ids": [
+        "S2_F20",
+        "S2_F19"
+      ],
+      "source_ids": [
+        "S2"
+      ],
+      "is_risk": false
+    },
+    {
+      "text": "The renewed agreement sets a minimum purchase of 60,000 tonnes a year, but the base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026.",
+      "fact_ids": [
+        "S5_F3",
+        "S5_F7"
+      ],
+      "source_ids": [
+        "S5"
+      ],
+      "is_risk": true
+    },
+    {
+      "text": "Resolution 4 for the CMD's reappointment passed with 79.69% votes for, as public institutions voted 1,02,96,000 against it.",
+      "fact_ids": [
+        "S6_F9",
+        "S6_F18"
+      ],
+      "source_ids": [
+        "S6"
+      ],
+      "is_risk": true
+    }
+  ],
+  "material_items": [
+    "[S6] auditor_event: Votes for resolution 3 (Payment to the cost auditor) were 99.97%",
+    "[S6] auditor_event: Votes against resolution 3 (Payment to the cost auditor) were 0.03%",
+    "[S5] regulatory_action: Penalties for late delivery are limited to 2% of the value of the delayed batch."
+  ],
+  "material_items_left_out": [],
+  "verification_passed": true,
+  "verification_issues": [],
+  "repair_attempts": 0,
+  "brief_word_count": 513
+}
