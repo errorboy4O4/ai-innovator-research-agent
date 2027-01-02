@@ -219,7 +219,7 @@ def run_comparisons(facts: list[ExtractedFact], published: dict[str, date]) -> l
 # --- facts that belong together --------------------------------------------------------
 
 
-def _line(fact: ExtractedFact) -> str:
+def fact_line(fact: ExtractedFact) -> str:
     about = f" of {one_line(fact.entity)}" if fact.entity else ""
     period = f" ({one_line(fact.period)})" if fact.period else ""
     said = one_line(fact.statement)[:300]
@@ -283,7 +283,7 @@ def find_points(facts: list[VerifiedFact], calcs: list[ExtractedFact]) -> list[P
     ] + calcs
     by_id = {f.fact_id: f for f in usable}
     prompt = (PROMPTS_DIR / "compare.md").read_text(encoding="utf-8")
-    payload = "<source_data>\n" + "\n".join(_line(f) for f in usable) + "\n</source_data>"
+    payload = "<source_data>\n" + "\n".join(fact_line(f) for f in usable) + "\n</source_data>"
     try:
         reply = call_llm_json(prompt, payload, temperature=TEMPERATURE["compare"])
     except LLMError as e:

@@ -12,6 +12,7 @@ from .compare import find_points, run_comparisons
 from .config import SOURCE_PRIORITY, TEMPERATURE, WORD_TARGET
 from .extract import extract_all
 from .ingest import check_not_future_dated, load_research_pack
+from .key_facts import pick_key_facts
 from .llm import call_llm, get_model_name
 from .materiality import MaterialItem, find_material_items
 from .models import (
@@ -100,9 +101,9 @@ def _write_from_facts(docs: list[SanitisedDocument], trace: PipelineTrace, stage
     if full:
         stage("reconcile")
         verified, trace.conflicts, trace.own_calculations = reconcile(facts, triage_results)
-        items, left_out = find_material_items(
-            [vf.fact for vf in verified if vf.preferred], triage_results
-        )
+        preferred = [vf.fact for vf in verified if vf.preferred]
+        picks = pick_key_facts(preferred, triage_results)
+        items, left_out = find_material_items(preferred, triage_results, picks)
         trace.own_calculations, trace.points = _compare(verified, trace, triage_results)
         trace.material_items = [_describe(i) for i in items]
         trace.material_items_left_out = [_describe(i) for i in left_out]

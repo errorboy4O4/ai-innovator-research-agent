@@ -100,6 +100,7 @@ research_pack/*.md
       |
       v
 [6 Compare]  (code + LLM) sums that put figures in context; facts that belong together
+                      (before it, a model picks the risks that the brief must mention)
       |
       v
 [7 Write]    (LLM)    draft brief from verified fact table only (writer never sees raw docs)
@@ -135,7 +136,7 @@ out/briefs/<TICKER>_<variant>_<timestamp>.md  +  matching trace in out/traces/
 | Full pipeline before the latest fixes | 4.8 (4.0–5.5) | 2.7 | 5.0 |
 
 - **The latest fixes are not shown to have helped.** The old and new code ran on the same pack, and their ranges overlap.
-- **What holds full back now:** it finds nearly all the key facts, but then picks the wrong ones. Its list of must-mention items fills up with trivia, such as a 99.97% vote on the cost auditor's pay, while an ageing main furnace and growth inflated by billed freight are left out.
+- **What holds full back now:** it finds nearly all the key facts, but then picks the wrong ones. Its list of must-mention items fills up with trivia, such as a 99.97% vote on the cost auditor's pay, while an ageing main furnace and growth inflated by billed freight are left out. The way the list is chosen has [since been changed](docs/TEST_LOG.md#how-the-must-mention-list-is-chosen-2-jan-2027), but no run has been made or scored with the change yet.
 - **What full does better:** it makes fewer unsupported claims (1 to 2 per brief against about 6) and did not repeat the false claims that the baseline gave as reasons to buy.
 - **Grading:** two AI agents graded the briefs without knowing which group wrote which, and agreed on 141 of 144 grades. A third settled the rest. No person has graded them.
 
@@ -246,7 +247,7 @@ Everything in this subsection is self-graded. See `docs/TEST_LOG.md` for per-tra
   ```bash
   GEMINI_MODEL=gemini-3.5-flash-lite
   ```
-- **Why Flash-Class:** Fast, cheap, returns JSON on request, and has a free tier. The free tier allows 15 requests a minute and a full run makes about 17 to 25, so runs can pause while the client waits for the limit to clear.
+- **Why Flash-Class:** Fast, cheap, returns JSON on request, and has a free tier. The free tier allows 15 requests a minute and a full run makes about 18 to 26, so runs can pause while the client waits for the limit to clear.
 - **Temperature Settings:**
   - `triage` (0.1) and `extract` (0.1): Low randomness for classification and exact quotes. Output still varies a little between runs.
   - `write` (0.3): Balanced tone for clear, fluent plain-English drafting.
@@ -269,6 +270,7 @@ ai-innovator-research-agent/
 │   ├── triage.md             <- Document triage prompt
 │   ├── extract.md            <- Fact extraction prompt
 │   ├── extract_second.md     <- Added to it for the second reading
+│   ├── select.md             <- Prompt for the risks a brief must not leave out
 │   ├── compare.md            <- Prompt for facts that belong together
 │   ├── write_brief.md        <- Research brief writing prompt
 │   └── critic.md             <- Verification critic prompt
@@ -291,6 +293,7 @@ ai-innovator-research-agent/
 │   ├── reconcile.py          <- Unit- and period-aware conflict resolver, arithmetic checks
 │   ├── compare.py            <- Sums and facts that mean more when read together
 │   ├── materiality.py        <- Picks material items the brief must include
+│   ├── key_facts.py          <- Asks the model which other risks the brief must include
 │   ├── write.py              <- Brief generator (fact table grounded)
 │   ├── verify.py             <- Citations, rules, and critic verifier
 │   └── pipeline.py           <- Pipeline orchestrator
@@ -308,6 +311,7 @@ ai-innovator-research-agent/
 │   ├── test_entities.py, test_measures.py, test_material_deals.py, ... <- Bugs from the first blind evaluation
 │   ├── test_parts_of_the_company.py, test_industry_news.py, test_compare.py,
 │   │   test_second_blind_fixes.py <- Bugs from the second
+│   ├── test_must_mention_choice.py <- The choice of what a brief must mention
 │   ├── test_verify*.py, test_llm.py
 │   └── test_pipeline.py      <- Whole pipeline and CLI with a scripted model
 ├── runs/
@@ -369,14 +373,14 @@ To add real-time market data (such as live prices and valuation ratios):
 ## 9. Running Tests and Linters
 
 ```bash
-# Run the full unit test suite (1012 tests):
+# Run the full unit test suite (1066 tests):
 python -m pytest tests/ -v
 # Or on Unix systems with GNU Make:
 make test
 
 # Output:
 =======
-# ============================= 1012 passed =============================
+# ============================= 1066 passed =============================
 
 # Run ruff code linter and formatting checks:
 python -m ruff check src/ tests/

@@ -323,6 +323,18 @@ def _states_in_words(fact: ExtractedFact, text: str) -> bool:
     )
 
 
+def _gives_value(fact: ExtractedFact, text: str) -> bool:
+    """Whether a sentence with the fact's source has its value, such as "12 years"."""
+    value = fact.value.lower().split()
+    value += [word for word in fact.unit.lower().split() if word not in value]
+    pattern = r"[\s-]".join(re.escape(word.removesuffix("s")) + "s?" for word in value)
+    return bool(re.search(r"\d", fact.value)) and any(
+        re.search(rf"(?<![\w.,]){pattern}(?!\w)", sentence.lower())
+        and fact.source_id in cited_ids(sentence)
+        for sentence in _sentences(text)
+    )
+
+
 def states_date(text: str, source_ids: Iterable[str], month: tuple[int, int]) -> bool:
     """Whether a sentence with one of the sources names the month, as in "March 2025"."""
     return any(
@@ -358,8 +370,11 @@ def check_material_items(brief: str, items: list[MaterialItem]) -> list[str]:
                 same += [g.quantity for g in figures_in(f.quote) if g.quantity.kind == "inr"]
             found = any(states(figure, q) for figure in figures for q in same)
         else:
-            found = bool(re.search(_CATEGORY_TERMS[item.category], text.lower()))
+            terms = _CATEGORY_TERMS.get(item.category)  # a pick of the model has none
+            found = bool(terms and re.search(terms, text.lower()))
             found = found or _states_in_words(f, text)
+            if item.category == MaterialCategory.KEY_FACT:
+                found = found or _gives_value(f, text)
             found = found or any(states_date(text, [f.source_id], m) for m in months_in(f.value))
         if not found:
             issues.append(

@@ -74,6 +74,7 @@ TEMPERATURE = {
     "triage": 0.1,
     "extract": 0.1,
     "compare": 0.2,
+    "select": 0.1,
     "write": 0.3,
     "critic": 0.2,
 }
