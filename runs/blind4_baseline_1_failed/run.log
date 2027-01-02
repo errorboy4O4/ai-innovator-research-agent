@@ -1,0 +1,31 @@
+22:16:42 INFO  research_agent.ingest: Loaded S1: bazaarotla_2026-11-20.md (forum post, age 5 days)
+22:16:42 INFO  research_agent.ingest: Loaded S2: ir_annualreport_2026-07-29.md (official company filing, age 119 days)
+22:16:42 INFO  research_agent.ingest: Loaded S3: ir_concall_2026-11-06.md (official company transcript, age 19 days)
+22:16:42 INFO  research_agent.ingest: Loaded S4: ir_results_2026-11-05.md (official company filing, age 20 days)
+22:16:42 INFO  research_agent.ingest: Loaded S5: nse_agreement_2026-10-19.md (official exchange filing, age 37 days)
+22:16:42 INFO  research_agent.ingest: Loaded S6: nse_votingresults_2026-08-28.md (official exchange filing, age 89 days)
+22:16:42 INFO  research_agent.ingest: Loaded S7: paschimvanijya_2026-11-12.md (news article, age 13 days)
+22:16:42 INFO  research_agent.ingest: Loaded S8: tulyankan_2026-11-18.md (credit rating report, age 7 days)
+22:16:42 INFO  research_agent.ingest: Loaded S9: vaikharika_2026-11-09.md (brokerage report, age 16 days)
+22:16:42 INFO  research_agent.pipeline: === Sanitise ===
+22:16:42 INFO  research_agent.pipeline: === Write ===
+22:16:43 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:16:44 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:16:44 WARNING research_agent.llm: Temporary API error (attempt 1/6), retrying in 2s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please g
+22:16:46 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:16:47 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:16:47 WARNING research_agent.llm: Temporary API error (attempt 2/6), retrying in 4s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please g
+22:16:51 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:16:51 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:16:51 WARNING research_agent.llm: Temporary API error (attempt 3/6), retrying in 8s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please g
+22:16:59 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:17:00 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:17:00 WARNING research_agent.llm: Temporary API error (attempt 4/6), retrying in 16s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please g
+22:17:16 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:17:16 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:17:16 WARNING research_agent.llm: Temporary API error (attempt 5/6), retrying in 32s: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please g
+22:17:48 INFO  google_genai.models: AFC is enabled with max remote calls: 10.
+22:17:49 INFO  httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+22:17:49 INFO  research_agent.pipeline: Saved <local folder>\tmp_out\b4_baseline_1\traces\KUPIKALAYA_baseline_20270101_221642_702284.json
+Error: The Gemini API was still unavailable or rate limited after 6 attempt(s). Try again later, or check your quota.
+Last error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. Learn more at https://aistudio.google.com/docs/billing#project-spend-caps. ', 'status': 'RESOURCE_EXHAUSTED'}}

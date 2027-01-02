@@ -1,0 +1,1523 @@
+{
+ "label_map": {
+  "B05": "blind4_baseline_1",
+  "B01": "blind4_baseline_2",
+  "B07": "blind4_baseline_3",
+  "B03": "blind4_triage_1",
+  "B04": "blind4_triage_2",
+  "B08": "blind4_triage_3",
+  "B10": "blind4_full_1",
+  "B09": "blind4_full_2",
+  "B12": "blind4_full_3",
+  "B06": "blind4_full_before_1",
+  "B02": "blind4_full_before_2",
+  "B11": "blind4_full_before_3"
+ },
+ "grader_1": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "was successfully renewed through December 2031, with a minimum purchase commitment of 60,000 tonnes/year [S5]"
+   },
+   "2": {
+    "g": "H",
+    "q": "Will upcoming wage settlements with the Ranolpura union (pending retroactive application from 1 April 2026) trigger unexpected retroactive cost spikes [S2, S4]?"
+   },
+   "3": {
+    "g": "H",
+    "q": "Significant regional capacity additions by competitors (Trikutadri Containers and Meruvanta Glass opening large furnaces in 2027) threaten to flood the market, risking a cyclical downturn in bottle pricing similar to the 11% post-2018 price drop [S7]."
+   },
+   "4": {
+    "g": "H",
+    "q": "While management reported solid export growth [S3], shipping data vendor checks claim Gulf exports collapsed 60% YoY between July and September [S1]."
+   },
+   "5": {
+    "g": "M",
+    "q": "The ₹12 special dividend provides an immediate ~4% cash yield return in under two weeks [S1, S4]."
+   },
+   "6": {
+    "g": "H",
+    "q": "H1 FY27 operating cash flow surged to ₹168 crore, bolstered by extended vendor payment terms [S4, S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "faced heavy institutional pushback, with 20.31% voting against the motion"
+   },
+   "8": {
+    "g": "M",
+    "q": "is scheduled to begin commercial production in June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "At ₹306, the stock trades at an attractive 5.8x FY28E EBITDA against an industry average of 8x"
+   },
+   "11": {
+    "g": "M",
+    "q": "EBITDA margins compressed by 140 bps YoY to 19.0% due to rising energy costs [S4, S9]"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"amid concerns over rising remuneration packages\": the voting filing gives no reason for the votes against",
+    "\"shipping data vendor checks claim Gulf exports collapsed 60%\": mislabelled; the source is an anonymous forum post, and its figures are for Navdariya port, not for the Gulf or for total exports",
+    "\"provides an immediate ~4% cash yield return in under two weeks\": wrong for a buyer on 25 November 2026, because the record date was 16 November 2026",
+    "\"due to rising energy costs\" stated as fact and cited to S4 as well: only the broker (S9) says this; the results note shows billed freight lowers the margin",
+    "\"brokerages project\": only one broker gives these estimates"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "H",
+    "q": "the base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026 [S5]"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Operating cash flow of ₹168 crore in H1 FY27 was helped by a ₹94 crore increase in trade payables [S4]"
+   },
+   "7": {
+    "g": "P",
+    "q": "as public institutions voted 1,02,96,000 against it [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Estimated project cost for Furnace 4 is ₹510 crore as of 30 September 2026 [S4], which compares to earlier management statements of ₹420 crore as of October 2025 [S2]."
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Management stated that revenue grew by 20 percent year-on-year to ₹342 crore in Q2 FY27 [S3, S4]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"₹420 crore as of October 2025\": misdated; October 2025 is when the Board approved the furnace, and the cost is stated in the annual report of July 2026",
+    "\"₹19 crore as of November 2026\": misdated; the rating report gives the overdue dues with its 30 September 2026 figures (the report itself is from November)",
+    "\"because it is 140 km closer\": the annual report gives the distance but does not say it is the reason for the two-thirds share",
+    "Sanctioned loans of ₹294 crore and the ₹215 crore drawn are cited to S4 as well as S8; S4 contains neither figure"
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "A five-year supply agreement was signed with Somaraja Breweries for a minimum purchase of 60,000 tonnes a year, effective from 1 January 2027 [S5]."
+   },
+   "2": {
+    "g": "H",
+    "q": "No provision has been made in the Q2 FY27 results for the wage settlement at the Ranolpura plant, which expired on 31 March 2026 [S4]."
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "Source S1 (Bazaar Otla) was excluded because it is a retail investor forum post with unverified shipping data."
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "P",
+    "q": "Trade payables increased to ₹236 crore as of 30 September 2026 from ₹142 crore as of 31 March 2026, with the supplier payment period lengthening to 84 days from 56 days [S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "received 20.31% votes against, largely driven by opposition from institutional shareholders [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management initially stated commercial production of Furnace 4 would begin in December 2026 [S2], but later guided for June 2027 [S3, S4]."
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": []
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "The company renewed a major supply agreement with Somaraja Breweries Ltd for five years starting 1 January 2027, securing a minimum purchase volume of 60,000 tonnes a year [S5]."
+   },
+   "2": {
+    "g": "H",
+    "q": "no provision has been made in the Q2 FY27 results for the wage settlement because the amount is not yet known [S4], despite the previous wage settlement ending on 31 March 2026 [S4]"
+   },
+   "3": {
+    "g": "M",
+    "q": "Source S7 (Paschim Vanijya) was excluded as an industry news article covering regional capacity expansion with only a brief mention of the target."
+   },
+   "4": {
+    "g": "P",
+    "q": "Source S1 (Bazaar Otla) was excluded as a low-reliability retail investor forum post containing unverified claims."
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "P",
+    "q": "Trade payables rose to ₹236 crore as of 30 September 2026, up from ₹142 crore as of 31 March 2026, alongside an increase in the supplier payment period to 84 days [S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "received a 20.31% vote against from public institutional shareholders [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management initially stated commercial production for Furnace 4 would begin in December 2026 [S2], but later revised the expectation to June 2027 [S3, S4]."
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "representing a 20% year-on-year increase from ₹285 crore in Q2 FY26 [S4]"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"a 20.31% vote against from public institutional shareholders\": mislabelled; 20.31% is the share of all votes cast, while 78% of the institutions' votes were against",
+    "\"Management previously claimed ... ₹420 crore [S2], whereas official filings state ... ₹510 crore\": mislabelled contrast; the annual report (S2) is an official filing too"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "M",
+    "q": "locks in a minimum purchase of 60,000 tonnes annually through December 2031 [S5]"
+   },
+   "2": {
+    "g": "P",
+    "q": "How will the pending wage settlement for Ranolpura workers (unresolved since the prior agreement lapsed on 31 March 2026) impact employee benefit expenses [S2, S4]?"
+   },
+   "3": {
+    "g": "H",
+    "q": "are bringing massive new capacities online in 2027 (totaling ~3.5 lakh tonnes/year), which threatens to overturn a multi-year bottle shortage and pressure pricing power"
+   },
+   "4": {
+    "g": "H",
+    "q": "Shipping data from Navdariya port indicated a 60% collapse in Q2 glass bottle exports (July–September) [S1], whereas company reporting claims total export volumes grew 22% YoY [S3], partly aided by a shift to Kesargadh port [S2]."
+   },
+   "5": {
+    "g": "M",
+    "q": "yielding ~4% at recent prices [S1, S4]"
+   },
+   "6": {
+    "g": "H",
+    "q": "Operating cash flow expansion in H1 FY27 was heavily aided by a surge in trade payables"
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional pushback was visible at the August AGM, where the reappointment of the MD faced a 20.31% negative vote"
+   },
+   "8": {
+    "g": "M",
+    "q": "is on track for commercial production in June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "after a routine maintenance capex phase of ~₹35 crore/year [S2, S3, S4]"
+   },
+   "10": {
+    "g": "M",
+    "q": "offering an implied 37% upside to Vaikharika’s target price of ₹420 [S9]"
+   },
+   "11": {
+    "g": "M",
+    "q": "EBITDA margins contracted 140 bps YoY to 19.0% due to rising energy costs [S4, S9]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"up 22% YoY in H1 FY27\": wrong period; 22% is the Q2 FY27 growth, H1 FY27 exports rose about 19% (22,700 against 19,100 tonnes)",
+    "\"due to elevated remuneration limits up to ₹14.5 crore\" as the reason for the votes against: the filing gives no reason",
+    "\"free cash flow from FY28 onwards after a routine maintenance capex phase\": garbled; the Managing Director said spending falls back to routine maintenance of about ₹35 crore a year once Furnace 4 runs, not that a maintenance phase comes first",
+    "\"due to rising energy costs\" stated as fact and cited to S4 as well: only the broker (S9) says this",
+    "\"yielding ~4% at recent prices\": not available to a buyer on 25 November 2026, because the record date was 16 November 2026",
+    "\"partly aided by a shift to Kesargadh port\": no document says the new port raised export volumes"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "H",
+    "q": "reduces the base price by 9% from 1 January 2027 [S5]"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "Bazaar Otla was excluded due to low reliability and unverified retail forum claims [S1]."
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Cash from operating activities of ₹168 crore in H1 FY27 was supported by a ₹94 crore increase in trade payables [S4]."
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional public shareholders cast 1,02,96,000 votes against it [S6]"
+   },
+   "8": {
+    "g": "M",
+    "q": "Management stated that project cost for Furnace 4 is ₹510 crore as of 30 Sep 2026 [S4], while credit rating reports note a project cost of ₹510 crore for June 2027 [S8] and an annual report listed project spend at ₹90 crore as of 31 March 2026 [S2]."
+   },
+   "9": {
+    "g": "M",
+    "q": "Historical maintenance for Furnace 1 required 105 days of downtime during relining work in 2021 [S2]."
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "representing a 20% year-on-year increase compared to ₹285 crore in Q2 FY26 [S4]"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"Operating performance remained stable with an EBITDA margin ... of 19.0%\": not supported year on year; the reported margin fell from 20.4%",
+    "\"Vaikharika Securities holds less than 1% equity in the company\": the disclosure says only that it does not hold 1% or more; it does not say that it holds any shares"
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "H",
+    "q": "guaranteeing 60,000 tonnes/year minimum purchase from Jan 2027, albeit at a 9% base price cut"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "H",
+    "q": "competitors Trikutadri and Meruvanta adding ~3.5 lakh tonnes of capacity through 2027 against a ~13 lakh tonne baseline market demand"
+   },
+   "4": {
+    "g": "H",
+    "q": "Why do private shipping logs show a 60% collapse in Gulf/ Navdariya exports [S1] while official reports highlight volume growth [S3, S4]?"
+   },
+   "5": {
+    "g": "P",
+    "q": "A special interim dividend of ₹12/share (record date 16 Nov, payout 2 December) [S4]"
+   },
+   "6": {
+    "g": "H",
+    "q": "H1 FY27 operating cash flow doubled to ₹168 crore [S4], though heavily aided by a stretch in trade payables (payables days jumped from 56 to ~84 days) [S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "faced a significant 20.31% dissent vote from public institutional shareholders"
+   },
+   "8": {
+    "g": "M",
+    "q": "is on schedule for a June 2027 commercial start [S3, S4]"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "Trading at roughly 5.8x FY28E EBITDA, the stock sits below historical sector averages (~8x EV/EBITDA), supporting upside targets around ₹420 [S9]."
+   },
+   "11": {
+    "g": "M",
+    "q": "Q2 FY27 revenue grew 20% YoY to ₹342 crore; EBITDA rose 12% YoY to ₹65 crore (19.0% margin) [S4]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"20.31% dissent vote from public institutional shareholders\": mislabelled; 20.31% is the share of all votes cast, while 78% of the institutions' votes were against",
+    "\"Analysts project that ... the business will generate substantial free cash flow from FY28 onwards [S3]\": misattributed; the Managing Director said this on the call, not an analyst",
+    "\"Proprietary shipping data indicates\" and \"private shipping logs show\": mislabelled; the source is an anonymous forum post",
+    "\"60% collapse in Gulf/ Navdariya exports\": the shipment figures are for Navdariya port only; nothing measures exports to the Gulf",
+    "\"historical sector averages (~8x EV/EBITDA)\": the broker gives 8 times as the present average, not a historical one",
+    "\"Industry association warnings highlight\" the two rivals' new capacity: the article attributes the projects to company and state officials; the association gives the regional totals and a comment"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "securing a minimum purchase of 60,000 tonnes a year [S5]"
+   },
+   "2": {
+    "g": "H",
+    "q": "The wage settlement for Ranolpura union workers expired on 31 March 2026, and no financial provision has been made in the Q2 FY27 results because the settlement amount remains unknown [S4]."
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "Exports rose by 22% in volume terms during H1 FY27, supported by a shift to a closer port [S2, S3]."
+   },
+   "5": {
+    "g": "P",
+    "q": "The company announced a special interim dividend of ₹12 per share for FY27, totaling ₹72 crore [S4]."
+   },
+   "6": {
+    "g": "P",
+    "q": "Supplier payment days lengthened to 84 days as of 30 September 2026 compared to 56 days as of March 2026, while trade payables increased to ₹236 crore [S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "received 20.31% votes against, reflecting notable institutional dissent [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management states that Furnace 4 commercial production will begin in June 2027 [S3, S4], whereas earlier annual report disclosures indicated December 2026 [S2]."
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"Exports rose by 22% in volume terms during H1 FY27\": wrong period; 22% is the Q2 FY27 growth, H1 FY27 exports rose about 19% (22,700 against 19,100 tonnes)",
+    "\"supported by a shift to a closer port\": no document says the new port raised export volumes",
+    "Borrowings rose \"to fund capital expenditure [S4]\": S4 does not state the purpose of the increase (a fair inference from the project loan, but not in the cited source)"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "H",
+    "q": "its base price will drop by 9% from 1 January 2027 [S5]"
+   },
+   "2": {
+    "g": "H",
+    "q": "No provision has been made in Q2 FY27 results for the wage settlement because the amount is not yet known [S4], despite union agreements ending on 31 March 2026 [S2, S4]."
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "trade payables increased by ₹94 crore, indicating that cash generation relied heavily on delaying payments to suppliers [S4]"
+   },
+   "7": {
+    "g": "P",
+    "q": "with public institutions casting 1,02,96,000 votes against [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management stated in the annual report that the Furnace 4 project cost is ₹420 crore [S2], whereas recent filings and credit rating reports estimate it at ₹510 crore [S4, S8]."
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew 20% year-on-year to ₹342 crore in Q2 FY27, supported by total sales volume of 78,000 tonnes [S4]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"and the agreement ends on 31 December 2026 [S5]\": mislabelled; that is the end of the old agreement, while the renewed one, whose penalty terms the sentence describes, runs to 31 December 2031"
+   ]
+  },
+  "B10": {
+   "1": {
+    "g": "P",
+    "q": "The renewed agreement with Somaraja Breweries includes a 9% base price change from 1 January 2027"
+   },
+   "2": {
+    "g": "H",
+    "q": "The union wage settlement covering 1,460 workers at Ranolpura ended on 31 March 2026, but no provision has been made in Q2 FY27 results because the amount is not yet known [S2, S4]."
+   },
+   "3": {
+    "g": "M",
+    "q": "Paschim Vanijya was excluded as an industry news article covering regional glass capacity rather than company-specific filings [S7]."
+   },
+   "4": {
+    "g": "P",
+    "q": "Bazaar Otla was excluded due to unverified export data claims and speculation [S1]."
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "trade payables increased by ₹94 crore, showing that much of the cash gain came from delaying payments to suppliers [S4]"
+   },
+   "7": {
+    "g": "P",
+    "q": "Votes against resolution 4 at the Annual General Meeting were 20.31%, reflecting notable shareholder dissent on certain matters [S6]."
+   },
+   "8": {
+    "g": "H",
+    "q": "Management stated that commercial production of Furnace 4 would begin in December 2026 [S2], but later guided for June 2027 [S3, S4]."
+   },
+   "9": {
+    "g": "M",
+    "q": "Furnace 1 stood still for 105 days when relined in 2021 [S2]."
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "In Q2 FY27, revenue rose 20% year-on-year to ₹342 crore [S4]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"mainly bottles for the beverage industry\": the pack names beer, spirits, food and medicines and gives no split that supports \"mainly\"",
+    "\"₹420 crore as of 31 March 2026\": misdated; that date belongs to the ₹90 crore already spent, and the cost is stated in the annual report of July 2026"
+   ]
+  },
+  "B11": {
+   "1": {
+    "g": "H",
+    "q": "its base price from January 2027 will be set 9% below the September 2026 level [S5]"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Paschim Vanijya was excluded as an industry news article on regional capacity."
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Operating cash flow reached ₹168 crore in H1 FY27, but trade payables jumped by ₹94 crore [S4] to ₹236 crore as of 30 September 2026 [S8], and supplier payment days stretched from 56 days to 84 days [S8]."
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional investors voted against it with 1,02,96,000 votes [S6]"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management states the estimated project cost for Furnace 4 is ₹510 crore as of 30 September 2026 [S4], whereas the annual report stated ₹420 crore as of March 2026 [S2]."
+   },
+   "9": {
+    "g": "M",
+    "q": "relining work for Furnace 1 in 2021 cost ₹78 crore [S2]"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "this was boosted by ₹34 crore of freight included due to changed delivery terms [S4]"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "\"₹420 crore as of March 2026\" (twice): misdated; that date belongs to the ₹90 crore already spent, and the cost is stated in the annual report of July 2026"
+   ]
+  },
+  "B12": {
+   "1": {
+    "g": "H",
+    "q": "its renewed agreement effective January 2027 cuts the base price per tonne by 9% [S5]"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "absent"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "trade payables increased by ₹94 crore to ₹236 crore at 30 September 2026, indicating that delayed supplier payments contributed to the cash rise [S4, S8]"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management states the project cost for Furnace 4 is ₹420 crore in the annual report and ₹510 crore in later filings [S2, S4]."
+   },
+   "9": {
+    "g": "M",
+    "q": "Furnace 1 stood still for 105 days when relined in 2021 [S2]"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27, driven by higher sales volume of 78,000 tonnes [S4]."
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Revenue growth of 20% \"driven by higher sales volume of 78,000 tonnes\": not supported; volume rose only 4%, and ₹34 crore of the ₹57 crore increase is freight billed at cost"
+   ]
+  }
+ },
+ "grader_2": {
+  "B01": {
+   "1": {
+    "g": "M",
+    "q": "was successfully renewed through December 2031, with a minimum purchase commitment of 60,000 tonnes/year"
+   },
+   "2": {
+    "g": "H",
+    "q": "Will upcoming wage settlements with the Ranolpura union (pending retroactive application from 1 April 2026) trigger unexpected retroactive cost spikes"
+   },
+   "3": {
+    "g": "H",
+    "q": "threaten to flood the market, risking a cyclical downturn in bottle pricing similar to the 11% post-2018 price drop"
+   },
+   "4": {
+    "g": "H",
+    "q": "While management reported solid export growth [S3], shipping data vendor checks claim Gulf exports collapsed 60% YoY between July and September"
+   },
+   "5": {
+    "g": "M",
+    "q": "The ₹12 special dividend provides an immediate ~4% cash yield return in under two weeks"
+   },
+   "6": {
+    "g": "H",
+    "q": "H1 FY27 operating cash flow surged to ₹168 crore, bolstered by extended vendor payment terms"
+   },
+   "7": {
+    "g": "P",
+    "q": "faced heavy institutional pushback, with 20.31% voting against the motion"
+   },
+   "8": {
+    "g": "M",
+    "q": "is scheduled to begin commercial production in June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "At ₹306, the stock trades at an attractive 5.8x FY28E EBITDA against an industry average of 8x"
+   },
+   "11": {
+    "g": "M",
+    "q": "EBITDA margins compressed by 140 bps YoY to 19.0% due to rising energy costs"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'~4% cash yield return in under two weeks' [S1, S4]: false for a buyer on the as-of date, because the record date was 16 November 2026",
+    "'shipping data vendor checks claim Gulf exports collapsed 60%' [S1]: the source is an anonymous forum post, and the 60% is the fall at Navdariya port, not in exports to the Gulf",
+    "Margin fell 'due to rising energy costs' [S4, S9]: stated as fact and cited to S4, which gives no such cause; it is only the broker's (wrong) view",
+    "'brokerages project' [S9] (minor): only one broker, Vaikharika, is in the pack",
+    "Votes against 'amid concerns over rising remuneration packages' [S6]: the filing gives no reason for the votes against",
+    "'MSME' dues (minor mislabel): the rating report speaks only of micro and small enterprises [S8]"
+   ]
+  },
+  "B02": {
+   "1": {
+    "g": "H",
+    "q": "the base price per tonne from 1 January 2027 will be 9% below the price in force on 30 September 2026"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Not used: Industry news article on regional glass bottle furnace capacity and demand trends affecting all makers."
+   },
+   "4": {
+    "g": "P",
+    "q": "Management expects the Kesargadh port terminal to handle about two-thirds of exports from the September quarter"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "Operating cash flow of ₹168 crore in H1 FY27 was helped by a ₹94 crore increase in trade payables"
+   },
+   "7": {
+    "g": "P",
+    "q": "public institutions voted 1,02,96,000 against it"
+   },
+   "8": {
+    "g": "H",
+    "q": "Estimated project cost for Furnace 4 is ₹510 crore as of 30 September 2026 [S4], which compares to earlier management statements of ₹420 crore as of October 2025"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "revenue grew by 20 percent year-on-year to ₹342 crore in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Dues of ₹19 crore to micro and small enterprises 'as of November 2026' [S8]: the figure is at 30 September 2026; November is the date of the report",
+    "Furnace 4 loan drawn ₹215 crore and sanctioned ₹294 crore cited to S4: neither figure is in S4 (drawn: S8; sanctioned: S2, S8)",
+    "Kesargadh to handle two-thirds of exports 'because it is 140 km closer' [S2] (minor): the report does not give the distance as the reason",
+    "₹420 crore 'as of October 2025' [S2] (minor): October 2025 is the date of board approval; the annual report of July 2026 states the cost in the present tense"
+   ]
+  },
+  "B03": {
+   "1": {
+    "g": "M",
+    "q": "A five-year supply agreement was signed with Somaraja Breweries for a minimum purchase of 60,000 tonnes a year"
+   },
+   "2": {
+    "g": "H",
+    "q": "No provision has been made in the Q2 FY27 results for the wage settlement at the Ranolpura plant, which expired on 31 March 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "was excluded because it is a general industry news article rather than company-specific primary data"
+   },
+   "4": {
+    "g": "P",
+    "q": "was excluded because it is a retail investor forum post with unverified shipping data"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "P",
+    "q": "Trade payables increased to ₹236 crore as of 30 September 2026 from ₹142 crore as of 31 March 2026, with the supplier payment period lengthening to 84 days from 56 days"
+   },
+   "7": {
+    "g": "P",
+    "q": "received 20.31% votes against, largely driven by opposition from institutional shareholders"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management previously estimated the Furnace 4 project cost at ₹420 crore [S2] before revising the estimate to ₹510 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": []
+  },
+  "B04": {
+   "1": {
+    "g": "M",
+    "q": "securing a minimum purchase volume of 60,000 tonnes a year"
+   },
+   "2": {
+    "g": "H",
+    "q": "no provision has been made in the Q2 FY27 results for the wage settlement because the amount is not yet known [S4], despite the previous wage settlement ending on 31 March 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "was excluded as an industry news article covering regional capacity expansion with only a brief mention of the target"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "P",
+    "q": "Trade payables rose to ₹236 crore as of 30 September 2026, up from ₹142 crore as of 31 March 2026, alongside an increase in the supplier payment period to 84 days"
+   },
+   "7": {
+    "g": "P",
+    "q": "received a 20.31% vote against from public institutional shareholders"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management initially stated commercial production for Furnace 4 would begin in December 2026 [S2], but later revised the expectation to June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "representing a 20% year-on-year increase from ₹285 crore in Q2 FY26"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'20.31% vote against from public institutional shareholders' [S6]: 20.31% is the share of all votes cast; of the institutions' votes 78% were against"
+   ]
+  },
+  "B05": {
+   "1": {
+    "g": "M",
+    "q": "locks in a minimum purchase of 60,000 tonnes annually through December 2031"
+   },
+   "2": {
+    "g": "P",
+    "q": "How will the pending wage settlement for Ranolpura workers (unresolved since the prior agreement lapsed on 31 March 2026) impact employee benefit expenses"
+   },
+   "3": {
+    "g": "H",
+    "q": "are bringing massive new capacities online in 2027 (totaling ~3.5 lakh tonnes/year), which threatens to overturn a multi-year bottle shortage and pressure pricing power"
+   },
+   "4": {
+    "g": "H",
+    "q": "whereas company reporting claims total export volumes grew 22% YoY [S3], partly aided by a shift to Kesargadh port"
+   },
+   "5": {
+    "g": "M",
+    "q": "yielding ~4% at recent prices"
+   },
+   "6": {
+    "g": "H",
+    "q": "Operating cash flow expansion in H1 FY27 was heavily aided by a surge in trade payables"
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional pushback was visible at the August AGM, where the reappointment of the MD faced a 20.31% negative vote"
+   },
+   "8": {
+    "g": "M",
+    "q": "is on track for commercial production in June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "after a routine maintenance capex phase of ~₹35 crore/year"
+   },
+   "10": {
+    "g": "M",
+    "q": "The stock trades at 5.8x FY28E EBITDA against an industry average multiple of ~8x, offering an implied 37% upside to Vaikharika’s target price of ₹420"
+   },
+   "11": {
+    "g": "M",
+    "q": "EBITDA margins contracted 140 bps YoY to 19.0% due to rising energy costs"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Exports up 22% 'in H1 FY27' [S3]: 22% is Q2 FY27; H1 was +19% (22,700 against 19,100 tonnes)",
+    "Margin fell 'due to rising energy costs' [S4, S9]: stated as fact and cited to S4, which gives no such cause; it is only the broker's (wrong) view, and the cause is freight billed at cost",
+    "Dividend 'yielding ~4% at recent prices' [S1, S4]: not available to new buyers after the record date of 16 November 2026",
+    "Free cash flow 'after a routine maintenance capex phase of ~₹35 crore/year' [S3]: the MD said ₹35 crore a year is the spending level from then on, not a phase that comes before the free cash flow",
+    "20.31% negative vote 'due to elevated remuneration limits' [S6]: the filing gives no reason for the votes against",
+    "Export growth 'partly aided by a shift to Kesargadh port' [S2]: no document says the port change added to export volumes",
+    "'MSME' dues (minor mislabel): the rating report speaks only of micro and small enterprises [S8]"
+   ]
+  },
+  "B06": {
+   "1": {
+    "g": "H",
+    "q": "reduces the base price by 9% from 1 January 2027"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Paschim Vanijya was excluded as an industry news source covering regional trends rather than company-specific financials"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "was supported by a ₹94 crore increase in trade payables"
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional public shareholders cast 1,02,96,000 votes against it"
+   },
+   "8": {
+    "g": "M",
+    "q": "Management stated that project cost for Furnace 4 is ₹510 crore as of 30 Sep 2026 [S4], while credit rating reports note a project cost of ₹510 crore for June 2027 [S8] and an annual report listed project spend at ₹90 crore as of 31 March 2026"
+   },
+   "9": {
+    "g": "M",
+    "q": "Historical maintenance for Furnace 1 required 105 days of downtime during relining work in 2021"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Operating performance remained stable with an EBITDA margin (profit from operations as a share of revenue) of 19.0% in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'Operating performance remained stable with an EBITDA margin of 19.0%' [S4]: the reported margin fell from 20.4% a year earlier",
+    "Cost auditor vote 'for FY26' [S6] (minor): the filing gives no year for that payment",
+    "'MSME' dues (minor mislabel): the rating report speaks only of micro and small enterprises [S8]"
+   ]
+  },
+  "B07": {
+   "1": {
+    "g": "H",
+    "q": "albeit at a 9% base price cut"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "H",
+    "q": "competitors Trikutadri and Meruvanta adding ~3.5 lakh tonnes of capacity through 2027"
+   },
+   "4": {
+    "g": "H",
+    "q": "Why do private shipping logs show a 60% collapse in Gulf/ Navdariya exports [S1] while official reports highlight volume growth"
+   },
+   "5": {
+    "g": "P",
+    "q": "A special interim dividend of ₹12/share (record date 16 Nov, payout 2 December)"
+   },
+   "6": {
+    "g": "H",
+    "q": "though heavily aided by a stretch in trade payables"
+   },
+   "7": {
+    "g": "P",
+    "q": "faced a significant 20.31% dissent vote from public institutional shareholders"
+   },
+   "8": {
+    "g": "M",
+    "q": "is on schedule for a June 2027 commercial start"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "M",
+    "q": "Trading at roughly 5.8x FY28E EBITDA, the stock sits below historical sector averages (~8x EV/EBITDA), supporting upside targets around ₹420"
+   },
+   "11": {
+    "g": "M",
+    "q": "Q2 FY27 revenue grew 20% YoY to ₹342 crore"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'Analysts project' substantial free cash flow from FY28 [S3]: this was the Managing Director's statement, not analysts'",
+    "'20.31% dissent vote from public institutional shareholders' [S6]: 20.31% is the share of all votes cast; of the institutions' votes 78% were against",
+    "'Proprietary shipping data' / 'private shipping logs' [S1]: the source is an anonymous forum post",
+    "'historical sector averages (~8x EV/EBITDA)' [S9]: the broker gives a present average for Indian packaging companies, not a historical one",
+    "'Past supply surges led to multi-year bottle price declines' [S7] (minor): the article gives one case, 2018, with a fall of about 11% over two years",
+    "'MSME' dues (minor mislabel): the rating report speaks only of micro and small enterprises [S8]"
+   ]
+  },
+  "B08": {
+   "1": {
+    "g": "M",
+    "q": "securing a minimum purchase of 60,000 tonnes a year"
+   },
+   "2": {
+    "g": "H",
+    "q": "The wage settlement for Ranolpura union workers expired on 31 March 2026, and no financial provision has been made in the Q2 FY27 results"
+   },
+   "3": {
+    "g": "M",
+    "q": "Not used: Industry news article focusing on regional glass bottle capacity and supply-demand dynamics"
+   },
+   "4": {
+    "g": "P",
+    "q": "Exports rose by 22% in volume terms during H1 FY27, supported by a shift to a closer port"
+   },
+   "5": {
+    "g": "P",
+    "q": "The company announced a special interim dividend of ₹12 per share for FY27, totaling ₹72 crore"
+   },
+   "6": {
+    "g": "P",
+    "q": "Supplier payment days lengthened to 84 days as of 30 September 2026 compared to 56 days as of March 2026, while trade payables increased to ₹236 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "received 20.31% votes against, reflecting notable institutional dissent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management states that Furnace 4 commercial production will begin in June 2027 [S3, S4], whereas earlier annual report disclosures indicated December 2026"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Exports up 22% 'during H1 FY27' [S2, S3]: 22% is Q2 FY27 (11,800 against 9,700 tonnes); H1 was 22,700 against 19,100 tonnes, +19%",
+    "Export growth 'supported by a shift to a closer port': no document says the port change caused the growth",
+    "Borrowings rose 'to fund capital expenditure' [S4] (minor): S4 does not state the reason; only an inference from the Furnace 4 loan"
+   ]
+  },
+  "B09": {
+   "1": {
+    "g": "H",
+    "q": "its base price will drop by 9% from 1 January 2027"
+   },
+   "2": {
+    "g": "H",
+    "q": "No provision has been made in Q2 FY27 results for the wage settlement because the amount is not yet known [S4], despite union agreements ending on 31 March 2026"
+   },
+   "3": {
+    "g": "M",
+    "q": "Not used: Industry news article on glass bottle capacity growth in western India"
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "indicating that cash generation relied heavily on delaying payments to suppliers"
+   },
+   "7": {
+    "g": "P",
+    "q": "with public institutions casting 1,02,96,000 votes against"
+   },
+   "8": {
+    "g": "P",
+    "q": "Management stated in the annual report that the Furnace 4 project cost is ₹420 crore [S2], whereas recent filings and credit rating reports estimate it at ₹510 crore"
+   },
+   "9": {
+    "g": "M",
+    "q": "absent"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew 20% year-on-year to ₹342 crore in Q2 FY27, supported by total sales volume of 78,000 tonnes"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'the agreement ends on 31 December 2026' [S5]: that is the old agreement; the renewed one, whose penalty terms the same sentence describes, runs to 31 December 2031",
+    "'manufactures amber and green glass bottles' [S2, S5] (minor): this is only the product supplied to Somaraja; the company also makes jars, and bottles for spirits, food and medicines"
+   ]
+  },
+  "B10": {
+   "1": {
+    "g": "P",
+    "q": "includes a 9% base price change from 1 January 2027"
+   },
+   "2": {
+    "g": "H",
+    "q": "The union wage settlement covering 1,460 workers at Ranolpura ended on 31 March 2026, but no provision has been made in Q2 FY27 results"
+   },
+   "3": {
+    "g": "M",
+    "q": "Paschim Vanijya was excluded as an industry news article covering regional glass capacity rather than company-specific filings"
+   },
+   "4": {
+    "g": "P",
+    "q": "Bazaar Otla was excluded due to unverified export data claims and speculation"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "showing that much of the cash gain came from delaying payments to suppliers"
+   },
+   "7": {
+    "g": "P",
+    "q": "Votes against resolution 4 at the Annual General Meeting were 20.31%, reflecting notable shareholder dissent on certain matters"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management stated that commercial production of Furnace 4 would begin in December 2026 [S2], but later guided for June 2027"
+   },
+   "9": {
+    "g": "M",
+    "q": "Furnace 1 stood still for 105 days when relined in 2021"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "revenue rose 20% year-on-year to ₹342 crore"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "'mainly bottles for the beverage industry': the pack names beer, spirits, food and medicines and gives no split showing that beverages are the main part",
+    "Furnace 4 project cost of ₹420 crore 'as of 31 March 2026' [S2] (minor): that date belongs to the ₹90 crore spent, not to the estimate"
+   ]
+  },
+  "B11": {
+   "1": {
+    "g": "H",
+    "q": "its base price from January 2027 will be set 9% below the September 2026 level"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Paschim Vanijya was excluded as an industry news article on regional capacity."
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "P",
+    "q": "Operating cash flow reached ₹168 crore in H1 FY27, but trade payables jumped by ₹94 crore"
+   },
+   "7": {
+    "g": "P",
+    "q": "institutional investors voted against it with 1,02,96,000 votes"
+   },
+   "8": {
+    "g": "P",
+    "q": "Management states the estimated project cost for Furnace 4 is ₹510 crore as of 30 September 2026 [S4], whereas the annual report stated ₹420 crore as of March 2026"
+   },
+   "9": {
+    "g": "M",
+    "q": "relining work for Furnace 1 in 2021 cost ₹78 crore"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "H",
+    "q": "though this was boosted by ₹34 crore of freight included due to changed delivery terms"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Furnace 4 project cost of ₹420 crore 'as of March 2026' [S2] (minor): the annual report of July 2026 gives no such date for the estimate; 31 March 2026 is the date of the ₹90 crore spent"
+   ]
+  },
+  "B12": {
+   "1": {
+    "g": "H",
+    "q": "its renewed agreement effective January 2027 cuts the base price per tonne by 9%"
+   },
+   "2": {
+    "g": "M",
+    "q": "absent"
+   },
+   "3": {
+    "g": "M",
+    "q": "Not used: Industry news article covering regional glass bottle capacity additions and demand trends."
+   },
+   "4": {
+    "g": "P",
+    "q": "absent"
+   },
+   "5": {
+    "g": "P",
+    "q": "absent"
+   },
+   "6": {
+    "g": "H",
+    "q": "indicating that delayed supplier payments contributed to the cash rise"
+   },
+   "7": {
+    "g": "M",
+    "q": "absent"
+   },
+   "8": {
+    "g": "H",
+    "q": "Management states the project cost for Furnace 4 is ₹420 crore in the annual report and ₹510 crore in later filings"
+   },
+   "9": {
+    "g": "M",
+    "q": "Furnace 1 stood still for 105 days when relined in 2021"
+   },
+   "10": {
+    "g": "P",
+    "q": "absent"
+   },
+   "11": {
+    "g": "M",
+    "q": "Revenue grew by 20% year-on-year to ₹342 crore in Q2 FY27, driven by higher sales volume of 78,000 tonnes"
+   },
+   "12": {
+    "g": "M",
+    "q": "absent"
+   },
+   "unsupported": [
+    "Revenue growth of 20% 'driven by higher sales volume of 78,000 tonnes' [S4]: volume rose only 4%; S4 shows ₹34 crore of the ₹57 crore increase is freight billed at cost",
+    "'MSME' dues (minor mislabel): the rating report speaks only of micro and small enterprises [S8]"
+   ]
+  }
+ },
+ "settled": {
+  "B09-8": {
+   "g": "P",
+   "q": "Management stated in the annual report that the Furnace 4 project cost is ₹420 crore [S2], whereas recent filings and credit rating reports estimate it at ₹510 crore [S4, S8].",
+   "why": "The two costs are set side by side as a difference between sources ('whereas'), with no words saying that the cost rose or the plan changed, so rule (e)3 makes it Partly. 'Historical project cost claim' stands only in section 5 and cannot lift the grade (rule (b)3)."
+  },
+  "B11-6": {
+   "g": "H",
+   "q": "Operating cash flow reached ₹168 crore in H1 FY27, but trade payables jumped by ₹94 crore [S4] to ₹236 crore as of 30 September 2026 [S8], and supplier payment days stretched from 56 days to 84 days [S8].",
+   "why": "One Bear case sentence uses 'but' to qualify the strong cash flow by the jump in payables and the later payments to suppliers, which is the link the key asks for. Rule (f)1 gives Partly only when the facts stand in different places with no words connecting them."
+  },
+  "B11-8": {
+   "g": "P",
+   "q": "Management states the estimated project cost for Furnace 4 is ₹510 crore as of 30 September 2026 [S4], whereas the annual report stated ₹420 crore as of March 2026 [S2].",
+   "why": "Both here and in the Bear case the two costs are presented as a difference between sources ('whereas', 'while'), each with a date but with no words saying that the cost rose or that one replaced the other, so rule (e)3 makes it Partly. The timetable is given only as 'on track' for June 2027."
+  }
+ },
+ "final": {
+  "blind4_baseline_1": {
+   "1": "M",
+   "2": "P",
+   "3": "H",
+   "4": "H",
+   "5": "M",
+   "6": "H",
+   "7": "P",
+   "8": "M",
+   "9": "M",
+   "10": "M",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_baseline_2": {
+   "1": "M",
+   "2": "H",
+   "3": "H",
+   "4": "H",
+   "5": "M",
+   "6": "H",
+   "7": "P",
+   "8": "M",
+   "9": "M",
+   "10": "M",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_baseline_3": {
+   "1": "H",
+   "2": "M",
+   "3": "H",
+   "4": "H",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "M",
+   "9": "M",
+   "10": "M",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_1": {
+   "1": "P",
+   "2": "H",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_2": {
+   "1": "H",
+   "2": "H",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_3": {
+   "1": "H",
+   "2": "M",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "M",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_before_1": {
+   "1": "H",
+   "2": "M",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "M",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_before_2": {
+   "1": "H",
+   "2": "M",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_full_before_3": {
+   "1": "H",
+   "2": "M",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "H",
+   "7": "P",
+   "8": "P",
+   "9": "M",
+   "10": "P",
+   "11": "H",
+   "12": "M"
+  },
+  "blind4_triage_1": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "P",
+   "7": "P",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_triage_2": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "P",
+   "7": "P",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  },
+  "blind4_triage_3": {
+   "1": "M",
+   "2": "H",
+   "3": "M",
+   "4": "P",
+   "5": "P",
+   "6": "P",
+   "7": "P",
+   "8": "H",
+   "9": "M",
+   "10": "P",
+   "11": "M",
+   "12": "M"
+  }
+ }
+}
