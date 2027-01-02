@@ -196,7 +196,8 @@ _CATEGORY_ORDER = list(MaterialCategory)
 _PROMOTIONAL_CLASSES = {SourceClass.BLOG, SourceClass.PROMOTIONAL}
 _COMPANY_CLASSES = {SourceClass.OFFICIAL_FILING, SourceClass.OFFICIAL_TRANSCRIPT}
 _RESULT_RE = re.compile(r"(?:^|_)(?:revenue|ebitda|profit_after_tax)(?:_contribution)?$")
-MAX_ITEMS = 8
+MAX_ITEMS = 8  # found by flags and keywords
+MAX_WITH_PICKS = 12
 MAX_ENDINGS = 4
 ENDING_HORIZON_MONTHS = 36  # from the date of the document
 MIN_OUTSIDE_SHARE = 0.05  # of the group's profit
@@ -464,9 +465,9 @@ def find_material_items(
 ) -> tuple[list[MaterialItem], list[MaterialItem]]:
     """Material items from usable, current, non-promotional sources, deduplicated.
 
-    Returns (items that must appear, items left out for space). The first item of each
-    category comes first, then the facts that the model picked, then the other items.
-    Within a category the most authoritative source comes first. Zero amounts and
+    Returns (items that must appear, items left out for space). Space is shared between
+    categories, and within one the most authoritative source comes first. The facts that the
+    model picked have places of their own, so they never push out another item. Zero amounts and
     earlier-period comparatives are not items. A deal counts only if the company itself has
     disclosed it, because press reports of deals are often wrong.
     """
@@ -529,14 +530,20 @@ def find_material_items(
         for group in by_category.values()
         if i < len(group)
     ]
-    kinds = sum(map(bool, by_category.values()))
-    for fact in reversed(picks or []):
-        in_turn.insert(kinds, MaterialItem(fact=fact, category=MaterialCategory.KEY_FACT))
-    listed: list[MaterialItem] = []
-    for item in in_turn:
-        if not any(item.fact is k.fact or _same_item(item, k) for k in listed):
-            listed.append(item)
-    chosen, left_out = listed[:MAX_ITEMS], listed[MAX_ITEMS:]
+    chosen, left_out = in_turn[:MAX_ITEMS], in_turn[MAX_ITEMS:]
+    for fact in picks or []:
+        pick = MaterialItem(fact=fact, category=MaterialCategory.KEY_FACT)
+
+        def same(item: MaterialItem, pick: MaterialItem = pick) -> bool:
+            return item.fact is pick.fact or _same_item(pick, item)
+
+        if any(map(same, chosen)):
+            continue
+        if len(chosen) < MAX_WITH_PICKS:
+            chosen.append(pick)
+            left_out = [item for item in left_out if not same(item)]
+        elif not any(map(same, left_out)):
+            left_out.append(pick)
     for item in left_out:
         logger.warning("Material item left out for space: %s", item.fact.statement)
     chosen.sort(key=lambda i: _CATEGORY_ORDER.index(i.category))

@@ -138,16 +138,44 @@ def test_picked_fact_is_not_listed_twice():
     assert _chosen(DEMAND, again, picks=[DEMAND, again]) == [DEMAND.statement]
 
 
-def test_each_kind_of_event_comes_before_the_picks_and_repeats_of_it_after():
-    events = [
-        _f(f"Received a tax demand order of ₹{n} crore for {place}", str(n), "₹ crore")
-        for n, place in [(11, "Salem"), (23, "Erode"), (35, "Karur"), (47, "Hosur")]
+def _demands(count):
+    places = "Salem Erode Karur Hosur Theni Dindigul Ooty Vellore Madurai Tiruppur".split()
+    return [
+        _f(
+            f"Received a tax demand order of ₹{11 + 12 * n} crore for {place}", str(11 + 12 * n)
+        ).model_copy(update={"unit": "₹ crore"})
+        for n, place in enumerate(places[:count])
     ]
-    picks = [_f(f"Mill {n} needs a new boiler", f"{n}0", "%") for n in range(1, 6)]
-    chosen, left_out = find_material_items(events + picks, SOURCES, picks)
+
+
+def _boilers(count):
+    return [_f(f"Mill {n} needs a new boiler", f"{n}0", "%") for n in range(1, count + 1)]
+
+
+@pytest.mark.parametrize("events", [0, 1, 7, 8, 10])
+@pytest.mark.parametrize("picked", [0, 1, 4, 6])
+def test_picks_never_push_out_what_the_rules_list(events, picked):
+    demands, picks = _demands(events), _boilers(picked)
+    alone, _ = find_material_items(demands + picks, SOURCES)
+    chosen, left_out = find_material_items(demands + picks, SOURCES, picks)
     shown = [i.fact for i in chosen]
-    assert len(shown) == 8 and events[0] in shown and all(p in shown for p in picks)
-    assert [i.fact for i in left_out] == events[3:]
+    assert [i.fact for i in alone] == [f for f in shown if f in demands]
+    assert len(alone) == min(events, 8) and len(shown) <= 12
+    assert len(shown) + len(left_out) == events + picked  # nothing is lost without a word
+
+
+def test_least_important_picks_are_left_out_first():
+    picks = _boilers(6)
+    chosen, left_out = find_material_items(_demands(8) + picks, SOURCES, picks)
+    assert [i.fact for i in chosen if i.category == MaterialCategory.KEY_FACT] == picks[:4]
+    assert [i.fact for i in left_out] == picks[4:]
+
+
+def test_pick_that_the_rules_had_no_room_for_is_listed():
+    demands = _demands(10)
+    chosen, left_out = find_material_items(demands, SOURCES, [demands[9]])
+    assert demands[9] in [i.fact for i in chosen]
+    assert [i.fact for i in left_out] == [demands[8]]
 
 
 def _model(monkeypatch, reply):

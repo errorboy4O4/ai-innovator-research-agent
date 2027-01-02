@@ -28,7 +28,8 @@ calculations, material items and conflicts. Do NOT add any facts you have not be
 8. Use the India formatting conventions: ₹, crore, lakh.
 9. No buy/sell/hold advice, no price targets, no predictions.
 10. If the payload has a "Material items" section, every item in it must appear in the
-    Bear case or Open questions, with its figure (if it has one) and its source tag.
+    Bear case or Open questions, with its figure (if it has one) and its source tag. Put items
+    about the same matter in one bullet.
 11. If a conflict's resolution says a figure was corrected or restated, use the
     corrected figure everywhere and mention the correction in Open questions.
 12. Historical facts come from old documents. Use one only if it helps, with its date, and

@@ -992,16 +992,16 @@ Nothing in `src/` or `prompts/` was changed during this evaluation. Causes come 
 
 ## How the must-mention list is chosen (2 Jan 2027)
 
-**Bug.** Follow-up 1 of the [fourth blind evaluation](#fourth-blind-evaluation-2-jan-2027). The list of up to eight items that a brief must mention was filled by a label from the extraction step or by keywords. A 99.97% vote on the cost auditor's pay was on it as an "auditor event". A price cut and the age of the main furnace were not, because no label or keyword covers them.
+**Bug.** Follow-up 1 of the [fourth blind evaluation](#fourth-blind-evaluation-2-jan-2027). The list of items that a brief must mention, then at most eight, was filled by a label from the extraction step or by keywords. A 99.97% vote on the cost auditor's pay was on it as an "auditor event". A price cut and the age of the main furnace were not, because no label or keyword covers them.
 
 **Fix, in two parts.**
 
 1. **Routine statements are taken off the list,** by rules in `materiality.py`: votes with at most 10% against, bare counts of votes or of promoters' shares, pay of auditors, statements that somebody is *not* related to the company, penalty terms in a contract, old one-off events (more than two years), the company's own building costs listed as an "acquisition", and an agreement that the same document says has been renewed.
-2. **A model picks up to six risks by importance,** in a new step, `key_facts.py` with `prompts/select.md`. It returns only fact numbers, so it cannot change a fact or make one up. Facts from sources that may not be used are not shown to it. The first item of each old category comes first, then the picks, then the rest. The verifier checks that the picks are in the brief. If the call fails, the run goes on without picks. It adds one request to each full run.
+2. **A model picks up to six risks by importance,** in a new step, `key_facts.py` with `prompts/select.md`. It returns only fact numbers, so it cannot change a fact or make one up. Facts from sources that may not be used are not shown to it. The rules keep their eight places and the picks get places of their own, up to 12 items in all, so a pick never pushes out an item of the rules. The writer is asked to put items about one matter in one bullet. The verifier checks that the picks are in the brief. If the call fails, the run goes on without picks. It adds one request to each full run.
 
 ### Checks
 
-- **Tests.** 54 new tests on made-up data; the suite is now 1,066 tests. 15 of them showed the bug on the old code. Trying harder cases on the first version found five kinds of real event that it dropped, for example a penalty that was paid for late delivery and a claim over building work that is in arbitration. Those cases are now tests.
+- **Tests.** 75 new tests on made-up data; the suite is now 1,087 tests. 15 of them showed the bug on the old code. Trying harder cases on the first version found five kinds of real event that it dropped, for example a penalty that was paid for late delivery and a claim over building work that is in arbitration. Those cases are now tests.
 - **Saved facts, old code against new.** The facts of all 40 saved full runs were passed through part 1, without calling the model. It took 41 items off the lists: 40 in the six KUPIKALAYA runs, and "bad weather" in one SHIKHARVAH run. The other 33 lists are the same. All the changes were read by hand, and no item that matters was lost. The three full KUPIKALAYA runs now have 1, 1 and 2 items instead of 8 each, which leaves room for the picks.
 
 ### The picks of the real model
@@ -1020,11 +1020,13 @@ Only the new step was run, on the facts saved in six earlier runs: one request e
 - **The price cut was picked in all three KUPIKALAYA runs.** The old list never had it.
 - **The age of the main furnace, the freight in revenue and the interest added to the project were not picked in any of the three,** although the facts were there, except the furnace's age in full 2. These need two facts read together, which a list of single facts may not suit.
 - **The number of picks varies.** KUPIKALAYA full 1 got one, and the other two runs on the same pack got five.
-- **Picks can push out items that matter,** because the list stops at eight. Lost in this way were the end of the lock-in and the ₹9 crore lower depreciation (SHIKHARVAH), and the share pledge that has not been created and the end date of the licence (MALWADX).
+- **In the first version, picks pushed out items that matter,** because the whole list stopped at eight. Lost in this way were the end of the lock-in and the ₹9 crore lower depreciation (SHIKHARVAH), and the share pledge that has not been created and the end date of the licence (MALWADX). The files in `runs/key_facts_check/` show the lists of that version.
+- **With places of their own, no pick pushes anything out.** The saved replies were used again, without new requests. All picks fit, and the lists have 2 to 12 items. The lists without picks are unchanged in all 40 saved runs.
+- **The longer lists may fit in a brief.** For the three longest, the briefs saved earlier, of normal length, already have 9 of 12, 10 of 11 and 10 of 11 items. Only new briefs can show it.
 
 ### Limits
 
 - **No brief has been written with the new list.** Whether briefs get better is not known.
 - **There is no new score.** The newest one is still the fourth blind evaluation, of the code before this change.
 - **The KUPIKALAYA pack cannot judge this fix.** Its failures are the reason for it. The questions in `prompts/select.md` are general, but some of them cover kinds of fact that this pack tested, such as an asset's age. A fair score needs another new pack.
-- The list still has room for eight items only. On TAMFINE and SHIKHARVAH, several still go to one matter, such as the change of auditor.
+- The rules still give several places to one matter, such as the change of auditor on TAMFINE.

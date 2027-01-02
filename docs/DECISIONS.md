@@ -134,7 +134,7 @@ without it if it fails. Blogs and promotional posts are not read again.
 price cut or the age of the main furnace. Keywords cannot weigh importance, and each pack has
 new kinds of fact that no keyword covers. A model alone could forget an auditor's resignation
 or a tax demand, which rules catch. So rules keep those and drop routine
-statements, and the model fills the free places. It returns only fact numbers, so it cannot
+statements, and the model's picks get places of their own. It returns only fact numbers, so it cannot
 change a fact. This costs one more model call, and the run goes on without it if it fails.
 In a first check on saved facts the model picked no routine statement, but it missed risks
-that need two facts read together, and its picks can push out other items.
+that need two facts read together.
