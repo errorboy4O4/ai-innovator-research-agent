@@ -4,7 +4,8 @@ A fact table can hold 100+ facts, and the writer only has room for a few bullets
 Items that change how a reader should judge the company (related-party transactions,
 one-off gains, contingent liabilities, loan covenants, acquisitions, regulatory action,
 auditor events, rights and debts that end soon, another owner's share of the profit) are
-selected here in code, passed to the writer in their own section, and checked in the brief.
+selected here in code, next to the facts that a model picked by importance (key_facts.py).
+They are passed to the writer in their own section, and checked in the brief.
 """
 
 from __future__ import annotations
@@ -44,6 +45,7 @@ class MaterialCategory(str, Enum):
     ACQUISITION = "acquisition"
     ENDING = "ending"
     OUTSIDE_SHARE = "outside_share"
+    KEY_FACT = "key_fact"  # picked by the model, never by a flag or a keyword
 
 
 @dataclass
@@ -86,6 +88,44 @@ _NOT_THE_FLAG = {
         r"|(?:institutional?|institutions|private) placement|preferential (?:issue|allotment)"
     ),
 }
+
+# Statements that carry a flag or a keyword but report nothing that happened to the company.
+_OPPOSED_RE = re.compile(r"\bagainst\b")
+_VOTE_RE = re.compile(r"\bvotes?\b[^.;]*\b(?:for|against|cast|in favour)\b")
+MAX_ROUTINE_OPPOSITION = 10  # percent of the votes
+_ENCUMBERED_RE = re.compile(r"pledg|encumb|undertaking|non-?disposal|\bsecurity\b|\blien\b|lock")
+_NOT_AN_EVENT = {
+    MaterialCategory.AUDITOR_EVENT: re.compile(
+        r"\b(?:payment|remuneration|pay|fees?) (?:to|of|for) (?:the )?(?:\w+ )?auditors?\b"
+    ),
+    MaterialCategory.RELATED_PARTY: re.compile(
+        r"\bnot (?:a )?related (?:part|to (?:the |its |our |any )?"
+        r"(?:company|promoters?|directors?|group|management)\b)"
+    ),
+    MaterialCategory.REGULATORY_ACTION: re.compile(  # a term of a contract
+        r"\bpenalt\w+ [^.;]{0,30}\b(?:late|delay\w*) (?:deliver\w+|shipments?|supply|supplies"
+        r"|completion|batch\w*)|\bpenalty clauses?\b"
+    ),
+    MaterialCategory.CONTINGENT_LIABILITY: re.compile(
+        r"\bcapital (?:works?|commitments?|expenditure)\b|\bkey risks?\b"
+    ),
+}
+# Words that make one of those statements an event after all.
+_DISPUTED_RE = re.compile(
+    r"\bclaim|disput|arbitrat|litigat|demand|resign|alleg|breach|default|\bfalse|\bunpaid\b"
+    r"|\b(?:could|can|did|does|do|has|have)(?: not|n't|not)\b|\bunable\b|\bwithout\b"
+)
+# The company's own building work is not an acquisition.
+_OWN_PROJECT_RE = re.compile(
+    r"\bproject cost\b|\bcost of the project\b|\bcapital (?:works?|commitments?|expenditure)\b"
+    r"|\bcapex\b|\bcommercial production\b|\bconstruction\b|\b(?:been|was|had) spent\b"
+    r"|\bboard approved\b"
+)
+_DEAL_RE = re.compile(
+    rf"{PENDING_DEAL}|\bacqui|\bbought\b|\bbuy\w*\b|\bpurchase|\bmerge|\btakeover|\bstake\b"
+)
+_STAKE_RE = re.compile(r"\bshares? held\b|\bvotes?\b|\bshareholding\b")
+MAX_AGE_OF_ONE_OFF = 2  # years before the document
 
 # Checked in this order: the first match decides the category.
 _PATTERNS: list[tuple[MaterialCategory, re.Pattern[str]]] = [
@@ -156,7 +196,8 @@ _CATEGORY_ORDER = list(MaterialCategory)
 _PROMOTIONAL_CLASSES = {SourceClass.BLOG, SourceClass.PROMOTIONAL}
 _COMPANY_CLASSES = {SourceClass.OFFICIAL_FILING, SourceClass.OFFICIAL_TRANSCRIPT}
 _RESULT_RE = re.compile(r"(?:^|_)(?:revenue|ebitda|profit_after_tax)(?:_contribution)?$")
-MAX_ITEMS = 8
+MAX_ITEMS = 8  # found by flags and keywords
+MAX_WITH_PICKS = 12
 MAX_ENDINGS = 4
 ENDING_HORIZON_MONTHS = 36  # from the date of the document
 MIN_OUTSIDE_SHARE = 0.05  # of the group's profit
@@ -174,6 +215,12 @@ _ENDING_RE = re.compile(
 _SHARE_SALE_RE = re.compile(
     r"lock(?:ed)?[- ]?in|(?:be sold|sell)\b[^.]*\bshares|shares\b[^.]*\bsold"
 )
+_RENEWED_RE = re.compile(r"\brenew(?:ed|al)\b")
+_NOT_RENEWED_RE = re.compile(
+    r"\b(?:not?|without|may|might|can|could|if|unless|until|option|right|talks|seek\w*|appl\w+)\b"
+    r"[^.;]{0,40}\brenew"
+)
+_AGREEMENT_RE = re.compile(r"\b(agreement|contract|lease|licen[cs]e|concession|permit|franchise)")
 _PERIOD_ENDING_RE = re.compile(r"\b(?:years?|quarters?|months|periods?) end(?:ing|ed|s)?\b")
 _OUTSIDE_SHARE_RE = re.compile(
     r"(?:non-?controlling|minority)\b.*\b(?:profit|pat|earnings)\b"
@@ -200,6 +247,54 @@ def _ending_rank(fact: ExtractedFact, published: date | None) -> tuple[bool, int
     """What the business depends on first, then limits on selling shares; soonest first."""
     text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
     return bool(_SHARE_SALE_RE.search(text)), _months_left(fact, published) or 0
+
+
+def _is_renewed(fact: ExtractedFact, facts: list[ExtractedFact]) -> bool:
+    """Whether the same document says that the agreement goes on under a renewed one."""
+
+    def kinds(f: ExtractedFact) -> set[str]:
+        return set(_AGREEMENT_RE.findall(f.statement.lower()))
+
+    def last(f: ExtractedFact) -> tuple[int, int]:
+        return max(((y, m) for m, y in ending_months(f)), default=(0, 0))
+
+    def same_names(a: set[str], b: set[str]) -> bool:
+        return not (a - b and b - a)
+
+    return any(
+        other.source_id == fact.source_id
+        and _RENEWED_RE.search(other.statement.lower())
+        and not _NOT_RENEWED_RE.search(other.statement.lower())
+        and kinds(fact) & kinds(other)
+        and same_names(_names(fact), _names(other))
+        and last(other) > last(fact)
+        for other in facts
+    )
+
+
+def _is_routine(fact: ExtractedFact, category: MaterialCategory, published: date | None) -> bool:
+    """Whether the fact only looks like an item of its category."""
+    text = fact.statement.lower()
+    amount = fact_quantity(fact)
+    if _VOTE_RE.search(text):
+        share = amount.value if amount.kind == "pct" else None
+        if share is None:
+            return True  # a bare count of votes
+        against = share if _OPPOSED_RE.search(text) else 100 - share
+        return against <= MAX_ROUTINE_OPPOSITION
+    if category == MaterialCategory.RELATED_PARTY and _STAKE_RE.search(text):
+        return not _ENCUMBERED_RE.search(text)
+    if category == MaterialCategory.ACQUISITION:
+        return bool(_OWN_PROJECT_RE.search(text)) and not _DEAL_RE.search(text)
+    if category == MaterialCategory.ONE_OFF_ITEM and published:
+        dated = f"{fact.period} {fact.statement}"
+        years = [int(y) for y in re.findall(r"\b20\d\d\b", dated)]
+        years += [2000 + int(y) for y in re.findall(r"\bFY\s?'?(?:20)?(\d\d)\b", dated)]
+        return bool(years) and max(years) < published.year - MAX_AGE_OF_ONE_OFF
+    if category == MaterialCategory.REGULATORY_ACTION and amount.kind == "inr":
+        return False  # a penalty of a known amount has been charged
+    pattern = _NOT_AN_EVENT.get(category)
+    return bool(pattern and pattern.search(text)) and not _DISPUTED_RE.search(text)
 
 
 def _is_outside_share(
@@ -241,7 +336,7 @@ def categorise(fact: ExtractedFact, acquired: Set[str] = frozenset()) -> Materia
         return MaterialCategory.ACQUISITION
     flag = re.sub(r"[\s-]+", "_", fact.flag.strip().lower())
     text = f"{fact.metric.replace('_', ' ')}. {fact.statement}".lower()
-    if flag in {c.value for c in MaterialCategory}:
+    if flag in {c.value for c in MaterialCategory if c != MaterialCategory.KEY_FACT}:
         category = MaterialCategory(flag)
         overruled = _NOT_THE_FLAG.get(category)
         if not overruled or not overruled.search(text):
@@ -287,6 +382,14 @@ def _one_per_deal(items: list[MaterialItem]) -> list[MaterialItem]:
     return kept
 
 
+def usable_facts(
+    facts: list[ExtractedFact], triage_results: list[TriageResult]
+) -> list[ExtractedFact]:
+    """The facts from sources that an item may rest on."""
+    triage_by_id = {t.doc_id: t for t in triage_results}
+    return [f for f in facts if _eligible(f, triage_by_id.get(f.source_id))]
+
+
 def _eligible(fact: ExtractedFact, triage: TriageResult | None) -> bool:
     return (
         triage is not None
@@ -322,8 +425,9 @@ def _names(fact: ExtractedFact, first_word: bool = False) -> set[str]:
 
 
 def _same_item(a: MaterialItem, b: MaterialItem) -> bool:
-    """Same category, same amount, and descriptions that share most of their words."""
-    if a.category != b.category:
+    """Same category (or a pick of the model), same amount, and descriptions that share most of
+    their words."""
+    if a.category != b.category and MaterialCategory.KEY_FACT not in (a.category, b.category):
         return False
     if a.category == MaterialCategory.ENDING:
         na, nb = _names(a.fact), _names(b.fact)
@@ -357,11 +461,13 @@ def _is_comparative(old: MaterialItem, new: MaterialItem, published: date | None
 def find_material_items(
     facts: list[ExtractedFact],
     triage_results: list[TriageResult],
+    picks: list[ExtractedFact] | None = None,
 ) -> tuple[list[MaterialItem], list[MaterialItem]]:
     """Material items from usable, current, non-promotional sources, deduplicated.
 
     Returns (items that must appear, items left out for space). Space is shared between
-    categories, and within one the most authoritative source comes first. Zero amounts and
+    categories, and within one the most authoritative source comes first. The facts that the
+    model picked have places of their own, so they never push out another item. Zero amounts and
     earlier-period comparatives are not items. A deal counts only if the company itself has
     disclosed it, because press reports of deals are often wrong.
     """
@@ -384,6 +490,10 @@ def find_material_items(
         if category is None and _is_outside_share(fact, eligible, published):
             category = MaterialCategory.OUTSIDE_SHARE
         if category is None or fact_quantity(fact).value == 0:
+            continue
+        if _is_routine(fact, category, published[fact.source_id]):
+            continue
+        if category == MaterialCategory.ENDING and _is_renewed(fact, eligible):
             continue
         if category == MaterialCategory.ACQUISITION and source_class not in _COMPANY_CLASSES:
             continue
@@ -421,6 +531,19 @@ def find_material_items(
         if i < len(group)
     ]
     chosen, left_out = in_turn[:MAX_ITEMS], in_turn[MAX_ITEMS:]
+    for fact in picks or []:
+        pick = MaterialItem(fact=fact, category=MaterialCategory.KEY_FACT)
+
+        def same(item: MaterialItem, pick: MaterialItem = pick) -> bool:
+            return item.fact is pick.fact or _same_item(pick, item)
+
+        if any(map(same, chosen)):
+            continue
+        if len(chosen) < MAX_WITH_PICKS:
+            chosen.append(pick)
+            left_out = [item for item in left_out if not same(item)]
+        elif not any(map(same, left_out)):
+            left_out.append(pick)
     for item in left_out:
         logger.warning("Material item left out for space: %s", item.fact.statement)
     chosen.sort(key=lambda i: _CATEGORY_ORDER.index(i.category))

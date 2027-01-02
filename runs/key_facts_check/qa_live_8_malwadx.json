@@ -1,0 +1,57 @@
+{
+  "run": "qa_live_8_malwadx",
+  "ticker": "MALWADX",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 51,
+  "reply": {
+    "facts": [
+      {
+        "id": "S1_F8",
+        "why": "Indore hospital generates ₹118 crore, a major revenue source ending in FY25."
+      },
+      {
+        "id": "S1_F24",
+        "why": "Indore agreement ends August 2025, risking loss of laboratory and revenue."
+      },
+      {
+        "id": "S1_F28",
+        "why": "Indore requires a fresh tender with no right of first refusal."
+      },
+      {
+        "id": "S1_F19",
+        "why": "Customs duty jumps from 5% to 18% after September 2024, squeezing margins."
+      },
+      {
+        "id": "S2_F6",
+        "why": "Medisure licence extension requires crossing ₹200 crore revenue in FY25."
+      },
+      {
+        "id": "S3_F10",
+        "why": "Founder Dr. S. Oak left the board in May 2024 without a successor."
+      }
+    ]
+  },
+  "picks": [
+    "S1_F8: Revenue from Indore hospital laboratory was ₹118 crore in FY24",
+    "S1_F24: The Indore hospital agreement runs to 31 August 2025",
+    "S1_F28: The hospital must call a fresh tender and the Company has no right of first refusal when the Indore agreement ends",
+    "S1_F19: The customs duty rate is 18% after the concession lapses",
+    "S2_F6: Licence can be extended only if centre revenue passes ₹200 crore in FY25",
+    "S3_F10: Dr. Oak left the board in May 2024"
+  ],
+  "list": [
+    "related_party: Paid ₹9 crore for the Medisure licence in FY24",
+    "debt_covenant: The bank will release the money only after the promoters have pledged 15% of the Company's shares",
+    "ending: The customs duty concession lapses on 30 September 2024",
+    "key_fact: Revenue from Indore hospital laboratory was ₹118 crore in FY24",
+    "key_fact: The Indore hospital agreement runs to 31 August 2025",
+    "key_fact: The hospital must call a fresh tender and the Company has no right of first refusal when the Indore agreement ends",
+    "key_fact: The customs duty rate is 18% after the concession lapses",
+    "key_fact: Licence can be extended only if centre revenue passes ₹200 crore in FY25"
+  ],
+  "left_out": [
+    "key_fact: Dr. Oak left the board in May 2024",
+    "debt_covenant: The share pledge has not been created",
+    "ending: The licence expires on 31 December 2025"
+  ]
+}

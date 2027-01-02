@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 from factories import clean_document, fact, triage
 
-from research_agent import cli, compare, extract, pipeline, verify, write
+from research_agent import cli, compare, extract, key_facts, pipeline, verify, write
 from research_agent import triage as triage_module
 from research_agent.llm import LLMError
 from research_agent.models import ConflictRecord, FactStatus, VerifiedFact
@@ -87,6 +87,7 @@ def model(monkeypatch):
                    "usable": "full", "reason": "ok", "entity_note": ""},
         "extract": FACT_REPLY,
         "compare": {"points": []},
+        "select": {"facts": []},
         "write": BRIEF,
         "repair": BRIEF,
         "critic": {"passed": True, "defects": []},
@@ -105,6 +106,7 @@ def model(monkeypatch):
     monkeypatch.setattr(triage_module, "call_llm_json", stage("triage"))
     monkeypatch.setattr(extract, "call_llm_json", stage("extract"))
     monkeypatch.setattr(compare, "call_llm_json", stage("compare"))
+    monkeypatch.setattr(key_facts, "call_llm_json", stage("select"))
     monkeypatch.setattr(write, "call_llm", stage("write"))
     monkeypatch.setattr(pipeline, "call_llm", stage("repair"))
     monkeypatch.setattr(verify, "call_llm_json", stage("critic"))
@@ -178,9 +180,25 @@ def test_facts_to_read_together_reach_the_writer_and_the_check(pack, tmp_path, m
     assert "Revenue was ₹500 crore" in critic and "Facts to read together" not in critic
 
 
+def test_key_facts_reach_the_writer_and_the_check(pack, tmp_path, model):
+    model["select"] = {"facts": [{"id": "S1_F1", "why": "test"}]}
+    _, trace = _run(pack, tmp_path / "out")
+    picked = [i for i in trace.material_items if "key_fact" in i]
+    assert len(picked) == 1 and "₹500 crore" in picked[0]
+    section = model["payloads"]["write"][0].split("## Material items")[1].split("##")[0]
+    assert "₹500 crore" in section
+    assert any("(key_fact)" in i for i in trace.verification_issues)
+
+
+def test_run_goes_on_when_key_facts_cannot_be_picked(pack, tmp_path, model):
+    model["select"] = LLMError("quota")
+    _, trace = _run(pack, tmp_path / "out")
+    assert trace.verification_passed is True
+
+
 def test_the_triage_variant_does_not_compare(pack, tmp_path, model):
     _run(pack, tmp_path / "out", "triage")
-    assert model["payloads"]["compare"] == []
+    assert model["payloads"]["compare"] == model["payloads"]["select"] == []
 
 
 def test_failed_repair_still_saves_the_draft(pack, tmp_path, model):

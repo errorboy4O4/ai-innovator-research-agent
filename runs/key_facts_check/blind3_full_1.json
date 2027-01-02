@@ -1,0 +1,53 @@
+{
+  "run": "blind3_full_1",
+  "ticker": "SHIKHARVAH",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 197,
+  "reply": {
+    "facts": [
+      {
+        "id": "S3_F58",
+        "why": "Revision of asset useful life inflated quarterly profit figures by lowering depreciation."
+      },
+      {
+        "id": "S4_F5",
+        "why": "Tarangdhar ropeway closure since August 2026 threatens revenue from a key operating site."
+      },
+      {
+        "id": "S4_F15",
+        "why": "No sanction letter received yet for refinancing upcoming debt obligations."
+      },
+      {
+        "id": "S4_F12",
+        "why": "Series B debentures of ₹240 crore fall due in a single instalment on 15 December 2026."
+      },
+      {
+        "id": "S7_F3",
+        "why": "Estimated repair cost of ₹22 crore creates an unprovided liability for damaged assets."
+      }
+    ]
+  },
+  "picks": [
+    "S3_F58: Estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara was revised to 25 years from 1 April 2026",
+    "S4_F5: The Tarangdhar ropeway has been closed since 23 August 2026",
+    "S4_F15: No sanction letter had been received as of the date of this report for a new term loan",
+    "S4_F12: Series B debentures fall due in a single instalment on 15 December 2026",
+    "S7_F3: Estimated cost of repairs is ₹22 crore"
+  ],
+  "list": [
+    "one_off_item: The Kalindeshwari ropeway was closed for 41 days from 18 April to 28 May 2025",
+    "regulatory_action: Adult return fare at Kalindeshwari was approved to increase to ₹460 from 1 July 2026",
+    "acquisition: Won the Dhavalkot ropeway project in Karnataka worth ₹1,260 crore",
+    "ending: Series B debentures fall due in a single instalment on 15 December 2026",
+    "outside_share: ₹19 crore of profit after tax belongs to the non-controlling shareholder in Q1 FY27",
+    "key_fact: Estimated useful life of ropeway equipment at Padmagarh, Tarangdhar and Meghdhara was revised to 25 years from 1 April 2026",
+    "key_fact: The Tarangdhar ropeway has been closed since 23 August 2026",
+    "key_fact: No sanction letter had been received as of the date of this report for a new term loan"
+  ],
+  "left_out": [
+    "key_fact: Estimated cost of repairs is ₹22 crore",
+    "one_off_item: Depreciation for the quarter is lower by ₹9 crore as a result of useful life revision",
+    "ending: Shares under lock-in for Sarvottar Growth Fund II was 1,84,00,000 up to 20 September 2026",
+    "ending: Shares under lock-in for Promoters & promoter group was 5,60,00,000 up to 20 September 2027"
+  ]
+}

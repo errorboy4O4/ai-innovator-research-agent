@@ -1,0 +1,56 @@
+{
+  "run": "qa_live_9_tamfine_1",
+  "ticker": "TAMFINE",
+  "model": "gemini-3.5-flash-lite",
+  "facts_shown": 131,
+  "reply": {
+    "facts": [
+      {
+        "id": "S6_F4",
+        "why": "Auditor resigned over unverified promoter group deposit information."
+      },
+      {
+        "id": "S5_F43",
+        "why": "Company placed an ₹85 crore inter-corporate deposit with a promoter entity."
+      },
+      {
+        "id": "S4_F28",
+        "why": "Thoothukudi block commissioning delayed to Q1 FY28 due to delivery issues."
+      },
+      {
+        "id": "S4_F6",
+        "why": "Top customer concentration rose to 41% of revenue."
+      }
+    ]
+  },
+  "picks": [
+    "S6_F4: Auditor resigned due to lack of information, explanations, board and shareholder approvals, and end-use documentation regarding an inter-corporate deposit placed with a promoter-group entity during the quarter ended 31 December 2026.",
+    "S5_F43: Company placed an inter-corporate deposit of ₹85 crore with Tamraparni Agro Ventures Pvt Ltd",
+    "S4_F28: Commissioning of the Thoothukudi block has moved to Q1 FY28 due to equipment delivery delays.",
+    "S4_F6: Largest customer was 41 percent of nine-month revenue"
+  ],
+  "list": [
+    "auditor_event: M/s. Kothandaraman & Co., Chartered Accountants, were appointed Statutory Auditors on 3 February 2027 to fill a casual vacancy",
+    "related_party: Company placed an inter-corporate deposit of ₹85 crore with Tamraparni Agro Ventures Pvt Ltd",
+    "one_off_item: Profit for Q3 FY27 includes a pre-tax gain of ₹24 crore on the sale of surplus land at Ambattur, Chennai",
+    "regulatory_action: The closure order issued by the Tamil Nadu Pollution Control Board on the Thoothukudi unit in June 2025 was revoked in August 2025",
+    "ending: The supply agreement with the largest customer runs until September 2027",
+    "key_fact: Auditor resigned due to lack of information, explanations, board and shareholder approvals, and end-use documentation regarding an inter-corporate deposit placed with a promoter-group entity during the quarter ended 31 December 2026.",
+    "key_fact: Commissioning of the Thoothukudi block has moved to Q1 FY28 due to equipment delivery delays.",
+    "key_fact: Largest customer was 41 percent of nine-month revenue"
+  ],
+  "left_out": [
+    "auditor_event: M/s. Raghavan Iyer & Associates resigned as Statutory Auditors with effect from 19 January 2027.",
+    "related_party: Inter-corporate deposit carries an interest rate of 9% per annum",
+    "one_off_item: Profit for Q3 FY27 includes a gain of ₹19 crore net of tax on the sale of surplus land at Ambattur, Chennai",
+    "auditor_event: The last audit/review report issued was the limited review for the quarter ended 30 September 2026 and was unmodified.",
+    "related_party: Inter-corporate deposit is repayable by December 2027",
+    "auditor_event: The Audit Committee is of the view that the auditor resignation matter is procedural.",
+    "related_party: The inter-corporate deposit transaction was approved by the Audit Committee",
+    "auditor_event: The statutory auditor's term was due to end at the conclusion of the Annual General Meeting to be held in 2029.",
+    "auditor_event: The Company will appoint a new Statutory Auditor to fill the casual vacancy in due course.",
+    "related_party: Deposit to a promoter entity was ₹85 crore",
+    "related_party: Short-term treasury deployment yields 9 percent",
+    "related_party: The deposit will be repaid within the year."
+  ]
+}
