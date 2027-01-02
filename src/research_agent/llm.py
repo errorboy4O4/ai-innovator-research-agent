@@ -105,7 +105,8 @@ def _reply_text(response) -> str:
         blocked = getattr(feedback, "block_reason", None)
         detail = f"prompt blocked: {blocked}" if blocked else f"finish reason: {finish}"
         raise LLMError(f"The model returned no text ({detail}).")
-    return text
+    # Half of an emoji is valid in a JSON response but cannot be saved as UTF-8.
+    return text.encode("utf-8", "replace").decode("utf-8")
 
 
 def _generate(system_prompt: str, user_payload: str, temperature: float, as_json: bool) -> str:

@@ -117,3 +117,9 @@ def test_half_an_emoji_in_a_reply_does_not_break_saving(fake):
     fake.script = [_reply('{"reason": "rose \\ud83d sharply \\ud83d\\ude00"}')]
     reply = llm.call_llm_json("s", "u")
     assert reply == {"reason": "rose ? sharply \U0001f600"}
+
+
+def test_half_an_emoji_in_a_text_reply_can_be_saved(fake):
+    """It is valid in a JSON response but cannot be written as UTF-8, so the brief was lost."""
+    fake.script = [_reply("# Brief \ud83d end")]
+    assert llm.call_llm("system", "payload").encode("utf-8") == b"# Brief ? end"
