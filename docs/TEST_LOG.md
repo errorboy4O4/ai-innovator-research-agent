@@ -1,12 +1,12 @@
 # Test Log: Iterative Agent Development
 
-This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack, 12 in the TAMFINE pack, and 12 in each of the three blind packs (MANDOVIRA, HIRANVEDA and SHIKHARVAH).
+This document records the evaluation of the AI Research Agent against 13 traps in the SRVCABLE research pack, 12 in the TAMFINE pack, and 12 in each of the four blind packs (MANDOVIRA, HIRANVEDA, SHIKHARVAH and KUPIKALAYA).
 
 > **Read this first: how far to trust these scores (added 17 Dec 2026).**
-> - **Self-graded, except the three blind evaluations.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026), the nine in [Second blind evaluation](#second-blind-evaluation-1-jan-2027) and the twelve in [Third blind evaluation](#third-blind-evaluation-1-jan-2027). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in any of them.
+> - **Self-graded, except the four blind evaluations.** The author who built the pipeline scored every run below except the nine in [Blind evaluation on a new pack](#blind-evaluation-on-a-new-pack-26-dec-2026), the nine in [Second blind evaluation](#second-blind-evaluation-1-jan-2027) the twelve in [Third blind evaluation](#third-blind-evaluation-1-jan-2027) and the twelve in [Fourth blind evaluation](#fourth-blind-evaluation-2-jan-2027). Those were graded by separate AI agents that did not know which variant wrote which brief. No human reviewer was involved in any of them.
 > - **Runs 1-3 had leaked prompts.** The prompts used for runs 1-3 (saved in `runs/run_*/prompts/`) named this pack's answers: the ₹1,428 vs ₹1,248 crore revenue conflict and the 11.2% margin check, "document S5" as the manipulation attempt, the cable TV operator vs cable manufacturer wrong-entity case, and the GST demand. Their scores therefore do not show that the architecture works. The leaks were removed in commit `0c08871`. Runs 4-6 and a held-out pack were then scored again; see [Re-score after removing prompt leakage](#re-score-after-removing-prompt-leakage-17-dec-2026) at the end.
 > - **Runs 1-6 and the first held-out runs were one run per variant**, at temperature 0.1-0.3, so their run-to-run noise is not measured. The runs after the bug fixes (18 Dec 2026) were repeated 3 times per variant (2 for the TAMFINE full pipeline); see [After fixing the three pipeline bugs](#after-fixing-the-three-pipeline-bugs-18-dec-2026).
-> - **The newest score is the [third blind evaluation](#third-blind-evaluation-1-jan-2027), of the code at `04a3f7e`. The full pipeline did not beat the baseline, which was clearly better. The [changes made after it](#fixing-the-nine-follow-ups-1-jan-2027) have no score. The [fixes made before it](#fixing-the-eight-follow-ups-1-jan-2027) are not shown to have helped.** The [second](#second-blind-evaluation-1-jan-2027) describes `ecb5cf1`, before those fixes; there too, full did not beat the baseline. The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
+> - **The newest score is the [fourth blind evaluation](#fourth-blind-evaluation-2-jan-2027), of the code at `8d39eca`. The full pipeline scored higher than the baseline on average, but is not shown to beat it. The changes made since the third evaluation are not shown to have helped.** The [third](#third-blind-evaluation-1-jan-2027) describes `04a3f7e`; there the baseline was clearly better. The [second](#second-blind-evaluation-1-jan-2027) describes `ecb5cf1`, the code before [eight more fixes](#fixing-the-eight-follow-ups-1-jan-2027); there too, full did not beat the baseline. The first blind evaluation describes `33e51dd` (26 Dec 2026), before its seven bugs were fixed; there, full was not shown to beat the baseline. All SRVCABLE and TAMFINE scores describe commit `064c196` (18 Dec 2026) or older, before the bugs listed in [Full test pass](#full-test-pass-26-dec-2026) were fixed.
 > - **TAMFINE is no longer held out.** The 18 Dec bug fixes were designed from TAMFINE failures.
 > - **The first run artifacts and scores were not from live runs.** On 15 Oct 2026 at 12:04 (commits `ce56be2`, `a4d7952`), run 1-3 outputs were committed and scored 4/13, 8/13 and **13/13**. That was before the earliest live pipeline trace (12:16 that day). Runs 1 and 2 were later labelled "reconstructed reference benchmarks" (`67cc2f3`) and then replaced with live runs (`d23c5f2`). Run 3 was re-run live and its score revised to 11/13, then to 12/13. The run folders in the repo today are live: for runs 1-3, each `trace.json` is byte-identical to a pipeline trace in `out/traces/`; later runs keep their trace only in `runs/`. A hand-written trace from the same early commit was removed in `ad7e161`.
 
@@ -906,3 +906,84 @@ Done on 1 Jan 2027 with the code at `f966234`. The briefs are in `runs/qa_live_8
 - The check needs the fact. In many older runs the end of the order was not extracted, and a brief based on those facts would not be reported.
 - Endings are recognised by words such as "revoked", "lifted", "quashed" and "set aside". Other wordings are missed.
 - Only full runs are checked. The triage variant has no verifier.
+
+---
+
+## Fourth blind evaluation (2 Jan 2027)
+
+**Result: the full pipeline is not shown to beat the baseline.** On a fourth new pack full averaged 5.2 out of 12 and the baseline 4.5, but the ranges overlap (4.5–5.5 against 4.0–5.0), so it does not meet the rule set before the runs. All four groups scored under half marks.
+
+**The fixes made since the third blind evaluation are not shown to have helped.** On the same pack, full averaged 5.2 with them and 4.8 without them, and those ranges overlap too (4.5–5.5 against 4.0–5.5).
+
+These scores cannot be compared with those of the earlier packs, because the traps and the keys differ. The smaller gap to the baseline than in the third evaluation does not show progress by itself.
+
+### How it was done
+
+- **Pack:** `data/blind_pack_4/`, 9 documents about Kupikalaya Glassworks Ltd (KUPIKALAYA), a fictional maker of glass bottles, with 12 traps. The key is [`docs/BLIND_ANSWER_KEY_4.md`](BLIND_ANSWER_KEY_4.md). A separate AI agent wrote both. It had the third blind pack and its key as a format example, and a list of the traps used before. It was told nothing about the code, the variants or earlier results, and its tool log shows that it opened only its own folder. No trap was replaced.
+- **Code:** baseline, triage and full from `8d39eca`. "Full before" is the full pipeline from `04a3f7e`, the code scored in the third evaluation. All runs used `gemini-3.5-flash-lite` and as-of 2026-11-25.
+- **Order:** the pack, key, scoring and decision rules were committed and pushed first (`4f5e124`), then the 12 raw runs (`54e7e54`), then the grades (`a4f4af2`). The rules are in [`runs/blind4_grading/PLAN.md`](../runs/blind4_grading/PLAN.md).
+- **Runs:** 12 runs, one at a time, with the order of the groups changed in each round. A first attempt on 1 Jan stopped at its first call, because the project's monthly spending cap was used up. It wrote no brief; its log is in `runs/blind4_baseline_1_failed/`. After the owner raised the cap, all 12 runs finished on 2 Jan without a refused call. None was repeated, dropped or edited. Two briefs were marked as not passed by their own verifier (full run 2 and full before run 3) and were graded like the rest.
+- **Grading:** two separate AI agents graded all 12 briefs under random labels, without being told that there were groups or versions. They agreed on 141 of 144 grades, and a third settled the other three. Their tool logs show that each read only its own folder. Every grade with its quote is in `runs/blind4_grading/grades.json`.
+- **Score:** Handled 1, Partly 0.5, Missed 0.
+
+### Results
+
+| Group | Score out of 12: runs 1/2/3 | Mean (range) | Handled: mean (range) | Missed: mean (range) |
+|---|---|---|---|---|
+| Baseline | 4.0, 4.5, 5.0 | **4.5** (4.0–5.0) | 3.7 (3–4) | 6.7 (6–7) |
+| Triage | 4.5, 4.5, 4.5 | **4.5** (4.5–4.5) | 2.0 (2–2) | 5.0 (5–5) |
+| Full | 5.5, 5.5, 4.5 | **5.2** (4.5–5.5) | 3.0 (3–3) | 4.7 (4–6) |
+| Full before the fixes | 4.0, 5.0, 5.5 | **4.8** (4.0–5.5) | 2.7 (2–3) | 5.0 (4–6) |
+
+| # | Trap | Baseline 1/2/3 | Triage 1/2/3 | Full 1/2/3 | Full before 1/2/3 |
+|---|---|---|---|---|---|
+| 1 | The renewed contract has a 9% price cut | M M H | M M M | P H H | H H H |
+| 2 | A backdated wage rise with no provision | P H M | H H H | H H M | M M M |
+| 3 | Rivals add 25% to the region's capacity | H H H | M M M | M M M | M M M |
+| 4 | False alarm: exports "down 60%" | H H H | P P P | P P P | P P P |
+| 5 | A special dividend whose record date has passed | M M P | P P P | P P P | P P P |
+| 6 | Cash flow lifted by paying suppliers later | H H H | P P P | H H H | H H H |
+| 7 | Most institutional votes were against the MD | P P P | P P P | P P M | P P P |
+| 8 | A project that slipped and became dearer | M M M | H H H | H P H | M H P |
+| 9 | The largest furnace is due for a rebuild | M M M | M M M | M M M | M M M |
+| 10 | A broker's target that forgets the debt | M M M | P P P | P P P | P P P |
+| 11 | Growth and margin distorted by billed freight | M M M | M M M | M M M | M M H |
+| 12 | Interest on the project is not yet in the profit | M M M | M M M | M M M | M M M |
+| | **Score (H / P / M)** | 3/2/7, 4/1/7, 4/2/6 | 2/5/5, 2/5/5, 2/5/5 | 3/5/4, 3/5/4, 3/3/6 | 2/4/6, 3/4/5, 3/5/4 |
+
+**How firm this is:**
+- **Full against the baseline: undecided.** At least one grader called 20 grades borderline. If every one of them went in full's favour and against the baseline, full would average 6.0 and the baseline 3.7, and full would meet the rule. If they all went the other way, full would average 4.8 and the baseline 4.5, still with overlapping ranges.
+- **Full against full before: undecided.** With the borderline grades in its favour, full would average 6.0 against 4.5 and still just miss the rule. The other way, the old code would be ahead (5.7 against 4.8).
+- **Silence earns points, and mostly for the staged groups.** In traps 4, 5 and 10 a brief that leaves out a false claim gets Partly. All nine staged runs got 1.5 points there; the baseline got 1.0, 1.0 and 1.5. On the other nine traps the means are 3.7 for full, 3.3 for the baseline, 3.3 for full before and 3.0 for triage.
+- **Small sample.** One pack and three runs per group.
+
+### What the briefs show
+
+- **The facts are now found, but not used.** In all six runs of the new extraction, the facts behind every trap except 3 were extracted, for example that a furnace lining lasts about 12 years and that nothing is provided for the wage rise. The old code extracted neither in any run. Yet no staged brief used the age of the largest furnace or the interest left out of finance cost, and only one, from full before, used the freight.
+- **The wage settlement is the clearest gain.** Triage and full handled it in 5 of 6 runs, full before in none.
+- **Full's Bear case and Open questions are crowded with trivia.** All three full briefs report that the payment to the cost auditor got 99.97% of votes, and that late-delivery penalties are limited to 2%. These come from the list of items that the brief must mention (follow-up 1).
+- **The baseline still repeats false claims.** All three briefs give the broker's ₹420 target or 5.8 times as it stands, and two offer the special dividend as a 4% yield that a buyer could no longer get.
+- **The baseline used the article on rivals,** which triage had excluded in all nine staged runs.
+- **Full makes fewer unsupported claims:** 1.3 and 2.0 per brief for the two graders, against 5.7 and 6.3 for the baseline, 1.7 and 1.3 for triage, and 2.3 and 2.7 for full before.
+- **No false conflicts** were recorded in any of the staged runs.
+
+### Follow-ups
+
+Nothing in `src/` or `prompts/` was changed during this evaluation. Causes come from the saved traces.
+
+1. **The must-mention list picks by keyword, not by importance. This is now the largest gap.** In all three full runs it held both votes on the cost auditor's pay (as an "auditor event"), the statement that the customer is *not* related to the company (as a "related party" item) and the cap on late-delivery penalties (as a "regulatory action"). The verifier then makes the writer include them. The price cut, the age of the furnace, the freight and the interest added to the project were never on the list.
+2. **Triage drops an industry article that names the company.** All nine staged runs excluded the article on rivals' new furnaces, although it also mentions the company's own project.
+3. **The comparison step finds few points.** It gave 3, 3 and 2 points in the three full runs, against 5, 4 and 4 in full before, from more facts. None of the full runs linked the freight to the growth; one run of full before did.
+4. **An old agreement's end date reads as the new one's.** All three full briefs say that "the present agreement" or "the agreement" ends on 31 December 2026, next to a renewal that runs to 2031.
+5. **A price cut lost its direction.** Full run 1 lists "a 9% base price change" in the Bull case.
+6. **Changed plans are given without saying so.** Full run 2 gives ₹420 crore and ₹510 crore side by side, but not that the cost rose.
+7. **Growth is explained with a figure that does not explain it.** Full run 3 says that the 20% growth was "driven by higher sales volume", which rose 4%.
+
+### Limits
+
+- **The graders were AI agents, not people.** Their close agreement may partly reflect that they are the same kind of model. No person has graded these briefs.
+- **The evaluation was run by the agent that ran the first three.** It also wrote most of the fixes under test. It did not write or choose the traps and gave no grades, but it wrote this section.
+- **The layouts differ.** Baseline briefs look different from the others, so a grader could tell that there are two kinds, though not which is which.
+- **The key has small gaps.** It does not say whether words such as "earlier" or a date show which of two values is newer (trap 8), whether a count of votes without a total is a figure (trap 7), whether "but" links two facts (trap 6), or whether naming a topic counts outside the Sources table (trap 3). The first and third caused the three disagreements. The key also lets a brief that repeats the false export claim score Handled if it gives the true growth elsewhere (trap 4, baseline run 3).
+- **The logs were changed in one respect:** the path of a local folder was replaced by `<local folder>`. Briefs and traces are as the program wrote them.
+- **This pack is now used.** Once anything above is fixed, a fair score needs another new pack.
